@@ -19,7 +19,7 @@ window.BUND=(()=>{
 'use strict';
 let I=null,m=null,flade=null;const M={};
 const HOVED=`uniform sampler2D uFx,uL,uD,uIs;uniform float uT,uFl;uniform vec3 uFog,uHero,uFall,uWarm,uLava,uKerne;varying vec3 vW;float ns(vec2 p){return texture2D(uFx,p).b;}
-  uniform sampler2D uAfst;uniform float uStrand;float vade(){return texture2D(uAfst,(vW.xz+16.)/96.).g;}
+  uniform sampler2D uAfst;uniform float uStrand,uSand;float vade(){return texture2D(uAfst,(vW.xz+16.)/96.).g;}
   float langt(){return texture2D(uAfst,(vW.xz+16.)/96.).r*8.;} // felter til land
   float strand(){float d=langt();return smoothstep(1.6,.5,d)*smoothstep(.0,.45,d);}
   vec3 lys(){vec2 u=vW.xz/64.;float inn=step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.);vec4 l=texture2D(uL,u);return(uWarm*l.r*l.r*uFl+vec3(.13,.42,1.)*l.g*l.g)*inn;}\n`;
@@ -28,7 +28,7 @@ const F={
   hav:`vec2 a=p*.052+vec2(uT*.011,uT*.006),b=p*.121-vec2(uT*.013,-uT*.017);float e=.02,h=ns(a)*.62+ns(b)*.38,hx=ns(a+vec2(e,0.))*.62+ns(b+vec2(e*1.6,0.))*.38-h,hy=ns(a+vec2(0.,e))*.62+ns(b+vec2(0.,e*1.6))*.38-h;
     vec3 n=normalize(vec3(-hx*1.7,1.,-hy*1.7)),v=normalize(cameraPosition-vW);float fr=pow(1.-max(dot(n,v),0.),3.),top=smoothstep(.5,.86,h);
     c=mix(uFog*.22+vec3(.0,.006,.012),uFall*.17,top*.8)+uFall*fr*.34;c+=vec3(.55,.75,.95)*pow(max(dot(reflect(-v,n),normalize(vec3(-.35,.8,-.3))),0.),110.)*.16;
-    float D=langt(),s=strand(),sk=ns(p*.35+uT*.02)*.6+ns(p*.9-uT*.03)*.5;c+=vec3(.42,.62,.64)*smoothstep(.62,1.,s*(.72+.28*sin(uT*1.1+h*9.))+sk*.42-.12)*.2*step(.02,s);c+=vec3(.4,.6,.62)*smoothstep(.84,1.02,h+sk*.18)*.07;c+=lys()*.1*(.4+top);if(uStrand>.5){float bo=fract(D*.42+uT*.16+h*.5),b2=smoothstep(.0,.1,bo)*smoothstep(.5,.1,bo)*smoothstep(4.2,.6,D);c=mix(c,c+uFall*.12+vec3(.0,.03,.03),smoothstep(3.6,.4,D));c+=vec3(.5,.66,.66)*b2*smoothstep(.35,.75,sk+.12)*.5;float va=vade();al=mix(.34,1.,smoothstep(.5,3.4,D)*(1.-va*.78));c=mix(c,c*.75+uFall*.2*(.5+h)+vec3(.0,.05,.045),va*.75);c+=vec3(.42,.56,.56)*smoothstep(.2,.0,abs(D-1.25-.22*sin(uT*.8+h*7.)-sk*.35))*.3*va;}`,
+    float D=langt(),s=strand(),sk=ns(p*.35+uT*.02)*.6+ns(p*.9-uT*.03)*.5;c+=vec3(.42,.62,.64)*smoothstep(.62,1.,s*(.72+.28*sin(uT*1.1+h*9.))+sk*.42-.12)*.2*step(.02,s);c+=vec3(.4,.6,.62)*smoothstep(.84,1.02,h+sk*.18)*.07;c+=lys()*.1*(.4+top);if(uStrand>.5){float bo=fract(D*.42+uT*.16+h*.5),b2=smoothstep(.0,.1,bo)*smoothstep(.5,.1,bo)*smoothstep(4.2,.6,D);c=mix(c,c+uFall*.12+vec3(.0,.03,.03),smoothstep(3.6,.4,D));c+=vec3(.5,.66,.66)*b2*smoothstep(.35,.75,sk+.12)*.5;float va=vade();al=mix(.34,1.,smoothstep(.5,3.4,D)*(1.-va*.78));c=mix(c,c*.75+uFall*.2*(.5+h)+vec3(.0,.05,.045),va*.75);c+=vec3(.42,.56,.56)*smoothstep(.2,.0,abs(D-1.25-.22*sin(uT*.8+h*7.)-sk*.35))*.3*va;if(uSand>.5){c=mix(vec3(.008,.07,.08),vec3(.035,.19,.18),h)+vec3(.5,.42,.3)*smoothstep(.7,.95,h+sk*.15)*.16+vec3(.4,.42,.36)*smoothstep(.2,.0,abs(D-1.2-sk*.3))*.25;al=mix(.5,.85,smoothstep(.6,2.6,D));}}if(uStrand>1.5){float gr=smoothstep(.52,.66,ns(p*.085+uT*.0015)*.62+ns(p*.31)*.42),sm=smoothstep(.5,.75,ns(p*.9)*.6+ns(p*.19+.4)*.5);c=mix(vec3(.02,.021,.011),vec3(.052,.05,.024),h);c+=vec3(.2,.26,.2)*fr*.3+vec3(.35,.4,.3)*pow(max(dot(reflect(-v,n),normalize(vec3(-.35,.8,-.3))),0.),60.)*.12;c=mix(c,mix(vec3(.05,.085,.018),vec3(.1,.14,.03),sm),gr*.85);c+=lys()*.12*(.4+h);al=mix(.8,.97,smoothstep(.5,2.4,D));}`,
   lava:`float w=ns(p*.03+uT*.0022),a=ns(p*.075+vec2(uT*.006,-uT*.004)+w*.22),b=ns(p*.19-uT*.005+a*.2),k=abs(a-.5)*2.6+(b-.42)*.7,re=smoothstep(.2,-.03,k),s=strand();
     float pu=.85+.15*sin(uT*.9+w*14.);c=mix(vec3(.034,.017,.014)*(.35+b*1.1),uLava*.62,re*pu);c+=uKerne*.5*smoothstep(.7,1.,re)*pu;c+=uLava*.05*smoothstep(.45,.0,k);c=mix(c,vec3(.018,.01,.009),smoothstep(.35,.9,s)*.6);`,
   is:`vec3 q=texture2D(uIs,p*.085).rgb,q2=texture2D(uIs,p*.047+.3).rgb;float n=ns(p*.05),d2=ns(p*.021);c=q*q*(.13+.22*n)*vec3(.6,.95,1.2)+q2*.028*vec3(.4,.85,1.2);c*=.5+.7*d2;c=mix(c,vec3(.3,.38,.5),smoothstep(.62,.85,n*.7+ns(p*.21)*.4)*.3);c+=vec3(.1,.17,.24)*strand()*.4;c+=lys()*.12;`,
@@ -47,6 +47,6 @@ function afstand(G){const T=THREE,n=96,a=new Float32Array(n*n).fill(99),d=new Ui
 return{F,bind(i){I=i},
   /* svaret er 1, når fladen er lagt, og tågen nede i dybet ikke skal tegnes */
   laeg(th,G){const b=th.bund;if(!b){if(flade)flade.visible=false;return 0}if(!flade){flade=new THREE.Mesh(new THREE.PlaneGeometry(150,150).rotateX(-Math.PI/2),stof(b.k));flade.frustumCulled=false;flade.renderOrder=-1;I.scene.add(flade)}
-    flade.material=stof(b.k);if(b.k==='is'&&window.VERDEN3D)flade.material.uniforms.uIs.value=VERDEN3D.tx('vd_is');const u=flade.material.uniforms;if(u.uAfst.value)u.uAfst.value.dispose();u.uAfst.value=afstand(G);u.uStrand.value=b.strand?1:0;flade.position.set(32,b.y,32);flade.visible=true;return 1},
+    flade.material=stof(b.k);if(b.k==='is'&&window.VERDEN3D)flade.material.uniforms.uIs.value=VERDEN3D.tx('vd_is');const u=flade.material.uniforms;if(u.uAfst.value)u.uAfst.value.dispose();u.uAfst.value=afstand(G);u.uStrand.value=b.strand||0;flade.position.set(32,b.y,32);flade.visible=true;return 1},
   skjul(){if(flade)flade.visible=false}}
 })();
