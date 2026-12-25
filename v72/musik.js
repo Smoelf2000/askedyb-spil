@@ -1,4 +1,4 @@
-/* Askedyb: musik og omgivelser. Alt spilles i koden, der er ingen lydfiler.
+/* Askedyb: musik og omgivelser. Musikken spilles i koden, resten er optagede lyde (LYDBANK i audio.js).
    SANG   hvert områdes stykke: grundtone, skala, akkorder, melodi og kamplag
    KLANG  hvad man hører rundt om helten: vind, vand, ild, dyr og dryp
    MUSIK  spiller det hele. Kamplaget følger, hvor mange fjender der er vågne tæt på helten. */
@@ -100,9 +100,9 @@ const STYKKER={camp:'camp',mark:'mark',skov:'skov',slagge:'slagge',kloster:'klos
   BOSSANG={stemme:'slut',ysra:'dronning',lytter:'slut'};
 /* hvad man hører rundt om helten. l: det der bliver ved, e: det der kommer en gang imellem [lyd, sekunder imellem, 'dag' eller 'nat'], r: rumklang */
 const KLANG={
-  camp:{r:.4,l:{ild:.55,vind:.16,vand:.2},e:[['knirk',17],['krage',24,'dag'],['ugle',19,'nat']]},
-  mark:{r:.35,l:{vind:.5,vand:.2},e:[['krage',10,'dag'],['klokke',27],['ugle',13,'nat'],['ulv',26,'nat'],['kaede',22]]},
-  skov:{r:.35,l:{vind:.32,blade:.4},e:[['knirk',9],['ugle',12,'nat'],['krage',18,'dag'],['ulv',24],['hvisk',19]]},
+  camp:{r:.4,l:{ild:.55,vind:.16,vand:.2},e:[['knirk',17],['krage',24,'dag']]},
+  mark:{r:.35,l:{vind:.5,vand:.2},e:[['krage',10,'dag'],['klokke',27],['ulv',26,'nat'],['kaede',22]]},
+  skov:{r:.35,l:{vind:.32,blade:.4},e:[['knirk',9],['krage',18,'dag'],['ulv',24],['hvisk',19]]},
   slagge:{r:.4,l:{lava:.6,vind:.3,ild:.2},e:[['boble',4],['sten',10]]},
   kloster:{r:.7,l:{vind:.2,vand:.28,ild:.16},e:[['kaede',13],['klokke',24],['hvisk',18],['dryp',8]]},
   glod:{r:.55,l:{lava:.75,ild:.32},e:[['boble',3],['sten',9],['kaede',16]]},
@@ -112,7 +112,7 @@ const KLANG={
   hule:{r:.9,l:{vand:.16,drone:.2},e:[['dryp',3],['sten',13]]},
   rede:{r:.55,l:{lava:.35,drone:.2},e:[['krib',4],['dryp',8],['boble',7]]},
   revne:{r:.8,l:{drone:.55,vind:.22},e:[['hvisk',9],['sten',12],['glas',15]]},
-  kyst:{r:.35,l:{vand:.65,vind:.38},e:[['maage',7,'dag'],['klokke',25],['knirk',10],['ugle',20,'nat']]},
+  kyst:{r:.35,l:{hav:.75,vind:.38},e:[['maage',7,'dag'],['klokke',25],['knirk',10]]},
   by:{r:.95,l:{vand:.42,drone:.3},e:[['dryp',3],['klokke',21],['boble',6],['hvisk',15]]},
   vidde:{r:.45,l:{vind:.7},e:[['ulv',14],['knirk',13],['glas',19],['klokke',34]]},
   ulvehi:{r:.9,l:{vind:.25,drone:.25},e:[['ulv',16],['dryp',7],['glas',9]]},
@@ -188,75 +188,39 @@ const MUSIK=(()=>{
       if(T.t){const c=ord(T.t)[b];if(TROM[c])TROM[c](t,T.tv*(nat?.6:1),ud)}
       if(K&&kraft>.05){const c=ord(K.t)[b];if(TROM[c])TROM[c](t+rn(0,.006),K.v*.8*(b%4?.8:1),kampG);if(fase&&b%8===4)TROM.o(t,K.v*.7,kampG)}
     }}
-  /* omgivelser */
-  const LK={ // de lyde, der bliver ved. Hver er et stykke støj på få sekunder, der går i ring
-    hvid:()=>stoej(4,(d)=>{let a=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;a+=(w-a)*.35;d[i]=a*1.6}}),
-    knit:()=>stoej(6,(d,sr)=>{let a=0;for(let i=0;i<d.length;i++){a+=((Math.random()*2-1)-a)*.05;d[i]=a*.5}for(let k=0;k<70;k++){const p=Math.random()*(d.length-900)|0,v=Math.pow(Math.random(),3)*1.1+.08,l=30+Math.random()*260;for(let i=0;i<l*3;i++)d[p+i]+=(Math.random()*2-1)*v*Math.exp(-i/l)}}),
-    draaber:()=>stoej(4,(d,sr)=>{let a=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;a+=(w-a)*.6;d[i]=(w-a)*.5+a*.12}for(let k=0;k<420;k++){const p=Math.random()*(d.length-400)|0,f=rn(900,3800)/sr*6.283,v=rn(.05,.3);for(let i=0;i<320;i++)d[p+i]+=Math.sin(i*f)*v*Math.exp(-i/60)}}),
-    faarekyl:()=>stoej(5,(d,sr)=>{for(const[f,v,m]of[[4100,.3,.62],[4650,.2,.81]])for(let t=0;t<5-m;t+=m)for(let k=0;k<3;k++){const p=(t+k*.045)*sr|0;for(let i=0;i<sr*.03;i++)d[p+i]+=Math.sin(i*f/sr*6.283)*v*Math.sin(i/(sr*.03)*3.1416)}})
-  };
-  function stoej(s,f){const sr=24000,B=AC.createBuffer(1,s*sr,sr),d=B.getChannelData(0);f(d,sr);const n=sr*.25|0;for(let i=0;i<n;i++){const k=i/n;d[i]=d[i]*k+d[d.length-n+i]*(1-k)}const ud=AC.createBuffer(1,d.length-n,sr);ud.copyToChannel(d.subarray(0,d.length-n),0);return ud} // enden blandes ind i starten, så ringen ikke kan høres
-  const bufs={},buf=k=>bufs[k]||(bufs[k]=LK[k]());
-  const LOEB={ // buffer, filter, styrke og hvor meget lyden svajer (frekvens, tempo)
-    vind:{b:'hvid',f:'bandpass',hz:380,q:.9,v:.4,sv:[190,.11],g:.35},vand:{b:'hvid',f:'lowpass',hz:950,q:.3,v:.3,sv:[160,.07]},ild:{b:'knit',f:'highpass',hz:180,q:.3,v:.5},lava:{b:'hvid',f:'lowpass',hz:130,q:1.1,v:.55,sv:[45,.19],g:.4},
-    blade:{b:'hvid',f:'highpass',hz:2600,q:.4,v:.14,sv:[900,.17],g:.5},regn:{b:'draaber',f:'highpass',hz:500,q:.3,v:.27},storm:{b:'hvid',f:'bandpass',hz:820,q:5,v:.42,sv:[430,.13],g:.45},natlyd:{b:'faarekyl',f:'highpass',hz:2000,q:.3,v:.16},drone:{syn:1,v:.14}
-  };
-  function start(k){const L=LOEB[k],g=AC.createGain();g.gain.value=0;g.connect(busA);const st=[];
-    if(L.syn){for(const[f,v]of[[55,.6],[55.6,.6],[82.6,.25],[110.4,.12]]){const o=AC.createOscillator(),x=AC.createGain();o.frequency.value=f;x.gain.value=v;o.connect(x);x.connect(g);o.start();st.push(o)}}
-    else{const s=AC.createBufferSource(),f=AC.createBiquadFilter(),m=AC.createGain();s.buffer=buf(L.b);s.loop=true;f.type=L.f;f.frequency.value=L.hz;f.Q.value=L.q;s.connect(f);f.connect(m);m.connect(g);s.start(0,Math.random()*2);st.push(s);
-      if(L.sv){const o=AC.createOscillator(),x=AC.createGain();o.frequency.value=L.sv[1];x.gain.value=L.sv[0];o.connect(x);x.connect(f.frequency);o.start();st.push(o);if(L.g){const y=AC.createGain();y.gain.value=L.g;o.connect(y);y.connect(m.gain)}}}
-    return loekke[k]={g,st,v:0,stille:0}}
-  const PLET={ // lydene, der kommer en gang imellem. b er en kanal med en retning
-    maage(t,b){const f=rn(760,900);for(let k=0,n=2+Math.random()*3|0;k<n;k++){const s=t+k*rn(.32,.42);saw(f*(k%2?.86:1.05),s,.26,.055,{lp:[1700,3200,1400],q:4,a:.05,u:.08,det:[-14,12],bus:b,w:.8,vib:30})}},
-    krage(t,b){const f=rn(480,620);for(let k=0,n=2+Math.random()*3|0;k<n;k++){const s=t+k*rn(.28,.36);saw(f,s,.2,.1,{lp:[1400,2300,1200],q:3,a:.03,u:.05,det:[-30,24],bus:b,w:.7});nz(1500,2,s,.18,.1,b,.5)}},
-    ugle(t,b){const f=rn(330,380);for(const[d,l]of[[0,.35],[.6,.18],[.85,.6]])saw(f,t+d,l,.12,{type:'sine',lp:[900,900],a:.07,u:.12,det:[0],vib:18,bus:b,w:1})},
-    ulv(t,b){const f=rn(290,340),o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(f*.7,t);o.frequency.exponentialRampToValueAtTime(f*1.35,t+.6);o.frequency.setValueAtTime(f*1.35,t+1.5);o.frequency.exponentialRampToValueAtTime(f*.85,t+2.6);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+.5);g.gain.linearRampToValueAtTime(.04,t+1.7);g.gain.linearRampToValueAtTime(.0001,t+2.7);o.connect(g);g.connect(b);send(g,1.3);o.start(t);o.stop(t+2.8)},
-    klokke(t,b){const f=rn(105,118);for(const[k,a,l]of[[1,.14,4.5],[2,.09,3.4],[2.4,.07,2.8],[3,.04,2],[4.5,.025,1.2]])osc('sine',f*k,f*k*.999,t,l,a,b,1)},
-    kaede(t,b){for(let k=0,n=5+Math.random()*6|0;k<n;k++){const s=t+k*.07+rn(0,.05),f=rn(2200,4200);osc('triangle',f,f*.97,s,.09,.03,b,.7);nz(f,6,s,.03,.07,b,.5)}},
-    dryp(t,b){const f=rn(900,1700);osc('sine',f*.7,f*1.5,t,.09,.1,b,1.4);if(Math.random()<.4)osc('sine',f*.8,f*1.7,t+.21,.07,.05,b,1.4)},
-    knirk(t,b){const f=rn(70,130);for(let k=0;k<14;k++)nz(rn(380,720),9,t+k*rn(.03,.055),.03,.2,b,.5);saw(f,t,.6,.035,{lp:[500,800,400],q:4,a:.15,u:.2,det:[0,31],bus:b,w:.5})},
-    sten(t,b){for(let k=0,n=4+Math.random()*7|0;k<n;k++)nz(rn(180,900),1.6,t+k*rn(.05,.13),.07,.22*(1-k/n)+.03,b,.9)},
-    boble(t,b){for(let k=0,n=1+Math.random()*3|0;k<n;k++){const f=rn(70,150);osc('sine',f,f*2.4,t+k*rn(.12,.3),.16,.24,b,.4)}},
-    hvisk(t,b){for(let k=0,n=3+Math.random()*4|0;k<n;k++)nz(rn(1600,3800),3.5,t+k*rn(.13,.24),rn(.1,.22),.07,b,1.3,rn(1200,4200))},
-    hammer(t,b){for(const d of[0,.62,1.24].slice(0,1+Math.random()*3|0)){osc('triangle',1480,1470,t+d,.4,.05,b,.8);osc('sine',2310,2300,t+d,.25,.03,b,.8);nz(3200,2,t+d,.04,.12,b,.4)}},
-    glas(t,b){const f=rn(1100,2100);for(const k of[1,1.5,2.25])osc('sine',f*k,f*k,t+k*.08,2.2,.018,b,1.4)},
-    krib(t,b){for(let k=0,n=8+Math.random()*10|0;k<n;k++)nz(rn(2600,5200),7,t+k*rn(.02,.05),.018,.12,b,.4)}
-  };
-  function plet(k,pan,v=1,t){const g=AC.createGain();g.gain.value=v;let u=g;if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);u=p}u.connect(busA);PLET[k](t??AC.currentTime+.03,g);setTimeout(()=>u.disconnect(),7500)}
+  /* omgivelser: det, der bliver ved. Tallet er styrken, når et område beder om 1 */
+  const LOEB={blade:0.21,regn:0.33,storm:0.44,natlyd:0.08,drone:0.23,vind:0.35,vand:0.32,hav:0.5,ild:0.61,lava:0.4};
+  function start(k){const g=AC.createGain(),L=loekke[k]={g,st:[],v:0,stille:0},ctx=AC;g.gain.value=0;g.connect(busA);
+    const i=R=>{if(!R||AC!==ctx||loekke[k]!==L)return;const s=AC.createBufferSource();s.buffer=R.B;s.loop=true;s.connect(g);s.start(0,Math.random()*R.B.duration);L.st.push(s)},R=LYDBANK.ring(k);
+    if(R)i(R);else LYDBANK.hent(k,'ring').then(R=>{if(!R&&loekke[k]===L)delete loekke[k];i(R)});return L}
+  /* lydene, der kommer en gang imellem. De har en retning */
+  const PLET=['maage','krage','ulv','klokke','kaede','dryp','knirk','sten','boble','hvisk','hammer','glas','krib'];
+  function plet(k,pan,v=1,t){const g=AC.createGain();g.gain.value=v;let u=g;if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);u=p}u.connect(busA);LYDBANK.spil('p_'+k,{bus:g,t,r:rn(.94,1.06),v:PLETV[k]||1,rum:.25,sen:1});setTimeout(()=>u.disconnect(),12000)}
+  const PLETV={maage:0.24,krage:0.22,ulv:0.22,klokke:0.28,kaede:0.24,dryp:0.22,knirk:0.34,sten:0.81,boble:0.22,hvisk:0.13,hammer:0.12,glas:0.15,krib:0.17};
   function klang(dt){const o=DB.opt,til=!o.mute&&o.omg>.02,play=typeof G!=='undefined'&&(G.mode==='play'||G.mode==='menu'),a=play&&G.area?G.area:'kloster',K=klangFor(a),vil={...K.l},ude_=typeof ude!=='undefined'&&play&&ude();
     if(ude_){const V=VEJRLYD[vejret()];if(V)for(const k in V)vil[k]=(vil[k]||0)+V[k];if(naat()&&!V)vil.natlyd=a==='slagge'?0:.5}
     if(!til)for(const k in vil)vil[k]=0;
     verbG.gain.setTargetAtTime(.3+K.r*.4,AC.currentTime,.8);
-    for(const k in LOEB){const v=vil[k]||0;let L=loekke[k];if(!L){if(!v)continue;L=start(k)}if(L.v!==v){L.v=v;L.g.gain.setTargetAtTime(v*LOEB[k].v,AC.currentTime,1.1)}if(!v){L.stille+=dt;if(L.stille>7){for(const s of L.st)s.stop();L.g.disconnect();delete loekke[k]}}else L.stille=0}
+    for(const k in LOEB){const v=vil[k]||0;let L=loekke[k];if(!L){if(!v)continue;L=start(k)}if(L.v!==v){L.v=v;L.g.gain.setTargetAtTime(v*LOEB[k],AC.currentTime,1.1)}if(!v){L.stille+=dt;if(L.stille>7){for(const s of L.st)s.stop();L.g.disconnect();delete loekke[k]}}else L.stille=0}
     if(!til||!play)return;if(evtA!==a){evtA=a;evt=K.e.map(e=>rn(1.5,e[1]))}
     K.e.forEach((e,i)=>{if((evt[i]-=dt)>0)return;evt[i]=e[1]*rn(.6,1.5);if(e[2]&&ude_&&(e[2]==='nat')!==naat())return;if(kraft>.6&&Math.random()<.6)return;plet(e[0],rn(-.9,.9),rn(.45,1))})}
   function tik(){if(!AC||AC.state!=='running')return;const n=AC.currentTime,dt=Math.min(.5,n-sidsteT);sidsteT=n;if(!stykke&&navn)skift(navn);const m=maal();kraft+=(m-kraft)*Math.min(1,dt/(m>kraft?.8:3.5));if(kraft<.02&&!m)kraft=0;
     if(stykke){kampG.gain.setTargetAtTime(kraft,n,.15);if(t0<n-.5)t0=n+.05;if(DB.opt.mute||DB.opt.music<.02)t0=Math.max(t0,n+.05);else skriv(n+.35)}klang(dt)}
-  return{tik,spil,plet,saw,kor,send,INST,PLET,LOEB,PUDE,TROM,get navn(){return navn},set fase(v){fase=v},get kraft(){return kraft},
+  return{tik,spil,plet,INST,PLET,PLETV,LOEB,PUDE,TROM,get navn(){return navn},set fase(v){fase=v},get kraft(){return kraft},
     /* til lydprøven (tools/lyd.js): skriver et stykke eller en omgivelse direkte ind i en optagelse */
-    proeve(n,sek,k,omg){stykke=null;ud=null;lutB={};for(const q in bufs)delete bufs[q];for(const q in loekke)delete loekke[q];if(!omg){kraft=k;skift(n);kampG.gain.value=k;skriv(sek)}else{const K=KLANG[n]||{l:{},r:.5,e:[]};verbG.gain.value=.3+K.r*.4;for(const q in(KLANG[n]?K.l:{[n]:1})){const L=start(q);L.g.gain.value=(KLANG[n]?K.l[q]:.6)*LOEB[q].v}for(const e of K.e)plet(e[0],rn(-.8,.8),.8,rn(.5,sek-3))}}}
+    proeve(n,sek,k,omg){stykke=null;ud=null;lutB={};for(const q in loekke)delete loekke[q];if(!omg){kraft=k;skift(n);kampG.gain.value=k;skriv(sek)}else{const K=KLANG[n]||{l:{},r:.5,e:[]};verbG.gain.value=.3+K.r*.4;for(const q in(KLANG[n]?K.l:{[n]:1})){const L=start(q);L.g.gain.value=(KLANG[n]?K.l[q]:.6)*LOEB[q]}for(const e of K.e)plet(e[0],rn(-.8,.8),.8,rn(.5,sek-3))}}}
 })();
 
 /* monstrenes stemmer. Hvert slags kød lyder af noget: knogler rasler, edderkopper klikker, genfærd jamrer */
-const ROEST={
-  knogle(t,b,h){for(let k=0,n=h?9:5;k<n;k++)nz(1500+Math.random()*2600,7,t+k*.028+Math.random()*.02,.03,.3,b,.25)},
-  klik(t,b,h){for(let k=0,n=h?12:6;k<n;k++)nz(2800+Math.random()*2400,8,t+k*.02,.014,.3,b,.1);MUSIK.saw(h?620:880,t,.16,.05,{lp:[1800,3000,900],q:5,a:.02,u:.04,det:[0,40],bus:b,w:.3})},
-  munk(t,b,h){MUSIK.kor(h?150:118,t,h?.7:.45,.22,b,.6,h?'a':'o',.04,h?.55:.9)},
-  aand(t,b,h){MUSIK.saw(h?900:620,t,h?1.1:.7,.05,{type:'triangle',lp:[1200,2600,700],a:.2,u:.3,det:[0,13],vib:60,bus:b,w:1.2});nz(1500,2,t,h?.9:.5,.08,b,1,500)},
-  knurr(t,b,h){MUSIK.saw(h?150:92,t,h?.55:.8,.16,{lp:[260,h?1500:620,200],q:4,a:.05,u:.15,det:[-31,0,27],vib:h?20:90,bus:b,w:.4});nz(h?900:420,2.4,t,h?.4:.7,.16,b,.4)},
-  sten(t,b,h){MUSIK.saw(h?52:66,t,h?1:.6,.2,{lp:[160,420,120],q:3,a:.06,u:.2,det:[-20,17],bus:b,w:.5});for(let k=0;k<(h?9:4);k++)nz(200+Math.random()*500,1.5,t+k*.06,.07,.25,b,.4)},
-  boble(t,b,h){for(let k=0,n=h?7:4;k<n;k++)osc('sine',240+Math.random()*320,520+Math.random()*500,t+k*.055+Math.random()*.03,.07,.2,b,.35);MUSIK.kor(h?120:98,t,h?.8:.5,.16,b,.7,'u',.05,h?.6:.92)},
-  slagge(t,b,h){nz(900,1,t,.35,.2,b,.3,3400);osc('sine',130,h?50:240,t,.3,.25,b,.3)},
-  dybt(t,b,h){MUSIK.kor(h?90:58,t,h?1.8:1.3,.45,b,1,h?'a':'o',.1,h?.45:.8);MUSIK.saw(h?60:44,t,h?1.7:1.2,.16,{lp:[180,520,140],q:4,a:.15,u:.4,det:[-24,19],bus:b,w:.8})}
-};
+const ROEST={};for(const k of['knogle','klik','munk','aand','knurr','sten','boble','slagge','dybt'])ROEST[k]=(t,bus,h)=>LYDBANK.spil('r_'+k+(h?'_d':''),{bus,r:.93+Math.random()*.14,rum:.12});
 const ROESTER={skel:'knogle',archer:'knogle',vaern:'knogle',jager:'knogle',imp:'klik',moder:'klik',tyv:'klik',cult:'munk',aander:'munk',sanger:'munk',wraith:'aand',skygge:'aand',brute:'sten',golem:'sten',hald:'sten',kdel:'sten',byld:'slagge',druknet:'boble',krabbe:'klik',sirene:'aand',anker:'sten',skipper:'sten',rimulv:'knurr',urulv:'knurr',isgolem:'sten',praest:'munk'};
 /* en lyd et sted på banen: retning efter skærmen, svagere jo længere væk */
 function lydsted(x,y,v=1){const p=G.p,dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy),g=AC.createGain();g.gain.value=v/(1+d*.16);if(!AC.createStereoPanner){g.connect(lysere);return g}const s=AC.createStereoPanner();s.pan.value=clamp((dx-dy)/11,-.85,.85);g.connect(s);s.connect(lysere);setTimeout(()=>s.disconnect(),5000);return g}
-const ROESTV={boble:2,knurr:1.4,knogle:5,klik:2.6,munk:1.3,aand:1.2,sten:1.7,slagge:4,dybt:1};
+const ROESTV={knogle:0.59,klik:0.37,munk:0.46,aand:0.29,knurr:0.43,sten:1.75,boble:0.66,slagge:0.5,dybt:1.06};
 const roest=(e,h)=>{if(typeof AC==='undefined'||!AC||DB.opt.mute)return;const k=e.boss&&!e.T.lille?'dybt':ROESTER[e.k]||'munk';ROEST[k](AC.currentTime,lydsted(e.x,e.y,(e.boss?1:h?.75:.5)*ROESTV[k]),h)};
 let roestT=0,skridtT=0,hjerteT=0,skridtK=0;
 HOOK.push((t,d)=>{if(t==='kill'&&G.t-roestT>.09){roestT=G.t;roest(d,1)}if(t==='fase')MUSIK.fase=1;if(t!=='tick')return;const dt=d,p=G.p;if(!p||p.dead||G.mode!=='play')return;
   // monstre der får øje på helten, siger noget. Højst et ad gangen
   if(G.t-roestT>.5)for(const e of G.foes)if(e.awake&&!e.sagt&&e.hp>0){e.sagt=1;if(!e.boss){roestT=G.t;roest(e,0)}break}
-  if(p.mv>.3){skridtT-=dt;if(skridtT<=0){skridtT=.27;skridtK^=1;SFX.skridt(G.F.theme,ude()?vejret():'',skridtK)}}else skridtT=.05;
+  if(p.mv>.3){skridtT-=dt;if(skridtT<=0){skridtT=.27;skridtK^=1;SFX.skridt(AREAS[G.area].theme,ude()?vejret():'',skridtK)}}else skridtT=.05;
   if(p.hp<S.hp*.27){hjerteT-=dt;if(hjerteT<=0){hjerteT=.85;SFX.hjerte()}}else hjerteT=0});
