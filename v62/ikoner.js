@@ -1,0 +1,25 @@
+/* Askedyb: malede billeder af udstyr. Hvert ark er et gitter på 4x4, klippet ud af kilder/ikoner/ med tools/ikoner.py.
+   Et nyt ark: læg billedet i kilder/ikoner/arkN.jpg, kør værktøjet, og skriv navnene her. Navnet er tingens form (ic i BASES) og trinnet.
+   En unik ting får sit eget billede, når dens navn (n i UNI) står i arket. Til arkene er hentet, vises spillets gamle figur. */
+window.IKON=(()=>{
+'use strict';
+const ARK={1:['sabre0','sabre1','sabre2','sword0', 'axe0','great0','staffh0','staffh1', 'helm0','helm1','helm2','mail0', 'mail1','mail2','glove0','glove1'],
+  2:['N_w00','N_w10','N_w20','staffh2', 'F_w00','F_w10','F_w20','boot0', 'boot1','amulet0','ring0','rubin', 'safir','topas','smaragd','ametyst'],
+  3:['ild','is','jern','vind', 'torden','blod','nat','sol', 'sjael','potion','manadrik','coins', 'stoev','kort','bog','knebel']};
+const S=160,N=4,PLADS={},B={},url={},geo={},tex={};
+for(const a in ARK)ARK[a].forEach((n,i)=>{if(n)PLADS[n]=[a,i%N,i/N|0]});
+/* trinnet inden for samme form: tingens slags, hvis den kendes. Unikke ting er af bedste slags, sæt af den midterste, og gamle ting følger deres niveau */
+function trin(it){const t=(Object.values(BASES).find(t=>t.some(b=>b[1]===it.ic))||[]).filter(b=>b[1]===it.ic),n=t.findIndex(b=>b[0]===it.b);if(n>=0)return n;
+  return clamp(it.q===4?2:it.q===3?1:Math.floor(((it.lv||1)+1)/3),0,Math.max(0,t.length-1))}
+const navn=it=>!it?null:it.k==='gem'?it.g:PLADS[it.n]?it.n:PLADS[it.ic+trin(it)]?it.ic+trin(it):null;
+const her=n=>n&&PLADS[n]&&B[PLADS[n][0]]?n:null;
+/* billedet til en ting, eller med et navn fra arkene. null, til arket er hentet */
+const til=it=>bil(navn(it));
+function bil(n){if(!her(n))return null;if(url[n])return url[n];const[a,x,y]=PLADS[n],c=document.createElement('canvas');c.width=c.height=S;c.getContext('2d').drawImage(B[a],x*S,y*S,S,S,0,0,S,S);return url[n]=c.toDataURL('image/png')}
+/* på jorden ligger billedet som en flad ting, der hælder lidt mod kameraet */
+function ting(l,I){const it=l.item,n=her(l.gold?'coins':l.pot?'potion':navn(it));if(!n)return null;const T=THREE,[a,x,y]=PLADS[n];
+  if(!geo[n]){const g=geo[n]=new T.PlaneGeometry(1,1),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,(x+u.getX(i))/N,1-(y+1-u.getY(i))/N)}
+  if(!tex[a]){const t=new T.Texture(B[a]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;tex[a]=I.patch(new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.3,alphaTest:.45,roughness:.6,side:T.DoubleSide}),{})}
+  const m=new T.Mesh(geo[n],tex[a]);m.rotation.order='YXZ';m.scale.setScalar(!it?.65:it.k==='w'?1.6:it.k==='gem'?.6:/[mr]/.test(it.k)?.75:1.2);m.castShadow=true;return m}
+for(const a in ARK){const i=new Image();i.onload=()=>{B[a]=i;if(IKON.nyt)IKON.nyt()};i.src=`ikoner_${a}.webp`}
+return{ARK,PLADS,trin,navn,til,bil,ting,nyt:null}})();

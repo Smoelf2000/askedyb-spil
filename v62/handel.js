@@ -1,0 +1,35 @@
+/* DREADFALL: reglerne bag guld og point. Her fordeles egenskabspoint, her bestemmes det, hvad der er skrammel, og her ligger købmandens varer og Dagens fund. Vinduet står i butik.js. */
+
+/* ---------- Egenskabspoint ----------
+   Helten fordeler dem selv: to til det, klassen lever af, og ét til liv. H.selv er 1, når spilleren hellere vil gøre det. Point, der allerede er sat, flyttes aldrig af sig selv. */
+function fordel(){let n=0;while(H.ap>0){H.ap--;H.at[H.ap%3===0?'vit':CLS[H.cls].main]++;n++}return n}
+const autoFordel=()=>H&&!H.selv&&!H.laan&&H.ap>0?fordel():0;
+/* alle point tilbage i hånden, så de kan sættes på en ny måde */
+function fordelOm(){const b=CLS[H.cls].base;for(const k in b){H.ap+=Math.max(0,H.at[k]-b[k]);H.at[k]=Math.min(H.at[k],b[k])}}
+/* en helt fra en ældre udgave kan have point liggende. De bliver sat, første gang man går ud i verden */
+HOOK.push(t=>{if(t!=='build'||!H||H.laan||!G.p)return;const n=autoFordel();if(!n)return;calc();G.p.hp=S.hp;G.p.mp=S.mp;toast('',n+' egenskabspoint er fordelt for dig','#ffd75e')});
+
+/* ---------- Skrammel ----------
+   Alt, der ikke er bedre end det, helten eller svenden har på. Sæt, legendariske ting, ædelsten og alt, der er arbejdet på hos Brok, bliver liggende */
+const junk=i=>i.k!=='gem'&&i.q<3&&!i.up&&!i.pw2&&!(i.so||[]).some(Boolean)&&!better(i)&&!svBedre(i);
+const skrammel=()=>H.bag.filter(junk).reduce((o,i)=>{o.n++;o.g+=price(i);o.s+=SMEDJE.stoev[i.q]*(i.anc?2:1);return o},{n:0,g:0,s:0});
+function saelgSkrammel(){let g=0,s=0,n=0;H.bag=H.bag.filter(i=>{if(!junk(i))return true;const[a,b]=smadr(i);g+=a;s+=b;n++;return false});return{n,g,s}}
+
+/* ---------- Købmanden ---------- */
+const HANDEL={varer:6,bedre:3,proev:40,pris:5,eliksir:l=>25+l*3,chance:l=>60+l*35,fund:{lv:2,up:2,pris:l=>Math.round((200+150*l+45*l*l)/50)*50}};
+const cost=i=>price(i)*HANDEL.pris,eliksirC=()=>HANDEL.eliksir(H.lvl),gambleC=()=>HANDEL.chance(H.lvl);
+/* en vare skal ikke kun have en grøn pil. Den skal også kunne mærkes i skade eller overlevelse */
+const rigtigGod=i=>{if(!better(i))return false;const[a,b]=compare(i);return a+b>.01};
+/* seks ting og en ædelsten. De tre første er bedre end det, helten har på, hvis det kan lade sig gøre */
+function nyeVarer(){const L=[];for(let n=0;n<HANDEL.varer;n++){let i;for(let k=0;k<HANDEL.proev;k++){i=makeItem(H.lvl+1,{q:pick([1,1,2,2,2])});if(n>=HANDEL.bedre||rigtigGod(i)&&!L.some(x=>x.k===i.k))break}L.push(i)}return[...L.sort((a,b)=>better(b)-better(a)),makeGem(H.lvl)]}
+/* Dagens fund: én legendarisk ting til heltens egen klasse. Den gemmes ved navn og følger heltens niveau, så den ikke bliver gammel, mens man sparer op */
+const fundLv=()=>H.lvl+HANDEL.fund.lv,fundTing=n=>{const i=makeItem(fundLv(),{q:4,uni:n});i.up=HANDEL.fund.up;return i};
+function dagensFund(){const f=H.fund;if(!f||f.d!==today()){const ejer=n=>[...H.bag,...Object.values(H.gear)].some(i=>i&&i.n===n),L=UNI.filter(u=>!u.from&&u.lv<=fundLv()+1&&fits(u)&&!(f&&f.n===u.n)),ny=L.filter(u=>!ejer(u.n)&&!(H.kraft||[]).includes(u.pw)),god=ny.filter(u=>rigtigGod(fundTing(u.n))),V=god.length?god:ny.length?ny:L;H.fund={d:today(),n:pick(V).n,k:0}}
+  return{i:fundTing(H.fund.n),pris:HANDEL.fund.pris(H.lvl),solgt:!!H.fund.k}}
+const HANDL={
+  koeb(L,n){const i=L[n];if(!i||H.gold<cost(i)||!plads(i))return null;H.gold-=cost(i);L.splice(n,1);H.bag.push(i);return i},
+  fund(){const f=dagensFund();if(f.solgt||H.gold<f.pris||!plads(f.i))return null;H.gold-=f.pris;H.fund.k=1;H.bag.push(f.i);return f.i},
+  chance(){if(H.gold<gambleC()||iTasken()>=BAL.bag)return null;H.gold-=gambleC();const i=makeItem(H.lvl+1,{luck:3});H.bag.push(i);return i},
+  /* fylder bæltet, så langt pungen rækker */
+  eliksir(alle){let n=0;while(H.pots<potMax()&&H.gold>=eliksirC()&&(alle||!n)){H.gold-=eliksirC();H.pots++;n++}return n},
+  saelg(n){const i=H.bag[n];if(!i)return null;const r=smadr(i);H.bag.splice(n,1);return r}};
