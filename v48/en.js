@@ -513,7 +513,7 @@ Lejren|The camp
 Niveau {0} til {1}|Level {0} to {1}
 Vejstenen er ikke fundet|Waystone not found yet
 Ylvas varer|Ylva's Wares
-Eliksir for {0} guld ({1} af 12)|Potion for {0} gold ({1} of 12)
+Eliksir for {0} guld ({1} af {2})|Potion for {0} gold ({1} of {2})
 Tag en chance for {0} guld|Take a chance for {0} gold
 Køb for {0} guld|Buy for {0} gold
 Tryk på en vare for at se den. Hun har nye varer, hver gang du er steget i niveau.|Tap an item to look at it. She has new wares every time you gain a level.
@@ -780,17 +780,19 @@ Klokkens fred: +20 % erfaring og guld for altid.|Peace of the bell: +20% experie
 Knus knebelen|Crush the clapper
 Der kommer ingen lyd. Så ånder hele dybet ud på én gang, og stjernerne over Askeporten ser nærmere ud. Ingen ved, hvad der kommer nu. For første gang er det ikke bestemt på forhånd.|There is no sound. Then the whole deep breathes out at once, and the stars above Ashgate look closer. Nobody knows what comes next. For the first time it has not been decided beforehand.
 Dybets kræfter: +30 % chance for sjældne fund for altid.|Powers of the deep: +30% chance of rare finds forever.
-Du kom op af jorden, og ingen ventede på dig. Kun jeg.|You came up out of the earth, and no one was waiting for you. Only me.
-Graven|The Grave
-Din grav|Your grave
+Du kom op af sandet, og ingen ventede på dig. Kun jeg.|You came up out of the sand, and no one was waiting for you. Only me.
+Det tavse sand|The Silent Sand
+Kom gennem muren|Get through the wall
+Find den gamle port|Find the old gate
+Mod Gravmarken|To the Grave Fields
+Hvor du vågnede|Where you woke
+De faldnes lejr|Camp of the fallen
+Den gamle port|The old gate
 Gå selv ud ad porten. Vejsten og steder, du finder, kommer frem her.|Walk out through the gate. Waystones and places you find appear here.
-Op i lyset|Up into the light
-Kom ud|Get out
-Find vejen op|Find the way up
 De døde holder på dig|The dead are holding on to you
-Der er du. De lagde dig i jorden, men du trækker stadig vejret.|There you are. They laid you in the ground, but you are still breathing.
+Der er du. Sandet lukkede sig over dig, men du trækker stadig vejret.|There you are. The sand closed over you, but you are still breathing.
 Ham dér lå også stille. Så spurgte jeg pænt.|That one lay still too. Then I asked nicely.
-Gå bare op. Vi ses dernede.|Go on up. I will see you down below.
+Gå bare videre. Vi ses dernede.|Keep walking. I will see you down below.
 Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.|Forty brothers. I learned to know them by their footsteps. Now I know yours.
 Her går alle, der ledte efter hinanden. De er meget tæt på.|Everyone who went looking for each other walks here. They are very close.
 Mærk varmen. Sådan føles det, når nogen er lavet til noget.|Feel the heat. That is what it is like to be made for something.
@@ -2748,7 +2750,6 @@ af Pigcraft,|by Pigcraft,
 Ny figur|New figure
 Den gamle|The old one
 Figuren kunne ikke hentes. Prøv igen om lidt.|The figure could not be loaded. Try again in a moment.
-Skyggevævers nye figur skifter ikke udseende endnu. Magi og fodspor virker. Vælg den gamle under Spil for at se resten.|The new figure does not change its looks yet. Magic and footprints work. Choose the old one under Game to see the rest.
 Skyggevævers nye figur er bygget over|The new figure is built from
 Den er gjort lettere og har fået skelet.|It was made lighter and given a skeleton.
 Night Hunter Assassin - Dark Fantasy|Night Hunter Assassin - Dark Fantasy

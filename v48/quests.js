@@ -45,7 +45,7 @@ const STORY=[
       ['Knus knebelen','knus','Der kommer ingen lyd. Så ånder hele dybet ud på én gang, og stjernerne over Askeporten ser nærmere ud. Ingen ved, hvad der kommer nu. For første gang er det ikke bestemt på forhånd.\nDybets kræfter: +30 % chance for sjældne fund for altid.']]}}];
 /* Stemmen taler til dig undervejs. Hver linje høres én gang, aldrig midt i en kamp og aldrig lige efter en anden */
 const HVISK={
-  sted:{mark:'Du kom op af jorden, og ingen ventede på dig. Kun jeg.',kloster:'Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.',skov:'Her går alle, der ledte efter hinanden. De er meget tæt på.',slagge:'Mærk varmen. Sådan føles det, når nogen er lavet til noget.',glod:'Bank, bank. Han hamrer stadig. Han tror, det er hans egen idé.',hjerte:'Der er du. Jeg har holdt en plads.',dyb:'Herfra er der ingen bund. Jeg har selv ledt.',rede:'Shh. Hun ruger.',hoj:'Han var konge. Jeg lod ham beholde kronen.',spejl:'Se dig godt for. En af jer går ud igen.',hule:'Du finder alt det, de gemte. Selv det, de gemte for mig.'},
+  sted:{mark:'Du kom op af sandet, og ingen ventede på dig. Kun jeg.',kloster:'Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.',skov:'Her går alle, der ledte efter hinanden. De er meget tæt på.',slagge:'Mærk varmen. Sådan føles det, når nogen er lavet til noget.',glod:'Bank, bank. Han hamrer stadig. Han tror, det er hans egen idé.',hjerte:'Der er du. Jeg har holdt en plads.',dyb:'Herfra er der ingen bund. Jeg har selv ledt.',rede:'Shh. Hun ruger.',hoj:'Han var konge. Jeg lod ham beholde kronen.',spejl:'Se dig godt for. En af jer går ud igen.',hule:'Du finder alt det, de gemte. Selv det, de gemte for mig.'},
   drab:[[1,'Au. Nej, det gør ikke ondt. Jeg ville bare se, om du stoppede.'],[60,'Tresindstyve. Du tæller ikke. Det gør jeg.'],[250,'De bliver ikke færre, når du slår dem ihjel. Kun mere stille.'],[700,'Du er blevet god til det her. Hvem tror du, du øver dig for?']],
   fald:['Læg dig ned. Jeg skal nok sige det til dem deroppe.','Sådan. Det var ikke så svært.','Du kommer igen. Det gør du altid. Derfor valgte jeg dig.'],
   lejr:'Hils Edda. Hun svarede mig engang.',lav:'Dit hjerte larmer. Jeg kunne få det til at tie.',konge:'Du slog en konge ihjel for at komme forbi. Det gjorde jeg også.'};
@@ -208,7 +208,7 @@ function topics(u){
   return[...o,...(window.talkExtra?window.talkExtra(u):[])]}
 /* den røde tråd går videre, når man har lyttet */
 function hear(q,u){H.q[q.id].s=3;if(u.quest){G.npcs=G.npcs.filter(n=>n!==u);G.markers=G.markers.filter(k=>k.q!==q.id);burst(u,14,'#ffd75e',2)}SFX.talk();tale(u.n,u.id,q.say);finishMain(q)}
-function offer(q,u){dialog({who:u.n,face:u.id,title:q.n,text:q.t+`\n${q.a?'Sted: '+AREAS[q.a].n+', '+where(q)+'. ':''}Belønning: ${q.r?rewText(q.r):'dit eget valg'}.`,opts:[['Tag opgaven',()=>{qs(q.id).s=1;qs(q.id).n=0;SFX.talk();toast('Ny opgave',q.n,'#ffd75e');if(q.ev==='gear'&&q.ok())progress(q);goal();marks();persist()}],['Ikke nu',null,1]]})}
+function offer(q,u){dialog({who:u.n,face:u.id,title:q.n,text:q.t,info:`${q.a?'Sted: '+AREAS[q.a].n+', '+where(q)+'. ':''}Belønning: ${q.r?rewText(q.r):'dit eget valg'}.`,opts:[['Tag opgaven',()=>{qs(q.id).s=1;qs(q.id).n=0;SFX.talk();toast('Ny opgave',q.n,'#ffd75e');if(q.ev==='gear'&&q.ok())progress(q);goal();marks();persist()}],['Ikke nu',null,1]]})}
 window.talkTo=u=>{
   if(u.enc){u.enc();return true}if(!PPL[u.id])return false;
   if(u.quest){hear(u.quest,u);return true}

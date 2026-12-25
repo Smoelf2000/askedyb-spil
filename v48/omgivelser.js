@@ -58,9 +58,9 @@ function bred(b,o){const p=G.p,E=b.lang?[{x:b.x-.6,y:b.y+b.h/2},{x:b.x+b.w+.6,y:
 /* ---------- Ud over kanten ---------- */
 function ud(e,b,ord,elite,vx=0,vy=0){const dyr=e.el&&e.hp>0;if(dyr){const q=b?bred(b,e):e;e.x=q.x;e.y=q.y;e.kx=e.ky=0;const d=e.max*elite;e.hp-=d;say(e,fmt(d),'#9ad0ff',20,2.6,'Greb fat');if(e.hp>0){e.stun=Math.max(e.stun,1.2);e.wind=0;return}}
   const x=e.x,y=e.y;if(b){const q=bred(b,e);e.x=q.x;e.y=q.y}e.hp=0;say({x:e.x,y:e.y},ord,'#9ad0ff',17,1.6);slay(e);if(e.dead){e.x=x;e.y=y;e.fald=1;e.kx=e.ky=0;e.fx=vx;e.fy=vy;e.fz=b?0:1.6}}
-kant=function(e){const v=Math.hypot(e.kx,e.ky);if(v<OMGIV.kant.fart||e.boss||e.T.fly||e.passive||e.friend||e.falden>0)return false;const nx=e.kx/v,ny=e.ky/v,r=e.T.r+.22,x=e.x+nx*r,y=e.y+ny*r;
+kant=function(e){if(G.theme.sand)return false;const v=Math.hypot(e.kx,e.ky);if(v<OMGIV.kant.fart||e.boss||e.T.fly||e.passive||e.friend||e.falden>0)return false;const nx=e.kx/v,ny=e.ky/v,r=e.T.r+.22,x=e.x+nx*r,y=e.y+ny*r;
   if(at(x,y)!==0||at(x+nx*.4,y+ny*.4)!==0)return false;if(e.el&&G.t-(e.kantT||-9)<3)return false;e.kantT=G.t;GFX.gelaender(x,y);SFX.smash('kasse');burst({x,y},6,['#8d8478','#5a544c'],2,20);tael('kant');ud(e,null,'Ud over kanten',OMGIV.kant.elite,nx*Math.min(4.5,v*.6),ny*Math.min(4.5,v*.6));ev('kant',e);return e.hp<=0};
-kantLig=function(c){const v=Math.hypot(c.kx,c.ky);if(v<4||c.boss||c.T.fly||c.fald)return;const nx=c.kx/v,ny=c.ky/v;if(at(c.x+nx*.45,c.y+ny*.45)===0&&at(c.x+nx*.85,c.y+ny*.85)===0){GFX.gelaender(c.x+nx*.5,c.y+ny*.5);c.fald=1;c.fx=nx*Math.min(4.5,v*.6);c.fy=ny*Math.min(4.5,v*.6);c.fz=1.6;c.kx=c.ky=0}};
+kantLig=function(c){if(G.theme.sand)return;const v=Math.hypot(c.kx,c.ky);if(v<4||c.boss||c.T.fly||c.fald)return;const nx=c.kx/v,ny=c.ky/v;if(at(c.x+nx*.45,c.y+ny*.45)===0&&at(c.x+nx*.85,c.y+ny*.85)===0){GFX.gelaender(c.x+nx*.5,c.y+ny*.5);c.fald=1;c.fx=nx*Math.min(4.5,v*.6);c.fy=ny*Math.min(4.5,v*.6);c.fz=1.6;c.kx=c.ky=0}};
 
 /* ---------- Hvor tingene står ---------- */
 function stil(){const O=G.omg=omgTom(),a=G.area,F=G.F||{};if(G.safe||a==='bane'||a==='kaempe'||a==='start')return a==='bane'?baneTing():0;
