@@ -19,15 +19,25 @@ function landAaben(L,{g,room,E,pl,Z,ns}){const A=L.aaben;if(!A)return;
   const naermest=(x,y)=>Z.reduce((b,z)=>{const d=Math.hypot(z.x-x,z.y-y)-z.r;return d<b[0]?[d,z]:b},[99])[1],V=A.vand?G.vand=new Uint8Array(N*N):null;
   const ny=(x,y)=>{const k=y*N+x,z=naermest(x,y);g[k]=1;room[k]=1;pl[k]=z.i+1;E[k]=A.vand?.9:Math.min(1,z.e*(.8+.6*ns(x*.3,y*.3,4)));if(V&&!toer.some(([a,b])=>Math.hypot(a-x,b-y)<3.4))V[k]=1},
     toer=[...L.porte,...L.ud].map(q=>[q.x,q.y+(L.ud.includes(q)?0:1)]).concat([L.sten]);   // porte og vejsten står altid tørt
-  if(A.sti)for(let k=0;k<N*N;k++)if(g[k]&&(!room[k]||E[k]===.26))E[k]=A.sti;
+  if(A.sti)for(let k=0;k<N*N;k++)if(g[k]&&(!room[k]||Math.abs(E[k]-.26)<.001))E[k]=A.sti;
   const K=AABEN.kant;for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(!g[k]&&D[k]<A.r*(.2+1.5*ns(x*.1,y*.1,7)))ny(x,y)}
+  // søer midt i landet: [x, y, radius]
+  for(const[X,Y,q]of A.soe||[])for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(Math.hypot(x+.5-X,y+.5-Y)+(ns(x*.22,y*.22,9)-.5)*3.2>q||toer.some(([a,b])=>Math.hypot(a-x,b-y)<3.4))continue;if(!g[k])ny(x,y);G.vand=G.vand||new Uint8Array(N*N);G.vand[k]=1}
   // små huller er bare i vejen
   const set=new Uint8Array(N*N);for(let s=0;s<N*N;s++){if(g[s]||set[s])continue;const q=[s];set[s]=1;for(let i=0;i<q.length;i++){const x=q[i]%N;for(const d of[1,-1,N,-N]){const k=q[i]+d;if(k<0||k>=N*N||d===1&&x===N-1||d===-1&&!x||g[k]||set[k])continue;set[k]=1;q.push(k)}}if(q.length<AABEN.hul)for(const k of q)ny(k%N,k/N|0)}
+  if(THEMES[G.area].sand)for(let k=0;k<N*N;k++)if(!g[k])E[k]=1;   // der er også sand uden om banen
   // en plet, der har fået mere jord, skal også have sine ting spredt ud over den
   for(const z of Z)z.v=1.3}
+/* bakkerne: 96x96 højder, der også dækker det uden om banen. Spillet er stadig fladt; det er kun billedet, der løfter sig (hoj() i gfx.js).
+   LAND[a].bakke: {h: hvor høje, l: hvor lange i felter, skarp: om de er spidse som klitter, fod: [x, y, radius] steder, der er flade}. Omkring søer er der altid fladt */
+function landBakke(L){const B=L.bakke;if(!B)return null;const A=new Float32Array(96*96),q=L.fro%97,s=(x,y,l)=>Math.sin(x/l+q)*Math.cos(y/l*.83-q*1.7)+.5*Math.sin((x*.6+y*.9)/l*1.7+q*2.3)+.35*Math.sin((x*.9-y*.5)/l*2.6-q),
+    F=[...(B.fod||[]),...((L.aaben||{}).soe||[]).map(([x,y,r])=>[x,y,r+2.5]),...L.porte.map(p=>[p.x,p.y,2])];
+  for(let j=0;j<96;j++)for(let i=0;i<96;i++){const x=i-16,y=j-16;let v=s(x,y,B.l/6.283)/1.85;v=B.skarp?1-Math.abs(v)*1.5:v*.5+.5;v=Math.max(0,Math.min(1,v));v=v*v*(3-2*v);for(const[a,b,r]of F){const d=Math.hypot(x-a,y-b);v*=Math.max(0,Math.min(1,(d-r)/7))}A[j*96+i]=v*B.h}return A}
 const iVand=(x,y)=>!!G.vand&&G.vand[(y|0)*N+(x|0)]===1;
 /* et større land har flere flokke, men ikke tættere sammen */
 const flokAntal=()=>VERDEN.flok.antal+(((LAND[G.area]||{}).aaben||{}).flok||0);
 /* både på Den druknede kyst: nogle er trukket op på sandet, og andre ligger ude på det lave vand. De spærrer de tre felter, de fylder. land() kalder to gange, første gang med et tomt P, og så må intet spærres */
 function baade(Z,g,P){const V=G.vand;if(!V)return;const L=[[],[]];for(let y=6;y<N-6;y++)for(let x=6;x<N-6;x++){const v=V[y*N+x];let ok=1;for(let j=-2;j<=2&&ok;j++)for(let i=-2;i<=2;i++){const k=(y+j)*N+x+i;if(g[k]!==1||V[k]!==v||!v&&Math.abs(G.earth[k]-LAND.kyst.aaben.sti)<.01){ok=0;break}}if(ok&&![G.way,...G.gates].some(q=>Math.hypot(q.x-x,q.y-y)<4))L[v].push([x,y])}
   const S=[];for(const[v,n]of[[1,5],[0,3]])for(let i=0,t=0;i<n&&t<60&&L[v].length;t++){const[x,y]=L[v][R()*L[v].length|0];if(S.some(q=>Math.hypot(q[0]-x,q[1]-y)<9))continue;S.push([x,y]);i++;const b=R()<.5,r=b?Math.PI/2:0;P('baad',x+.5,y+.5,{r:r+rnd(-.16,.16),h:v?-.24:-.04,s:rnd(1,1.15)});if(P.length)for(let q=-1;q<=1;q++)g[(y+(b?0:q))*N+x+(b?q:0)]=2}}
+/* grønt omkring en sø: m står på bredden, og strandgræs imellem */
+function oaser(a,g,P,m,n=9){const V=G.vand;if(!V)return;const S=[];for(const[X,Y,r]of LAND[a].aaben.soe)for(let i=0,t=0;i<n&&t<140;t++){const u=R()*TAU,d=r+rnd(.2,2.6),x=X+Math.cos(u)*d|0,y=Y+Math.sin(u)*d|0,k=y*N+x;if(g[k]!==1||V[k]||[G.way,...G.gates].some(q=>Math.hypot(q.x-x,q.y-y)<3))continue;if(R()<.45){P('graes',x+.5,y+.5,{s:rnd(1.1,1.8)});continue}if(S.some(q=>Math.hypot(q[0]-x,q[1]-y)<1.7))continue;S.push([x,y]);i++;P(Array.isArray(m)?pick(m):m,x+.5,y+.5,{s:rnd(.85,1.2)});if(P.length)g[k]=2}}

@@ -106,7 +106,7 @@ const LEG=['legL','shinL','footL','toeL','legR','shinR','footR','toeR'];
 const SPN=26,SUB=3;
 class Spor{
   constructor(c,liv=.17){const n=SPN*SUB,g=this.g=new T.BufferGeometry();this.p=new Float32Array(n*6);this.a=new Float32Array(n*4);g.setAttribute('position',new T.BufferAttribute(this.p,3).setUsage(T.DynamicDrawUsage));g.setAttribute('aU',new T.BufferAttribute(this.a,2).setUsage(T.DynamicDrawUsage));const ix=[];for(let i=0;i<n-1;i++)ix.push(i*2,i*2+1,i*2+2,i*2+2,i*2+1,i*2+3);g.setIndex(ix);g.setDrawRange(0,0);
-    this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{uFx:I.U.uFx,uC:{value:new T.Color(...c)},uK:{value:1}},transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,vertexShader:'attribute vec2 aU;varying vec2 vU;void main(){vU=aU;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+    this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{uFx:I.U.uFx,uHt:I.U.uHt,uHk:I.U.uHk,uC:{value:new T.Color(...c)},uK:{value:1}},transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,vertexShader:'uniform sampler2D uHt;uniform float uHk;attribute vec2 aU;varying vec2 vU;void main(){vU=aU;vec3 p=position;if(uHk>0.)p.y+=texture2D(uHt,(p.xz+16.5)/96.).r;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
       fragmentShader:`uniform sampler2D uFx;uniform vec3 uC;uniform float uK;varying vec2 vU;void main(){float a=clamp(1.-vU.x,0.,1.),v=clamp(vU.y,0.,1.);float n=texture2D(uFx,vec2(vU.x*.5,v*.55)).b;float body=pow(v,1.6)*smoothstep(.15,.75,n+a*.55)*.85;float eg=smoothstep(.8,.96,v)*smoothstep(1.02,.97,v);float k=a*a*(3.-2.*a);gl_FragColor=vec4((uC*body*1.5+mix(uC,vec3(1.),.72*a)*eg*2.6)*k*uK,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

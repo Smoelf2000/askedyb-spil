@@ -1,0 +1,9 @@
+/* DREADFALL: lys gennem bladene: skrå bånd af sol, tegnet som ét net. G.theme.straaler siger, hvor mange der er */
+const STRAALE=(()=>{let m=null;const T=()=>THREE;
+  const rens=()=>{if(m){m.parent&&m.parent.remove(m);m.geometry.dispose();m.material.dispose();m=null}};
+  function byg(){rens();const S=window.GFX&&GFX.inner&&GFX.inner.scene,A=G.theme&&G.theme.straaler;if(!S||!A||!G.land)return;const q=[],p=[],u=[],ix=[],D=new Int16Array(3);for(let i=0,t=0;q.length<A.n&&t<900;t++){const x=4+Math.random()*(N-8),y=4+Math.random()*(N-8);if(G.g[(y|0)*N+(x|0)]!==1||q.some(o=>Math.hypot(o[0]-x,o[1]-y)<5))continue;q.push([x,y])}
+    for(const[x,y]of q){const w=.9+Math.random()*1.5,s=Math.random();for(const[dx,dy]of[[1,-1],[.35,-.35]]){const k=p.length/3,h=6.5;for(const[f,g]of[[-1,0],[1,0],[1,1],[-1,1]]){p.push(x+f*w*.5*dx+g*-2.6,g*h,y+f*w*.5*dy+g*-1.1);u.push(f,g,s)}ix.push(k,k+1,k+2,k,k+2,k+3)}}
+    const g=new(T().BufferGeometry)();g.setAttribute('position',new(T().Float32BufferAttribute)(p,3));g.setAttribute('aU',new(T().Float32BufferAttribute)(u,3));g.setIndex(ix);
+    m=new(T().Mesh)(g,new(T().ShaderMaterial)({uniforms:{uT:GFX.inner.U.uT,uC:{value:new(T().Color)(...A.c)},uDag:{value:1}},transparent:true,depthWrite:false,side:2,blending:T().AdditiveBlending,vertexShader:'attribute vec3 aU;varying vec3 vU;void main(){vU=aU;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+      fragmentShader:'varying vec3 vU;uniform float uT,uDag;uniform vec3 uC;void main(){float a=max(0.,1.-vU.x*vU.x);a*=a*smoothstep(0.,.45,vU.y)*smoothstep(1.,.4,vU.y)*(.7+.3*sin(uT*.35+vU.z*20.))*(.8+.2*sin(vU.x*9.+vU.z*30.));gl_FragColor=vec4(uC*a*uDag,1.);}'}));m.frustumCulled=false;m.renderOrder=6;S.add(m)}
+  HOOK.push(t=>{if(t==='build')byg();else if(t==='tick'&&m)m.material.uniforms.uDag.value=typeof erNat==='function'&&erNat()?.25:1});return{byg}})();

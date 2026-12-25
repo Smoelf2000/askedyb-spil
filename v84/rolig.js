@@ -7,7 +7,7 @@ const ROLIG={
   mix:[['skel','skel','imp'],['skel','skel','imp','archer'],['skel','imp','archer']],
   flokke:[8,9,13],lys:[2,3,6],                // antal flokke, og hvor mange der kommer op, når et lys går ud
   fald:[18,42,75],lvl:7,                      // så mange skal man fælde for næste trin uden at røre lysene. Det sidste åbner det hele
-  veje:['kloster','rede','skov'],syn:15,liv:.8,skade:.55,
+  veje:['kloster','rede','skov','lund'],syn:15,liv:.8,skade:.55,
   sol:{amb:[.86,.84,.98],fog:[.95,.8,.85],warm:1.15,maane:[1.1,.62,.42,.3],taage:.3,vaad:0,sne:0,lyn:0,ned:5,styrke:.65}};
 const rolig=()=>!!H&&!!H.rolig&&!H.laan,iMark=()=>G.area==='mark'&&!!G.land,iVej=()=>!!G&&G.area==='start'&&G.f===2;
 const roTrin=()=>{const k=H.roK||0,l=(H.q.n1||{}).n||0;return Math.min(2,Math.max(l,k>=ROLIG.fald[1]?2:k>=ROLIG.fald[0]?1:0))};

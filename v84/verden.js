@@ -41,7 +41,7 @@ const landAf=a=>VEJ.includes(a)?a:AREAS[a]&&AREAS[a].hjem||'camp';
 /* ---------- Terrænet ---------- */
 let ankom=null;const senest={},kort={};   // hvor man kommer fra, sidste indgang pr. område, og det kort, man har set i dag
 function land(a){
-  const L=LAND[a],r0=R;base(a,0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),E=G.earth=new Float32Array(N*N),T=G.hgt=new Float32Array(N*N),res=new Uint8Array(N*N),pl=new Uint8Array(N*N);G.land=1;G.vand=null;G.ruiner=G.uruin=0;G.gates=[];G.rooms=[];R=rng(L.fro);
+  const L=LAND[a],r0=R;base(a,0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),E=G.earth=new Float32Array(N*N),T=G.hgt=new Float32Array(N*N),res=new Uint8Array(N*N),pl=new Uint8Array(N*N);G.land=1;G.vand=null;G.bakke=landBakke(L);G.ruiner=G.uruin=0;G.gates=[];G.rooms=[];R=rng(L.fro);
   const Z=L.pletter.map(([x,y,r,e],i)=>({x,y,r,e,i}));
   try{
     const h=(i,j,s)=>{let v=Math.imul(i*374761393^j*668265263^s*69069^L.fro,1274126177);v^=v>>>15;return((Math.imul(v,1103515245)>>>8)&65535)/65535},ns=(x,y,s)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,p=u*u*(3-2*u),q=v*v*(3-2*v);return(h(i,j,s)*(1-p)+h(i+1,j,s)*p)*(1-q)+(h(i,j+1,s)*(1-p)+h(i+1,j+1,s)*p)*q};
@@ -162,4 +162,6 @@ HOOK.push((t,e)=>{if(t==='kill'&&G.area!=='bane'&&e.k==='tyv'){spill(e,'tyv',e.l
 /* sidste rum i en hule er altid et skattekammer */
 function skat(){const r=G.rooms[G.rooms.length-1];if(G.exit){G.exit.hjem=1}for(const[x,y]of[[1.5,1.5],[r.w-1.5,1.5]]){const s={x:r.x+x,y:r.y+y};if(open(s.x,s.y))G.chests.push({...s,open:0,r:0})}heap(r.x+1.6,r.y+r.h-1.6,6,JUNK.hule,r);heap(r.x+r.w-1.6,r.y+r.h-1.6,6,JUNK.hule,r);const e=foe(pick(['brute','golem','vaern']),r.cx+.5,r.cy-.8,{el:1});e.navn=1;e.name='Vogteren af '+G.F.n}
 /* vejen til et sted: porten dertil, eller den vej, der fører til det næste område */
-function retning(til){if(!G.gates||til===G.area)return null;const nu=landAf(G.area),ma=landAf(til);if(!G.land&&!G.safe)return null;if(nu===ma)return G.gates.find(q=>q.til===til)||null;const i=VEJ.indexOf(nu),j=VEJ.indexOf(ma);return G.gates.find(q=>q.til===VEJ[i+(j>i?1:-1)])||null}
+function retning(til){if(!G.gates||til===G.area)return null;const nu=landAf(G.area),ma=landAf(til);if(!G.land&&!G.safe)return null;if(nu===ma)return G.gates.find(q=>q.til===til)||null;return G.gates.find(q=>q.til===vejNaeste(nu,ma))||null}
+/* det næste land på den korteste vej. Landene hænger sammen, som LAND[a].ud siger */
+function vejNaeste(fra,til){const F={[fra]:fra},Q_=[fra];for(let i=0;i<Q_.length;i++){const a=Q_[i];if(a===til){let b=a;while(F[b]!==fra)b=F[b];return b}for(const b of a==='camp'?['mark']:((LAND[a]||{}).ud||[]).map(q=>q.til))if(!F[b]){F[b]=a;Q_.push(b)}}return null}
