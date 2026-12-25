@@ -2,7 +2,7 @@
 'use strict';
 /* ---------- Temaer (farver på afgrund, ild og sten) ---------- */
 const THEMES={
-  camp:{fog:[.032,.1,.115],warm:[1,.5,.2],amb:[.056,.068,.085],floor:[.95,.95,.87],wall:[.9,.95,.9],fall:[.42,.85,.9],mote:[[1,.45,.12],[.2,.6,.7]]},
+  camp:{murtop:['sten2','sten2_b'],fog:[.032,.1,.115],warm:[1,.5,.2],amb:[.056,.068,.085],floor:[.95,.95,.87],wall:[.9,.95,.9],fall:[.42,.85,.9],mote:[[1,.45,.12],[.2,.6,.7]]},
   kloster:{fog:[.032,.1,.112],warm:[1,.47,.18],amb:[.042,.056,.072],floor:[.92,.95,.88],wall:[.88,.95,.9],fall:[.42,.85,.9],mote:[[1,.4,.1],[.1,.35,.4]]},
   glod:{fog:[.2,.045,.012],warm:[1,.4,.12],amb:[.075,.052,.05],floor:[.86,.74,.7],wall:[.82,.7,.66],fall:[1.6,.62,.16],mote:[[1,.35,.06],[1,.55,.15]],lava:1},
   dyb:{fog:[.075,.03,.17],warm:[.62,.36,1],amb:[.065,.055,.1],floor:[.82,.8,.95],wall:[.8,.78,.95],fall:[.7,.45,1.2],mote:[[.6,.25,1],[.2,.4,1]]}};
@@ -419,12 +419,12 @@ Object.assign(LOOT,{hemrum:[{q:[.65,2,3],item:{},lv:1},{p:.6,gem:1},{p:.4,rune:1
   skat:[{q:[.55,3,4],item:{},lv:1},{n:2,q:[.6,2],item:{luck:2.2},lv:1},{gem:2},{p:.6,rune:1},{n:9,gold:[8,16,1.4]}],sjaelden:[{p:.5,item:{q:4},lv:1},{q:[.6,3,2],item:{},lv:1},{n:2,gem:1},{rune:1},{n:7,gold:[8,16,1.3]},{pot:1}]});
 /* Folk, der kan reddes og flytter ind i lejren (lejr.js). a og f er stedet, plads er boden i lejren, ting er det, der står ved den. op er prisen for at udvide boden */
 const FOLK={
-  sigrid:{n:'Sigrid',t:'Urtekone',a:'mark',f:0,terr:'oest',plads:[36.4,21.1],kald:'Herovre! De tager mine urter, og så tager de mig!',tak:'Jeg kan koge noget stærkt af næsten ingenting. Vis mig bare vejen til jeres lejr.',hej:'Her lugter af aske og våd uld. Jeg får gang i gryden.'},
-  ib:{n:'Gamle Ib',t:'Kistevogter',a:'skov',f:0,terr:'oest',plads:[34.4,24.6],kald:'Jeg har nøglerne! De får dem ikke! Hører du? De får dem ikke!',tak:'Jeg har passet på andres ting i fyrre år. Jeg kan passe på dine.',hej:'Læg det, du ikke kan bære, hos mig. Alle dine helte kan hente det igen.'},
-  vigga:{n:'Vigga',t:'Kortmager',a:'slagge',f:0,terr:'oest',plads:[38.2,24.2],kald:'Du der! Jeg ved, hvor der ligger noget. Få mig ud, så siger jeg det.',tak:'Jeg har tegnet hver sten herude. Også dem, der flytter sig.',hej:'Godt lys her. Kom forbi, hvis du vil vide, hvor du skal grave.'},
-  kaare:{n:'Kåre',t:'Dusørjæger',a:'kloster',f:1,terr:'syd',plads:[19.3,32.6],kald:'Fire mod én. Det plejer at være mig, der er de fire.',tak:'Jeg skylder dig. Og jeg betaler altid. Det er hele mit fag.',hej:'Jeg har sat en tavle op. Der er penge i at gøre det, du gør i forvejen.'},
-  odd:{n:'Odd',t:'Stenhugger',a:'kloster',f:2,terr:'syd',plads:[24.9,32.9],kald:'De vil have mig til at hugge et ansigt. Jeg vil ikke se det ansigt.',tak:'Jeg hugger hellere dit. Sten husker længere end folk.',hej:'Tre blokke, tre støtter. Bring mig guld og jernstøv, så gør stenen dig stærkere.'},
-  liv:{n:'Liv',t:'Skjald',a:'glod',f:0,terr:'syd',plads:[20.4,35.6],kald:'Den bad mig synge. Jeg har bidt mig i tungen i tre dage.',tak:'Endelig. Jeg har en sang til dig. Du skal bare vælge hvilken.',hej:'Her er stille nok til at synge. Vælg en sang, så følger den dig ned.'}};
+  sigrid:{n:'Sigrid',t:'Urtekone',a:'mark',f:0,plads:[5.6,23.6],kald:'Herovre! De tager mine urter, og så tager de mig!',tak:'Jeg kan koge noget stærkt af næsten ingenting. Vis mig bare vejen til jeres lejr.',hej:'Her lugter af aske og våd uld. Jeg får gang i gryden.'},
+  ib:{n:'Gamle Ib',t:'Kistevogter',a:'skov',f:0,plads:[5.3,19.7],kald:'Jeg har nøglerne! De får dem ikke! Hører du? De får dem ikke!',tak:'Jeg har passet på andres ting i fyrre år. Jeg kan passe på dine.',hej:'Læg det, du ikke kan bære, hos mig. Alle dine helte kan hente det igen.'},
+  vigga:{n:'Vigga',t:'Kortmager',a:'slagge',f:0,plads:[8.8,24.9],kald:'Du der! Jeg ved, hvor der ligger noget. Få mig ud, så siger jeg det.',tak:'Jeg har tegnet hver sten herude. Også dem, der flytter sig.',hej:'Godt lys her. Kom forbi, hvis du vil vide, hvor du skal grave.'},
+  kaare:{n:'Kåre',t:'Dusørjæger',a:'kloster',f:1,plads:[21.4,35],kald:'Fire mod én. Det plejer at være mig, der er de fire.',tak:'Jeg skylder dig. Og jeg betaler altid. Det er hele mit fag.',hej:'Jeg har sat en tavle op. Der er penge i at gøre det, du gør i forvejen.'},
+  odd:{n:'Odd',t:'Stenhugger',a:'kloster',f:2,plads:[6.2,36.2],kald:'De vil have mig til at hugge et ansigt. Jeg vil ikke se det ansigt.',tak:'Jeg hugger hellere dit. Sten husker længere end folk.',hej:'Tre blokke, tre støtter. Bring mig guld og jernstøv, så gør stenen dig stærkere.'},
+  liv:{n:'Liv',t:'Skjald',a:'glod',f:0,plads:[25.6,39.2],kald:'Den bad mig synge. Jeg har bidt mig i tungen i tre dage.',tak:'Endelig. Jeg har en sang til dig. Du skal bare vælge hvilken.',hej:'Her er stille nok til at synge. Vælg en sang, så følger den dig ned.'}};
 const LEJR={op:[[700,25],[2600,80]],eliksir:2,bryg:{t:480,mere:[1,1.3,1.6],pris:l=>40+l*18},kiste:[12,24,36],kort:l=>180+l*45,rygte:l=>120+l*30,minde:{max:10,pris:n=>[Math.round(300*Math.pow(1.45,n)),12+n*9]},dus:[2,3,4],landsby:2};
 const BRYG={klinge:['Klingebryg','mere skade',{ed:12}],bark:['Barkbryg','mere liv',{hpp:15}],guld:['Guldbryg','flere fund og mere guld',{mf:20,gf:20}],nat:['Nattebryg','kritisk chance og angrebsfart',{crit:5,as:8}]};
 const MINDER={ulv:['Ulvestøtten','skade',{ed:1.5}],bjerg:['Bjergstøtten','liv',{hpp:1.5}],krage:['Kragestøtten','fund og guld',{mf:2,gf:2}]};

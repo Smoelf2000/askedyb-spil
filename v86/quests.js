@@ -167,7 +167,7 @@ function place(q){ // sætter opgavens ting på den nuværende etage
 }
 HOOK.push((t,d)=>{if(!H)return;
   if(t==='build'){G.later=[];G.hold=null;G.placed=new Set();G.drank=0;H.q=H.q||{};if(G.area==='bane')return;if(H.ulvW)later(1.5,free4,1);
-    if(G.safe){npcAt('edda',18.6,21.8,'story','Den blinde klokker').a=.2;npcAt('tove',26.6,24.6,'story','Jæger').a=2.6;if(askeHome()||!storyOn())npcAt('aske',20.6,25.6,'story','Den sidste munk').a=-1;for(const n of G.npcs)if(n.id==='tove')n.look='weaver'}
+    if(G.safe){const S_=LEJRBY.staa,ind=(id,sub)=>{const[x,y,a]=S_[id];npcAt(id,x,y,'story',sub).a=a};ind('edda','Den blinde klokker');ind('tove','Jæger');if(askeHome()||!storyOn())ind('aske','Den sidste munk');for(const n of G.npcs)if(n.id==='tove')n.look='weaver'}
     else{if(H.ulv===1&&G.area==='kloster'&&G.f===3)later(2,()=>{G.allies.push({id:'ulv',k:'skel',look:'cult',tint:PPL.ulv.tint,x:G.p.x+.8,y:G.p.y,a:0,l:999,mul:1.1,T:FOES.skel,seed:3,walk:0,mv:0,wind:0,cd:0,hurt:0,born:0,hp:S.hp*3,max:S.hp*3});toast('Ulv kommer dig til hjælp','"Jeg skylder dig en."')});encounter()}
     if(storyOn())startMain();for(const q of active())place(q);goal();marks();return}
   if(t==='tick'){

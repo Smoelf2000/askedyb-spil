@@ -3170,4 +3170,139 @@ Solens guld|Gold of the Sun
 En konge dernede gik i graven med solen på hovedet. Det er ikke guld. Det er noget, der er varmere. Jeg vil se, om han kan undvære den.|A king down there went to his grave with the sun on his head. It is not gold. It is something warmer. I want to see if he can spare it.
 Gravens vogter|Keeper of the Tomb
 Se, den gløder stadig. Den må du have med i essen.|Look, it still glows. You can have that in the forge.
-Et kryds på Det store sand|A cross on the Great Sand`;
+Et kryds på Det store sand|A cross on the Great Sand
+Sangskoven|The Singing Wood
+Et sted, ingen har nået at slå ihjel.|A place no one has got around to killing.
+Løvkryb|Leaf Crawler
+Rodskytte|Root Archer
+Skovånd|Wood Spirit
+Barktrold|Bark Troll
+Under den syngende eg|Under the Singing Oak
+Grævlingens stue|The Badger's Parlour
+Den hule stamme|The Hollow Trunk
+Blomsterregn|Blossom Rain
+Den ældste rod|The Oldest Root
+Rodgangene|The Root Tunnels
+Hjertet under egen|The Heart Beneath the Oak
+Rodkongen|The Root King
+I hugger, og jeg gror. Sådan har det altid været.|You cut, and I grow. It has always been so.
+Hvem træder på mine rødder?|Who treads on my roots?
+Han var en eg, til nogen begravede en krone under ham.|He was an oak until someone buried a crown beneath him.
+Rødderne kommer op dér, hvor du står. Bliv ved med at flytte dig.|The roots come up where you stand. Keep moving.
+Tre urter|Three Herbs
+Jeg troede, urterne var væk for altid. Men når de gror et sted endnu, vil jeg have dem i min gryde. Tre slags. Du kan kende dem på, at de er grønne.|I thought the herbs were gone for good. But if they still grow somewhere, I want them in my pot. Three kinds. You can tell them by being green.
+En sjælden urt|A rare herb
+Pluk tre sjældne urter|Pick three rare herbs
+De dufter af før. Sæt dig lidt, så får du den første skål.|They smell of before. Sit a while, and you get the first bowl.
+Den, der tier|The Silent One
+Hele skoven synger, undtagen ét sted. Dér går en trold, og hvor den går, holder fuglene op. Jeg kan ikke lide stilhed længere. Ikke den slags.|The whole wood sings, except in one place. A troll walks there, and where it walks, the birds stop. I no longer like silence. Not that kind.
+Den tavse trold|The Silent Troll
+Hør. Nu synger de igen. Tak.|Listen. They are singing again. Thank you.
+Et kryds på Sangskoven|A cross in the Singing Wood
+Tågemosen|The Mistmire
+Den giver aldrig noget tilbage.|It never gives anything back.
+Mosefolk|Bog Folk
+Mudderklo|Mudclaw
+Lygtemand|Will-o'-the-wisp
+Muddergolem|Mud Golem
+Tørvegraverens hul|The Peat Cutter's Hole
+Den kolde kælder|The Cold Cellar
+Under pilen|Under the Willow
+Mosetåge|Bog Mist
+Den sunkne kro|The Sunken Inn
+Kroen sank en vinternat. Gæsterne sidder her endnu.|The inn sank one winter's night. The guests are still seated.
+Skænkestuen|The Taproom
+Vinkælderen|The Wine Cellar
+Krofatter Muld|Innkeeper Mould
+Sidste omgang! Døren er låst!|Last orders! The door is locked!
+En gæst! Sæt dig. Vi lukker aldrig.|A guest! Sit down. We never close.
+Han skænkede videre, da vandet nåede knæene. Og da det nåede loftet.|He kept pouring when the water reached his knees. And when it reached the ceiling.
+Når han råber sidste omgang, kaster han med alt. Hold dig i bevægelse.|When he calls last orders, he throws everything. Keep moving.
+Tønderne fra kroen|The Barrels from the Inn
+Der lå en kro ude i mosen med det bedste øl i syv sogne. Kroen er sunket. Øl flyder. Find tre tønder, så spørger jeg ikke, hvor de har ligget.|There was an inn out in the mire with the best ale in seven parishes. The inn sank. Ale floats. Find three barrels, and I will not ask where they have been.
+En tønde med segl|A sealed barrel
+Find tre tønder fra kroen|Find three barrels from the inn
+Den smager af mose. Nej. Den smager af før. Skål.|It tastes of bog. No. It tastes of before. Cheers.
+Lyset, der lokker|The Light That Lures
+Alle, der er gået vild i mosen, fulgte et lys. Det er det samme lys hver gang. Sluk det, så folk kan nøjes med at gå vild af sig selv.|Everyone lost in the mire followed a light. It is the same light every time. Put it out, so people can get lost all by themselves.
+Det gamle lygteskær|The Old Lantern Glow
+Så er det mørkt derude. Det er bedre end den slags lys.|So it is dark out there. Better that than that kind of light.
+Et kryds på Tågemosen|A cross in the Mistmire
+Ildpladsen|The Hearth
+Torvet|The Market
+Smedjen|The Smithy
+Våben og rustning|Weapons and armour
+Teltene|The Tents
+Venner og hvile|Friends and rest
+Mindelunden|The Memorial Grove
+Støtter og sejre|Statues and victories
+Øvepladsen|The Training Yard
+Prøv dine evner|Try your skills
+Et skår af klokken, han døde ved.|A shard of the bell he died beside.
+Hammeren er stadig varm.|The hammer is still warm.
+Stenen er tavs. Man lytter alligevel.|The stone is silent. You listen anyway.
+Den mindste af klokkerne fra dens kæde.|The smallest of the bells from its chain.
+Den er skåret over. Den spirer.|It has been cut through. It is sprouting.
+Et stykke af kronen. Det drypper ikke mere.|A piece of the crown. It no longer drips.
+Lad ham ligge denne gang.|Let him lie this time.
+Skibet, som han huskede det.|The ship, as he remembered it.
+Havet lukkede sig om den.|The sea closed around it.
+En mælketand.|A milk tooth.
+Tal frit.|Speak freely.
+Bager|Baker
+Brødet er fra i går. Jeg er fra i forgårs.|The bread is from yesterday. I'm from the day before.
+Tag et. Du ser tynd ud under alt det jern.|Take one. You look thin under all that iron.
+Mel, salt og aske. Mest mel.|Flour, salt and ash. Mostly flour.
+Øver sig|Practising
+Hundrede slag om dagen. Jeg er nået til elleve.|A hundred strikes a day. I've got to eleven.
+Dukken fører. Men kun lidt.|The dummy is winning. But only just.
+Vil du prøve banen? Jeg skal nok kigge væk.|Want to try the yard? I'll look away.
+Leger|Playing
+Du kan ikke fange mig!|You can't catch me!
+Jeg er Klokkekolossen! Bom! Bom!|I'm the Bell Colossus! Boom! Boom!
+Er det et rigtigt sværd?|Is that a real sword?
+Tove siger, at jeg må få en bue, når jeg er ti.|Tove says I can have a bow when I'm ten.
+Har du set en drage?|Have you seen a dragon?
+Hunden sover i min seng.|The dog sleeps in my bed.
+Falsk alarm!|False alarm!
+Hvem ringer?|Who's ringing?
+Er de her? Er de her nu?|Are they here? Are they here now?
+Ti stille med den klokke!|Quiet with that bell!
+En tom bod|An empty stall
+Et tomt lager|An empty store
+Et tomt bord|An empty table
+Ingen er flyttet ind endnu|No one has moved in yet
+Tørrede urter hænger der endnu. Hende, der kendte dem, kom aldrig frem til lejren.|Dried herbs still hang here. The woman who knew them never reached the camp.
+Tre kroge til nøgler, og ingen nøgler. En gammel mand skulle have passet på det her.|Three hooks for keys, and no keys. An old man was meant to look after this.
+Et halvt kort er ridset i bordet. Resten har kortmageren taget med sig ud i landet.|Half a map is scratched into the table. The mapmaker took the rest out into the land.
+En tom sokkel|An empty plinth
+Den venter på nogen|It is waiting for someone
+Slået af dig|Slain by you
+Navnet er ikke hugget endnu.|The name has not been carved yet.
+Opslagstavlen|The Notice Board
+Se dine opgaver|See your quests
+Portklokken|The Gate Bell
+Ring med den|Ring it
+Ønskebrønden|The Wishing Well
+Kast guld i den|Throw gold in
+Gå ind og øv dig|Go in and practise
+Se ud over Askedalen|Look out over the Ash Valley
+En løs sten|A loose stone
+Der er hult bag den|It sounds hollow behind it
+En glemt kiste|A forgotten chest
+Låget står på klem|The lid is ajar
+Klø ham bag øret|Scratch him behind the ear
+kan lide dig nu|likes you now
+logrer|wags his tail
+Vaks|Rusty
+Mønter blinker dybt nede. Nogen har ønsket før dig.|Coins glint far below. Someone has wished before you.
+Lad være|Leave it
+Brønden hørte dig|The well heard you
+Vandet er stadig uroligt. Lad det falde til ro først.|The water is still restless. Let it settle first.
+Hvad ønskede du dig? Jeg hørte det ikke helt.|What did you wish for? I didn't quite hear it.
+Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Behind the stone lay a note: "For the one who stays longer than I did."
+Den kiste har jeg ledt efter i to år. Behold det, der var i.|I've been looking for that chest for two years. Keep what was in it.
+Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|The Ashen Abbey. There is light in a single window. Someone has moved back in.
+Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|The Ashen Abbey. The tower is empty, and still you listen for the bell.
++{0} % held med fund i fem minutter|+{0} % luck with finds for five minutes
+Kast {0} guld i vandet|Throw {0} gold in the water`;

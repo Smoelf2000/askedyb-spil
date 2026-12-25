@@ -31,9 +31,9 @@ const KILDE=[['Sjæleløs','Skeleton Warrior','skeleton-warrior-4f0bcf2feb834553
   ['Gravindgange','Weathered Stone Crypt Entrance','weathered-stone-crypt-entrance-9595297ceeb8487c847e6dba9f875d95','Pigcraft'],
   ['Kister','Runic Treasure Chest - Iron Bound','runic-treasure-chest-iron-bound-d57648971877449ea0d74ffff95b98ae','Pigcraft']];
 // hvilken figur hver slags bruger
-const TIL={skel:'skel',archer:'skel',vaern:'skel',jager:'loeber',brute:'brute',imp:'imp',cult:'cult',sanger:'cult',stjerne:'cult',aander:'maner',wraith:'wraith',golem:'golem',byld:'golem',isgolem:'golem',druknet:'hag',anker:'anker',krabbe:'krabbe',ulv:'ulv',boss:'abbed',demon:'kharn',stemme:'stemme',lytter:'lytter',ysra:'ysra',sirene:'ysra',hald:'hald',solkonge:'hald',skipper:'rorik',p_brok:'brok',p_mads:'mads',p_odd:'odd',p_sigrid:'sigrid',p_liv:'liv',p_tove:'tove',p_vigga:'vigga',sv_asger:'asger',sv_thyra:'skel',sv_mads:'mads',p_halvdan:'odd',p_signe:'signe',falk:'odd',knight:'ridder',weaver:'skygge'};
+const TIL={skel:'skel',archer:'skel',vaern:'skel',jager:'loeber',brute:'brute',imp:'imp',cult:'cult',sanger:'cult',stjerne:'cult',aander:'maner',wraith:'wraith',golem:'golem',byld:'golem',isgolem:'golem',druknet:'hag',anker:'anker',krabbe:'krabbe',ulv:'ulv',boss:'abbed',demon:'kharn',stemme:'stemme',lytter:'lytter',ysra:'ysra',sirene:'ysra',hald:'hald',solkonge:'hald',rodkonge:'hald',krofatter:'rorik',skipper:'rorik',p_brok:'brok',p_mads:'mads',p_odd:'odd',p_sigrid:'sigrid',p_liv:'liv',p_tove:'tove',p_vigga:'vigga',sv_asger:'asger',sv_thyra:'skel',sv_mads:'mads',p_halvdan:'odd',p_signe:'signe',falk:'odd',knight:'ridder',weaver:'skygge'};
 // disse har deres egen figur, selv om de ellers låner en andens udseende
-const EGNE={hald:1,solkonge:1,skipper:1,stemme:1};
+const EGNE={hald:1,solkonge:1,rodkonge:1,krofatter:1,skipper:1,stemme:1};
 // folk i lejren og ude i verden: efter hvem de er, ellers efter deres gamle udseende
 const PERS={brok:'p_brok',ulv:'cult',liv:'p_liv',tove:'p_tove',vigga:'p_vigga',asger:'sv_asger',halvdan:'p_halvdan',signe:'p_signe',traelle:'p_mads'},PLOOK={cult:'p_mads',knight:'p_odd',witch:'p_sigrid',weaver:'p_mads'},person=(id,l)=>PERS[id]??PLOOK[l]??0;
 // lys: hvor lyst figurens billede tegnes. ben: hvor langt ud benene skubber stoffet. hjelm: må bære hovedtøj. hoved: midten af hovedet på portrættet, og hvor stort et udsnit
