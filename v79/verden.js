@@ -3,14 +3,17 @@
 Object.assign(THEMES,{
   mark:{fog:[.028,.075,.105],warm:[1,.5,.2],amb:[.17,.2,.25],floor:[.95,.98,.92],wall:[.9,.95,.92],fall:[.42,.85,.9],mote:[[1,.45,.12],[.25,.5,.6]]},
   skov:{fog:[.012,.095,.085],warm:[1,.55,.22],amb:[.12,.2,.19],floor:[.82,.95,.88],wall:[.8,.95,.88],fall:[.3,.95,.8],mote:[[.2,.95,.7],[.1,.5,.55]]},
+  rede:{fog:[.075,.09,.02],warm:[1,.62,.2],amb:[.075,.085,.045],floor:[.98,.93,.74],wall:[.88,.87,.7],fall:[.6,.8,.2],mote:[[.8,.9,.25],[1,.55,.15]],nowater:1},
+  hoj:{fog:[.05,.075,.06],warm:[1,.6,.24],amb:[.055,.066,.058],floor:[1,.96,.82],wall:[1,.97,.84],fall:[.6,.9,.7],mote:[[1,.75,.3],[.4,.7,.5]],nowater:1},
+  spejl:{fog:[.09,.035,.17],warm:[.72,.42,1],amb:[.075,.06,.115],floor:[1.25,.8,1.3],wall:[1.1,.72,1.2],fall:[.8,.45,1.2],mote:[[.75,.35,1],[.35,.5,1]],vaad:.8},
   slagge:{fog:[.15,.036,.012],warm:[1,.4,.12],amb:[.21,.145,.125],floor:[.86,.74,.7],wall:[.82,.7,.66],fall:[1.6,.62,.16],mote:[[1,.35,.06],[1,.55,.15]],lava:1}});
 Object.assign(AREAS,{
   mark:{n:'Gravmarken',theme:'mark',land:1,hidden:1,d:'Grave, kapeller og vejen op til klostret.',floors:[{n:'Gravmarken',lv:1,til:3,rooms:1,mix:['skel','skel','imp','archer']}]},
   skov:{n:'Den døde skov',theme:'skov',land:1,hidden:1,d:'Træerne gror stadig. Bare ikke opad.',floors:[{n:'Den døde skov',lv:8,til:10,rooms:1,mix:['imp','imp','wraith','cult','brute']}]},
   slagge:{n:'Slaggemarken',theme:'slagge',land:1,hidden:1,d:'Her løb smedjen over.',floors:[{n:'Slaggemarken',lv:11,til:13,rooms:1,mix:['imp','golem','cult','archer','skel']}]},
-  rede:{n:'Rugehulen',theme:'glod',kort:1,hidden:1,hjem:'mark',boss:'moder',d:'Noget har lagt æg under kapellet.',floors:[{n:'Rugehulen',lv:4,rooms:4,mix:['imp','imp','imp','skel']},{n:'Æggekammeret',lv:4,rooms:3,mix:['imp'],boss:1}]},
-  hoj:{n:'Kong Halds høj',theme:'kloster',kort:1,hidden:1,hjem:'skov',boss:'hald',d:'En konge, der aldrig lagde sig ned.',floors:[{n:'Højens gang',lv:10,rooms:4,mix:['skel','skel','archer','vaern','wraith']},{n:'Kongens kammer',lv:10,rooms:3,mix:['skel','vaern'],boss:1}]},
-  spejl:{n:'Spejlsalen',theme:'dyb',kort:1,hidden:1,hjem:'slagge',boss:'skygge',d:'Du er her allerede.',floors:[{n:'Glasgangen',lv:13,rooms:4,mix:['wraith','cult','jager','skel']},{n:'Spejlsalen',lv:13,rooms:3,mix:['wraith','cult'],boss:1}]},
+  rede:{n:'Rugehulen',theme:'rede',kort:1,hidden:1,hjem:'mark',boss:'moder',d:'Noget har lagt æg under kapellet.',floors:[{n:'Rugehulen',lv:4,rooms:4,mix:['imp','imp','imp','skel']},{n:'Æggekammeret',lv:4,rooms:3,mix:['imp'],boss:1}]},
+  hoj:{n:'Kong Halds høj',theme:'hoj',kort:1,hidden:1,hjem:'skov',boss:'hald',d:'En konge, der aldrig lagde sig ned.',floors:[{n:'Højens gang',lv:10,rooms:4,mix:['skel','skel','archer','vaern','wraith']},{n:'Kongens kammer',lv:10,rooms:3,mix:['skel','vaern'],boss:1}]},
+  spejl:{n:'Spejlsalen',theme:'spejl',kort:1,hidden:1,hjem:'slagge',boss:'skygge',d:'Du er her allerede.',floors:[{n:'Glasgangen',lv:13,rooms:4,mix:['wraith','cult','jager','skel']},{n:'Spejlsalen',lv:13,rooms:3,mix:['wraith','cult'],boss:1}]},
   hule:{n:'Skjult hule',theme:'dyb',kort:1,hidden:1,hjem:'mark',d:'',floors:[{n:'Skjult hule',lv:1,rooms:3,mix:['skel','imp']}]}});
 Object.assign(AREAS.kloster,{hjem:'mark'});Object.assign(AREAS.glod,{hjem:'slagge'});Object.assign(AREAS.hjerte,{hjem:'slagge'});Object.assign(AREAS.dyb,{hjem:'skov'});
 Object.assign(JUNK,{mark:['krukke','krukke','kasse','urn'],skov:['krukke','urn','saek'],slagge:['toende','kasse','toende'],rede:['krukke','saek','kasse'],hoj:['urn','urn','krukke'],spejl:['urn','krukke'],hule:['krukke','kasse','urn','toende']});
@@ -38,7 +41,7 @@ const landAf=a=>VEJ.includes(a)?a:AREAS[a]&&AREAS[a].hjem||'camp';
 /* ---------- Terrænet ---------- */
 let ankom=null;const senest={},kort={};   // hvor man kommer fra, sidste indgang pr. område, og det kort, man har set i dag
 function land(a){
-  const L=LAND[a],r0=R;base(a,0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),E=G.earth=new Float32Array(N*N),T=G.hgt=new Float32Array(N*N),res=new Uint8Array(N*N),pl=new Uint8Array(N*N);G.land=1;G.gates=[];G.rooms=[];R=rng(L.fro);
+  const L=LAND[a],r0=R;base(a,0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),E=G.earth=new Float32Array(N*N),T=G.hgt=new Float32Array(N*N),res=new Uint8Array(N*N),pl=new Uint8Array(N*N);G.land=1;G.ruiner=G.uruin=0;G.gates=[];G.rooms=[];R=rng(L.fro);
   const Z=L.pletter.map(([x,y,r,e],i)=>({x,y,r,e,i}));
   try{
     const h=(i,j,s)=>{let v=Math.imul(i*374761393^j*668265263^s*69069^L.fro,1274126177);v^=v>>>15;return((Math.imul(v,1103515245)>>>8)&65535)/65535},ns=(x,y,s)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,p=u*u*(3-2*u),q=v*v*(3-2*v);return(h(i,j,s)*(1-p)+h(i+1,j,s)*p)*(1-q)+(h(i,j+1,s)*(1-p)+h(i+1,j+1,s)*p)*q};
@@ -55,17 +58,20 @@ function land(a){
     const put=(z,m,n,o={})=>{for(let i=0;i<n;i++){const c=cell(z,o.gap??1);if(!c)continue;const[x,y]=c;if(!o.soft)g[y*N+x]=2;take(x,y,o.soft?0:o.gap??1);P(Array.isArray(m)?pick(m):m,x+.5+(o.soft?rnd(-.3,.3):0),y+.5+(o.soft?rnd(-.3,.3):0),{s:rnd(...(o.s||[.9,1.15])),...(o.r!==undefined?{r:o.r+rnd(-.12,.12)}:{})});if(o.lamp)lamp(x+.5,y+.5,o.lamp)}};
     const HOME=['krukke','krukke','kasse','toende','saek'],jars=(z,n,k,kinds)=>{for(let i=0;i<n;i++){const c=cell(z,0);if(c)heap(c[0]+.5,c[1]+.5,ri(...k),kinds||JUNK[a])}};
     /* en ruin: to mure med rester af de to andre */
-    const house=(z,w,d,o={})=>{for(let t=0;t<70;t++){const x=(z.x|0)+ri(-z.r|0,z.r|0),y=(z.y|0)+ri(-z.r|0,z.r|0);let ok=1;for(let j=-1;j<=d+1&&ok;j++)for(let i=-1;i<=w+1;i++){const k=(y+j)*N+x+i;if(g[k]!==1||res[k]||!room[k]){ok=0;break}}if(!ok)continue;
-      for(let j=-1;j<=d+1;j++)for(let i=-1;i<=w+1;i++){const k=(y+j)*N+x+i;res[k]=1;if(i>=0&&j>=0&&i<=w&&j<=d)E[k]*=.25}const W=(p,q,i)=>{const k=q*N+p;if(i>1&&R()<.17){P('rubble',p+.5,q+.5,{s:rnd(.9,1.2)});return}g[k]=3;T[k]=(o.hi||1.05)+R()*(o.hi?.7:1)};for(let i=0;i<=w;i++)W(x+i,y,i);for(let j=1;j<=d;j++)W(x,y+j,j);
+    const steder=z=>{const l=[];for(let j=-z.r|0;j<z.r;j++)for(let i=-z.r|0;i<z.r;i++)l.push([(z.x|0)+i,(z.y|0)+j]);for(let i=l.length;i--;){const k=ri(0,i);[l[i],l[k]]=[l[k],l[i]]}return l};
+    const house=(z,w,d,o={})=>{for(;w>2||d>2;w>=d?w--:d--)for(const[x,y]of steder(z)){let ok=1;for(let j=-1;j<=d&&ok;j++)for(let i=-1;i<=w;i++){const k=(y+j)*N+x+i,kant=i<0||j<0;if(res[k]===2||!kant&&(g[k]!==1||!room[k]||res[k]&&(!i||!j||i===w&&j===d))){ok=0;break}}if(!ok)continue; // vejen må gerne gå gennem ruinen, bare ikke gennem murene, og ryggen må stå ud til kanten
+     
+      for(let j=-1;j<=d+1;j++)for(let i=-1;i<=w+1;i++){const k=(y+j)*N+x+i;if(g[k])res[k]=2;if(i>=0&&j>=0&&i<=w&&j<=d)E[k]*=.25}const W=(p,q,i)=>{const k=q*N+p;if(i>1&&R()<.17){P('rubble',p+.5,q+.5,{s:rnd(.9,1.2)});return}g[k]=3;T[k]=(o.hi||1.05)+R()*(o.hi?.7:1)};for(let i=0;i<=w;i++)W(x+i,y,i);for(let j=1;j<=d;j++)W(x,y+j,j);
       if(R()<.8){g[(y+d)*N+x+w]=2;P('stub',x+w+.5,y+d+.5,{r:0,s:.9})}if(R()<.75)P('bjaelke',x+w/2+.5,y+d/2+.5);if(R()<.7){lamp(x+2.5,y+1.25,{h:1.5,s:.62,lr:5.5,li:.95});P('torch',x+2.5,y+1,{r:0,h:1.35})}
-      heap(x+1.6,y+1.6,ri(3,6),HOME);if(R()<.7)heap(x+w-.4,y+1.7,ri(2,4),HOME);return}};
+      heap(x+1.6,y+1.6,ri(3,6),HOME);if(R()<.7)heap(x+w-.4,y+1.7,ri(2,4),HOME);G.ruiner++;return}G.uruin++};
     // portene ned: en bue med ild på begge sider
     for(const q of L.porte){const{x,y}=q,A=AREAS[q.a];for(let j=-1;j<=3;j++)for(let i=-2;i<=2;i++){const k=(y+j)*N+x+i;if(j<2||Math.abs(i)<2){if(!g[k])g[k]=1;E[k]=0;res[k]=1}}
       const s=q.stor?1.6:1.2;P('arch',x+.5,y-.45,{r:0,s});for(const i of[-2,2]){g[(y-1)*N+x+i]=2;P(q.stor?'pillar':'stub',x+.5+i,y-.5,{r:0});g[y*N+x+i]=2;P('brazier',x+.5+i,y+.5,{r:0,s:.85});lamp(x+.5+i,y+.5,{cold:q.c[2]>.8&&q.c[0]<.4,vio:q.c[2]>.8&&q.c[0]>.4,li:1.1})}for(let i=-1;i<=1;i++)g[(y-1)*N+x+i]=3,T[(y-1)*N+x+i]=.2;
       G.gates.push({x:x+.5,y:y+.45,til:q.a,c:q.c,n:A.n,laas:laast(q.a)})}
     for(const q of L.ud){const e={x:q.x+.5,y:q.y+.5,til:q.til,n:AREAS[q.til].n,ud:1,laas:laast(q.til),c:[.55,.75,1]};G.gates.push(e);const hor=q.x<5||q.x>N-6;for(const s of[-1,1]){const x=q.x+.5+(hor?(q.x<5?1.6:-1.6):s*1.55),y=q.y+.5+(hor?s*1.55:q.y<5?1.6:-1.6);P('brazier',x,y,{r:0,s:.7});lamp(x,y,{h:.8,s:.8,lr:6,li:1})}}
     {const[x,y]=L.sten;take(x,y,2);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const k=(y+j)*N+x+i;g[k]=1;E[k]=0}G.way={x:x+.5,y:y+.5,a,paa:(H.sted||{})[a]};P('waystone',x+.5,y+.5,{r:0});G.lights.push({x:x+.5,y:y+.5,r:5,i:1,c:'cold'})}
-    PYNT[a]({Z,put,house,jars,cell,lamp,P,take,clear,g,HOME});
+    // ruinerne først, for de skal bruge mest plads. Før blev de sat sidst, og 17 af dem fandt aldrig et sted at stå
+    {const ting={Z,put,house,jars,cell,lamp,P,take,clear,g,HOME},nej=()=>null;PYNT[a]({...ting,put:nej,jars:nej,cell:nej,P:nej,lamp:nej});PYNT[a]({...ting,house:nej})}
     for(const z of Z){put(z,'sten2',5,{soft:1,s:[.8,1.4]});put(z,'rubble',3,{soft:1});for(let i=0;i<z.e*42;i++){const c=cell(z,0,8);if(c&&E[c[1]*N+c[0]]>.35){const q=ri(1,3);for(let k=0;k<q;k++)P('graes',c[0]+rnd(.1,.9),c[1]+rnd(.1,.9),{s:rnd(.8,1.5)})}}jars(z,2,[2,4])}
     for(let k=0;k<N*N;k++)if(g[k]===1&&!room[k]&&R()<.03){const x=k%N+.5,y=(k/N|0)+.5;if(R()<.5)heap(x,y,ri(1,3),HOME);else{P('candles',x,y);lamp(x,y,{s:.3,h:.36,lr:3,li:.8})}}
     G.naas=flood();

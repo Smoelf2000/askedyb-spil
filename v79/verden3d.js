@@ -7,9 +7,10 @@ const T=THREE;let I=null,naar=null,nuSaet=null;
 // flader for hvert tema: gulv, jord og mur. mos: hvor grønt der er på vandrette flader og nederst på murene. mosC: farven
 const SAET={std:{g:'klost',j:'jord',m:'mur',mos:.25,mosC:[.1,.13,.045]},
   mark:{g:'sten',j:'jord',m:'mur',mos:.55,mosC:[.085,.1,.045]},camp:{g:'sten',j:'jord',m:'mur',mos:.4,mosC:[.085,.1,.045]},
-  skov:{g:'sten',j:'skov',m:'mur',mos:.9,mosC:[.07,.13,.05]},slagge:{g:'klost',j:'aske',m:'mur',mos:0,mosC:[0,0,0]},glod:{g:'klost',j:'aske',m:'mur',mos:0,mosC:[0,0,0]},dyb:{g:'klost',j:'aske',m:'mur',mos:0,mosC:[0,0,0]},
-  kyst:{g:'sten',j:'jord',m:'mur',mos:.5,mosC:[.05,.12,.08]},hav:{g:'klost',j:'jord',m:'mur',mos:.6,mosC:[.03,.12,.09]},
-  sand:{g:'klost',j:'sand',m:'mur',mos:0,mosC:[0,0,0]},vidde:{g:'sten',j:'sne',m:'mur',mos:0,mosC:[0,0,0]},ishule:{g:'klost',j:'sne',m:'mur',mos:0,mosC:[0,0,0]},stjerne:{g:'klost',j:'aske',m:'mur',mos:0,mosC:[0,0,0]}};
+  skov:{g:'jord',j:'skov',m:'mur',mos:.9,mosC:[.07,.13,.05]},slagge:{g:'lava',j:'aske',m:'mur',mos:0,mosC:[0,0,0]},glod:{g:'klost',j:'aske',m:'mur',mos:0,mosC:[0,0,0]},dyb:{g:'klost',j:'aske',m:'mur',mos:0,mosC:[0,0,0]},
+  rede:{g:'jord',j:'skov',m:'mur',mos:.75,mosC:[.11,.12,.03]},hoj:{g:'sten',j:'jord',m:'mur',mos:.95,mosC:[.09,.12,.045]},spejl:{g:'is',j:'aske',m:'is',mos:0,mosC:[0,0,0]},
+  kyst:{g:'sand',j:'sand',m:'mur',mos:.5,mosC:[.05,.12,.08]},hav:{g:'flise',j:'jord',m:'flise',mos:.35,mosC:[.03,.12,.07]},skib:{g:'planke',j:'jord',m:'planke',mos:.3,mosC:[.04,.09,.06]},
+  sand:{g:'klost',j:'sand',m:'mur',mos:0,mosC:[0,0,0]},vidde:{g:'is',j:'sne',m:'mur',mos:0,mosC:[0,0,0]},ishule:{g:'is',j:'sne',m:'is',mos:0,mosC:[0,0,0]},stjerne:{g:'marmor',j:'aske',m:'marmor',mos:0,mosC:[0,0,0]}};
 // ting, der findes i flere udgaver, så de samme sten ikke står ved siden af hinanden
 const FLERE={sten:['sten','sten_b'],sten2:['sten2','sten2_b'],grav:['grav','grav_b','grav_c'],krukke:['krukke','krukke_b'],graes:['graes','graes_b','graes_c']},F={},MAT={},TX={};
 const til=()=>!!(I&&window.LOOK&&LOOK.on&&(DB.opt.verden||'ny')==='ny');
@@ -35,5 +36,5 @@ function tag(th){nuSaet=null;const U=I.U;U.uVd.value=0;if(!til())return 0;let v=
 /* navnet på den udgave af tingen, der skal stå her. i er et tal, der er det samme hver gang for det samme sted */
 const udgave=(n,i)=>nuSaet&&FLERE[n]&&F[n]?FLERE[n][Math.abs(i|0)%FLERE[n].length]:n;
 const har=n=>nuSaet&&F[n]?F[n]:null;
-return{SAET,FLERE,tag,har,udgave,hent,til,get gulv(){return MAT.gulv},get mur(){return MAT.mur},get saet(){return nuSaet},set naar(f){naar=f},bind(i){I=i}}
+return{SAET,FLERE,tx:n=>(TX[n]&&TX[n].t)||(tx(n,1).catch(()=>0),null),tag,har,udgave,hent,til,get gulv(){return MAT.gulv},get mur(){return MAT.mur},get saet(){return nuSaet},set naar(f){naar=f},bind(i){I=i}}
 })();

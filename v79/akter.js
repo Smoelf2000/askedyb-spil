@@ -16,17 +16,18 @@ const AKTR={
 /* ---------- Områder ---------- */
 Object.assign(THEMES,{
   kyst:{sprk:[.06,.7,.6],fog:[.02,.1,.13],warm:[1,.52,.22],amb:[.15,.22,.26],floor:[.78,.95,.92],wall:[.76,.92,.94],fall:[.3,.9,.95],mote:[[.25,.9,.9],[1,.5,.18]],vaad:.55},
-  hav:{sprk:[.06,.75,.55],fog:[.008,.105,.125],warm:[.28,.9,.78],amb:[.038,.082,.092],floor:[.74,.98,.94],wall:[.7,.96,.94],fall:[.25,1,.95],mote:[[.2,1,.85],[.1,.5,.9]],vaad:.85},
-  vidde:{sprk:[.1,.42,1],taage:.62,fog:[.05,.085,.155],warm:[1,.55,.24],amb:[.2,.25,.34],floor:[.92,.98,1.08],wall:[.88,.95,1.08],fall:[.5,.8,1.15],mote:[[.6,.8,1],[.35,.5,1]],sne:.92},
-  ishule:{sprk:[.1,.42,1],fog:[.03,.075,.15],warm:[.5,.75,1],amb:[.07,.1,.15],floor:[.85,.95,1.1],wall:[.82,.94,1.1],fall:[.45,.8,1.2],mote:[[.6,.85,1],[.3,.5,1]],sne:.5},
-  stjerne:{sprk:[.3,.32,1.2],fog:[.022,.028,.12],warm:[.6,.64,1],amb:[.062,.07,.13],floor:[.8,.84,1.08],wall:[.78,.83,1.08],fall:[.45,.55,1.5],mote:[[.75,.82,1],[1,.8,.42]],sne:.2}});
+  hav:{sprk:[.06,.75,.55],fog:[.008,.105,.125],warm:[.28,.9,.78],amb:[.038,.082,.092],floor:[.98,1.05,1.04],wall:[.8,.9,.9],fall:[.25,1,.95],mote:[[.2,1,.85],[.1,.5,.9]],vaad:.85},
+  skib:{sprk:[.06,.75,.55],fog:[.008,.06,.085],warm:[1,.56,.22],amb:[.06,.078,.09],floor:[1.05,.98,.9],wall:[.92,.86,.8],fall:[.25,.8,.9],mote:[[1,.6,.25],[.2,.7,.75]],vaad:.75},
+  vidde:{sprk:[.1,.42,1],taage:.62,fog:[.05,.085,.155],warm:[1,.55,.24],amb:[.2,.25,.34],floor:[.92,.98,1.08],wall:[.88,.95,1.08],fall:[.5,.8,1.15],mote:[[.6,.8,1],[.35,.5,1]],sne:.8},
+  ishule:{sprk:[.1,.42,1],fog:[.03,.075,.15],warm:[.5,.75,1],amb:[.07,.1,.15],floor:[1.3,1.12,.98],wall:[1.05,1.08,1.08],fall:[.45,.8,1.2],mote:[[.6,.85,1],[.3,.5,1]],sne:.5},
+  stjerne:{sprk:[.3,.32,1.2],fog:[.022,.028,.12],warm:[.6,.64,1],amb:[.062,.07,.13],floor:[1.2,1.2,1.24],wall:[.95,.97,1.08],fall:[.45,.55,1.5],mote:[[.75,.82,1],[1,.8,.42]],sne:.2}});
 Object.assign(AREAS,{
   kyst:{n:'Den druknede kyst',theme:'kyst',land:1,hidden:1,akt:2,d:'Vandet står højere, end det må.',floors:[{n:'Den druknede kyst',lv:18,til:20,rooms:1,mix:['druknet','druknet','krabbe','druknet','sirene','archer']}]},
-  vrag:{n:'Morgenrøden',theme:'hav',kort:1,hidden:1,hjem:'kyst',boss:'skipper',akt:2,d:'Et skib, der sejler videre uden hav.',floors:[{n:'Lastrummet',lv:20,rooms:4,mix:['druknet','druknet','krabbe','sirene']},{n:'Agterdækket',lv:20,rooms:3,mix:['druknet','krabbe'],boss:1}]},
+  vrag:{n:'Morgenrøden',theme:'skib',kort:1,hidden:1,hjem:'kyst',boss:'skipper',akt:2,d:'Et skib, der sejler videre uden hav.',floors:[{n:'Lastrummet',lv:20,rooms:4,form:'skib',mix:['druknet','druknet','krabbe','sirene']},{n:'Agterdækket',lv:20,rooms:3,form:'skib',mix:['druknet','krabbe'],boss:1}]},
   by:{n:'Den sunkne by',theme:'hav',hjem:'kyst',boss:'ysra',need:'hjerte',akt:2,d:'Tårnene stikker op af vandet igen.',floors:[
     {n:'Havneporten',lv:20,rooms:6,form:'oeer',mix:['druknet','druknet','krabbe','sirene']},{n:'De druknede gader',lv:21,rooms:7,form:'labyrint',mix:['druknet','krabbe','sirene','anker','wraith']},{n:'Klokkegården',lv:22,rooms:6,form:'ring',mix:['druknet','druknet','krabbe','anker','sirene']},{n:'Dronningens sal',lv:23,rooms:5,mix:['druknet','sirene','krabbe'],boss:1}]},
   vidde:{n:'Hvidvidden',theme:'vidde',land:1,hidden:1,akt:3,d:'Solen er ikke stået op i dag.',floors:[{n:'Hvidvidden',lv:23,til:25,rooms:1,mix:['rimulv','rimulv','rimulv','praest','isgolem','archer']}]},
-  ulvehi:{n:'Ulvenes hi',theme:'ishule',kort:1,hidden:1,hjem:'vidde',boss:'urulv',akt:3,d:'Sporene går kun ind.',floors:[{n:'Den blå gang',lv:25,rooms:4,form:'grotte',mix:['rimulv','rimulv','isgolem','wraith']},{n:'Hiet',lv:25,rooms:3,mix:['rimulv'],boss:1}]},
+  ulvehi:{n:'Ulvenes hi',theme:'ishule',kort:1,hidden:1,hjem:'vidde',boss:'urulv',akt:3,d:'Sporene går kun ind.',floors:[{n:'Den blå gang',lv:25,rooms:4,form:'isgrotte',mix:['rimulv','rimulv','isgolem','wraith']},{n:'Hiet',lv:25,rooms:2,form:'isgrotte',mix:['rimulv'],boss:1}]},
   taarn:{n:'Stjernetårnet',theme:'stjerne',hjem:'vidde',boss:'lytter',need:'by',akt:3,d:'Ingen har bygget det.',floors:[
     {n:'Foden af tårnet',lv:26,rooms:6,mix:['praest','rimulv','rimulv','isgolem','wraith']},{n:'Linsegangen',lv:27,rooms:6,form:'ring',mix:['praest','praest','wraith','jager','isgolem']},{n:'Uret i skyerne',lv:28,rooms:7,form:'oeer',mix:['praest','rimulv','sanger','isgolem','wraith']},{n:'Det lyttende rum',lv:29,rooms:5,mix:['praest','wraith','sanger'],boss:1}]}});
 Object.assign(JUNK,{kyst:['kasse','toende','kasse','krukke'],vrag:['kasse','toende','saek'],by:['urn','krukke','urn','kasse'],vidde:['kasse','saek','krukke'],ulvehi:['saek','krukke'],taarn:['urn','urn','krukke']});

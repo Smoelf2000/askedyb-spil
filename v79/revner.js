@@ -12,6 +12,15 @@ const laengst=(k,veje,fra=0)=>{const d=Array(k).fill(-1);d[fra]=0;const q=[fra];
 /* den sidste i rækken skal være målet: rummene byttes om, så vejene stadig passer */
 function sidst(rum,veje,m){const k=rum.length-1,om=i=>i===m?k:i===k?m:i;[rum[m],rum[k]]=[rum[k],rum[m]];return{rum,veje:veje.map(([a,b])=>[om(a),om(b)])}}
 const FORMER={
+  /* Morgenrøden: et skrog med stævn og agter. Nede i lasten er det delt af skotter med en åbning, og på dækket er det åbent med master */
+  skib(F){const n=F.boss?3:F.rooms,L=F.boss?14:11,y0=(N-n*L)/2|0,rum=[],hx=N/2;for(let i=0;i<n;i++)rum.push(rumR(hx,y0+(n-1-i)*L+L/2,12,L-1,{hall:false,flokke:i&&i<n-1?2:1,...(i===n-1?{last:1}:{})}));
+    const bred=y=>{const t=(y+.5-y0)/(n*L);return t<.3?1.6+5.2*Math.sqrt(Math.max(0,t)/.3):t>.86?6.8-(t-.86)*9:6.8};
+    return{rum,veje:rum.slice(1).map((_,i)=>[i,i+1]),efter(g,room){for(let y=y0-1;y<=y0+n*L;y++){const b=bred(y);for(let x=hx-9;x<hx+9;x++){const k=y*N+x,d=Math.abs(x+.5-hx),i=n-1-Math.floor((y-y0)/L);if(y<y0||y>=y0+n*L||d>b){g[k]=0;room[k]=0;continue}g[k]=1;room[k]=clamp(i,0,n-1)+1}}
+      if(!F.boss)for(let i=1;i<n;i++){const y=y0+i*L-1,b=bred(y);for(let x=hx-9;x<hx+9;x++)if(Math.abs(x+.5-hx)<=b&&Math.abs(x+.5-hx)>1.9)g[y*N+x]=3}
+      for(let y=y0;y<y0+n*L;y++)for(let x=hx-9;x<hx;x++)if(g[y*N+x]===1&&!g[y*N+x-1]&&!F.boss){g[y*N+x-1]=3;break}
+      for(let i=0;i<n;i++){const y=y0+i*L+(L>>1)-3;if(F.boss?1:i&&i<n-1){g[y*N+hx]=2;G.props.push({m:F.boss?'mast':'mastfod',x:hx+.5,y:y+.5,r:Math.PI/2})}}}}},
+  isgrotte(F){for(;;){const P=FORMER.grotte(F),r=P.rum[P.rum.length-1];if(F.boss)Object.assign(r,rumR(r.cx,r.cy,13,13));if(!iKort(r))continue;const f=P.efter;
+    return{...P,efter(g,room){f(g,room);G.hgt=new Float32Array(N*N);const L=[];for(let y=3;y<N-3;y++)for(let x=3;x<N-3;x++){const i=y*N+x;if(g[i])continue;let d=0;for(let k=1;k<4&&!d;k++)for(let q=0;q<=k;q++)if(g[i+q*N+k-q]===1){d=k;break}if(d)L.push([i,d])}for(const[i,d]of L){g[i]=3;G.hgt[i]=.9+d*.75+R()*1.1}}}}},
   grotte(F){for(;;){const rum=[],veje=[];let x=ri(12,20),y=ri(12,20),a=rnd(.2,1.3);for(let t=0;t<200&&rum.length<F.rooms+1;t++){const w=ri(7,10),r=rumR(x,y,w,ri(7,10),{rund:1,hall:false});if(iKort(r)&&!rum.some(q=>krydser(q,r,-1))){if(rum.length)veje.push([rum.length-1,rum.length]);rum.push(r)}a+=rnd(-.9,.9);const p=rum[rum.length-1]||{cx:x,cy:y},l=rnd(8.5,11);x=p.cx+Math.cos(a)*l;y=p.cy+Math.sin(a)*l;if(x<9||y<9||x>N-10||y>N-10)a=Math.atan2(N/2-p.cy,N/2-p.cx)+rnd(-1.2,1.2)}
     if(rum.length>F.rooms){rum[rum.length-1].last=1;return{rum,veje,efter(g,room){flosset(.4)(g,room);flosset(.18)(g,room)}}}}},
   oeer(F){for(;;){const rum=[],veje=[];for(let t=0;t<500&&rum.length<F.rooms+3;t++){const r=rumR(ri(9,N-10),ri(9,N-10),ri(5,8),ri(5,8),{rund:1,hall:false,flokke:R()<.35?2:1});if(iKort(r)&&!rum.some(q=>krydser(q,r,4)))rum.push(r)}if(rum.length<F.rooms+1)continue;

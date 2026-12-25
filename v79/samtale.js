@@ -37,7 +37,7 @@ const ask=(title,text,yes,fy,no,fn)=>dialog({title,text,ask:1,opts:[[yes,fy],[no
 
 /* ---------- Fortællingen, mens man spiller. Et tryk springer til næste linje. now: smid det, der ventede, væk ---------- */
 let tales=[],taleT=0,taleR=null,taleHvem='';
-function tale(who,face,text,now){if(now)tales=[];const idle=!tales.length;for(const t of text.split('\n'))if(t)tales.push({who,face,t});if(idle)telling()}
+function tale(who,face,text,now){if(now)tales=[];const idle=!tales.length;for(const t of text.split('\n'))if(t&&(tales[tales.length-1]||{}).t!==t)tales.push({who,face,t});if(idle)telling()}
 function telling(){const l=tales[0],b=$('tale');if(!l){b.hidden=true;taleR=null;b.textContent='';return}
   if(b.hidden||!taleR||taleHvem!==l.who){b.innerHTML=`${l.who?`<b>${esc(l.who)}</b>`:''}<span class="rul"><span class="ind" data-tr></span></span>`;taleR=rulle(b.querySelector('.rul'));taleR.ind=b.querySelector('.ind');taleHvem=l.who;b.hidden=false;b.classList.toggle('rolig',!!G.safe)}
   else{rulSlut(taleR);for(const p of taleR.ind.children)p.className='foer';while(taleR.ind.children.length>3)taleR.ind.firstChild.remove()}

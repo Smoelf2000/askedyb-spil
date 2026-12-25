@@ -363,6 +363,13 @@ Meget hurtig mana|Very fast mana
 Rigdommens alter|Altar of Riches
 Flere fund og mere guld|Better finds and more gold
 Normal|Normal
+Første rejse|First Journey
+Rejse|Journey
+Nem|Easy
+Svær|Hard
+Iron|Iron
+Blood|Blood
+Bone|Bone
 Som dybet er flest.|The deep as most know it.
 Mareridt|Nightmare
 Fjender er op til 11 niveauer højere, hurtigere og oftere udvalgte. Ældgamle ting kan falde.|Enemies are up to 11 levels higher, faster and more often chosen. Ancient items can drop.
@@ -661,7 +668,18 @@ Klaret i dag. Bedste tid: {0}.|Done today. Best time: {0}.
 Belønning: en sætdel eller en unik ting, en ædelsten og guld.|Reward: a set piece or a unique item, a gem and gold.
 Ikke nu|Not now
 Etage {0} af 3: find lysporten|Floor {0} of 3: find the gate of light
-Ny sværhedsgrad: {0}|New difficulty: {0}
+Ny rejse: {0}|New journey: {0}
+Sværhedsgrad: {0}|Difficulty: {0}
+Fjender slår mildere og falder hurtigere|Enemies hit softer and fall faster
+Fjender slår mildere|Enemies hit softer
+og falder hurtigere|and fall faster
+Fjender er langt farligere,|Enemies are far deadlier,
+men giver bedre bytte|but drop better loot
+Sådan er spillet tænkt|The way the game is meant to be
+Fjender er langt farligere, men giver bedre bytte|Enemies are far deadlier, but drop better loot
+De tre porte|The three gates
+Gå gennem Iron, Blood eller Bone|Walk through Iron, Blood or Bone
+Tre porte. Vælg selv, hvor ondt det skal gøre.|Three gates. Choose for yourself how much it should hurt.
 Du skifter ved vejstenen i lejren|You change it at the waystone in camp
 Dybets mærke {0}|Mark of the Deep {0}
 +3 % skade og +2 % liv for altid|+3% damage and +2% life forever
@@ -3088,4 +3106,28 @@ Dit bælte|Your belt
 Bæltet er fyldt.|Your belt is full.
 Fyld bæltet for {0} guld|Fill your belt for {0} gold
 Køb {0} for {1} guld|Buy {0} for {1} gold
-Her gør dit guld dig stærkere. Vælg dit yndlingsudstyr.|Here your gold makes you stronger. Pick your favourite gear.`;
+Her gør dit guld dig stærkere. Vælg dit yndlingsudstyr.|Here your gold makes you stronger. Pick your favourite gear.
+Akt {0}|Act {0}
+Akt {0}: {1}|Act {0}: {1}
+Mere at finde|More to find
+Der er nu fremmede og hemmeligheder i {0}|There are now strangers and secrets in {0}
+De druknede|The Drowned
+Den lange nat|The Long Night
+Stemmen er tavs. Nu stiger havet, og noget derude leder efter den.|The Voice is silent. Now the sea is rising, and something out there is looking for it.
+Havet har lagt sig. Men i morges stod solen ikke op.|The sea has settled. But this morning the sun did not rise.
+De døde herude taler alle med den samme stemme.|The dead out here all speak with the same voice.
+Munkene ringede med klokken her. Nu er den tavs, og abbeden lukker ingen ind.|The monks rang the bell here. Now it is silent, and the abbot lets no one in.
+Noget har lagt æg under det gamle kapel.|Something has laid eggs beneath the old chapel.
+Stemmen får folk til at gå i ring herude. Smedjen ligger på den anden side.|The Voice makes people walk in circles out here. The forge lies on the other side.
+En konge ligger begravet her. Han ligger bare ikke stille.|A king is buried here. He just does not lie still.
+Ingen historie og ingen bund. Gå, så langt du tør.|No story and no bottom. Go as far as you dare.
+Her løb smedjen over. Porten ned til Kharn er for enden af vejen.|This is where the forge ran over. The gate down to Kharn is at the end of the road.
+Glasset husker alle, der går forbi. Også dig.|The glass remembers everyone who passes. You too.
+Brok og Kharns gamle smedje. I bunden smeder Kharn en mund til Stemmen.|Brok and Kharn's old forge. At the bottom, Kharn is forging a mouth for the Voice.
+Her ligger Stemmen. Den vil tale gennem den knebel, du bærer.|Here lies the Voice. It wants to speak through the clapper you carry.
+Havet stiger hver nat, og de druknede går i land.|The sea rises every night, and the drowned come ashore.
+Skibet sank for længe siden. Kaptajnen har ikke opdaget det.|The ship sank long ago. The captain has not noticed.
+Byen lå på havets bund. Dronning Ysra har løftet den op for at lede efter Stemmen.|The city lay on the sea floor. Queen Ysra has raised it to search for the Voice.
+Her er nat hele døgnet. Det, der lytter, tager dem, der går alene.|Here it is night all day long. The thing that listens takes those who walk alone.
+Flokken kommer herfra. Den største er stadig kun en unge.|The pack comes from here. The biggest is still only a cub.
+Øverst bor Lytteren. Den hører alt, hvad du siger.|At the top lives the Listener. It hears everything you say.`;

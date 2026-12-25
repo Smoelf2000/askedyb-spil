@@ -2,7 +2,7 @@
    e.el er 1 for en enlig udvalgt, 2 for en i en flok med samme kraft og 3 for en anfører med navn. */
 const udvAntal=l=>{let n=1;for(const[lv,k]of UDV.krefter)if(l>=lv)n=k;return n};
 /* lænket giver kun mening i en flok, og en flok skal ikke dele sig */
-function udvMods(l,el){const L=Object.keys(MODS).filter(k=>el===2||k!=='laenket').filter(k=>el!==2||k!=='mangfold'&&k!=='opild').sort(()=>R()-.5);return L.slice(0,el===3?Math.min(4,udvAntal(l)+1):el===2?1:udvAntal(l)>1?2:1)}
+function udvMods(l,el){const L=Object.keys(MODS).filter(k=>el===2||k!=='laenket').filter(k=>el!==2||k!=='mangfold'&&k!=='opild').sort(()=>R()-.5);return L.slice(0,el===3?udvAntal(l):el===2?1:udvAntal(l)>1?2:1)}
 function udvSlags(lv,tung){const x=R();if(lv>=UDV.anfFra&&x<UDV.anf)return{el:3,n:1,mods:udvMods(lv,3)};
   if(lv>=UDV.flokFra&&x<UDV.anf+UDV.flok)return{el:2,n:tung?2:ri(...UDV.flokAntal),mods:udvMods(lv,2)};return{el:1,n:1}}
 const midtFrit=(x,y)=>open(x,y)&&at(x,y)===1;
@@ -27,6 +27,6 @@ const hitU=hitFoe;hitFoe=function(e,mul,fx=0,fy=0,o={}){if(e.falden>0)return 0;c
   if(e.mods&&e.mods.includes('mangfold')&&!e.delt&&!e.spejl&&e.hp>0&&e.hp<e.max*UDV.mangfold.ved){e.delt=1;ring(e.x,e.y,1.6,[.5,.8,1],0x7ac8ff,6,.4);SFX.bolt();
     for(let i=0;i<UDV.mangfold.n;i++){let x=e.x,y=e.y;for(let k=0;k<8;k++){const a=R()*TAU,u=e.x+Math.cos(a)*1.4,v=e.y+Math.sin(a)*1.4;if(midtFrit(u,v)){x=u;y=v;break}}const q=foe(e.k,x,y,{awake:1,born:.3});q.hp=q.max=Math.max(1,e.max*UDV.mangfold.liv);q.dmg=e.dmg*.55;q.spejl=1;q.sc=(e.sc||1)*.86;q.name=e.name;q.tint=q.tint||[.35,.6,.9,.35]}}
   return h};
-const slayU=slay;slay=function(e){if(e.mods&&e.mods.includes('genfoedt')&&!e.oppe&&!e.spejl&&!e.boss&&!e.selv){e.oppe=0;if(!(e.falden>0)){e.hp=1;e.falden=UDV.genfoedt.t;e.wind=0;e.tele=0;e.stun=0;e.burn=0;e.poi=0;say(e,'Genfødt','#ff9ad0',18,2.6);G.zones.push({type:'tele',form:'cirkel',x:e.x,y:e.y,r:1.3,l:e.falden,m:e.falden,dmg:0,af:e,tavs:1,c:[1,.4,.7],lc:0xff7ab8});burst(e,14,['#ff9ad0'],3,30)}return}
+const slayU=slay;slay=function(e){if(e.mods&&e.mods.includes('genfoedt')&&!e.oppe&&!e.spejl&&!e.boss&&!e.selv){e.oppe=0;e.hp=1;if(!(e.falden>0)){e.falden=UDV.genfoedt.t;e.wind=0;e.tele=0;e.stun=0;e.burn=0;e.poi=0;say(e,'Genfødt','#ff9ad0',18,2.6);G.zones.push({type:'tele',form:'cirkel',x:e.x,y:e.y,r:1.3,l:e.falden,m:e.falden,dmg:0,af:e,tavs:1,c:[1,.4,.7],lc:0xff7ab8});burst(e,14,['#ff9ad0'],3,30)}return}
   return slayU(e)};
 HOOK.push((t,e)=>{if(t==='kill'&&e&&e.el===3&&!e.spejl){H.anf=(H.anf||0)+1;say(e,'Anfører fældet','#ffb24a',22,3);SFX.crack()}});

@@ -37,7 +37,7 @@ const MODS={hurtig:['Lynhurtig',{spd:1.45,cd:.65}],staerk:['Knusende',{dmg:1.45}
 /* Revner: små dungeons, der er nye hver gang. trin er stenen i lejren, hvor hvert trin er et niveau sværere. hurtig: tider i sekunder og hvor mange trin man springer */
 const REVNE={fra:6,grund:9,rum:[6,5],hurtig:[[180,3],[300,2],[1e9,1]],liv:3.2,skade:1.15,sc:1.75,stoev:[4,1],belob:55,
   sten:{cd:4.2,n:3,v:1.1,r:1.35,skade:.55,fjender:.18},tyve:2};
-const UDV={flok:.3,flokFra:3,anf:.26,anfFra:5,flokLiv:.42,flokAntal:[3,4],anfLiv:1.55,anfSkade:1.12,anfSc:1.42,krefter:[[1,1],[6,2],[14,3]],
+const UDV={flok:.3,flokFra:3,anf:.26,anfFra:7,flokLiv:.42,flokAntal:[3,4],anfLiv:1.55,anfSkade:1.12,anfSc:1.42,krefter:[[1,1],[9,2],[18,3]],naer:11,
   straale:{cd:6.5,n:7,hver:.36,v:.85,r:5.2,b:.38,drej:.46,skade:.8},sump:{hver:.75,r:1,l:4.5,skade:.22,max:8},magnet:{cd:6,v:.8,r:6.5,traek:3.4},mangfold:{ved:.55,n:2,liv:.22},helende:{cd:3.4,r:5,del:.12},opild:{r:4.6},
   genfoedt:{t:1.5,liv:.45},regn:{cd:4.8,n:4,v:1,r:1.15,spred:2.2,skade:1.1},laenket:{r:7,b:.45,skade:.55,hver:.55}};
 const ANFN=['Ulkar','Morrod','Skarn','Veth','Gruul','Ymra','Osk','Drevna','Harg','Nidd','Torsk','Velda','Brann','Isgrim','Ravna','Kettil','Sigrun','Holm','Aske-Ane','Bodil','Grim','Tyra','Orm','Runa'];
@@ -383,7 +383,8 @@ const OMGIV={
     frost:{r:2.5,mul:1.4,helt:0,c:[.45,.8,1],lc:0x7ad0ff,st:{slow:3.5,w:1},frys:1.7},lyn:{r:1.4,mul:1.6,helt:.04,c:[.6,.7,1],lc:0x7a9aff,st:{w:1.4},gren:[6,1.5]}},
   rul:{fart:7.5,tid:.62,anden:3.2,antaend:.22},                 // en tønde ruller væk fra den, der slår til den, og springer, når den rammer noget
   tema:{kloster:['krudt','krudt','gift'],glod:['krudt','krudt','lyn'],hjerte:['krudt','lyn'],dyb:['frost','lyn','krudt'],mark:['krudt','krudt','gift'],skov:['gift','gift','frost'],slagge:['krudt','krudt','lyn'],rede:['gift','krudt'],hoj:['frost','krudt'],spejl:['frost','lyn'],hule:['krudt','gift','frost'],revne:['krudt','gift','frost','lyn'],dag:['krudt','gift','frost','lyn'],bane:['krudt','frost','lyn','gift']},
-  antal:{toender:[.6,9],faelder:7,vaelt:5,broer:2,boss:4},       // chance pr. flok og loft, og hvor mange af hver der højst er i et område
+  antal:{toender:[.6,9],faelder:7,vaelt:5,broer:2,boss:4},tidlig:[[1,2],[5,4],[9,7]], // tidlig: fra det niveau højst så mange fælder, så det farlige gulv kommer lidt efter lidt
+        // chance pr. flok og loft, og hvor mange af hver der højst er i et område
   pigge:{r:1,varsel:.45,oppe:.8,ro:2.6,mul:2.4,helt:.08},roedder:{r:1.25,varsel:.5,oppe:1.6,ro:4,mul:.8,helt:.03,hold:2},
   flamme:{l:4.6,b:.5,ro:2.6,varsel:.7,oppe:1.1,mul:1.1,helt:.06},gejser:{r:1.25,ro:3.2,varsel:.9,oppe:.5,mul:2.6,helt:.1},
   soejle:{liv:2,l:4.2,b:.75,fald:.55,mul:4.2,helt:.12,stun:1.4},mur:{liv:2,l:2.7,b:1.6,fald:.6,mul:4.6,helt:.14,stun:1.6},

@@ -58,25 +58,25 @@ function bred(b,o){const p=G.p,E=b.lang?[{x:b.x-.6,y:b.y+b.h/2},{x:b.x+b.w+.6,y:
 /* ---------- Ud over kanten ---------- */
 function ud(e,b,ord,elite,vx=0,vy=0){const dyr=e.el&&e.hp>0;if(dyr){const q=b?bred(b,e):e;e.x=q.x;e.y=q.y;e.kx=e.ky=0;const d=e.max*elite;e.hp-=d;say(e,fmt(d),'#9ad0ff',20,2.6,'Greb fat');if(e.hp>0){e.stun=Math.max(e.stun,1.2);e.wind=0;return}}
   const x=e.x,y=e.y;if(b){const q=bred(b,e);e.x=q.x;e.y=q.y}e.hp=0;say({x:e.x,y:e.y},ord,'#9ad0ff',17,1.6);slay(e);if(e.dead){e.x=x;e.y=y;e.fald=1;e.kx=e.ky=0;e.fx=vx;e.fy=vy;e.fz=b?0:1.6}}
-kant=function(e){if(G.theme.sand)return false;const v=Math.hypot(e.kx,e.ky);if(v<OMGIV.kant.fart||e.boss||e.T.fly||e.passive||e.friend||e.falden>0)return false;const nx=e.kx/v,ny=e.ky/v,r=e.T.r+.22,x=e.x+nx*r,y=e.y+ny*r;
+kant=function(e){if(G.theme.sand||G.theme.klit&&G.area!=='kaempe')return false;const v=Math.hypot(e.kx,e.ky);if(v<OMGIV.kant.fart||e.boss||e.T.fly||e.passive||e.friend||e.falden>0)return false;const nx=e.kx/v,ny=e.ky/v,r=e.T.r+.22,x=e.x+nx*r,y=e.y+ny*r;
   if(at(x,y)!==0||at(x+nx*.4,y+ny*.4)!==0)return false;if(e.el&&G.t-(e.kantT||-9)<3)return false;e.kantT=G.t;GFX.gelaender(x,y);SFX.smash('kasse');burst({x,y},6,['#8d8478','#5a544c'],2,20);tael('kant');ud(e,null,'Ud over kanten',OMGIV.kant.elite,nx*Math.min(4.5,v*.6),ny*Math.min(4.5,v*.6));ev('kant',e);return e.hp<=0};
-kantLig=function(c){if(G.theme.sand)return;const v=Math.hypot(c.kx,c.ky);if(v<4||c.boss||c.T.fly||c.fald)return;const nx=c.kx/v,ny=c.ky/v;if(at(c.x+nx*.45,c.y+ny*.45)===0&&at(c.x+nx*.85,c.y+ny*.85)===0){GFX.gelaender(c.x+nx*.5,c.y+ny*.5);c.fald=1;c.fx=nx*Math.min(4.5,v*.6);c.fy=ny*Math.min(4.5,v*.6);c.fz=1.6;c.kx=c.ky=0}};
+kantLig=function(c){if(G.theme.sand||G.theme.klit&&G.area!=='kaempe')return;const v=Math.hypot(c.kx,c.ky);if(v<4||c.boss||c.T.fly||c.fald)return;const nx=c.kx/v,ny=c.ky/v;if(at(c.x+nx*.45,c.y+ny*.45)===0&&at(c.x+nx*.85,c.y+ny*.85)===0){GFX.gelaender(c.x+nx*.5,c.y+ny*.5);c.fald=1;c.fx=nx*Math.min(4.5,v*.6);c.fy=ny*Math.min(4.5,v*.6);c.fz=1.6;c.kx=c.ky=0}};
 
 /* ---------- Hvor tingene står ---------- */
 function stil(){const O=G.omg=omgTom(),a=G.area,F=G.F||{};if(G.safe||a==='bane'||a==='kaempe'||a==='start')return a==='bane'?baneTing():0;
-  const g=G.g,A=OMGIV.antal,optaget=[...G.chests,...(G.kampe?G.kampe.altre:G.shrines),...G.rooms.map(r=>({x:r.cx+.5,y:r.cy+.5,midt:1})),...G.npcs,...(G.gates||[]),...(G.things||[]),...(G.exit?[G.exit]:[]),...(G.way?[G.way]:[]),G.start||G.p,...(G.hs||[]),...(G.plads||[])];
+  const g=G.g,A={...OMGIV.antal,...(G.theme.trae?{vaelt:0}:{}),faelder:OMGIV.tidlig.reduce((n,[l,m])=>(F.lv||1)>=l?m:n,2)},optaget=[...G.chests,...(G.kampe?G.kampe.altre:G.shrines),...G.rooms.map(r=>({x:r.cx+.5,y:r.cy+.5,midt:1})),...G.npcs,...(G.gates||[]),...(G.things||[]),...(G.exit?[G.exit]:[]),...(G.way?[G.way]:[]),G.start||G.p,...(G.hs||[]),...(G.plads||[])];
   const fri=(x,y,r=1)=>{x|=0;y|=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(at(x+i,y+j)!==1)return false;return true};
   const langt=(o,m,l=optaget)=>!l.some(q=>dist(q,o)<m),ting=()=>[...O.faelder,...O.vaelt,...O.broer.map(b=>({x:b.x+b.w/2,y:b.y+b.h/2}))];
   const punkt=(c,r0,r1,ok,n=24)=>{for(let i=0;i<n;i++){const b=R()*TAU,d=rnd(r0,r1),q={x:c.x+Math.cos(b)*d,y:c.y+Math.sin(b)*d};if(ok(q))return q}return null};
   // flokkene er dér, hvor kampene bliver
   const C=(G.kampe||[]).map(c=>({x:c.x,y:c.y}));if(!G.kampe)for(const e of G.foes)if(!e.boss&&!e.passive&&!C.some(c=>dist(c,e)<6))C.push({x:e.x,y:e.y});C.sort(()=>R()-.5);const slags=OMGIV.tema[a]||OMGIV.tema.kloster;
   // broerne først, for de skal ligge på bare gange
-  broSteder(O,A.broer,optaget);
+  if(!G.theme.klit)broSteder(O,A.broer,optaget);
   const fyr=q=>{const x=q.x,y=q.y,k=pick(slags);if(![[.4,.4],[-.4,.4],[.4,-.4],[-.4,-.4]].every(([i,j])=>open(x+i,y+j))||O.broer.some(b=>paaBro(b,q,.8)))return 0;G.pots=G.pots.filter(o=>dist(o,q)>.6);G.pots.push({x,y,k,s:rnd(.95,1.1),r:R()*6});return 1};
   function soejle(c,r0,r1,kunSoejle){const mur=!kunSoejle&&R()<.35,q=punkt(c,r0,r1,q=>{q.x=(q.x|0)+.5;q.y=(q.y|0)+.5;if(!langt(q,2)||!langt(q,3.4,ting())||!langt(q,3.5,G.start?[G.start]:[]))return false;if(!mur)return fri(q.x,q.y);q.op=R()<.5;for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++)if(!open(q.x+(q.op?j:i),q.y+(q.op?i:j)))return false;return true},40);if(!q)return;
     const X=q.x|0,Y=q.y|0,celler=mur?[-1,0,1].map(i=>q.op?[X,Y+i]:[X+i,Y]):[[X,Y]];for(const[i,j]of celler)g[j*N+i]=2;G.pots=G.pots.filter(o=>!celler.some(([i,j])=>Math.abs(o.x-i-.5)<.95&&Math.abs(o.y-j-.5)<.95));
     O.vaelt.push({k:mur?'mur':'soejle',mur,x:q.x,y:q.y,a:mur?q.op?0:Math.PI/2:0,celler,liv:OMGIV[mur?'mur':'soejle'].liv,f:0,t:0,r:R()*6})}
-  if(G.boss)for(let i=0;i<2;i++)soejle(G.boss,3.2,4.8,1);
+  if(G.boss&&!G.theme.trae)for(let i=0;i<2;i++)soejle(G.boss,3.2,4.8,1);
   for(const c of C){if(O.vaelt.length>=A.vaelt)break;if(R()<.5)soejle(c,1.6,3.6)}
   for(const e of G.foes)if(!open(e.x,e.y)){const w=punkt(e,.8,2.4,w=>fri(w.x,w.y,0),40);if(w){e.x=w.x;e.y=w.y}}
   let n=0;for(const c of C){if(n>=A.toender[1])break;if(R()>A.toender[0])continue;const q=punkt(c,1,2.6,q=>fri(q.x,q.y)&&langt(q,1.6)&&langt(q,3.4,G.start?[G.start]:[]));if(q){n+=fyr(q);if(R()<.4){const w=punkt(q,.9,1.5,w=>open(w.x,w.y)&&langt(w,1.4));if(w)n+=fyr(w)}}}

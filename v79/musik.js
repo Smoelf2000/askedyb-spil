@@ -23,6 +23,7 @@ const KLANG={
   revne:{r:.8,l:{drone:.55,vind:.22},e:[['hvisk',9],['sten',12],['glas',15]]},
   kyst:{r:.35,l:{hav:.75,vind:.38},e:[['maage',7,'dag'],['klokke',25],['knirk',10]]},
   by:{r:.95,l:{vand:.42,drone:.3},e:[['dryp',3],['klokke',21],['boble',6],['hvisk',15]]},
+  vrag:{r:.6,l:{hav:.5,vand:.25},e:[['knirk',4],['klokke',23],['kaede',13],['dryp',7]]},
   vidde:{r:.45,l:{vind:.7},e:[['ulv',14],['knirk',13],['glas',19],['klokke',34]]},
   ulvehi:{r:.9,l:{vind:.25,drone:.25},e:[['ulv',16],['dryp',7],['glas',9]]},
   taarn:{r:1,l:{drone:.32,vind:.28},e:[['glas',5],['hvisk',8],['klokke',26]]},
@@ -30,7 +31,7 @@ const KLANG={
 };
 /* vejret lægger sig oven på områdets egen lyd */
 const VEJRLYD={regn:{regn:.6,vind:.15},torden:{regn:.8,vind:.45},taage:{vind:.05},sne:{storm:.45},aske:{storm:.3,vind:.15},gloed:{ild:.3,storm:.2},sporer:{blade:.2}};
-const LYDTEMA={kyst:'kyst',hav:'by',vidde:'vidde',ishule:'ulvehi',stjerne:'taarn',camp:'camp',kloster:'kloster',glod:'glod',dyb:'dyb',mark:'mark',skov:'skov',slagge:'slagge'};
+const LYDTEMA={kyst:'kyst',hav:'by',skib:'vrag',rede:'rede',hoj:'hoj',spejl:'spejl',vidde:'vidde',ishule:'ulvehi',stjerne:'taarn',camp:'camp',kloster:'kloster',glod:'glod',dyb:'dyb',mark:'mark',skov:'skov',slagge:'slagge'};
 const klangFor=a=>KLANG[a]||KLANG[LYDTEMA[typeof AREAS!=='undefined'&&AREAS[a]?AREAS[a].theme:'dyb']]||KLANG.dyb;
 
 const MUSIK=(()=>{

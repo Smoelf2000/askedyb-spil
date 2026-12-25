@@ -1,5 +1,5 @@
-/* Askedyb: sent i spillet. Sværhedsgrader, ældgamle ting, omsmedning, dybets mærker og dagens prøve. */
-const DIF=[{n:'Normal',lv:0,luck:1,d:'Som dybet er flest.'},{n:'Mareridt',lv:11,loft:36,luck:1.7,anc:.12,mor:.16,hp:1.15,dm:1,d:'Fjender er op til 11 niveauer højere, hurtigere og oftere udvalgte. Ældgamle ting kan falde.'},{n:'Askens dom',lv:23,loft:41,luck:2.6,anc:.25,mor:.28,hp:1.4,dm:1.12,d:'Fjender er op til 23 niveauer højere. Her falder det bedste, der findes.'}];
+/* Askedyb: sent i spillet. Rejser (DIF), ældgamle ting, omsmedning, dybets mærker og dagens prøve. */
+const DIF=[{n:'Første rejse',lv:0,luck:1,d:'Som dybet er flest.'},{n:'Mareridt',lv:11,loft:36,luck:1.7,anc:.12,mor:.16,hp:1.15,dm:1,d:'Fjender er op til 11 niveauer højere, hurtigere og oftere udvalgte. Ældgamle ting kan falde.'},{n:'Askens dom',lv:23,loft:41,luck:2.6,anc:.25,mor:.28,hp:1.4,dm:1.12,d:'Fjender er op til 23 niveauer højere. Her falder det bedste, der findes.'}];
 const dif=()=>DIF[H&&H.dif||0];
 AREAS.dag={n:'Dagens prøve',theme:'dyb',hidden:1,boss:'boss',d:'',floors:[0,1,2]};
 
@@ -43,7 +43,7 @@ HOOK.push((t,d)=>{if(!H)return;
   if(t==='build'){calc();if(G.area==='dag'){later(.2,()=>{},1);if(G.f===0)toast('Dagens prøve',G.rules.map(r=>RULES[r][0]).join(' og '),'#ffd75e');G.goal=null}return}
   if(t==='tick'){if(G.area==='dag'){H.dayT=(H.dayT||0)+d;const s=Math.floor(H.dayT);if(s!==G.dayS){G.dayS=s;G.goal=['Dagens prøve '+clock(s),G.F.boss?'Fæld '+FOES[G.F.boss].n:'Etage '+(G.f+1)+' af 3: find lysporten']}}return}
   if(t==='kill'){if(rule('ild')&&!d.boss)G.zones.push({x:d.x,y:d.y,r:1.4,l:2.6,m:2.6,dmg:d.dmg*.3,tick:.3,c:[1,.4,.1],fire:5,d:5});return}
-  if(t==='boss'&&d.k==='demon'&&G.area==='glod'&&(H.tier||0)<=(H.dif||0)&&(H.dif||0)<2){H.tier=(H.dif||0)+1;later(4,()=>{toast('Ny sværhedsgrad: '+DIF[H.tier].n,'Du skifter ved vejstenen i lejren','#ffd75e');tale('','',DIF[H.tier].d)})}
+  if(t==='boss'&&d.k==='demon'&&G.area==='glod'&&(H.tier||0)<=(H.dif||0)&&(H.dif||0)<2){H.tier=(H.dif||0)+1;later(4,()=>{toast('Ny rejse: '+DIF[H.tier].n,'Du skifter ved vejstenen i lejren','#ffd75e');tale('','',DIF[H.tier].d)})}
   if(t==='areaDone'&&d==='dag')setTimeout(()=>{},0);
   if(t==='enter'&&G.area==='dyb'){const m=Math.floor(G.f/5);if(G.f>0&&G.f%5===0&&(H.mk||0)<m){H.mk=m;calc();later(1,()=>{toast('Dybets mærke '+m,'+3 % skade og +2 % liv for altid','#c79bff');SFX.lvl()},1)}}});
 const leave0=leave;leave=()=>{if(G.area==='dag'&&G.f===2){leave0();dailyDone();return}leave0()};
@@ -64,7 +64,7 @@ const baseStat=i=>i.k==='w'?'dmg':'arm',weak=i=>{const k=Object.keys(i.s).filter
 const canRef=i=>i&&(i.q===1||i.q===2)&&weak(i),refC=i=>Math.round(upC({...i,up:0})*1.4*Math.pow(1.35,i.rf||0));
 function reforge(i){const w=weak(i),old=i.s[w];delete i.s[w];const have={...i.s},t={};let g=20;while(g--){for(const k in t)delete t[k];roll(t,i.k,1,i.lv);const k=Object.keys(t)[0];if(k&&k!==w&&!(k in have)&&k!==baseStat(i))break}const k=Object.keys(t)[0];if(!k){i.s[w]=old;return null}i.s[k]=(i.s[k]||0)+Math.round(t[k]*(i.anc?1.32:1)*10)/10;i.rf=(i.rf||0)+1;return[w,k]}
 /* vejstenen: sværhed og dagens prøve */
-window.wayTop=()=>(H.tier||0)<1?'':`<div class="dif" role="group" aria-label="Sværhedsgrad">${DIF.map((d,i)=>`<button data-dif="${i}" class="${(H.dif||0)===i?'on':''}" ${i<=(H.tier||0)?'':'disabled'}>${d.n}</button>`).join('')}<span>${dif().d}</span></div>`;
+window.wayTop=()=>(H.tier||0)<1?'':`<div class="dif" role="group" aria-label="Rejse">${DIF.map((d,i)=>`<button data-dif="${i}" class="${(H.dif||0)===i?'on':''}" ${i<=(H.tier||0)?'':'disabled'}>${d.n}</button>`).join('')}<span>${dif().d}</span></div>`;
 window.wayExtra=()=>{if(H.lvl<4)return'';const rv=revneKlar()?revneKort():'';const D=daily(),d=H.day&&H.day.d===D.d?H.day:null;return`<article class="dag"><h3>Dagens prøve</h3><p>${D.rules.map(r=>RULES[r][0]).join(' og ')}</p><div class="fl"><button data-do="dag" class="${d&&d.done?'':'main'}">${d&&d.done?'Klaret på '+clock(d.best)+'. Prøv igen':'Gå ind'}</button></div>${d&&d.streak?`<p class="sub">Dage i træk: ${d.streak}</p>`:''}</article>${rv}`};
 const more0=window.moreHook;window.moreHook=(b,d)=>{if(d.dif!==undefined){H.dif=+d.dif;SFX.ui();persist();way();return true}if(d.do==='dag'){closeAll();startDaily();return true}return more0?more0(b,d):false};
 window.DIFN=()=>dif().n;

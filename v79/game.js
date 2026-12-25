@@ -72,7 +72,7 @@ function player(x,y,a=.8){const c=CLS[H.cls];G.p={look:c.look,lk:{},x,y,a,hp:S.h
 function wield(){const w=H.gear.w,p=G.p;if(!p)return;const ic=w?w.ic:null;if(H.cls==='falk'){p.lk={wl:ic};GFX.arm(p,'L',ic);return}p.lk=H.cls==='weaver'?{wr:ic,wl:ic}:{wr:ic};GFX.arm(p,'R',ic);if(H.cls==='weaver')GFX.arm(p,'L',ic)}
 /* en flok fjender om et punkt. plads giver et tilfældigt frit sted i nærheden */
 function flok(c,mix,plads){const lv=G.lv,t=pick(mix),heavy=FOES[t].heavy,cnt=heavy?1:ri(...(t==='imp'?BAL.flok.imp:BAL.flok.andre))+(lv>3?1:0)+G.mob,champ=lv>=BAL.champ.fra&&R()<BAL.champ.p+BAL.champ.per*Math.min(lv,BAL.champ.loft)+G.mor;
-  const U=champ?udvSlags(lv,heavy):null;
+  let U=champ?udvSlags(lv,heavy):null;if(U&&U.el===3&&G.foes.some(e=>e.el===3&&dist(e,c)<UDV.naer))U={el:1,n:1};   // aldrig to anførere oven i hinanden
   for(let i=0,n=Math.max(cnt,U?U.n:0);i<n;i++){let x=c.x+rnd(-1,1)*BAL.flok.spred,y=c.y+rnd(-1,1)*BAL.flok.spred;if(!open(x,y)){x=c.x;y=c.y}foe(t,x,y,U&&i<U.n?{el:U.el,mods:U.mods}:{})}
   folge(t,c,0,(k,x,y)=>foe(k,x,y),(r,m)=>plads(m));if(heavy)for(let i=ri(1,3);i--;){const s=plads(1);foe(pick(mix.filter(m=>!FOES[m].heavy)),s.x,s.y)}}
 function build(a,f){
@@ -225,7 +225,7 @@ function slay(e){
 function gain(n){if(G.area==='bane'||H.laan)return;if(window.xpBonus)n*=xpBonus();if(G.buffs)for(const b of G.buffs)if(b.k==='guld')n*=1.3;H.xp+=n;let up=0;while(H.lvl<MEST.top&&H.xp>=NEED(H.lvl)){H.xp-=NEED(H.lvl);H.lvl++;H.sp++;H.ap+=3;up=1}if(up){const d0=S.dmg,h0=S.hp;autoFordel();calc();G.p.hp=S.hp;G.p.mp=S.mp;SFX.lvl();burst(G.p,30,['#b58aff','#fff'],3.5);ring(G.p.x,G.p.y,3,[.6,.4,1],0x8a4dff,1,.6);toast('Niveau '+H.lvl,H.selv?'+1 evnepoint, +3 egenskabspoint':`+1 evnepoint, +${Math.max(1,Math.round(S.dmg-d0))} skade, +${Math.max(1,Math.round(S.hp-h0))} liv`,'#c79bff');ev('level')}if(H.lvl>=MEST.top)mestOp()}
 function hurt(d,from,src='slag'){
   const p=G.p;if(p.dead||p.dash>0||p.ulT>0||G.mode!=='play')return;if(p.guard>0&&src!=='gulv'){d=parry(d,from);if(!d)return}if(G.god){say(p,'0','#8f98a8',15);return}if(from&&R()*100<S.dodge){say(p,'Undveg','#bfe6ff',15);return}
-  d=Math.max(1,Math.round(d*rnd(...BAL.spread)*(1-S.red)*(C.tough||1)));d=Math.min(d,Math.ceil(S.hp*BAL.slagloft));p.hp-=d;p.hurt=.18;charge(BAL.ult.ramt);ev('hurt');shake=Math.max(shake,d>S.hp*.15?9:5);say(p,fmt(d),'#ff6b6b',19,1.9);burst(p,5,'#b0202c');SFX.hurt();G.combo.t=Math.min(G.combo.t,2);
+  d=Math.max(1,Math.round(d*rnd(...BAL.spread)*(1-S.red)*(C.tough||1)));d=Math.min(d,Math.ceil(S.hp*(window.slagLoft?slagLoft():BAL.slagloft)));p.hp-=d;p.hurt=.18;charge(BAL.ult.ramt);ev('hurt');shake=Math.max(shake,d>S.hp*.15?9:5);say(p,fmt(d),'#ff6b6b',19,1.9);burst(p,5,'#b0202c');SFX.hurt();G.combo.t=Math.min(G.combo.t,2);
   if(from&&S.thorn&&from.hp>0&&dist(from,p)<2.5)hitFoe(from,S.thorn/100,0,0,{ally:1});
   if(p.hp<=0&&p.form){formFald(p);return}
   if(p.hp<=0){if(S.pw.has('phoenix')&&!G.phoenix){G.phoenix=1;p.hp=S.hp*.5;ring(p.x,p.y,4,[.2,.9,1],0x4aa8ff,1,.6);for(const e of G.foes)if(dist(e,p)<4)hitFoe(e,2,0,0,{ally:1,stun:1.5});toast('','Druknet ansigt giver dig livet tilbage','#7fe0ff');return}p.hp=0;p.dead=.01;SFX.die();toast('');H.deaths++;ev('die')}
