@@ -18,7 +18,7 @@ const glM=l=>(GFX.KIND[l]||{m:l}).m;
 const h3d=c=>nyt()&&HELT3D.til(c);window.DB_opt=()=>DB.opt;
 // billedet af 3D-helten følger det, han har på. Kun det nyeste gemmes
 const h3bil=(o,c,f)=>{const egen=H,h=H&&H.cls===c?H:DB.heroes[c]||null;H=h;try{const k=c+HELT3D.noegle();if(o.h3&&o.h3k===k)return o.h3;o.h3k=k;return o.h3=f()}finally{H=egen}};
-const portrait=c=>{if(h3d(c))return h3bil(face,c,()=>GFX.icon('',{size:192,rot:[.04,-.35,0],at:[0,1.62,0],span:.72,h3:h3d(c)}));if(nyt()&&HELT3D.har(c)&&HELT3D.valgt())return`helt_${HELT3D.FIG[c].id}_a.webp`;const ny=nyt(),key=c+(ny?'+':'')+(ny&&window.M3&&(FOES[c]||PPL[c])&&M3.har(M3.navn(c,(PPL[c]||uhyre(c,1)).look))?'3':'')+(mangler(c)?'?':'');if(face[key])return face[key];if(KAEMPER[c]&&KAEMPER[c].land){GFX.kzGeo(c);return face[key]=GFX.icon('kz_'+c+'hoved',{size:192,rot:[.1,-.45,0]})}const P=CLS[c]||PPL[c]||uhyre(c,ny),m=glM(P.look),big=(ny?{demon:[1.76,.86],boss:[1.74,.72]}:{boss:[2.3,.9],demon:[2.25,1.2]})[m]||(ny?[1.63,.64]:[1.62,.62]);
+const portrait=c=>{if(h3d(c))return h3bil(face,c,()=>GFX.icon('',{size:192,rot:[.04,-.35,0],at:[0,1.62,0],span:.72,h3:h3d(c)}));if(nyt()&&HELT3D.har(c)&&HELT3D.valgt())return`helt_${HELT3D.FIG[c].id}_a.webp`;const ny=nyt(),key=c+(ny?'+':'')+(ny&&window.M3&&(FOES[c]||PPL[c])&&M3.har(M3.navn(c,(PPL[c]||uhyre(c,1)).look))?'3':'')+(mangler(c)?'?':'');const Kz=typeof KAEMPER!=='undefined'&&KAEMPER[c]&&KAEMPER[c].land&&window.KAEMPE3D&&KAEMPE3D.klar(c);if(face[key]&&!Kz)return face[key];if(KAEMPER[c]&&KAEMPER[c].land){const X=window.KAEMPE3D&&KAEMPE3D.klar(c)&&KAEMPE3D.til(c);if(X)return face[c+'+k3']||(face[c+'+k3']=GFX.icon('',{size:192,rot:[.1,-.45,0],h3:{ikon:()=>({krop:X.geo.hoved}),billede:()=>X.ikon}}));GFX.kzGeo(c);return face[key]=GFX.icon('kz_'+c+'hoved',{size:192,rot:[.1,-.45,0]})}const P=CLS[c]||PPL[c]||uhyre(c,ny),m=glM(P.look),big=(ny?{demon:[1.76,.86],boss:[1.74,.72]}:{boss:[2.3,.9],demon:[2.25,1.2]})[m]||(ny?[1.63,.64]:[1.62,.62]);
   if(m[0]==='Q'&&PAKUD.har(m)){const u=m==='Q_ulv';return face[key]=GFX.icon(m,{size:192,rot:u?[.12,-.75,0]:[.6,-.5,0],at:u?[-.2,.86,.3]:[-.05,.34,.1],span:u?1.2:1.6,tintv:P.tint})}
   const m3=ny&&window.M3&&M3.har(M3.navn(c,P.look));if(m3){const F=M3.FIG[m3];return face[key]=GFX.icon('',{size:192,rot:[.08,F.drej||-.35,0],at:F.hoved,span:F.span,m3})}
   if(m==='imp'||m[0]==='Q')return face[key]=GFX.icon(m,{size:192,rot:[.7,-.5,0],at:[0,.3,0],span:1.25,tintv:P.tint||[.5,.4,.36]});
@@ -308,7 +308,7 @@ function hentKlasser(){if(!nyt()||PAKUD.har('N_krop'))return;GFX.nyeKlasser().th
 const heltNu=()=>G.mode==='title'||!H?pickC:H.cls;
 const tegnHelt=()=>{last={};if(G.p)GFX.drop(G.p);if(G.mode==='title')drawTitle();else if(!$('menu').hidden)draw()};
 /* monstrenes færdige 3D-figurer hentes i baggrunden. Når de er her, eller valget skifter, tegnes alle fjender igen */
-const tegnMonstre=n=>{last={};for(const e of[...G.foes||[],...G.allies||[],...G.corpses||[],...G.npcs||[]])if(!n||M3.TIL[M3.slags(e)]===n)GFX.drop(e);if(!$('menu').hidden)draw()};
+const tegnMonstre=n=>{last={};for(const e of[...G.foes||[],...G.allies||[],...G.corpses||[],...G.npcs||[]])if(!n||M3.TIL[M3.slags(e)]===n)GFX.drop(e);if(!$('menu').hidden&&(!n||!M3.venter))draw()};
 /* monstrenes 3D-figurer hentes efter hånden, som områderne har brug for dem */
 const hentMonstre=()=>{if(!nyt()||!window.M3)return;M3.naar=tegnMonstre;const L=new Set(['skel']);for(const e of[...G.foes||[],...G.allies||[],...G.npcs||[]])L.add(M3.slags(e));M3.omraade(L)};
 HOOK.push(t=>{if(t==='build')hentMonstre()});
