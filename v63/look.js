@@ -43,15 +43,24 @@ class Figur{
     const sk=K.form||{};for(const n of J){const r=R[n],f=sk[n]||[1,1,1];this.rest[n]=V3(r[0]*f[0],r[1]*f[1],r[2]*f[2])}
     for(const n of J){const p=PA[n];this.bn[p].add(this.bn[n]);this.bn[n].position.copy(this.rest[n]).sub(this.rest[p])}
     this.ch=[];for(const c in CH){const C=CH[c],use=!K.stof||K.stof.includes(c),N=(X&&X.CH[c]||C.n).map(q=>V3(...q));let p=this.bn[C.p],pr=this.rest[C.p];const bs=[];for(let i=0;i<N.length-1;i++){const b=this.bn[c+i];p.add(b);b.position.copy(N[i]).sub(pr);p=b;pr=N[i];bs.push(b)}if(use)this.ch.push({p:C.p,bs,cape:c[0]==='c',d:N.slice(1).map((q,i)=>q.clone().sub(N[i])),x:N.slice(1).map(()=>V3()),o:N.slice(1).map(()=>V3()),ny:1})}
-    this.mat=X?X.flade(K.rim):I.charMat(K.rim,{ny:1});this.vmat=X?I.charMat(K.rim,{ny:1}):this.mat;this.g=new T.Group();this.mesh=new T.SkinnedMesh(X?X.geo:merge(K.dele),this.mat);this.mesh.add(this.bn.root);
+    this.mat=X?X.flade(K.rim):I.charMat(K.rim,{ny:1});this.vmat=I.charMat(K.rim,{ny:1});if(!X)this.vmat.userData.u=this.mat.userData.u;this.g=new T.Group();this.mesh=LET.net(new T.SkinnedMesh(X?X.geo:merge(K.dele),this.mat));this.mesh.add(this.bn.root);
     // modellen er bygget med armene nede, så den bindes i den stilling
     if(X){this.mesh.updateMatrixWorld(true);this.mesh.bind(new T.Skeleton(this.b,X.binding(NAMES)),new T.Matrix4())}else{this.bn.armL.rotation.z=-DOWN;this.bn.armR.rotation.z=DOWN;this.mesh.updateMatrixWorld(true);this.mesh.bind(new T.Skeleton(this.b));this.bn.armL.rotation.z=this.bn.armR.rotation.z=0}
     this.mesh.castShadow=this.mesh.receiveShadow=true;this.mesh.frustumCulled=false;this.g.add(this.mesh);this.g.scale.setScalar(K.s||1);I.scene.add(this.g);
+    // leddene regnes af figuren selv (ret), så three.js skal ikke gå dem igennem. bn.root ved stadig, hvem den hører til
+    this.mesh.children=[];this.g.matrixWorldAutoUpdate=false;LET.skelet(this.mesh.skeleton,this);this.loes=[];
     this.w={};this.Q=new Float32Array(NJ*4);this.P=new Float32Array(3);this.S=new Float32Array(NJ*4);this.SP=new Float32Array(3);this.sk=1;this.mv=0;this.t=Math.random()*9;this.ph=Math.random();this.act=null;this.lean=0;this.side=0;this.legY=0;this.first=1;
     if(K.wr)this.arm('R',K.wr);if(K.wl)this.arm('L',K.wl);
   }
+  slut(){this.vmat.dispose()}
+  /* våben og hovedtøj følger et led, men tegnes som en del af figuren */
+  haeng(b,m){b.add(m);this.g.children.push(m);this.loes.push(m)}
+  loesn(m){m.parent.remove(m);for(const L of[this.g.children,this.loes]){const i=L.indexOf(m);if(i>=0)L.splice(i,1)}}
+  /* sætter figuren på plads i verden: først kroppen, og med stof også stoffet og det, den bærer */
+  ret(stof=1){const g=this.g;this.nyt=1;if(stof<2){g.updateMatrix();g.matrixWorld.copy(g.matrix);this.mesh.updateMatrixWorld(true);if(this.gm)this.gm.updateMatrixWorld(true);LET.led(this.b,0,HUM.length)}
+    if(stof){LET.led(this.b,HUM.length,this.b.length);for(const m of this.loes){m.updateMatrix();m.matrixWorld.multiplyMatrices(m.parent.matrixWorld,m.matrix)}const e=this.w.R&&this.w.R.n==='egen'&&this.w.R.m;if(e){e.updateMatrix();e.matrixWorld.multiplyMatrices(e.parent.matrixWorld,e.matrix)}}}
   wear(list){if(this.K.h3)return this.K.h3.tag(this);const key=list.join('+');if(key===this.key)return;this.key=key;this.mesh.geometry=merge(list)}
-  arm(s,name){const w=this.w[s];if(w){if(w.n===name)return;w.m.parent.remove(w.m);delete this.w[s]}if(!name)return;const k=s==='L'?1:-1,m=new T.Mesh(I.decode(name),this.vmat);m.position.set(.065*k,-.012,.01);if(name==='K_skjold'||/^R_s/.test(name)){m.position.set(name==='K_skjold'?-.02:-.05,.05,0);m.rotation.set(0,.1,Math.PI/2)}else if(/^K_2bue|^F_w/.test(name))m.quaternion.set(.5,.5,.5,.5);else if(this.K.greb)m.rotation.set(...this.K.greb);m.castShadow=true;m.frustumCulled=false;if(s==='L')m.scale.y=1;this.bn['hand'+s].add(m);this.w[s]={n:name,m}}
+  arm(s,name){const w=this.w[s];if(w){if(w.n===name)return;this.loesn(w.m);delete this.w[s]}if(!name)return;const k=s==='L'?1:-1,m=new T.Mesh(I.decode(name),this.vmat);m.position.set(.065*k,-.012,.01);if(name==='K_skjold'||/^R_s/.test(name)){m.position.set(name==='K_skjold'?-.02:-.05,.05,0);m.rotation.set(0,.1,Math.PI/2)}else if(/^K_2bue|^F_w/.test(name))m.quaternion.set(.5,.5,.5,.5);else if(this.K.greb)m.rotation.set(...this.K.greb);m.castShadow=true;m.frustumCulled=false;if(s==='L')m.scale.y=1;this.haeng(this.bn['hand'+s],m);this.w[s]={n:name,m}}
   /* starter en handling. fuld: 0 kun overkrop når den løber, 1 hele kroppen */
   play(n,dur,o={}){this.S.set(this.Q);this.SP.set(this.P);this.sk=0;this.skT=o.ind||TAL.ind;this.act={n,t:0,d:dur,...o}}
   stop(){if(!this.act)return;this.S.set(this.Q);this.SP.set(this.P);this.sk=0;this.skT=TAL.ud;this.act=null}
@@ -73,13 +82,13 @@ class Figur{
   }
   /* stof: små kæder af punkter, der falder, holdes i længden og skubbes væk fra benene */
   cloth(dt,near){
-    if(!this.ch.length)return;this.g.updateMatrixWorld(true);if(!near){if(!this.flad){this.flad=1;for(const c of this.ch){c.ny=1;for(const b of c.bs)b.quaternion.identity()}}return}this.flad=0;
-    const s=this.g.scale.x,h=Math.min(dt,1/30),n=this.bn,cap=[],kr=this.K.h3?this.K.h3.TAL.ben:this.K.hvile?1.45:1;
-    for(const x of['L','R']){cap.push([V3().setFromMatrixPosition(n['leg'+x].matrixWorld),V3().setFromMatrixPosition(n['shin'+x].matrixWorld),.118*s*kr],[V3().setFromMatrixPosition(n['shin'+x].matrixWorld),V3().setFromMatrixPosition(n['foot'+x].matrixWorld),.09*s*kr])}
-    cap.push([V3().setFromMatrixPosition(n.hips.matrixWorld),V3().setFromMatrixPosition(n.sp3.matrixWorld),.15*s*kr]);
+    this.ret(0);if(!this.ch.length)return this.ret(2);if(!near){if(!this.flad){this.flad=1;for(const c of this.ch){c.ny=1;for(const b of c.bs)b.quaternion.identity()}}return this.ret(2)}this.flad=0;
+    const s=this.g.scale.x,h=Math.min(dt,1/30),n=this.bn,cap=CAP,kr=this.K.h3?this.K.h3.TAL.ben:this.K.hvile?1.45:1;
+    const kap=(i,a,b,r)=>{const q=cap[i];q[0].setFromMatrixPosition(n[a].matrixWorld);q[1].setFromMatrixPosition(n[b].matrixWorld);q[2]=r*s*kr};kap(0,'legL','shinL',.118);kap(1,'shinL','footL',.09);kap(2,'legR','shinR',.118);kap(3,'shinR','footR',.09);kap(4,'hips','sp3',.15);
+    qH.setFromRotationMatrix(mR.extractRotation(n.hips.matrixWorld));qS.setFromRotationMatrix(mR.extractRotation(n.sp3.matrixWorld));
     const wx=Math.sin(I.time*1.3)*.5+.6,wz=Math.cos(I.time*.9)*.4;
     for(const c of this.ch){if(c.cape&&this.K.h3&&!this.kappe)continue;const par=n[c.p];
-      for(let i=0;i<c.bs.length;i++){const b=c.bs[i],pq=(i?c.bs[i-1]:par);if(i)b.parent.updateMatrixWorld(true);b.updateMatrixWorld(true);v1.setFromMatrixPosition(b.matrixWorld);pq.getWorldQuaternion(q1);const L=c.d[i].length()*s;v2.copy(c.d[i]).applyQuaternion(q1).normalize();
+      for(let i=0;i<c.bs.length;i++){const b=c.bs[i];if(i){v1.copy(c.x[i-1]);qP.multiply(c.bs[i-1].quaternion)}else{v1.copy(b.position).applyMatrix4(par.matrixWorld);qP.copy(c.p==='hips'?qH:qS)}q1.copy(qP);const L=c.d[i].length()*s;v2.copy(c.d[i]).applyQuaternion(q1).normalize();
         const x=c.x[i],o=c.o[i];if(c.ny){x.copy(v1).addScaledVector(v2,L);o.copy(x)}
         v3.copy(x).sub(o).multiplyScalar(Math.pow(c.cape?.025:.004,h));const lim=.35;if(v3.length()>lim)v3.setLength(lim);o.copy(x);x.add(v3);x.y-=TAL.tyngde*h*h*(c.cape?1.1:1.6);x.x+=wx*TAL.vind*h*h*(i+1);x.z+=wz*TAL.vind*h*h*(i+1);
         // lidt stivhed mod den stilling, stoffet er syet i
@@ -88,8 +97,9 @@ class Figur{
         if(x.y<.03)x.y=.03;v3.copy(x).sub(v1);const l=v3.length()||1e-4;x.copy(v1).addScaledVector(v3,L/l);
         v3.copy(x).sub(v1).normalize();q1.invert();v3.applyQuaternion(q1);b.quaternion.setFromUnitVectors(v2.copy(c.d[i]).normalize(),v3)}
       c.ny=0}
-  }
+    this.ret(2)}
 }
+const CAP=[0,1,2,3,4].map(()=>[V3(),V3(),0]),qP=new T.Quaternion(),qH=new T.Quaternion(),qS=new T.Quaternion(),mR=new T.Matrix4();
 const LEG=['legL','shinL','footL','toeL','legR','shinR','footR','toeR'];
 
 /* ---------- Klingespor: et bånd efter klingen, blødt afrundet mellem billederne ---------- */
@@ -140,7 +150,7 @@ const h3=p=>{const X=window.HELT3D&&HELT3D.til(p.look);return X?{h3:X,stof:Objec
 const OPRET=['sp1','sp2','sp3','neck','head'].map(n=>JI[n]);
 class Helt extends Figur{
   constructor(p){const k=KL(p.look)||KL(H.cls)||KLASSE.weaver;super({...k,dele:dele(p,k),...h3(p)});this.k=k;this.pn=p.n;this.pc=0;this.pd=0;this.spinA=0;this.st=0;this.spor={};this.vaaben(p);const c=p.fxc||[.5,.2,1];if(!k.stav&&!k.bue)for(const s of k.to?['R','L']:['R'])this.spor[s]=new Spor(c)}
-  slut(){if(this.K.h3)this.K.h3.slip(this);if(this.vmat!==this.mat)this.vmat.dispose();for(const s in this.spor)this.spor[s].dispose()}
+  slut(){if(this.K.h3)this.K.h3.slip(this);this.vmat.dispose();for(const s in this.spor)this.spor[s].dispose()}
   vaaben(p){const t=trin(H.gear.w),k=this.k;if(k.to){this.arm('R','V_s'+t);this.arm('L','V_s'+t);this.w.R.m.scale.x=-1}else if(k.bue)this.arm('L',k.b+'_w'+t);else{this.arm('R',k.b+'_w'+t);if(k.skjold)this.arm('L',k.b+'_s'+Math.max(trin(H.gear.a),t))}}
   // buen: op i skulderen, når der skydes, strengen trækkes frem til pilen slippes, og armen bliver oppe et øjeblik
   skyd(p,dt){const R=BAL.ram;if(p.n!==this.pn&&p.atk>0){this.slT=p.cdm*R;this.slM=this.slT;this.opT=p.cdm+.35}else if(p.cast>0&&this.pc<=0){this.slT=.07;this.slM=.07;this.opT=.5}
@@ -169,7 +179,7 @@ class Helt extends Figur{
       if(this.lean>.005||p.roll){q3.setFromEuler(eul.set(this.lean,0,(this.roll||0)*.9));for(let j=0;j<NJ;j++)if(!/foot|toe|shin/.test(J[j]))pre(Q,j,q3)}}},dt);
     this.bn.root.rotation.y=spin?this.spinA:0;this.cloth(dt,true);
     const a=this.act,sl=a&&/_a\d|h_jump/.test(a.n),sv=sl&&a.t<a.d*.62&&(p.big||this.haand(p)==='LR')?'LR':sl&&a.t<a.d*.62?this.haand(p):'';
-    for(const s in this.spor){const w=this.w[s],l=this.K.kl||[.3,.95];if(!w)continue;w.m.updateWorldMatrix(true,false);w.m.localToWorld(pA.set(0,0,l[0]));w.m.localToWorld(pB.set(-.02,0,l[1]));this.spor[s].step(!p.dead&&(spin||sv.includes(s)),pA,pB,dt)}
+    for(const s in this.spor){const w=this.w[s],l=this.K.kl||[.3,.95];if(!w)continue;pA.set(0,0,l[0]).applyMatrix4(w.m.matrixWorld);pB.set(-.02,0,l[1]).applyMatrix4(w.m.matrixWorld);this.spor[s].step(!p.dead&&(spin||sv.includes(s)),pA,pB,dt)}
   }
 }
 const SPIN=[['shoR',0,0,-.1],['shoL',0,0,.1],['armR',0,.25,.12],['armL',0,-.25,-.12],['foreR',0,.1,.1],['foreL',0,-.1,-.1],['handR',0,-1.2,.05],['handL',0,1.2,-.05]];
@@ -215,10 +225,10 @@ const hovedOp=(Q,P,f)=>{q1.set(Q[20],Q[21],Q[22],Q[23]);v1.set(1,0,0).applyQuate
 const BUE=(k,s)=>[['sp1',0,-.45,0],['sp2',0,-.85,0],['sp3',0,-1.05,0],['neck',0,-.5,0],['head',0,-.12,0],['shoL',0,-1.2,0],['armL',0,-1.5,-.05],['foreL',0,-1.52,-.03],['handL',-1.57,-1.52,0],['shoR',0,-1.1,0],['armR',0,-.75-.35*k,.05-.1*k],['foreR',0,1.5-.9*(1-k)+s*.8,-.1],['handR',0,1.5,-.1]],BUEM=J.map(n=>/leg|shin|foot|toe|hips/.test(n)?0:1);
 class Fjende extends Figur{
   constructor(e,F){const r=i=>{const x=Math.sin((e.seed||0)*91.7+i*47.3)*9871.1;return x-Math.floor(x)};const X=window.M3&&M3.h3(M3.slags(e)),dl=F.dele(r),A=X&&X.F;if(A)F={...F,...A};super({...F,dele:dl,wr:X&&X.vaab!==undefined?X.vaab:F.wr(r),wl:X&&X.vaab!==undefined?null:F.wl(r),...(X?{h3:X,stof:X.stof}:{})});if(X)X.klar(this,e);if(X&&X.hjelm)this.hat(dl.find(n=>/^K_(hjelm|horn|hue)$/.test(n)));this.F=F;this.r=r;if(!F.boss)this.g.scale.multiplyScalar(.95+r(7)*.12);this.ph=r(8);this.hu=0;this.no=0;this.st=1;this.aim=0;this.sl=0;this.t=r(6)*9;if(e.lk&&F.wr(r)&&this.w.L&&F===FJENDE.weaver)this.w.R.m.scale.x=-1;if(e.born>0)this.play('s_up',Math.max(.5,e.born),{fuld:1,ind:.01});this.first=1}
-  slut(){if(this.vmat!==this.mat)this.vmat.dispose()}
+  slut(){this.vmat.dispose()}
   // hovedtøj på en færdig 3D-figur: samme hjelm som før, sat fast på hovedet
-  hat(n){if(!n)return;const m=new T.Mesh(I.decode(n),this.vmat),h=D.rest.head;m.position.set(-h[0]*HAT,-h[1]*HAT+.012,-h[2]*HAT-.012);m.scale.setScalar(HAT);m.castShadow=true;m.frustumCulled=false;this.bn.head.add(m)}
-  styr(e,t,dt){const F=this.F;
+  hat(n){if(!n)return;const m=new T.Mesh(I.decode(n),this.vmat),h=D.rest.head;m.position.set(-h[0]*HAT,-h[1]*HAT+.012,-h[2]*HAT-.012);m.scale.setScalar(HAT);m.castShadow=true;m.frustumCulled=false;this.haeng(this.bn.head,m)}
+  styr(e,t,dt){const F=this.F;if(LET.ro(this,e))return;
     if(e.dead){if(!this.doed){this.doed=1;const n=F.die[this.no=Math.floor(this.r(9)*F.die.length)];this.play(n,clip(n).t*(F.boss?1.3:.8),{hold:1,fuld:1,ind:.05})}}
     else{
       if(this.doed){this.doed=0;this.stop()}

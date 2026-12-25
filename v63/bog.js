@@ -8,7 +8,7 @@ const bedTekst=(b,n=Math.min(bedTrin(b),b[5].length-1))=>b[3].replace('{0}',fmt(
 /* ser efter, om noget er nået. Kaldes én gang i sekundet */
 function bogTjek(){const nye=[];H.bedr=H.bedr||{};for(const b of BEDR){let n=bedTrin(b);const v=bedTal(b);while(n<b[5].length&&v>=b[5][n]){n++;H.bedr[b[0]]=n;nye.push(b)}}
   if(nye.length){SFX.lvl();if(nye.length>2)toast(nye.length+' bedrifter klaret','Se dem under Opgaver','#ffd75e');else for(const b of nye)toast(b[2],bedTekst(b,bedTrin(b)-1),'#ffd75e')}
-  const h=haeder();while(haederTrin()<HAEDER.length&&h>=HAEDER[haederTrin()][0]){const[,t,g,s]=HAEDER[haederTrin()];H.hrang=haederTrin()+1;H.titel=t;if(g.sp)H.sp+=g.sp;if(g.ap)H.ap+=g.ap;if(g.guld)H.gold+=g.guld;if(g.stoev)H.stoev=(H.stoev||0)+g.stoev;for(let i=0;i<(g.leg||0);i++)H.bag.push(makeItem(Math.max(H.lvl,1),{q:4}));toast(t,'Ny titel og '+s,'#ffb347');nye.push(t)}
+  const h=haeder();while(haederTrin()<HAEDER.length&&h>=HAEDER[haederTrin()][0]){const[,t,g,s]=HAEDER[haederTrin()];H.hrang=haederTrin()+1;H.titel=t;if(g.sp)H.sp+=g.sp;if(g.ap){H.ap+=g.ap;if(autoFordel())calc()}if(g.guld)H.gold+=g.guld;if(g.stoev)H.stoev=(H.stoev||0)+g.stoev;for(let i=0;i<(g.leg||0);i++)H.bag.push(makeItem(Math.max(H.lvl,1),{q:4}));toast(t,'Ny titel og '+s,'#ffb347');nye.push(t)}
   if(nye.length)persist();return nye.length}
 /* det, man er tættest på at nå */
 const taetPaa=n=>[...BEDR.filter(b=>bedTrin(b)<b[5].length).map(b=>{const m=b[5][bedTrin(b)],v=bedTal(b);return{n:b[2],t:bedTekst(b),v,m,p:v/m}}),...Object.keys(BOG).filter(k=>(bogen()[k]||0)>0&&bogSider(k)<3).map(k=>{const s=bogSider(k),m=bogTrin(k)[s],v=bogen()[k];return{n:FOES[k].n,t:`Side ${s+1} i monsterbogen`,v,m,p:v/m}})].sort((a,b)=>b.p-a.p).slice(0,n);

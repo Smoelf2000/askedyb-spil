@@ -1,6 +1,6 @@
-/* Askedyb: starten. En ny helt vågner i sandet efter en storm og kæmper sig frem til Gravmarken på under et minut.
+/* Askedyb: starten. En ny helt vågner i sandet efter en storm og kæmper sig ud af sandet på under et minut. Derfra går vejen til lejren (rolig.js).
    Der er ingen, man skal tale med, og intet, der forklarer. Stedet gør det selv: gå hen til muren, slå den ned, slå én ihjel, slå en flok ihjel, tag det bedste fra kisten og gå gennem buen.
-   Undervejs taler Stemmen. H.intro er 1, til helten er igennem, så man kan lægge spillet fra sig midt i det.
+   Undervejs taler Stemmen. H.intro er 1 før stormen, 2 i sandet og 3 på vejen til lejren, så man kan lægge spillet fra sig midt i det.
    Banen er under åben himmel: THEMES.sand får klitter i stedet for afgrunden (klitter() i gfx.js) og er altid sidst på eftermiddagen. */
 THEMES.sand={sand:1,nowater:1,fog:[.2,.125,.075],warm:[1,.6,.3],amb:[.4,.3,.235],floor:[1.1,.98,.8],wall:[2.6,1.9,1.25],fall:[1,.8,.5],mote:[[1,.75,.4],[.8,.55,.3]]};
 AREAS.start={n:'Det tavse sand',theme:'sand',kort:1,hidden:1,d:'',floors:[{n:'Det tavse sand',lv:1,rooms:3,mix:['skel','imp']},{n:'Stormens hjerte',lv:12,rooms:1,mix:['skel','imp']}]};
@@ -70,7 +70,7 @@ function pynt(){const g=G.g,E=G.earth=new Float32Array(N*N).fill(1),P=(m,x,y,o={
   for(const[x,y]of[[21.500,40.500],[36,45.500],[20.500,25.500],[38,24],[17.500,10]])P(R()<.5?'trae':'trae2',x,y,{s:rnd(.7,.95),klit:1})}
 const lysS=window.lysNu;window.lysNu=dt=>G&&iStart()?STARTT.sol:lysS?lysS(dt):null;
 function startStil(){const X=G.start,lv=1,sk=(k,x,y,o={})=>{const e=foe(k,x,y,o);e.hp=e.max*=STARTT.liv;e.dmg*=STARTT.skade;return e};
-  G.foes=[];G.gates=[{x:29.5,y:9.6,til:'mark',ud:1,n:'Mod Gravmarken',c:[.55,.75,1]}];G.lights.push({x:29.5,y:9.6,r:6,i:1.2,c:'cold'});
+  G.foes=[];G.gates=[{x:29.5,y:9.6,til:'mark',ud:1,n:'Vejen op',c:[.55,.75,1]}];G.lights.push({x:29.5,y:9.6,r:6,i:1.2,c:'cold'});
   pynt();
   // muren mellem helten og de andre. Bag den står der en
   for(const[x,y]of STARTT.vaegge){const celler=[-1,0,1].map(i=>[(x|0)+i,y|0]);for(const[i,j]of celler)G.g[j*N+i]=2;G.omg.vaelt.push({k:'mur',mur:true,x,y,a:Math.PI/2,celler,liv:OMGIV.mur.liv,f:0,t:0,r:0});G.pots=G.pots.filter(o=>dist(o,{x,y})>2)}
@@ -81,7 +81,7 @@ function startStil(){const X=G.start,lv=1,sk=(k,x,y,o={})=>{const e=foe(k,x,y,o)
 function startMaal(){const s=G.st;G.goal=['Det tavse sand',s.trin?'Find den gamle port':'Kom gennem muren'];const m=s.trin?G.gates[0]:{x:STARTT.vaegge[0][0],y:STARTT.vaegge[0][1]+1};G.markers=[{x:m.x,y:m.y}]}
 const goalS=goal;goal=function(){if(iStart()&&G.st)return startMaal();return goalS()};
 const gaaS=gaa;gaa=function(q){if(!iStart())return gaaS(q);if(G.st.flok.some(e=>e.hp>0)){if(!q.sagt||G.t-q.sagt>6){q.sagt=G.t;toast('','De døde holder på dig')}return}
-  delete H.intro;ankom='camp';SFX.swing();go('mark',0);tale('','',STARTT.oppe,1)};
+  H.intro=3;H.rolig=1;SFX.swing();go('start',2)}   // videre ad den stille vej (rolig.js);
 HOOK.push((t,d)=>{if(!H||!iStart())return;const s=G.st;
   if(t==='build'){startStil();return}
   if(t==='enter'){sandsky(0);shake=12;SFX.crack();burst(G.p,20,['#8d8478','#5a544c'],2.6,30);GFX.stoev(G.p.x,G.p.y,1);later(.9,()=>tale('Stemmen','stemme',STARTT.ord[0]),1);return}
@@ -92,4 +92,4 @@ HOOK.push((t,d)=>{if(!H||!iStart())return;const s=G.st;
   // den sidste i flokken giver altid det første niveau, så man har et valg at tage med op
   if(t==='kill'&&s.flok.includes(d)&&!s.flok.some(e=>e.hp>0)){if(H.lvl<2){H.xp=Math.max(H.xp,NEED(1)-1);gain(2)}later(1,()=>tale('Stemmen','stemme',STARTT.ord[2],1),1);return}
   if(t==='chest'){const it=makeItem(3,{q:2,k:'w'});drop(d,{item:it})}});
-const beginS=window.onBegin;window.onBegin=fresh=>{if(!fresh&&!H.intro)return beginS(false);H.intro=H.intro||1;if(H.intro===1)storm();else go('start',0);return true};
+const beginS=window.onBegin;window.onBegin=fresh=>{if(!fresh&&!H.intro)return beginS(false);H.intro=H.intro||1;if(H.intro===1)storm();else go('start',H.intro===3?2:0);return true};

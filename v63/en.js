@@ -483,6 +483,11 @@ Rystelser|Screen shake
 Spar strøm (30 billeder i sekundet)|Save power (30 frames per second)
 Pil, der viser vej|Arrow that shows the way
 Vis billeder i sekundet|Show frames per second
+Mål en stor kamp|Measure a big fight
+Mål igen|Measure again
+Sidste måling: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Last result: {0} frames per second, {1} at the heaviest, {2} stutters, {3}
+Store kampe: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Big fights: {0} frames per second, {1} at the heaviest, {2} stutters, {3}
+Måler. {0} sekunder igen|Measuring. {0} seconds left
 Rejs hjem til lejren|Travel home to camp
 Skift helt|Change hero
 Spillet gemmer selv. Du kan stoppe når som helst.|The game saves by itself. You can stop at any time.
@@ -884,11 +889,9 @@ Klokkens fred: +20 % erfaring og guld for altid.|Peace of the bell: +20% experie
 Knus knebelen|Crush the clapper
 Der kommer ingen lyd. Så ånder hele dybet ud på én gang, og stjernerne over Askeporten ser nærmere ud. Ingen ved, hvad der kommer nu. For første gang er det ikke bestemt på forhånd.|There is no sound. Then the whole deep breathes out at once, and the stars above Ashgate look closer. Nobody knows what comes next. For the first time it has not been decided beforehand.
 Dybets kræfter: +30 % chance for sjældne fund for altid.|Powers of the deep: +30% chance of rare finds forever.
-Du kom op af sandet, og ingen ventede på dig. Kun jeg.|You came up out of the sand, and no one was waiting for you. Only me.
 Det tavse sand|The Silent Sand
 Kom gennem muren|Get through the wall
 Find den gamle port|Find the old gate
-Mod Gravmarken|To the Grave Fields
 Hvor du vågnede|Where you woke
 De faldnes lejr|Camp of the fallen
 Den gamle port|The old gate
@@ -2974,4 +2977,105 @@ Du spurgte ikke, hvad det koster.|You did not ask what it costs.
 Den falske købmand|The false merchant
 Den falske købmand er faldet|The false merchant has fallen
 Varerne var ægte nok|The goods were real enough
-Vibration ved store slag|Vibration on heavy hits`;
+Vibration ved store slag|Vibration on heavy hits
+Vejen til Askeporten|The Road to Ashgate
+Følg vejen op til lejren|Follow the road up to the camp
+Vejen op|The way up
+Bag den gamle port|Behind the old gate
+Udsigten|The view
+Under lejren|Below the camp
+Gå bare. Jeg ved, hvor vejen ender.|Go on. I know where the road ends.
+Stemmen ser dig gennem dem.|The Voice sees you through them.
+Han så, hvordan Stemmen kom op.|He saw how the Voice came up.
+De druknede spærrer vejen, til de får fred.|The drowned block the way until they find peace.
+Klangen kan måske holde Stemmen nede.|Its ring may keep the Voice down.
+Han gav Stemmen klokkens knebel.|He gave the Voice the clapper of the bell.
+Brok kan se, hvem der har smedet den.|Brok can tell who forged it.
+De leder folk i ring, så ingen når smedjen.|They lead people in circles, so no one reaches the forge.
+Han taler for Stemmen og vogter vejen.|He speaks for the Voice and guards the road.
+De viser, hvad Kharn smeder dernede.|They show what Kharn is forging down there.
+De spærrer vejen ned til Kharn.|They block the way down to Kharn.
+Han smeder en mund til Stemmen.|He is forging a mouth for the Voice.
+Du bærer knebelen. Nu vil den tale gennem dig.|You carry the clapper. Now it wants to speak through you.
+Noget ude i havet svarer Stemmen.|Something out at sea answers the Voice.
+Uden lys går folk ud i vandet.|Without light, people walk into the water.
+Han holder den druknede by lukket.|He keeps the drowned city shut.
+Vandet holder de druknede fast.|The water holds the drowned in place.
+Klangen kan få dronningen til at huske.|Its ring may make the queen remember.
+Havet stiger, så længe hun kalder.|The sea rises as long as she calls.
+Solen stod ikke op i morges.|The sun did not rise this morning.
+Lytteren tager kun den, der er alene.|The Listener only takes those who are alone.
+Hun åbnede døren for det, der lytter.|She opened the door to that which listens.
+Gennem dem hører den alt, hvad I siger.|Through them it hears everything you say.
+Uret kan få solen op igen.|The clock can raise the sun again.
+Mørket varer, så længe den lytter.|The dark lasts as long as it listens.
+Døren giver sig ikke|The door will not budge
+Den ser dig gennem de sorte lys. Sluk dem først|It sees you through the black candles. Put them out first
+Vejen er spærret|The way is blocked
+Den åbner sig, når de sorte lys er slukket|It opens when the black candles are out
+Du kom op af sandet. Du er den første i syv nætter.|You came up out of the sand. You are the first in seven nights.
+Jeg ringede med klokken, før jeg blev blind. Nu tier den, og noget taler gennem de døde. Vi kalder det Stemmen.|I rang the bell before I went blind. Now it is silent, and something speaks through the dead. We call it the Voice.
+Den ser os gennem tre sorte lys ude på Gravmarken. Sluk dem, før den finder herind.|It sees us through three black candles out on the Grave Fields. Put them out before it finds its way in here.
+Hvad er der sket?|What has happened?
+Du rører ikke mine lys. Du slår bare. Så lærer jeg dig at kende på larmen.|You leave my candles alone. You only strike. Then I will know you by the noise.
+Vejene er åbne|The roads are open
+Der er huler, fremmede og folk, der har brug for dig|There are caves, strangers and people who need you
+Tak. Det var ikke mig, der talte. Den låner os, når vi er døde.|Thank you. That was not me speaking. It borrows us when we are dead.
+Den ligger under klostret. Så længe klokken ringede, kunne vi ikke høre den.|It lies beneath the monastery. As long as the bell rang, we could not hear it.
+Den leder efter én, der stadig trækker vejret. Den har spurgt os alle om dig.|It is looking for someone who still draws breath. It has asked all of us about you.
+En befriet død|A freed soul
+Tre lys, sagde hun. Hun har aldrig set dem. Det er mig, der har set hende.|Three candles, she said. She has never seen them. It is I who have seen her.
+Den låner de dødes stemmer. Den ligger under klostret, og den leder efter dig.|It borrows the voices of the dead. It lies beneath the monastery, and it is looking for you.
+Den tavse klokke|The silent bell
+Edda ved porten|Edda at the gate
+Folk i lejren har brug for hjælp, når de tre lys er slukket.|People in the camp need help once the three candles are out.
+Gå ud ad porten til Gravmarken|Go out through the gate to the Grave Fields
+i hvert slag|with every hit
+så meget kan du tåle|is how much you can take
+stopper {0} % af skaden|stops {0}% of the damage
+{0} % af vejen til niveau {1}|{0}% of the way to level {1}
+Vis mere|Show more
+Vis mindre|Show less
+Fordel selv|Spend them myself
+Helten bliver stærkere af sig selv, hver gang du stiger i niveau.|The hero grows stronger automatically every time you level up.
+Alle egenskabspoint er brugt|All attribute points are spent
+egenskabspoint|attribute points
+Tag alle point tilbage|Take all points back
+{0} egenskabspoint er fordelt for dig|{0} attribute points were spent for you
++3 egenskabspoint|+3 attribute points
+evnepoint. Vælg en evne, der lyser|skill points. Pick a glowing skill
+Ingen evnepoint lige nu|No skill points right now
+Ingen evnepoint lige nu. Du får ét på niveau {0}|No skill points right now. You get one at level {0}
+Forbedr for 1 point|Improve for 1 point
+Lær for 1 point|Learn for 1 point
+Køb|Buy
+Sælg|Sell
+Eliksirer|Potions
+Eliksir|Potion
+Dagens fund|Today's find
+Ukendt ting|Unknown item
+Solgt. Der kommer et nyt i morgen|Sold. A new one comes tomorrow
+Du mangler {0} guld|You need {0} more gold
+Tasken er fuld. Sælg noget først|Your bag is full. Sell something first
+Køb og tag på for {0} guld|Buy and equip for {0} gold
+Kun køb|Just buy
+Du ser først, hvad det er, når du har betalt. Det kan være alt fra almindeligt til legendarisk.|You only see what it is after you have paid. It can be anything from common to legendary.
+Den er din. Der kommer et nyt fund i morgen.|It is yours. A new find comes tomorrow.
+Tryk på en vare for at se den. Grøn pil betyder, at den er bedre end det, du har på.|Tap an item to see it. A green arrow means it is better than what you are wearing.
+Dagens fund er en legendarisk ting, som skifter hver dag.|Today's find is a legendary item that changes every day.
+Der er nye varer, hver gang du er steget i niveau.|There are new wares every time you have levelled up.
+Sælg alt skrammel for {0} guld|Sell all junk for {0} gold
+Du har intet skrammel|You have no junk
+Én ting.|One item.
+{0} ting.|{0} items.
+Det, der er bedre end dit eget, bliver aldrig solgt.|Anything better than your own is never sold.
+Tasken er tom.|Your bag is empty.
+Sælg for {0} guld|Sell for {0} gold
+Tryk på en ting for at se den og sælge den alene. Tallet under tingen er prisen.|Tap an item to see it and sell it on its own. The number below it is the price.
+Når du sælger udstyr, får du også lidt jernstøv, som Brok bruger i smedjen.|Selling gear also gives you a little iron dust, which Brok uses in the smithy.
+Giver {0} % af dit liv og {1} % af din mana med det samme.|Restores {0}% of your life and {1}% of your mana at once.
+Dit bælte|Your belt
+Bæltet er fyldt.|Your belt is full.
+Fyld bæltet for {0} guld|Fill your belt for {0} gold
+Køb {0} for {1} guld|Buy {0} for {1} gold
+Her gør dit guld dig stærkere. Vælg dit yndlingsudstyr.|Here your gold makes you stronger. Pick your favourite gear.`;

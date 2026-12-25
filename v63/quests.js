@@ -1,13 +1,14 @@
 /* Askedyb: historien og sideopgaverne. Alt her er frivilligt og ligger i verden, til man selv går hen til det.
    Fortællingen løber forbi nederst på skærmen (tale) og stopper aldrig spillet. Et vindue åbner kun, når man selv trykker på en person. */
 const PPL={ylva:{n:'Ylva',look:'witch',tint:[.5,.42,.3,.75]},brok:{n:'Brok',look:'knight',tint:[.5,.3,.2,.7]},edda:{n:'Edda',look:'cult',tint:[.62,.66,.8,.85]},aske:{n:'Broder Aske',look:'cult',tint:[.62,.4,.2,.85]},tove:{n:'Tove',look:'weaver',tint:[.24,.5,.28,.8]},
-  morvar:{n:'Abbed Morvar',look:'boss'},kharn:{n:'Kharn',look:'demon'},stemme:{n:'Stemmen',look:'wraith',tint:[.45,.2,1,.8]},ulv:{n:'Kætteren Ulv',look:'cult',tint:[.7,.15,.15,.8]},soldat:{n:'Såret soldat',look:'knight',tint:[.35,.4,.45,.7]},fange:{n:'Fange',look:'witch',tint:[.5,.5,.45,.8]}};
+  morvar:{n:'Abbed Morvar',look:'boss'},kharn:{n:'Kharn',look:'demon'},stemme:{n:'Stemmen',look:'wraith',tint:[.45,.2,1,.8]},sjael:{n:'En befriet død',look:'wraith',tint:[.5,.75,1,.8]},ulv:{n:'Kætteren Ulv',look:'cult',tint:[.7,.15,.15,.8]},soldat:{n:'Såret soldat',look:'knight',tint:[.35,.4,.45,.7]},fange:{n:'Fange',look:'witch',tint:[.5,.5,.45,.8]}};
 
 /* ---------- Den røde tråd ----------
    Der er én fjende: Stemmen i dybet. Den har ingen krop og ingen mund, så den låner andres. Først de dødes, så abbedens, så smedens. Til sidst vil den låne din.
    Hvert område har ét mål. Rækkefølgen er listen her, og id'erne ligger i de gemte helte, så de må ikke ændres. */
 const STORY=[
   {id:'n1',n:'Tre sorte lys',a:'mark',f:0,go:'Sluk de tre sorte lys på Gravmarken',type:'touch',m:'sortlys',s:1.3,lab:'Sort lys',num:3,amb:3,
+    viser:['Tak. Det var ikke mig, der talte. Den låner os, når vi er døde.','Den ligger under klostret. Så længe klokken ringede, kunne vi ikke høre den.','Den leder efter én, der stadig trækker vejret. Den har spurgt os alle om dig.'],
     ord:['Et af mine øjne. Tag det. Jeg har flere, end du har hænder.','Hvorfor hvisker du ikke tilbage? Alle de andre gjorde det.'],
     end:['stemme','Nu kan jeg ikke se dig. Det gør ikke noget. Jeg kan høre dig trække vejret.\nKom op til klostret. Abbeden holder døren for dig. Det gjorde han også for mig.']},
   {id:'m1',n:'Klokken, der tav',a:'kloster',f:0,go:'Find munken, der overlevede',type:'npc',who:'aske',
@@ -45,12 +46,12 @@ const STORY=[
       ['Knus knebelen','knus','Der kommer ingen lyd. Så ånder hele dybet ud på én gang, og stjernerne over Askeporten ser nærmere ud. Ingen ved, hvad der kommer nu. For første gang er det ikke bestemt på forhånd.\nDybets kræfter: +30 % chance for sjældne fund for altid.']]}}];
 /* Stemmen taler til dig undervejs. Hver linje høres én gang, aldrig midt i en kamp og aldrig lige efter en anden */
 const HVISK={
-  sted:{mark:'Du kom op af sandet, og ingen ventede på dig. Kun jeg.',kloster:'Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.',skov:'Her går alle, der ledte efter hinanden. De er meget tæt på.',slagge:'Mærk varmen. Sådan føles det, når nogen er lavet til noget.',glod:'Bank, bank. Han hamrer stadig. Han tror, det er hans egen idé.',hjerte:'Der er du. Jeg har holdt en plads.',dyb:'Herfra er der ingen bund. Jeg har selv ledt.',rede:'Shh. Hun ruger.',hoj:'Han var konge. Jeg lod ham beholde kronen.',spejl:'Se dig godt for. En af jer går ud igen.',hule:'Du finder alt det, de gemte. Selv det, de gemte for mig.'},
+  sted:{mark:'Tre lys, sagde hun. Hun har aldrig set dem. Det er mig, der har set hende.',kloster:'Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.',skov:'Her går alle, der ledte efter hinanden. De er meget tæt på.',slagge:'Mærk varmen. Sådan føles det, når nogen er lavet til noget.',glod:'Bank, bank. Han hamrer stadig. Han tror, det er hans egen idé.',hjerte:'Der er du. Jeg har holdt en plads.',dyb:'Herfra er der ingen bund. Jeg har selv ledt.',rede:'Shh. Hun ruger.',hoj:'Han var konge. Jeg lod ham beholde kronen.',spejl:'Se dig godt for. En af jer går ud igen.',hule:'Du finder alt det, de gemte. Selv det, de gemte for mig.'},
   drab:[[1,'Au. Nej, det gør ikke ondt. Jeg ville bare se, om du stoppede.'],[60,'Tresindstyve. Du tæller ikke. Det gør jeg.'],[250,'De bliver ikke færre, når du slår dem ihjel. Kun mere stille.'],[700,'Du er blevet god til det her. Hvem tror du, du øver dig for?']],
   fald:['Læg dig ned. Jeg skal nok sige det til dem deroppe.','Sådan. Det var ikke så svært.','Du kommer igen. Det gør du altid. Derfor valgte jeg dig.'],
   lejr:'Hils Edda. Hun svarede mig engang.',lav:'Dit hjerte larmer. Jeg kunne få det til at tie.',konge:'Du slog en konge ihjel for at komme forbi. Det gjorde jeg også.'};
 /* det, man ved om fjenden, vokser med historien */
-const KENDT=[[0,'De døde på Gravmarken taler alle med den samme stemme. Ingen ved, hvis den er.'],['m1','Den kom op ad klostrets brønd for syv nætter siden og bad abbeden om klokkens knebel.'],['m4','Den har ingen mund. Den, der bærer knebelen, kan den tale igennem. Nu bærer du den.'],['m8','Den har kaldt på dig fra den første nat. Den venter på Klokkens bund.'],['m9','Stemmen er tavs. Klokken venter på din beslutning.']];
+const KENDT=[[0,'De døde på Gravmarken taler alle med den samme stemme. Ingen ved, hvis den er.'],['n1','Den låner de dødes stemmer. Den ligger under klostret, og den leder efter dig.'],['m1','Den kom op ad klostrets brønd for syv nætter siden og bad abbeden om klokkens knebel.'],['m4','Den har ingen mund. Den, der bærer knebelen, kan den tale igennem. Nu bærer du den.'],['m8','Den har kaldt på dig fra den første nat. Den venter på Klokkens bund.'],['m9','Stemmen er tavs. Klokken venter på din beslutning.']];
 
 /* ---------- Sideopgaver ---------- */
 const it=(q,k)=>({q,k}),SIDE=[
@@ -101,7 +102,7 @@ const askeHome=()=>qdone('m1')||(H.open.kloster||0)>1;
 /* valg, der venter på, at man selv går hen og træffer dem */
 const choices=()=>STORY.filter(q=>q.valg&&qdone(q.id)&&!(H.ch||{})[q.id]);
 const active=()=>SIDE.filter(q=>(H.q[q.id]||{}).s===1);
-const canTake=q=>!(H.q[q.id]||{}).s&&(!q.open||H.open[q.open]>0)&&(!q.need||qdone(q.need)||q.free&&(q.need==='m1'?askeHome():!!H.open.glod));
+const canTake=q=>!rolig()&&!(H.q[q.id]||{}).s&&(!q.open||H.open[q.open]>0)&&(!q.need||qdone(q.need)||q.free&&(q.need==='m1'?askeHome():!!H.open.glod));
 const offers=who=>SIDE.filter(q=>q.who===who&&canTake(q));
 const where=q=>q.a?(q.a==='camp'?'lejren':AREAS[q.a].floors[q.f].n):'';
 const need=q=>q.type==='touch'||q.type==='drop'||q.type==='ev'?q.num:1;
@@ -112,7 +113,7 @@ function reward(r,q){const p=G.p,out=[],lv=Math.max(H.lvl,1);if(r.gold){const g=
   if(r.item)give(makeItem(lv+1,{q:r.item.q,k:r.item.k}));for(let i=0;i<(r.gem||0);i++)give(makeGem(lv+2));if(r.up&&H.gear.w){H.gear.w.up=Math.min(9,(H.gear.w.up||0)+1);calc();out.push('dit våben er forstærket')}
   const xp=NEED(lv)*(q&&STORY.includes(q)?.22:r.xp?.3:.14);gain(xp);return out.join(', ')}
 function finish(q,extra){const s=qs(q.id);if(s.s===3)return;s.s=3;const main=STORY.includes(q),r=reward(extra||q.r||{gold:60},q);SFX.rare(3);toast('Klaret: '+q.n,(main?'':'Belønning: ')+r,'#ffd75e');H.qn=(H.qn||0)+1;persist();goal();marks()}
-function progress(q,n=1){const s=qs(q.id);if(s.s!==1)return;s.n+=n;if(q.ord&&q.ord[s.n-1]&&s.n<need(q)){const t=q.ord[s.n-1];later(.4,()=>{const m=q.mund||'stemme';tale(PPL[m].n,m,t)},1)}if(s.n>=need(q))complete(q);else{toast('',q.n+': '+Math.min(s.n,need(q))+' af '+need(q),'#ffd75e');SFX.gold()}goal()}
+function progress(q,n=1){const s=qs(q.id);if(s.s!==1)return;s.n+=n;const v=q.viser&&q.viser[s.n-1],o=s.n<need(q)&&q.ord&&q.ord[s.n-1];if(v||o)later(.2,()=>{const m=q.mund||'stemme';if(v)tale(PPL.sjael.n,'sjael',v);if(o)tale(PPL[m].n,m,o)});if(s.n>=need(q))complete(q);else{toast('',q.n+': '+Math.min(s.n,need(q))+' af '+need(q),'#ffd75e');SFX.gold()}goal()}
 function complete(q){
   if(STORY.includes(q)){const e=q.end;H.q[q.id].s=3;goal();later(q.type==='boss'?1.6:.3,()=>{if(e)tale(PPL[e[0]].n,e[0],e[1]);finishMain(q)});return}
   if(q.ch2){qs(q.id).s=2;tale('',q.who,q.lab+' er varm og tungere, end den ser ud. '+PPL[q.who].n+' venter på den i lejren.');toast('',q.lab+' er fundet','#ffd75e');goal();marks();persist();return}
@@ -131,7 +132,7 @@ function goal(){if(!H||!G.g)return;let g=null;const here=q=>q.a===G.area&&q.f===
   if(G.hold)g=[G.hold.q.n,'Hold stand i '+Math.ceil(G.hold.t)+' sekunder'];
   else if(m&&left(m)&&here(m))g=[m.n,goalText(m)];else if(side.length)g=[side[0].n,goalText(side[0])];
   else if(G.safe&&choices().length)g=[choices()[0].valg.n,'Tal med '+PPL[choices()[0].valg.who].n];
-  else if(m&&G.safe)g=[m.n,m.a==='camp'?goalText(m):m.type==='npc'&&askeHome()?'Tal med '+PPL[m.who].n+' her i lejren':'Gå ud ad porten, eller tag vejstenen. Målet er '+AREAS[m.a].n];
+  else if(m&&G.safe)g=[m.n,m.a==='camp'?goalText(m):m.type==='npc'&&askeHome()?'Tal med '+PPL[m.who].n+' her i lejren':rolig()?'Gå ud ad porten til Gravmarken':'Gå ud ad porten, eller tag vejstenen. Målet er '+AREAS[m.a].n];
   else if(m&&G.land){const q=retning(m.type==='npc'&&askeHome()?'camp':m.a);if(q)g=[m.n,(q.ud?'Følg vejen mod ':'Gå ind i ')+(q.ud?q.n:AREAS[q.til].n)]}
   else if(m&&left(m)&&m.a===G.area&&m.f!==G.f)g=[m.n,m.f>G.f?'Find lysporten til '+where(m):'Det skal ske på '+where(m)];
   else if(G.safe&&active().length)g=[active()[0].n,goalText(active()[0])];
@@ -169,7 +170,7 @@ HOOK.push((t,d)=>{if(!H)return;
     else{if(H.ulv===1&&G.area==='kloster'&&G.f===3)later(2,()=>{G.allies.push({id:'ulv',k:'skel',look:'cult',tint:PPL.ulv.tint,x:G.p.x+.8,y:G.p.y,a:0,l:999,mul:1.1,T:FOES.skel,seed:3,walk:0,mv:0,wind:0,cd:0,hurt:0,born:0,hp:S.hp*3,max:S.hp*3});toast('Ulv kommer dig til hjælp','"Jeg skylder dig en."')});encounter()}
     if(storyOn())startMain();for(const q of active())place(q);goal();marks();return}
   if(t==='tick'){
-    if(G.later&&G.later.length&&!G.p.dead&&G.mode==='play'){const ro=!G.foes.some(e=>e.awake&&!e.passive&&dist(e,G.p)<7);for(const l of G.later)l.t-=d;const i=G.later.findIndex(l=>l.t<=0&&(ro||l.now||l.t<-15));if(i>=0){const[l]=G.later.splice(i,1);l.f()}}
+    if(G.later&&G.later.length&&!G.p.dead&&G.mode==='play'){const ro=!G.foes.some(e=>e.awake&&!e.passive&&dist(e,G.p)<10);for(const l of G.later)l.t-=d;const i=G.later.findIndex(l=>l.t<=0&&(ro||l.now||l.t<-15));if(i>=0){const[l]=G.later.splice(i,1);l.f()}}
     for(const o of G.things||[])if(!o.used&&dist(o,G.p)<1&&!G.p.dead)o.on();
     if(G.hold){const h=G.hold,near=dist(h.o,G.p)<5.5;if(near){h.t-=d;h.vaek=0}else if((h.vaek=(h.vaek||0)+d)>9){G.hold=null;h.o.used=0;toast('','Du gik for langt væk. Prøv igen, når du vil','#c9b27a');goal();return}h.w-=d;if(h.w<=0&&h.t>2&&near){h.w=5.5;ambush(h.o,3+(G.lv>6?1:0),R()<.25)}if((h.s=(h.s||0)-d)<0){h.s=near?1.6:.8;SFX.forge();ring(h.o.x,h.o.y,near?5.5:2,near?[.5,.4,1]:[1,.2,.1],0x8a5aff,5,.6)}if(h.t<=0){G.hold=null;G.things=G.things.filter(x=>x!==h.o);G.markers=G.markers.filter(m=>m.o!==h.o);if(h.q.done)h.q.done(h);else progress(h.q)}goal()}
     for(const m of G.markers||[])if(m.e){m.x=m.e.x;m.y=m.e.y}
@@ -224,8 +225,8 @@ window.questTab=()=>{const m=mainQ(),A=active(),av=SIDE.filter(canTake),dn=SIDE.
   const row=(q,l)=>`<li><b>${esc(q.n)}</b><span>${esc(goalText(q))}${q.a?', '+esc(where(q)):''}</span></li>`;
   const V=choices(),told=STORY.filter(q=>qdone(q.id));
   const[,kendt,hvem]=KENDT.filter(k=>!k[0]||qdone(k[0])).pop();
-  return`<section><h3>Historien</h3><p class="told"><b>${esc(hvem||'Stemmen i dybet')}</b> ${esc(kendt)}</p>${m?`<p class="hint">Akt ${m.akt||1}, kapitel ${mi+1} af ${STORY.length}, ${esc(AREAS[m.a].n)}. Følg den, når du har lyst.</p><ul class="ql main">${row(m)}</ul>`:`<p>${H.end?`Historien er slut. Du valgte at ${H.end==='ring'?'ringe med klokken':'knuse knebelen'}.`:'Klokken venter på dig.'}</p>`}${V.length?`<ul class="ql">${V.map(q=>`<li><b>${esc(q.valg.n)}</b><span>Tal med ${esc(PPL[q.valg.who].n)} i lejren</span></li>`).join('')}</ul>`:''}${told.length?`<h3>Fortalt indtil nu</h3>${told.map(q=>`<p class="told"><b>${esc(q.n)}</b> ${esc((q.say||q.end[1]).replace(/\n/g,' '))}</p>`).join('')}`:''}</section>
-  <section><h3>Sideopgaver</h3><p class="hint">${dn} af ${SIDE.length} klaret${av.length?`. ${av.length} venter i lejren`:''}</p>${A.length?`<ul class="ql">${A.map(row).join('')}</ul>`:'<p>Du har ingen opgaver lige nu. Folk med et udråbstegn i lejren har brug for hjælp.</p>'}</section>`};
+  return`<section><h3>Historien</h3><p class="told"><b>${esc(hvem||'Stemmen i dybet')}</b> ${esc(kendt)}</p>${m?`<p class="hint">Akt ${m.akt||1}, kapitel ${mi+1} af ${STORY.length}, ${esc(AREAS[m.a].n)}. Følg den, når du har lyst.</p><ul class="ql main">${row(m)}</ul><p class="hv">${esc(HVORFOR[m.id]||'')}</p>`:`<p>${H.end?`Historien er slut. Du valgte at ${H.end==='ring'?'ringe med klokken':'knuse knebelen'}.`:'Klokken venter på dig.'}</p>`}${V.length?`<ul class="ql">${V.map(q=>`<li><b>${esc(q.valg.n)}</b><span>Tal med ${esc(PPL[q.valg.who].n)} i lejren</span></li>`).join('')}</ul>`:''}<h3>Fortalt indtil nu</h3><p class="told"><b>Den tavse klokke</b> ${esc(STARTT.oppe.replace(/\n/g,' '))}</p>${H.roHoert||told.length?`<p class="told"><b>Edda ved porten</b> ${esc(EDDA.replace(/\n/g,' '))}</p>`:''}${told.length?`${told.map(q=>`<p class="told"><b>${esc(q.n)}</b> ${esc([...(q.viser||[]),q.say||q.end[1]].join(' ').replace(/\n/g,' '))}</p>`).join('')}`:''}</section>
+  <section><h3>Sideopgaver</h3><p class="hint">${dn} af ${SIDE.length} klaret${av.length?`. ${av.length} venter i lejren`:''}</p>${A.length?`<ul class="ql">${A.map(row).join('')}</ul>`:'<p>Du har ingen opgaver lige nu. '+(rolig()?'Folk i lejren har brug for hjælp, når de tre lys er slukket.':'Folk med et udråbstegn i lejren har brug for hjælp.')+'</p>'}</section>`};
 window.floorMark=(a,f)=>{const m=storyOn()&&mainQ();return m&&m.a===a&&m.f===f?'main':active().some(q=>q.a===a&&q.f===f)?'side':''};
 window.onBegin=fresh=>{if(!fresh)return false;go('mark',0);return true};
 
