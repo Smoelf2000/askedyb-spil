@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<base href="v42/">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../ikon-192.png"><link rel="apple-touch-icon" href="../ikon-180.png">
+<meta name="robots" content="noindex"><meta name="description" content="Askedyb, et mørkt hack and slash-spil">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Askedyb"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#04090b">
+<title>Askedyb</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="view" aria-label="Spillebane"></canvas>
+<div id="hud" hidden>
+  <div id="xp"><i></i></div>
+  <div class="me">
+    <button id="port" aria-label="Karakter"><img id="face" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><path class="spk" d="M50 0l4 9 9-5-1 10 10-1-5 9 9 4-9 4 0 0M50 0l-4 9-9-5 1 10-10-1 5 9-9 4 9 4M50 100l4-8h-8zM0 50l9-4v8zM100 50l-9-4v8z"/><circle cx="50" cy="50" r="38" class="rim"/><path class="bg" d="M50 91a41 41 0 0 1 0-82M50 91a41 41 0 0 0 0-82"/><path id="aHp" d="M50 91a41 41 0 0 1 0-82" stroke-dasharray="129" /><path id="aMp" d="M50 91a41 41 0 0 0 0-82" stroke-dasharray="129"/></svg><b id="lvl"></b></button>
+    <div class="bars"><strong id="name"></strong><div class="bar hp"><i id="bHp"></i><span id="tHp"></span></div><div class="bar mp"><i id="bMp"></i></div><small id="gold"></small></div>
+  </div>
+  <div class="mapbox"><canvas id="map" width="300" height="200"></canvas></div>
+  <div id="combo" hidden><svg viewBox="0 0 24 132" aria-hidden="true"><ellipse cx="12" cy="6.0" rx="4.2" ry="7.5" fill="none" stroke="#5d6170" stroke-width="2.6"/><path d="M12 10.2v14" stroke="#7d8190" stroke-width="3" stroke-linecap="round"/><ellipse cx="12" cy="28.4" rx="4.2" ry="7.5" fill="none" stroke="#5d6170" stroke-width="2.6"/><path d="M12 32.599999999999994v14" stroke="#7d8190" stroke-width="3" stroke-linecap="round"/><path d="M12 63.0v14" stroke="#7d8190" stroke-width="3" stroke-linecap="round"/><ellipse cx="12" cy="81.2" rx="4.2" ry="7.5" fill="none" stroke="#5d6170" stroke-width="2.6"/><path d="M12 85.4v14" stroke="#7d8190" stroke-width="3" stroke-linecap="round"/><ellipse cx="12" cy="103.6" rx="4.2" ry="7.5" fill="none" stroke="#5d6170" stroke-width="2.6"/><path d="M12 107.8v14" stroke="#7d8190" stroke-width="3" stroke-linecap="round"/><ellipse cx="12" cy="126.0" rx="4.2" ry="7.5" fill="none" stroke="#5d6170" stroke-width="2.6"/><circle cx="12" cy="55" r="11" fill="#1a1230" stroke="#8d90a4" stroke-width="2.5"/><path d="M12 40v5M12 65v5M-1 55h4M21 55h4" stroke="#8d90a4" stroke-width="3"/><circle cx="12" cy="55" r="6.5" fill="#8a4dff"/><circle cx="10" cy="53" r="2.4" fill="#dcc6ff"/></svg><div><span>Dybderus</span><b id="comboN"></b><i id="comboT"></i></div></div>
+  <div class="qbox"><div><b id="qT"></b><span id="qS"></span></div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 1l5 9 9-4-4 9 9 5-9 5 4 9-9-4-5 9-5-9-9 4 4-9-9-5 9-5-4-9 9 4z" fill="#2a1d10" stroke="#c98f3c" stroke-width="1.500"/><path d="M18 10h4l-1 13h-2zM18 26h4v4h-4z" fill="#ffd27a"/></svg></div>
+  <div class="tools"><button id="mBag" aria-label="Taske"></button><button id="mTree" aria-label="Evner"></button><button id="mOpt" aria-label="Menu"></button></div>
+  <div id="buffs"></div>
+  <div id="boss" hidden><span id="bossN"></span><div><i id="bossB"></i></div></div>
+  <div id="use" hidden></div>
+  <button id="tale" hidden aria-live="polite"></button>
+  <button id="quick" hidden></button>
+  <div id="ringTip" hidden></div>
+  <div id="bane" hidden></div>
+  <div class="pad">
+    <button class="act" id="s0"></button><button class="act" id="s1"></button><button class="act" id="s2"></button><button class="act ult" id="s3"></button>
+    <button class="act" id="bDash" aria-label="Rul"></button><button class="act" id="bGuard"></button><button class="act pot" id="bPot" aria-label="Drik eliksir"></button><button class="act main" id="bHit" aria-label="Angrib"></button>
+  </div>
+</div>
+<div id="fps" hidden></div>
+<div class="screen" id="title" hidden></div><div class="screen" id="menu" hidden></div><div class="screen" id="way" hidden></div><div class="screen" id="shop" hidden></div><div class="screen" id="kiste" hidden></div><div class="screen" id="smith" hidden></div><div class="screen" id="talk" hidden></div><div class="screen" id="end" hidden></div>
+<div id="feed" role="status"><p id="tip" hidden></p><div id="lines"></div></div>
+<div id="load"><h1>Askedyb</h1><div><i id="loadB"></i></div><p id="loadT">Tænder faklerne</p></div>
+<script src="three.min.js"></script>
+<script src="pak.js"></script><script src="pak_ud.js"></script>
+<script src="data.js"></script><script src="en.js"></script><script src="sprog.js"></script>
+<script src="efter.js"></script><script src="helt3d.js"></script><script src="look.js"></script><script src="gfx.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="kamp.js"></script><script src="evner.js"></script><script src="klassevner.js"></script><script src="nyeklasser.js"></script><script src="former.js"></script><script src="bosser.js"></script><script src="fjender.js"></script><script src="udvalgte.js"></script><script src="verden.js"></script>
+<script src="kloster.js"></script><script src="revner.js"></script><script src="omgivelser.js"></script>
+<script src="quests.js"></script>
+<script src="late.js"></script><script src="runer.js"></script><script src="hemmeligheder.js"></script><script src="kaemper.js"></script><script src="lejr.js"></script><script src="svende.js"></script><script src="bog.js"></script><script src="vejr.js"></script><script src="udseende.js"></script>
+<script src="akter.js"></script>
+<script src="valg.js"></script>
+<script src="musik.js"></script>
+<script src="save.js"></script>
+<script src="cloud.js"></script>
+<script src="ui.js"></script><script src="smedje.js"></script>
+<script src="tips.js"></script><script src="film.js"></script><script src="oplaes.js"></script><script src="flyt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
