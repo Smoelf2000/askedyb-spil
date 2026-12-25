@@ -148,7 +148,8 @@ function camp(){
   P('statue',28.5,25.5,{r:-2.2});B(28,25,28,25);for(const[x,y]of[[16.4,22.3],[24.4,17],[28.4,22.6],[20.6,26.8],[25,26.7]]){P('candles',x,y,{r:x});lamp(x,y,{s:.3,h:.36,lr:2.6,li:.6})}
   for(const[m,x,y]of[['urn',19.4,17],['urn',19.8,17.3],['urn',26.2,17.1],['chest',26.3,18.9],['bones',29.3,20.6],['rubble',15.6,26.4],['rubble',29.2,17]])P(m,x,y,{r:x*3});
   const npc=(id,n,look,x,y,a,tint,sub,act)=>G.npcs.push({id,k:'npc',look,n,x,y,a,tint,sub,act,T:{r:.3},seed:x,walk:0,mv:0,lk:{wr:null,wl:null},wind:0,hurt:0});
-  npc('ylva','Ylva','witch',20.4,19.6,.6,[.5,.42,.3,.75],'Købmand','shop');npc('brok','Brok','knight',24.6,21.4,2.2,[.5,.3,.2,.7],'Smed','smith');
+  P('bord',20.5,18.6,{r:0});B(19,18,21,18);for(const[m,x,s]of[['krukke',19.3,.7],['urn',20,.6],['candles',20.6,1],['book',21.3,.9]])P(m,x,18.6,{h:.58,s,r:x});lamp(20.6,18.6,{s:.3,h:.95,lr:4.5,li:1});P('kasse',18.9,17.4,{s:.9,r:.3});P('toende',22,17.2,{s:.9});
+  npc('ylva','Ylva','witch',20.5,17.5,1.57,[.5,.42,.3,.75],'Købmand','shop');npc('brok','Brok','knight',24.6,21.4,2.2,[.5,.3,.2,.7],'Smed','smith');
   G.way={x:18.5,y:25};G.start={x:22.5,y:25};player(22.5,25,-2);G.p.a=-2.2;ev('build');
 }
 const kurve=(n,l)=>{const L=BAL.kurve.lv,K=BAL.kurve[n];let i=0;while(i<L.length-2&&l>L[i+1])i++;return K[i]+(K[i+1]-K[i])*clamp((l-L[i])/(L[i+1]-L[i]),0,1)};

@@ -54,7 +54,7 @@ function vaesen(id,x,y,o={}){const S=SJAELDNE[id],e=foe(S.k,x,y,{el:3,mods:S.mod
 function gemVaesen(){const a=G.area,L=Object.keys(SJAELDNE).filter(k=>SJAELDNE[k].omr.includes(a));if(!L.length||G.lv<2||R()>(G.land?HEMM.sjael.land:HEMM.sjael.p))return;const ny=L.filter(k=>!hem().sjael[k]),id=pick(ny.length&&R()<.7?ny:L);
   const c=G.land?sted(4,{start:14}):spots(1,2)[0];if(!c)return;const lv=G.lv;if(G.land)G.lv=niveau(c,LANDPORT());try{vaesen(id,c.x,c.y).lv=G.lv}finally{G.lv=lv}}
 
-HOOK.push((t,d)=>{if(!H||G.area==='bane')return;
+HOOK.push((t,d)=>{if(!H||G.area==='bane'||G.area==='start')return;
   if(t==='build'){G.gaade=G.skat=null;G.nSmadr=0;if(G.safe)return;hem();if(!G.kampe&&!G.land&&G.area!=='dag'||G.kampe){const r=R;if(G.kampe)R=rng(G.f*31+5);try{if(!G.F.boss&&(G.kampe||R()<HEMM.rum.p))gemRum()}finally{R=r}}
     if(G.land){if(R()<HEMM.gaade.p)gemGaade();gemSkat(G.area)}if(G.area!=='dag')gemVaesen();return}
   if(t==='tick'){if(G.mode!=='play'||!G.p)return;if(G.gaade)gaadeTik(G.gaade,d);if(G.skat)skatTik(G.skat,d);

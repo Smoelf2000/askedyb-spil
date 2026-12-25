@@ -45,7 +45,7 @@ const STORY=[
       ['Knus knebelen','knus','Der kommer ingen lyd. Så ånder hele dybet ud på én gang, og stjernerne over Askeporten ser nærmere ud. Ingen ved, hvad der kommer nu. For første gang er det ikke bestemt på forhånd.\nDybets kræfter: +30 % chance for sjældne fund for altid.']]}}];
 /* Stemmen taler til dig undervejs. Hver linje høres én gang, aldrig midt i en kamp og aldrig lige efter en anden */
 const HVISK={
-  sted:{mark:'Du gik ud ad porten. De andre lukkede den efter dig. Hørte du det?',kloster:'Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.',skov:'Her går alle, der ledte efter hinanden. De er meget tæt på.',slagge:'Mærk varmen. Sådan føles det, når nogen er lavet til noget.',glod:'Bank, bank. Han hamrer stadig. Han tror, det er hans egen idé.',hjerte:'Der er du. Jeg har holdt en plads.',dyb:'Herfra er der ingen bund. Jeg har selv ledt.',rede:'Shh. Hun ruger.',hoj:'Han var konge. Jeg lod ham beholde kronen.',spejl:'Se dig godt for. En af jer går ud igen.',hule:'Du finder alt det, de gemte. Selv det, de gemte for mig.'},
+  sted:{mark:'Du kom op af sandet, og ingen ventede på dig. Kun jeg.',kloster:'Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.',skov:'Her går alle, der ledte efter hinanden. De er meget tæt på.',slagge:'Mærk varmen. Sådan føles det, når nogen er lavet til noget.',glod:'Bank, bank. Han hamrer stadig. Han tror, det er hans egen idé.',hjerte:'Der er du. Jeg har holdt en plads.',dyb:'Herfra er der ingen bund. Jeg har selv ledt.',rede:'Shh. Hun ruger.',hoj:'Han var konge. Jeg lod ham beholde kronen.',spejl:'Se dig godt for. En af jer går ud igen.',hule:'Du finder alt det, de gemte. Selv det, de gemte for mig.'},
   drab:[[1,'Au. Nej, det gør ikke ondt. Jeg ville bare se, om du stoppede.'],[60,'Tresindstyve. Du tæller ikke. Det gør jeg.'],[250,'De bliver ikke færre, når du slår dem ihjel. Kun mere stille.'],[700,'Du er blevet god til det her. Hvem tror du, du øver dig for?']],
   fald:['Læg dig ned. Jeg skal nok sige det til dem deroppe.','Sådan. Det var ikke så svært.','Du kommer igen. Det gør du altid. Derfor valgte jeg dig.'],
   lejr:'Hils Edda. Hun svarede mig engang.',lav:'Dit hjerte larmer. Jeg kunne få det til at tie.',konge:'Du slog en konge ihjel for at komme forbi. Det gjorde jeg også.'};
@@ -138,7 +138,7 @@ function goal(){if(!H||!G.g)return;let g=null;const here=q=>q.a===G.area&&q.f===
   G.goal=g;vejviser(m)}
 /* pilen på jorden og mærket på kortet viser vejen til den røde tråd, når man er ude i landet */
 function vejviser(m){if(!G.land||!G.markers)return;G.markers=G.markers.filter(k=>!k.vej);const q=m&&retning(m.type==='npc'&&askeHome()?'camp':m.a);if(q)G.markers.push({x:q.x,y:q.y,vej:1})}
-function marks(){for(const n of G.npcs||[])if(PPL[n.id]&&!n.enc){n.mark=topics(n).some(t=>t[3])?'!':''}}
+function marks(){for(const n of G.npcs||[])if(PPL[n.id]&&!n.enc){const T=topics(n);n.mark=T.some(t=>t[3])?'!':'';n.hoved=T.some(t=>t[4])}}
 
 /* ---------- Ting og folk på banen ---------- */
 function reach(){const p=G.start,f=new Int16Array(N*N).fill(-1),q=[(p.y|0)*N+(p.x|0)];f[q[0]]=0;for(let i=0;i<q.length;i++){const c=q[i];for(const d of[1,-1,N,-N])if(f[c+d]<0&&G.g[c+d]===1){f[c+d]=f[c]+1;q.push(c+d)}}return f}
@@ -186,7 +186,7 @@ HOOK.push((t,d)=>{if(!H)return;
 
 /* ---------- Små møder undervejs ---------- */
 function encounter(tving){
-  if(G.F.boss||G.land&&!tving)return;const r=tving?R()*.66:R();
+  if(G.F.boss||G.area==='start'||G.land&&!tving)return;const r=tving?R()*.66:R();
   if(r<.3){const[p]=spots(1);if(!p)return;const o={x:p.x,y:p.y,m:'chest',s:1.25,lab:'Forbandet kiste',curse:1,on(){if(o.used)return;o.used=1;G.hold={q:{n:'Forbandet kiste',done(){SFX.chest();burst(o,30,'#f2d35c',3);spill(o,'forbandet');toast('Forbandelsen er brudt','')}},o,t:14,w:0};toast('Kisten var forbandet','Overlev, så er den din')}};G.things.push(o)}
   else if(r<.52){const[p]=spots(1);if(!p)return;const n=npcAt('fange',p.x,p.y,'enc','Bind op');ambushQuiet(p,4);n.enc=()=>{if(G.foes.some(e=>dist(e,n)<6))return tale(n.n,'fange','Ikke endnu! De er her stadig!',1);
     G.npcs=G.npcs.filter(x=>x!==n);H.saved=(H.saved||0)+1;burst(n,14,'#7dffb0',2);spill(n,'fange');gain(NEED(H.lvl)*.06);toast('','Du har reddet '+H.saved+(H.saved===1?' fange':' fanger'),'#7dffb0');
@@ -201,20 +201,20 @@ const CHAT={edda:['Folk tror, jeg savner at se. Jeg savner at høre klokken.','N
 /* Det, en person har at tale om lige nu: [tekst, handling, dæmpet, nyt]. Man vælger selv, om man vil høre det */
 function topics(u){
   const o=[],m=storyOn()&&mainQ(),q=u.quest||(m&&m.who===u.id&&(m.type==='talk'&&G.area===m.a||m.type==='npc'&&G.safe)?m:null);
-  if(q)o.push([q.n,()=>hear(q,u),0,1]);if(!G.safe)return o;
-  for(const q of choices())if(q.valg.who===u.id)o.push([q.valg.n,()=>dialog({who:u.n,face:u.id,title:q.valg.n,text:q.valg.t,opts:[...q.valg.o.map(c=>[c[0],()=>choose(q,c)]),['Ikke nu',null,1]]}),0,1]);
+  if(q)o.push([q.n,()=>hear(q,u),0,1,1]);if(!G.safe)return o;
+  for(const q of choices())if(q.valg.who===u.id)o.push([q.valg.n,()=>dialog({who:u.n,face:u.id,title:q.valg.n,text:q.valg.t,opts:[...q.valg.o.map(c=>[c[0],()=>choose(q,c)]),['Ikke nu',null,1]]}),0,1,1]);
   for(const q of SIDE)if(q.who===u.id&&q.ch2&&(H.q[q.id]||{}).s===2)o.push([q.n,()=>dialog({who:u.n,face:u.id,title:q.n,text:'Du fandt den. Må jeg få den?',opts:q.ch2.map((c,i)=>[c[0],()=>{finish(q,c[2]);tale(u.n,u.id,c[1])},i>0])}),0,1]);
   for(const q of offers(u.id).slice(0,3))o.push([q.n,()=>offer(q,u),0,1]);
   return[...o,...(window.talkExtra?window.talkExtra(u):[])]}
 /* den røde tråd går videre, når man har lyttet */
 function hear(q,u){H.q[q.id].s=3;if(u.quest){G.npcs=G.npcs.filter(n=>n!==u);G.markers=G.markers.filter(k=>k.q!==q.id);burst(u,14,'#ffd75e',2)}SFX.talk();tale(u.n,u.id,q.say);finishMain(q)}
-function offer(q,u){dialog({who:u.n,face:u.id,title:q.n,text:q.t+`\n${q.a?'Sted: '+AREAS[q.a].n+', '+where(q)+'. ':''}Belønning: ${q.r?rewText(q.r):'dit eget valg'}.`,opts:[['Tag opgaven',()=>{qs(q.id).s=1;qs(q.id).n=0;SFX.talk();toast('Ny opgave',q.n,'#ffd75e');if(q.ev==='gear'&&q.ok())progress(q);goal();marks();persist()}],['Ikke nu',null,1]]})}
+function offer(q,u){dialog({who:u.n,face:u.id,title:q.n,text:q.t,info:`${q.a?'Sted: '+AREAS[q.a].n+', '+where(q)+'. ':''}Belønning: ${q.r?rewText(q.r):'dit eget valg'}.`,opts:[['Tag opgaven',()=>{qs(q.id).s=1;qs(q.id).n=0;SFX.talk();toast('Ny opgave',q.n,'#ffd75e');if(q.ev==='gear'&&q.ok())progress(q);goal();marks();persist()}],['Ikke nu',null,1]]})}
 window.talkTo=u=>{
   if(u.enc){u.enc();return true}if(!PPL[u.id])return false;
   if(u.quest){hear(u.quest,u);return true}
   if(u.id==='edda'&&H.soldat===1&&H.kills>60){H.soldat=2;const w=makeItem(H.lvl+1,{q:3});plads(w)?H.bag.push(w):drop(G.p,{item:w});toast('Du fik '+iname(w),'','#ffd75e');tale('Edda','edda','En soldat med én arm var her. Han sagde ikke dit navn, men han efterlod den her til dig.');return true}
   const th=G.safe&&SIDE.find(q=>q.who===u.id&&q.d&&qdone(q.id)&&!H.q[q.id].h),hi=th?th.d:pick(CHAT[u.id]||['Ja?']);if(th)H.q[th.id].h=1; // tak for sidst
-  const o=topics(u),shopO=u.act==='shop'?['Køb og sælg',shop]:u.act==='smith'?['Brug essen',smith]:null;
+  const o=topics(u),shopO=u.act==='shop'?['Køb og sælg',shop,0,0,0,'moent']:u.act==='smith'?['Brug essen',smith,0,0,0,'hammer']:null;
   if(!o.length){if(shopO){if(th)tale(u.n,u.id,hi,1);return false}const r=active().find(x=>x.who===u.id);tale(u.n,u.id,r&&!th?`${r.n}: ${goalText(r)}${r.a?', '+where(r):''}.`:hi,1);return true}
   dialog({who:u.n,face:u.id,text:hi,opts:[...(shopO?[shopO]:[]),...o,['Farvel',null,1]]});return true};
 const rewText=r=>[r.gold&&'guld',r.pots&&'eliksirer',r.sp&&'et evnepoint',r.gem&&(r.gem>1?'ædelsten':'en ædelsten'),r.item&&('en '+QN[r.item.q].toLowerCase()+' ting'),r.up&&'et bedre våben',r.xp&&'erfaring'].filter(Boolean).join(', ');
@@ -227,11 +227,11 @@ window.questTab=()=>{const m=mainQ(),A=active(),av=SIDE.filter(canTake),dn=SIDE.
   return`<section><h3>Historien</h3><p class="told"><b>${esc(hvem||'Stemmen i dybet')}</b> ${esc(kendt)}</p>${m?`<p class="hint">Akt ${m.akt||1}, kapitel ${mi+1} af ${STORY.length}, ${esc(AREAS[m.a].n)}. Følg den, når du har lyst.</p><ul class="ql main">${row(m)}</ul>`:`<p>${H.end?`Historien er slut. Du valgte at ${H.end==='ring'?'ringe med klokken':'knuse knebelen'}.`:'Klokken venter på dig.'}</p>`}${V.length?`<ul class="ql">${V.map(q=>`<li><b>${esc(q.valg.n)}</b><span>Tal med ${esc(PPL[q.valg.who].n)} i lejren</span></li>`).join('')}</ul>`:''}${told.length?`<h3>Fortalt indtil nu</h3>${told.map(q=>`<p class="told"><b>${esc(q.n)}</b> ${esc((q.say||q.end[1]).replace(/\n/g,' '))}</p>`).join('')}`:''}</section>
   <section><h3>Sideopgaver</h3><p class="hint">${dn} af ${SIDE.length} klaret${av.length?`. ${av.length} venter i lejren`:''}</p>${A.length?`<ul class="ql">${A.map(row).join('')}</ul>`:'<p>Du har ingen opgaver lige nu. Folk med et udråbstegn i lejren har brug for hjælp.</p>'}</section>`};
 window.floorMark=(a,f)=>{const m=storyOn()&&mainQ();return m&&m.a===a&&m.f===f?'main':active().some(q=>q.a===a&&q.f===f)?'side':''};
-window.onBegin=fresh=>{if(!fresh)return false;go('mark',0);tale('','','Klokken i Askeklostret har ringet hver nat i tusind år. For syv nætter siden holdt den op.\nNu går de døde, og de taler alle med den samme stemme.');return true};
+window.onBegin=fresh=>{if(!fresh)return false;go('mark',0);return true};
 
 /* ---------- Stemmen ---------- */
 let hviskT=-99;
-function hvisk(id,t,vent=2){if(!t||!storyOn()||qdone('m9')||G.area==='bane'||G.area==='dag')return;H.hoert=H.hoert||{};if(H.hoert[id])return;H.hoert[id]=1;
+function hvisk(id,t,vent=2){if(!t||!storyOn()||qdone('m9')||G.area==='bane'||G.area==='dag'||G.area==='start')return;H.hoert=H.hoert||{};if(H.hoert[id])return;H.hoert[id]=1;
   later(vent,()=>{if(G.t-hviskT<14&&G.t>=hviskT||typeof tales!=='undefined'&&tales.length)return;hviskT=G.t;SFX.talk&&SFX.talk();tale('Stemmen','stemme',t)})}
 HOOK.push((t,d)=>{if(!H||!G.p)return;
   if(t==='enter'){if(G.safe){if(H.kills>40)hvisk('lejr',HVISK.lejr,6)}else if(G.f===0&&!(G.area==='mark'&&!H.kills))hvisk('sted-'+G.area,HVISK.sted[G.area],G.area==='mark'?9:4);return}

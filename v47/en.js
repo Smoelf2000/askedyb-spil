@@ -513,7 +513,7 @@ Lejren|The camp
 Niveau {0} til {1}|Level {0} to {1}
 Vejstenen er ikke fundet|Waystone not found yet
 Ylvas varer|Ylva's Wares
-Eliksir for {0} guld ({1} af 12)|Potion for {0} gold ({1} of 12)
+Eliksir for {0} guld ({1} af {2})|Potion for {0} gold ({1} of {2})
 Tag en chance for {0} guld|Take a chance for {0} gold
 Køb for {0} guld|Buy for {0} gold
 Tryk på en vare for at se den. Hun har nye varer, hver gang du er steget i niveau.|Tap an item to look at it. She has new wares every time you gain a level.
@@ -568,9 +568,9 @@ Gå, hvorhen du vil|Go wherever you like
 Find skattekammeret|Find the treasure chamber
 Fæld {0}|Slay {0}
 {0}: find lysporten|{0}: find the gate of light
-Træk med venstre tommel for at gå|Drag with your left thumb to walk
+Træk her for at gå|Drag here to walk
 Gå med W A S D, eller hold musen nede|Walk with W A S D, or hold the mouse button
-Hold den store knap nede for at slå. Du sigter selv på den nærmeste|Hold the big button to strike. You aim at the nearest by yourself
+Hold knappen nede for at slå|Hold the button to strike
 Hold mellemrum nede for at slå|Hold space to strike
 Din evne rammer alle omkring dig. Den koster mana, det lilla|Your skill hits everyone around you. It costs mana, the purple
 Træk i en evneknap for selv at sigte. Evnen kommer, når du slipper|Drag a skill button to aim yourself. The skill comes when you let go
@@ -580,9 +580,9 @@ Din ultimative evne er fyldt op. Brug den, når der er mange|Your ultimate is fu
 Krukker, kasser og tønder kan smadres. Nogle gange ligger der lidt i dem|Jars, crates and barrels can be smashed. Sometimes there is a little something inside
 Du bløder. Drik en eliksir|You are bleeding. Drink a potion
 Pilen på gulvet viser vejen, når der er roligt|The arrow on the floor shows the way when it is quiet
-Den grønne pil i tasken betyder, at tingen er bedre end din egen|A green arrow in the bag means the item is better than your own
-Du er steget et niveau. Vælg en evne her|You have gained a level. Pick a skill here
-En af dine evner kan nu virke på to måder. Vælg den ene her|One of your skills can now work in two ways. Pick one here
+Du har fundet noget bedre. Tryk på dit billede for at tage det på|You found something better. Tap your portrait to put it on
+Du er steget et niveau. Tryk på dit billede, og vælg en evne|You have gained a level. Tap your portrait and pick a skill
+En af dine evner kan nu virke på to måder. Tryk på dit billede, og vælg|One of your skills can now work in two ways. Tap your portrait and pick
 Løb hen til kister og lysende altre for at bruge dem|Run up to chests and glowing altars to use them
 Lyset fører ned til næste etage. Gå ind i det, når du er klar|The light leads down to the next floor. Step into it when you are ready
 Her er du i sikkerhed. Tal med folk på den store knap, og tag vejstenen ned igen|You are safe here. Talk to people with the big button, and take the waystone back down
@@ -780,7 +780,19 @@ Klokkens fred: +20 % erfaring og guld for altid.|Peace of the bell: +20% experie
 Knus knebelen|Crush the clapper
 Der kommer ingen lyd. Så ånder hele dybet ud på én gang, og stjernerne over Askeporten ser nærmere ud. Ingen ved, hvad der kommer nu. For første gang er det ikke bestemt på forhånd.|There is no sound. Then the whole deep breathes out at once, and the stars above Ashgate look closer. Nobody knows what comes next. For the first time it has not been decided beforehand.
 Dybets kræfter: +30 % chance for sjældne fund for altid.|Powers of the deep: +30% chance of rare finds forever.
-Du gik ud ad porten. De andre lukkede den efter dig. Hørte du det?|You walked out of the gate. The others closed it behind you. Did you hear?
+Du kom op af sandet, og ingen ventede på dig. Kun jeg.|You came up out of the sand, and no one was waiting for you. Only me.
+Det tavse sand|The Silent Sand
+Kom gennem muren|Get through the wall
+Find den gamle port|Find the old gate
+Mod Gravmarken|To the Grave Fields
+Hvor du vågnede|Where you woke
+De faldnes lejr|Camp of the fallen
+Den gamle port|The old gate
+Gå selv ud ad porten. Vejsten og steder, du finder, kommer frem her.|Walk out through the gate. Waystones and places you find appear here.
+De døde holder på dig|The dead are holding on to you
+Der er du. Sandet lukkede sig over dig, men du trækker stadig vejret.|There you are. The sand closed over you, but you are still breathing.
+Ham dér lå også stille. Så spurgte jeg pænt.|That one lay still too. Then I asked nicely.
+Gå bare videre. Vi ses dernede.|Keep walking. I will see you down below.
 Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.|Forty brothers. I learned to know them by their footsteps. Now I know yours.
 Her går alle, der ledte efter hinanden. De er meget tæt på.|Everyone who went looking for each other walks here. They are very close.
 Mærk varmen. Sådan føles det, når nogen er lavet til noget.|Feel the heat. That is what it is like to be made for something.

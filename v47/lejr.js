@@ -1,6 +1,8 @@
 /* Askedyb: lejren, der vokser. Seks folk med navn sidder fanget rundt om i verden. Reddede folk flytter ind, og lejren får nye terrasser og boder.
    Hver af dem kan noget, og boden kan udvides to gange. Alt sker i samtaler, man selv åbner. Tallene står i FOLK, LEJR, BRYG, MINDER, SANGE og DUSOER i data.js. */
 Object.assign(PPL,{sigrid:{n:'Sigrid',look:'witch',tint:[.2,.42,.18,.75]},ib:{n:'Gamle Ib',look:'cult',tint:[.5,.48,.42,.8]},vigga:{n:'Vigga',look:'weaver',tint:[.55,.36,.16,.8]},kaare:{n:'Kåre',look:'knight',tint:[.45,.12,.1,.7]},odd:{n:'Odd',look:'knight',tint:[.5,.5,.52,.8]},liv:{n:'Liv',look:'witch',tint:[.2,.4,.72,.8]},landsby:{n:'Reddet',look:'cult',tint:[.45,.4,.33,.8]}});
+/* Hvem er hvem: den, der kan gøre noget for dig, har et rundt mærke med sit fag over hovedet og på kortet. Den, der har en opgave, har et udråbstegn: gult er historien, blåt er en sideopgave. Andre har kun et navn */
+const FAG={ylva:['moent','#f2c14e'],brok:['hammer','#ff9a4a'],sigrid:['pot','#8fdc6a'],ib:['kiste','#d8a868'],vigga:['map','#e8d9a8'],kaare:['jagt','#ff7a6a'],odd:['bash','#b9c2d0'],liv:['node','#c9a8ff']},fag=n=>G.safe?FAG[n.id]:null,MRK={hoved:'#ffd23e',side:'#8fd0ff'};
 const folk=k=>(H.folk||{})[k]||0,potMax=()=>BAL.pots+(folk('sigrid')*LEJR.eliksir)+(har('held',5)?2:0)+(((H.valg||{}).fanger||[])[0]===1?1:0),lejrTal=()=>Object.keys(FOLK).filter(folk).length;
 const kost=p=>p[1]?`${fmt(p[0])} guld og ${fmt(p[1])} jernstøv`:`${fmt(p[0])} guld`;
 const betalt=(g,s=0)=>{if(H.gold<g||(H.stoev||0)<s){toast('',H.gold<g?'Du mangler guld':'Du mangler jernstøv');SFX.ui();return false}H.gold-=g;H.stoev-=s;SFX.gold();return true};
