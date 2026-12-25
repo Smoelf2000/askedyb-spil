@@ -60,7 +60,7 @@ class Figur{
   ret(stof=1){const g=this.g;this.nyt=1;if(stof<2){g.updateMatrix();g.matrixWorld.copy(g.matrix);this.mesh.updateMatrixWorld(true);if(this.gm)this.gm.updateMatrixWorld(true);LET.led(this.b,0,HUM.length)}
     if(stof){LET.led(this.b,HUM.length,this.b.length);for(const m of this.loes){m.updateMatrix();m.matrixWorld.multiplyMatrices(m.parent.matrixWorld,m.matrix)}const e=this.w.R&&this.w.R.n==='egen'&&this.w.R.m;if(e){e.updateMatrix();e.matrixWorld.multiplyMatrices(e.parent.matrixWorld,e.matrix)}}}
   wear(list){if(this.K.h3)return this.K.h3.tag(this);const key=list.join('+');if(key===this.key)return;this.key=key;this.mesh.geometry=merge(list)}
-  arm(s,name){const w=this.w[s];if(w){if(w.n===name)return;this.loesn(w.m);delete this.w[s]}if(!name)return;const k=s==='L'?1:-1,m=name.startsWith('v3:')?VAABEN.byg(name):new T.Mesh(I.decode(name),this.vmat);m.position.set(.065*k,-.012,.01);if(name==='K_skjold'||/^R_s/.test(name)){m.position.set(name==='K_skjold'?-.02:-.05,.05,0);m.rotation.set(0,.1,Math.PI/2)}else if(/^K_2bue|^F_w|^v3:bue/.test(name))m.quaternion.set(.5,.5,.5,.5);else if(this.K.greb)m.rotation.set(...this.K.greb);m.castShadow=true;m.frustumCulled=false;this.haeng(this.bn['hand'+s],m);this.w[s]={n:name,m}}
+  arm(s,name){const w=this.w[s];if(w){if(w.n===name)return;this.loesn(w.m);delete this.w[s]}if(!name)return;const k=s==='L'?1:-1,m=name.startsWith('v3:')?VAABEN.byg(name):new T.Mesh(I.decode(name),this.vmat);m.position.set(.065*k,-.012,.01);if(name==='K_skjold'||/^(R_s|v3:skjold)/.test(name)){m.position.set(name==='K_skjold'?-.02:-.05,.05,0);m.rotation.set(0,.1,Math.PI/2)}else if(/^K_2bue|^F_w|^v3:bue/.test(name))m.quaternion.set(.5,.5,.5,.5);else if(this.K.greb)m.rotation.set(...this.K.greb);m.castShadow=true;m.frustumCulled=false;this.haeng(this.bn['hand'+s],m);this.w[s]={n:name,m}}
   /* starter en handling. fuld: 0 kun overkrop når den løber, 1 hele kroppen */
   play(n,dur,o={}){this.S.set(this.Q);this.SP.set(this.P);this.sk=0;this.skT=o.ind||TAL.ind;this.act={n,t:0,d:dur,...o}}
   stop(){if(!this.act)return;this.S.set(this.Q);this.SP.set(this.P);this.sk=0;this.skT=TAL.ud;this.act=null}
@@ -151,13 +151,13 @@ const OPRET=['sp1','sp2','sp3','neck','head'].map(n=>JI[n]);
 class Helt extends Figur{
   constructor(p){const k=KL(p.look)||KL(H.cls)||KLASSE.weaver;super({...k,dele:dele(p,k),...h3(p)});this.k=k;this.pn=p.n;this.pc=0;this.pd=0;this.spinA=0;this.st=0;this.spor={};this.vaaben(p);const c=p.fxc||[.5,.2,1];if(!k.stav&&!k.bue)for(const s of k.to?['R','L']:['R'])this.spor[s]=new Spor(c)}
   slut(){if(this.K.h3)this.K.h3.slip(this);this.vmat.dispose();for(const s in this.spor)this.spor[s].dispose()}
-  vaaben(p){const t=trin(H.gear.w),k=this.k,F=this.K.h3&&VAABEN.til(H.gear.w,()=>{this.dk=null});if(k.to){this.arm('R',F||'V_s'+t);this.arm('L',F||'V_s'+t);const m=this.w.R.m;m.scale.x=-Math.abs(m.scale.x)}else if(k.bue)this.arm('L',F||k.b+'_w'+t);else{this.arm('R',F||k.b+'_w'+t);if(k.skjold)this.arm('L',k.b+'_s'+Math.max(trin(H.gear.a),t))}}
+  vaaben(p){const t=trin(H.gear.w),k=this.k,F=this.K.h3&&VAABEN.til(H.gear.w,()=>{this.dk=null});if(k.to){this.arm('R',F||'V_s'+t);this.arm('L',F||'V_s'+t);const m=this.w.R.m;m.scale.x=-Math.abs(m.scale.x)}else if(k.bue)this.arm('L',F||k.b+'_w'+t);else{this.arm('R',F||k.b+'_w'+t);if(k.skjold)this.arm('L',this.K.h3&&VAABEN.til(VAABEN.skjold(),()=>{this.dk=null})||k.b+'_s'+Math.max(trin(H.gear.a),t))}}
   // buen: op i skulderen, når der skydes, strengen trækkes frem til pilen slippes, og armen bliver oppe et øjeblik
   skyd(p,dt){const R=BAL.ram;if(p.n!==this.pn&&p.atk>0){this.slT=p.cdm*R;this.slM=this.slT;this.opT=p.cdm+.35}else if(p.cast>0&&this.pc<=0){this.slT=.07;this.slM=.07;this.opT=.5}
     this.opT=(this.opT||0)-dt;this.slT=(this.slT||0)-dt;if(this.slT<=0&&this.slT+dt>0)this.slip=.12;this.slip=(this.slip||0)-dt;const op=(this.opT>0||p.ulT>0||p.spin>0)&&!p.dead&&!(p.dash>0);this.aim=(this.aim||0)+((op?1:0)-(this.aim||0))*(1-Math.exp(-dt*(op?34:8)));const v=this.slT>0?1:this.slip>0?0:.35;this.sl=(this.sl||0)+(v-(this.sl||0))*(1-Math.exp(-dt*(v>.5?40:26)))}
   haand(p){return!this.k.to?'R':p.big?'LR':p.n%2?'L':'R'}
   styr(p,t,dt){
-    const k=this.k,g=dele(p,k),key=(this.K.h3?this.K.h3.noegle():g.join())+trin(H.gear.w)+VAABEN.navn(H.gear.w);if(key!==this.dk){this.dk=key;this.wear(g);this.vaaben(p)}
+    const k=this.k,g=dele(p,k),key=(this.K.h3?this.K.h3.noegle():g.join())+trin(H.gear.w)+VAABEN.navn(H.gear.w)+VAABEN.skjold().q;if(key!==this.dk){this.dk=key;this.wear(g);this.vaaben(p)}
     const R=BAL.ram;
     if(p.dead){if(!this.doed){this.doed=1;this.play('h_die',1.15,{hold:1,fuld:1})}}else{if(this.doed){this.doed=0;this.stop()}
       if(p.dash>0&&!(this.pd>0)){this.play(p.charge?'h_dash':p.hopB?'h_jump':'h_roll',p.charge?.34:p.hopB?.36:TAL.rul,{fuld:1,ind:.03})}
