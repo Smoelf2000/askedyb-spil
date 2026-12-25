@@ -41,7 +41,9 @@ const STEPS=[
   // valg ude i verden og deres følger
   h=>{h.valg={};h.gaveK=0},
   // filmscener, helten har set. De bosser, der allerede er faldet, får ingen
-  h=>{h.film={};for(const k in h.boss||{})h.film[k]=1}];
+  h=>{h.film={};for(const k in h.boss||{})h.film[k]=1},
+  // rivalen, de steder i landet, der er ryddet, og hvor mange falske købmænd man har mødt
+  h=>{h.rival={ro:1};h.rivaler=0;h.ryddet={};h.falsk=0}];
 const HV=STEPS.length;
 const okItem=i=>i&&typeof i==='object'&&(i.k==='gem'?!!(GEMS[i.g]||RUNER[i.g]):!!i.s&&!!(BASES[i.k]||i.k==='w'));
 function mend(h){

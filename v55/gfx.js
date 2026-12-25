@@ -93,7 +93,7 @@ function quads(max,frag,vert,blend,order){
 async function init(cv){
   R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;
   scene=new T.Scene();scene.background=new T.Color(.006,.026,.032);cam=new T.PerspectiveCamera(FOV,1,.5,80);scene.add(cam);
-  const[fl,fn,wa,wn,fx]=await Promise.all([loadT('floor.webp',1),loadT('floor_n.webp'),loadT('wall.webp',1),loadT('wall_n.webp'),loadT('fx.webp'),PAKUD.klar(PAK),DB.opt.look==='gl'&&gammelt().catch(()=>{DB.opt.look='ny'}),/binder|falk/.test(DB.last)&&nyeKlasser().catch(()=>0),window.LOOK&&(LOOK.bind(GFX.inner,PAK),DB.last==='weaver'&&DB.opt.look!=='gl'&&HELT3D.valgt()&&HELT3D.hent().catch(()=>0))]);U.uFx.value=fx;
+  const[fl,fn,wa,wn,fx]=await Promise.all([loadT('floor.webp',1),loadT('floor_n.webp'),loadT('wall.webp',1),loadT('wall_n.webp'),loadT('fx.webp'),PAKUD.klar(PAK),DB.opt.look==='gl'&&gammelt().catch(()=>{DB.opt.look='ny'}),/binder|falk/.test(DB.last)&&nyeKlasser().catch(()=>0),window.LOOK&&(LOOK.bind(GFX.inner,PAK),DB.last&&DB.opt.look!=='gl'&&HELT3D.valgt()&&HELT3D.hent(DB.last).catch(()=>0))]);U.uFx.value=fx;
   mFloor=patch(new T.MeshStandardMaterial({map:fl,normalMap:fn,normalScale:new T.Vector2(1.15,1.15)}),{floor:1});
   mWall=patch(new T.MeshStandardMaterial({map:wa,normalMap:wn,normalScale:new T.Vector2(1.2,1.2)}),{cut:1,abyss:1});
   mProp=charMat([0.02,.03,.04],{cut:1,stone:1,abyss:1});mLoes=charMat([.05,.07,.09],{stone:1});
@@ -266,9 +266,9 @@ function drawTorne(){if(!TORN.length&&!toM)return;if(!toM){toM=new T.InstancedMe
   TORN.forEach(([x,y,z,h,v,l,c,t],i)=>{toD.position.set(x,y,z);toD.rotation.set(0,-v,-l,'YXZ');toD.scale.set(t,h,t);toD.updateMatrix();toM.setMatrixAt(i,toD.matrix);toM.setColorAt(i,toC.setRGB(...c))});toM.count=TORN.length;toM.instanceMatrix.needsUpdate=true;toM.instanceColor.needsUpdate=true;TORN.length=0}
 /* Falkejægerens falk: en krop og to vinger, der slår. En åndefalk lyser og er næsten gennemsigtig */
 const HVIDB=[1,1,1],STAAL=[.55,.62,.72],JERNIS=[.55,.8,1.1],falkM={};let falkG=[];
-function falke(G,t,dt,light){const L=PAKUD.har('F_fugl')?G.falke||[]:[];while(falkG.length<L.length){const g=new T.Group(),k=new T.Mesh(decode('F_fugl'),mLoes),a=new T.Mesh(decode('F_vinge'),mLoes),b=new T.Mesh(decode('F_vinge'),mLoes);b.scale.x=-1;k.castShadow=a.castShadow=b.castShadow=true;g.add(k,a,b);g.a=a;g.b=b;g.f=0;scene.add(g);falkG.push(g)}
+function falke(G,t,dt,light){const X=ny()&&window.HELT3D&&HELT3D.fugl(),L=X||PAKUD.har('F_fugl')?G.falke||[]:[];if(falkG[0]&&falkG[0].X!==X){for(const g of falkG)scene.remove(g);falkG=[]}while(falkG.length<L.length){const g=new T.Group(),mt=X?X.mat:mLoes,vi=X?X.vinge:decode('F_vinge'),k=new T.Mesh(X?X.krop:decode('F_fugl'),mt),a=new T.Mesh(vi,mt),b=new T.Mesh(vi,mt);g.X=X;b.scale.x=-1;k.castShadow=a.castShadow=b.castShadow=true;g.add(k,a,b);g.a=a;g.b=b;g.f=0;scene.add(g);falkG.push(g)}
   falkG.forEach((g,i)=>{const f=L[i];g.visible=!!f;if(!f)return;if(g.parent!==scene)scene.add(g);g.position.set(f.x,f.h,f.y);const ti=f.st==='dyk'?.75:f.sid?-.55:f.st==='op'?-.5:.1,y=yaw(f.a);let d=y-g.rotation.y;d=((d+Math.PI)%TAU+TAU)%TAU-Math.PI;g.rotation.order='YXZ';g.rotation.y+=d*(1-Math.exp(-dt*(f.st==='dyk'?30:9)));g.rotation.x+=(ti-g.rotation.x)*(1-Math.exp(-dt*12));g.f+=dt*(6+f.slag*16);
-    const w=f.sid?1.35:f.st==='dyk'?.95:Math.sin(g.f)*.75*f.slag-.12;g.a.rotation.z=f.sid?-1.35:f.st==='dyk'?-.5:w;g.b.rotation.z=-g.a.rotation.z;g.a.rotation.y=f.sid?1.1:f.st==='dyk'?.95:.1;g.b.rotation.y=-g.a.rotation.y;g.scale.setScalar(f.sid?.8:f.aand?1:1.12);
+    const w=f.sid?1.35:f.st==='dyk'?.95:Math.sin(g.f)*.75*f.slag-.12;g.a.rotation.z=f.sid?-1.35:f.st==='dyk'?-.5:w;g.b.rotation.z=-g.a.rotation.z;g.a.rotation.y=f.sid?1.1:f.st==='dyk'?.95:.1;g.b.rotation.y=-g.a.rotation.y;g.scale.setScalar(f.sid?.8:f.aand?1:1.12);if(g.X)g.a.visible=g.b.visible=!f.sid;
     const c=f.aand?[.35,.9,1]:[.35,.7,1];if(f.st==='dyk'){for(let j=1;j<4;j++)bb.add(f.x-Math.cos(f.a)*.24*j,f.h+.1*j,f.y-Math.sin(f.a)*.24*j,.5-.1*j,.5-.1*j,c,3,.8-.2*j,t+j);light(f.x,f.h,f.y,0x6ad0ff,5)}else if(f.runde>0)bb.add(f.x,f.h,f.y,.8,.8,c,1,.5);if(f.aand)bb.add(f.x,f.h,f.y,1,.9,c,1,.75);if(!f.sid)db.add(f.x,.012,f.y,.3,0,[0,0,0],1,.35)})}
 /* det, der hører til de to nye klassers evner nede på jorden */
 function nyeZoner(z,t,light){const q=Math.min(1,z.l*4),ind=Math.min(1,(z.m-z.l)*7);
@@ -519,7 +519,7 @@ function sync(e,t,dt){
   c.seen=t;const far=Math.hypot(e.x-hx,e.y-hz),near=far<vr;c.g.visible=near;if(c.mesh)c.mesh.castShadow=far<12.5;if(!near)return c;
   c.g.position.set(e.x,e.fald?e.fh||0:e.dead>5?-(e.dead-5)*.3:0,e.y);if(e.born>0)c.g.position.y=-e.born*3;if(e.hojt>0)c.g.position.y=e.hojt;if(e.usyn>0)c.g.visible=false;const r0=c.g.rotation.y;turn(c,e.a,1-Math.exp(-dt*(e.pl?34:14)));
   if(e.pl&&dt>0){let d=c.g.rotation.y-r0;c.roll=lerp(c.roll||0,clamp(-d/dt*.022,-.3,.3)*e.mv,1-Math.exp(-dt*16))}
-  e.windK=e.wind>0?Math.min(1,(1-e.wind/(e.wm||.5))*2.2):0;pose(c,e,t,e.frz>0?dt*.15:dt);c.mat.userData.u.uFlash.value=e.hurt>0&&!e.pl?clamp(e.hurt*4-.2,0,.42):0;return c;
+  e.windK=e.wind>0?Math.min(1,(1-e.wind/(e.wm||.5))*2.2):0;pose(c,e,t,e.frz>0&&!e.dead?dt*.15:dt);c.mat.userData.u.uFlash.value=e.hurt>0&&!e.pl?clamp(e.hurt*4-.2,0,.42):0;return c;
 }
 const HL={},hexL=c=>{const k=c.join();return HL[k]||(HL[k]=new T.Color(...c.map(v=>Math.min(1,v))).getHex())};
 const hex=s=>{const c=new T.Color(s);return[c.r,c.g,c.b]},HX={};const col=s=>HX[s]||(HX[s]=hex(s.slice(0,7)));
@@ -538,7 +538,7 @@ function nedboer(){const n=1000,P=new Float32Array(n*12),Q=new Float32Array(n*16
       #include <colorspace_fragment>
       }`}));nedb.frustumCulled=false;nedb.renderOrder=6;scene.add(nedb)}
 function vejrLys(dt){const Y=window.lysNu&&GF?window.lysNu(dt):null;if(!Y){if(nedb)nedb.visible=false;return}
-  U.uAmb.value.copy(GF.amb);U.uFog.value.copy(GF.fog);['r','g','b'].forEach((k,i)=>{U.uAmb.value[k]*=Y.amb[i];U.uFog.value[k]*=Y.fog[i]});U.uWarm.value.copy(GF.warm).multiplyScalar(Y.warm);spot.intensity=GF.maane*Y.maane[3];spot.color.setRGB(.78*Y.maane[0]/.95,.82*Y.maane[1]/.83,1*Y.maane[2]/.86);
+  U.uAmb.value.copy(GF.amb);U.uFog.value.copy(GF.fog);['r','g','b'].forEach((k,i)=>{U.uAmb.value[k]*=Y.amb[i];U.uFog.value[k]*=Y.fog[i];if(Y.luft)U.uFog.value[k]+=(Y.luft[i]-U.uFog.value[k])*Y.luft[3]});U.uWarm.value.copy(GF.warm).multiplyScalar(Y.warm);spot.intensity=GF.maane*Y.maane[3];spot.color.setRGB(.78*Y.maane[0]/.95,.82*Y.maane[1]/.83,1*Y.maane[2]/.86);
   U.uVaad.value=Y.vaad;U.uSne.value=Y.sne;U.uLyn.value=Y.lyn*Y.lyn*.9;for(const m of taageM)m.material.uniforms.uA.value=m.userData.a*Y.taage;
   if(Y.ned<0||Y.styrke<.01){if(nedb)nedb.visible=false;return}if(!nedb)nedboer();const N_=NEDB[Y.ned],u=nedb.material.uniforms;nedb.visible=true;nedb.geometry.setDrawRange(0,6*(Ql>1?1000:Ql?560:240));u.uC.value.set(hx,0,hz);u.uV.value.set(...N_.v);u.uK.value.set(N_.l,N_.b,N_.sw,Y.ned===2?2:Y.ned>2?1:0);u.uA.value=Y.styrke*N_.a;u.uCo.value.set(...N_.c);
   if(Y.ned===0)for(let i=0;i<4;i++){const x=hx+(Math.random()-.5)*20,y=hz+(Math.random()-.5)*20;if(level.g[(y|0)*N+(x|0)]===1){bb.add(x,.05,y,.13,.05,[.45,.58,.72],1,.8*Y.styrke);bb.add(x,.14,y,.03,.12,[.5,.62,.75],1,.6*Y.styrke)}}}
@@ -553,7 +553,7 @@ function frame(G,dt,o={}){
   const fx=o.fx??p.x,fz=o.fz??p.y,far=Math.hypot(fx-hx,fz-hz),k=1-Math.exp(-dt*(far>1.6?11:24));hx+=(fx-hx)*k;hz+=(fz-hz)*k;zoom=o.zoom||1;
   const d=H/(2*Math.tan(FOV*Math.PI/360)*ppu*zoom),sh=o.shake||0,oy=o.lift??.5;
   U.uCam.value=TOCAM;if(o.film)filmKam(o.film,sh);else{
-  cam.position.copy(TOCAM).multiplyScalar(d).add(v.set(hx+(Math.random()-.5)*sh*.012,oy+(Math.random()-.5)*sh*.012,hz+(Math.random()-.5)*sh*.012));cam.lookAt(hx,oy,hz);cam.far=d+75;cam.near=Math.max(1,d-14);cam.updateProjectionMatrix();cam.updateMatrixWorld();reach()}
+  cam.position.copy(TOCAM).multiplyScalar(d).add(v.set(hx+(Math.random()-.5)*sh*.012,oy+(Math.random()-.5)*sh*.012,hz+(Math.random()-.5)*sh*.012));const kk=!o.film&&window.livKam?livKam(dt):0;if(kk){cam.position.x+=kk.x;cam.position.z+=kk.y}cam.lookAt(hx+(kk?kk.x:0),oy,hz+(kk?kk.y:0));cam.far=d+75;cam.near=Math.max(1,d-14);cam.updateProjectionMatrix();cam.updateMatrixWorld();reach()}
   const lp=o.film||p;U.uHero.value.set(lp.x,.7,lp.y);spot.position.set(lp.x-3.4,13.5,lp.y+1.8);spot.target.position.set(lp.x+.2,0,lp.y-.1);
   const rush=clamp((G.combo.n-8)/25,0,1)*clamp(G.combo.t*2,0,1);if(rush>0&&!p.dead){const c=p.fxc||PUR;db.add(p.x,.05,p.y,1.75,.0,[.05,.02,.1],2,rush*.95,0);db.add(p.x,.75,p.y,1.45,.22,[.05,.02,.1],2,rush*.8,.4);dd.add(p.x,.06,p.y,1.8,0,c,7,rush*.42,0);dd.add(p.x,.76,p.y,1.5,.22,c,7,rush*.26,.4)}
   const L=[];const light=(x,y,z,c,i)=>L.push([x,y,z,c,i]);
@@ -562,6 +562,7 @@ function frame(G,dt,o={}){
     const f=c.K.fire;
     if(e.k==='brute'&&c.ny){hand(c,'head',0,.2,-.02);bb.add(v.x,v.y+.3*s,v.z,.26*s,.42*s,BLU,0,.75,e.seed);bb.add(v.x,v.y,v.z,.9,.9,BLU,1,.22);if(c.w.R){c.w.R.m.localToWorld(v.set(0,.16,1.08));bb.add(v.x,v.y,v.z,.6,.6,BLU,1,.3+e.windK*.9)}light(e.x,1.9,e.y,0x2a8cff,1.5+e.windK*2)}
     else if(e.k==='brute'){hand(c,'head',0,.2,.0);bb.add(v.x,v.y+.32*s,v.z,.34*s,.58*s,BLU,0,1,e.seed);bb.add(v.x,v.y,v.z,1.1,1.1,BLU,1,.35);hand(c,'foreL',.05,-.4,.1);bb.add(v.x,v.y+.12,v.z,.26,.46,BLU,0,.9,e.seed+.3);if(c.w.R){c.w.R.m.localToWorld(v.set(0,0,1));bb.add(v.x,v.y+.2,v.z,.3,.55,BLU,0,1,e.seed+.6);bb.add(v.x,v.y,v.z,.9,.9,BLU,1,.4);}light(e.x,1.8,e.y,0x2a8cff,3)}
+    else if(c.bn&&window.M3&&c instanceof M3.Edderkop){if(!e.dead)for(const x of[-.075,.075]){hand(c,'head',x,.045,.125);bb.add(v.x,v.y,v.z,.13*s,.13*s,e.fc||ORG,1,.9+e.windK*.8)}if(e.boss)light(e.x,1.6*s,e.y,e.lc||0xff6a1a,3+e.windK*4)}
     else if(e.k==='cult'&&c.w.R){c.w.R.m.localToWorld(v.set(0,0,c.ny?.68:.89));bb.add(v.x,v.y,v.z,.5+.5*e.windK,.5+.5*e.windK,PUR,1,.8+e.windK)}
     else if(c.ny&&!e.dead){if(e.k==='skel'||e.k==='archer'){hand(c,'head',0,.1,.09);bb.add(v.x,v.y,v.z,.2,.2,ISB,1,.75)}
       else if(e.k==='wraith'){hand(c,'head',0,.1,.09);bb.add(v.x,v.y,v.z,.3,.24,[.12,.9,.65],1,.8);bb.add(e.x,.45,e.y,.8,.7,[.1,.8,.6],1,.3);if(Math.random()<.25)part.add(e.x+Math.random()*.5-.25,Math.random()*.6,e.y+Math.random()*.5-.25,[.12,.8,.6],.06)}
@@ -631,6 +632,7 @@ function frame(G,dt,o={}){
     else if(f.stjerne){const q=f.l/f.m;bb.add(f.x,f.z,f.y,f.s*(1.05-q*.4),f.s*(1.05-q*.4),f.c3,5,q*.8,0,0,f.a)}
     else if(ny()&&f.vx!==undefined){const c=col(f.c),k=Math.min(1,f.l*4),vx=(f.vx-f.vy)*.7071,vy=f.vz*.018*.68-(f.vx+f.vy)*.7071*.73,sp=Math.hypot(vx,vy);bb.add(f.x,f.z*.018,f.y,f.s*.028*(1+sp*.55)*k,f.s*.02*k,c,4,1.7*k,0,0,Math.atan2(vy,vx))}else part.add(f.x,f.z*.018,f.y,col(f.c),f.s*.045*Math.min(1,f.l*4))}
   for(const m of motes){if(Ql<1&&m.s>.4)continue;m.y+=dt*m.v;if(m.y>4)m.y=-4;const x=((m.x-hx)%30+45)%30-15+hx,z=((m.z-hz)%30+45)%30-15+hz,a=.35+.65*Math.sin(t*2+m.s*40);part.add(x+Math.sin(t*.7+m.s*9)*.4,m.y,z,(m.s<.35?moteC[0]:moteC[1]).map(q=>q*a),m.s<.3?.05:.045)}
+  if(window.livTegn)livTegn({bb,dd,db,part,light,col},t);
   L.sort((a,b)=>b[4]-a[4]);pts.forEach((l,i)=>{const q=L[i];if(q){l.position.set(q[0],q[1],q[2]);l.color.set(q[3]);l.intensity=q[4]}else l.intensity=0});
   for(const[e,c]of chars)if(c.seen!==t){if(c.mesh)kill(c);else scene.remove(c.g);chars.delete(e)}
   falke(G,t,dt,light);cull();drawShards(dt);drawTorne();bb.flush();dd.flush();db.flush();part.g.setDrawRange(0,part.n);for(const k in part.g.attributes)part.g.attributes[k].needsUpdate=true;part.n=0;part.me.material.uniforms.uP.value=ppu*zoom*dpr;
@@ -653,8 +655,8 @@ let varmNu=1,varmG=null;function varm(){
 /* små billeder til portræt og inventar */
 let iS,iC,iR,iM;function icon(name,o={}){
   const S=o.size||144;if(!iS){iS=new T.Scene();iC=new T.PerspectiveCamera(24,1,.1,30);const a=new T.DirectionalLight(0xffe2c4,3.4),b=new T.DirectionalLight(0x8a5cff,3.4);a.position.set(2,3,3);b.position.set(-3,1.5,-1.5);iS.add(a,b,new T.AmbientLight(0x707a96,1.5));iR=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});iR.toneMapping=T.ACESFilmicToneMapping;iR.toneMappingExposure=1.4}
-  iR.setSize(S,S,false);const X=o.h3&&HELT3D,Y=X&&X.ikon(),gm=X?Y.krop:o.dele?LOOK.merge(o.dele):decode(name),mt=X?X.billede():iM||(iM=new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.12}));if(X&&!iM)iM=new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.12});if(!iM.klar){iM.klar=1;iM.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aMat;varying float vE;').replace('#include <begin_vertex>','#include <begin_vertex>\nvE=aMat.z;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vE;').replace('#include <opaque_fragment>','outgoingLight+=diffuseColor.rgb*vE*2.5;\n#include <opaque_fragment>')}}
-  if(!X)mt.color.set(0xffffff);if(o.tint)mt.color.set(o.tint);if(o.tintv)mt.color.setRGB(...o.tintv.slice(0,3).map(q=>.35+q*1.5));
+  iR.setSize(S,S,false);const X=o.m3?{ikon:()=>({krop:M3.FIG[o.m3].geo}),billede:()=>M3.billede(o.m3)}:o.h3,Y=X&&X.ikon(),gm=X?Y.krop:o.dele?LOOK.merge(o.dele):decode(name),mt=X?X.billede():iM||(iM=new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.12}));if(X&&!iM)iM=new T.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.12});if(!iM.klar){iM.klar=1;iM.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aMat;varying float vE;').replace('#include <begin_vertex>','#include <begin_vertex>\nvE=aMat.z;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vE;').replace('#include <opaque_fragment>','outgoingLight+=diffuseColor.rgb*vE*2.5;\n#include <opaque_fragment>')}}
+  if(!X)mt.color.set(0xffffff);if(o.tint)mt.color.set(o.tint);if(o.tintv&&!o.m3)mt.color.setRGB(...o.tintv.slice(0,3).map(q=>.35+q*1.5));
   const m=new T.Mesh(gm,mt);if(Y&&Y.grej)m.add(new T.Mesh(Y.grej,iM));if(o.rot)m.rotation.set(...o.rot);iS.add(m);m.updateMatrixWorld();const b=new T.Box3().setFromObject(m),c=b.getCenter(V3(0,0,0)),s=b.getSize(V3(0,0,0));if(o.at){c.set(...o.at);s.set(o.span,o.span,0)}
   iC.position.set(c.x,c.y,c.z+Math.max(s.x,s.y)*.56/Math.tan(12*Math.PI/180)+s.z/2);iC.lookAt(c);iR.render(iS,iC);const u=iR.domElement.toDataURL('image/png');iS.remove(m);if(Y&&Y.grej)Y.grej.dispose();return u;
 }

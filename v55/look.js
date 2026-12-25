@@ -135,8 +135,8 @@ const KLASSE={
   falk:{b:'F',pak:'weaver',s:1.07,rim:[.13,.22,.28],idle:'h_calm',run:'h_run',walk:'h_walk',bue:1,arms:armsBue,a:[]}};
 /* de to nye klassers figurer kommer i deres egen pakke. Til den er hentet, låner de en af de andres */
 const KL=look=>{const k=KLASSE[look];return k&&k.pak&&!PAKUD.har(k.b+'_krop')?KLASSE[k.pak]:k};
-/* Skyggevæveren kan have en færdig 3D-figur (helt3d.js). Den har sit eget skelet og sin egen frakke, men de samme bevægelser */
-const h3=p=>p.look==='weaver'&&window.HELT3D&&HELT3D.paa?{h3:HELT3D,stof:Object.keys(CH)}:null;
+/* Helten kan have en færdig 3D-figur (helt3d.js). Den har sit eget skelet og sit eget stof, men de samme bevægelser */
+const h3=p=>{const X=window.HELT3D&&HELT3D.til(p.look);return X?{h3:X,stof:Object.keys(CH)}:null};
 const OPRET=['sp1','sp2','sp3','neck','head'].map(n=>JI[n]);
 class Helt extends Figur{
   constructor(p){const k=KL(p.look)||KL(H.cls)||KLASSE.weaver;super({...k,dele:dele(p,k),...h3(p)});this.k=k;this.pn=p.n;this.pc=0;this.pd=0;this.spinA=0;this.st=0;this.spor={};this.vaaben(p);const c=p.fxc||[.5,.2,1];if(!k.stav&&!k.bue)for(const s of k.to?['R','L']:['R'])this.spor[s]=new Spor(c)}
@@ -208,12 +208,16 @@ const FJENDE={
   witch:{rim:[.6,.34,.26],s:1.08,idle:'h_calm',run:'h_run',walk:'h_walk',hit:['s_hit2'],die:['h_die'],slag:[['h_cast',.4]],stav:1,takt:TAL.takt,dele:()=>saet('X',1),wr:()=>'X_w1',wl:()=>null},
   binder:{rim:[.07,.2,.14],s:1.12,pak:'witch',noegle:'N_krop',idle:'h_idle',run:'h_run',walk:'h_walk',arms:armsLe,hit:['s_hit2'],die:['h_die'],slag:[['w_a1',.42],['k_a1',.35]],takt:TAL.takt,dele:()=>saet('N',1),wr:()=>'N_w1',wl:()=>null},
   falk:{rim:[.13,.22,.28],s:1.07,pak:'weaver',noegle:'F_krop',idle:'h_calm',run:'h_run',walk:'h_walk',arms:armsBue,hit:['s_hit2'],die:['h_die'],slag:[],bue:1,takt:TAL.takt,dele:()=>saet('F',1),wr:()=>null,wl:()=>'F_w1'}};
+const FJN=new Map(Object.entries(FJENDE).map(([k,f])=>[f,k])),HAT=1.06;
 const FJ=look=>{const F=FJENDE[look];return F&&F.pak&&!PAKUD.har(F.noegle)?FJENDE[F.pak]:F};
 const hovedOp=(Q,P,f)=>{q1.set(Q[20],Q[21],Q[22],Q[23]);v1.set(1,0,0).applyQuaternion(q1);q3.setFromAxisAngle(v1,-(f.F.op??.42));pre(Q,JI.head,q3)};
 // buen: venstre arm frem, højre hånd ved kinden, kroppen vendt fra siden
 const BUE=(k,s)=>[['sp1',0,-.45,0],['sp2',0,-.85,0],['sp3',0,-1.05,0],['neck',0,-.5,0],['head',0,-.12,0],['shoL',0,-1.2,0],['armL',0,-1.5,-.05],['foreL',0,-1.52,-.03],['handL',-1.57,-1.52,0],['shoR',0,-1.1,0],['armR',0,-.75-.35*k,.05-.1*k],['foreR',0,1.5-.9*(1-k)+s*.8,-.1],['handR',0,1.5,-.1]],BUEM=J.map(n=>/leg|shin|foot|toe|hips/.test(n)?0:1);
 class Fjende extends Figur{
-  constructor(e,F){const r=i=>{const x=Math.sin((e.seed||0)*91.7+i*47.3)*9871.1;return x-Math.floor(x)};super({...F,dele:F.dele(r),wr:F.wr(r),wl:F.wl(r)});this.F=F;this.r=r;if(!F.boss)this.g.scale.multiplyScalar(.95+r(7)*.12);this.ph=r(8);this.hu=0;this.no=0;this.st=1;this.aim=0;this.sl=0;this.t=r(6)*9;if(e.lk&&F.wr(r)&&this.w.L&&F===FJENDE.weaver)this.w.R.m.scale.x=-1;if(e.born>0)this.play('s_up',Math.max(.5,e.born),{fuld:1,ind:.01});this.first=1}
+  constructor(e,F){const r=i=>{const x=Math.sin((e.seed||0)*91.7+i*47.3)*9871.1;return x-Math.floor(x)};const X=window.M3&&M3.h3(FJN.get(F)),dl=F.dele(r);super({...F,dele:dl,wr:F.wr(r),wl:F.wl(r),...(X?{h3:X,stof:X.stof}:{})});if(X&&X.hjelm)this.hat(dl.find(n=>/^K_(hjelm|horn|hue)$/.test(n)));this.F=F;this.r=r;if(!F.boss)this.g.scale.multiplyScalar(.95+r(7)*.12);this.ph=r(8);this.hu=0;this.no=0;this.st=1;this.aim=0;this.sl=0;this.t=r(6)*9;if(e.lk&&F.wr(r)&&this.w.L&&F===FJENDE.weaver)this.w.R.m.scale.x=-1;if(e.born>0)this.play('s_up',Math.max(.5,e.born),{fuld:1,ind:.01});this.first=1}
+  slut(){if(this.vmat!==this.mat)this.vmat.dispose()}
+  // hovedtøj på en færdig 3D-figur: samme hjelm som før, sat fast på hovedet
+  hat(n){if(!n)return;const m=new T.Mesh(I.decode(n),this.vmat),h=D.rest.head;m.position.set(-h[0]*HAT,-h[1]*HAT+.012,-h[2]*HAT-.012);m.scale.setScalar(HAT);m.castShadow=true;m.frustumCulled=false;this.bn.head.add(m)}
   styr(e,t,dt){const F=this.F;
     if(e.dead){if(!this.doed){this.doed=1;const n=F.die[this.no=Math.floor(this.r(9)*F.die.length)];this.play(n,clip(n).t*(F.boss?1.3:.8),{hold:1,fuld:1,ind:.05})}}
     else{
@@ -234,12 +238,14 @@ class Fjende extends Figur{
 const BOSSKLIP={ring:['h_raise',.55],fan:['h_cast',.4],rain:['h_raise',.55],call:['c_a1',.6],raab:['d_raab',.5],spin:['d_a2',.45]};
 /* folk i lejren: står og taler, uden våben */
 class Folk extends Figur{
-  constructor(n,F){const r=i=>{const x=Math.sin((n.seed||0)*13.7+i*7.3)*971.1;return x-Math.floor(x)};super({...F,arms:null,idle:n.act?'n_tale':'h_calm',dele:F.dele(r),wr:F.stav?F.wr(r):null,wl:null});this.F=F;this.st=1;this.t=r(1)*3}
-  styr(e,t,dt){this.pose({mv:e.mv||0,takt:1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0)}},dt);this.cloth(dt,true)}
+  constructor(n,F){const r=i=>{const x=Math.sin((n.seed||0)*13.7+i*7.3)*971.1;return x-Math.floor(x)};super({...F,arms:null,idle:n.act?'n_tale':'h_calm',dele:F.dele(r),wr:F.stav?F.wr(r):n.hammer?'V_hammer':null,wl:null});this.F=F;this.st=1;if(n.hammer&&this.w.R)this.w.R.m.scale.setScalar(.62);this.t=r(1)*3}
+  // gest: [klip, sekunder, hele kroppen]. En ny gest er en ny liste (folkeliv.js)
+  styr(e,t,dt){if(e.gest!==this.ge){this.ge=e.gest;if(e.gest)this.play(e.gest[0],e.gest[1],{fuld:e.gest[2]?1:0,ind:.12})}
+    this.pose({mv:e.mv||0,takt:e.mv?TAL.takt*.8:1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0)}},dt);this.cloth(dt,true)}
 }
-function lav(e){const k=!e.lk&&e.T&&e.T.ny||e.look||e.k;if(e.pl)return new Helt(e);const F=FJ(k);if(!F)return null;return e.k==='npc'?new Folk(e,F):new Fjende(e,F)}
+function lav(e){const k=!e.lk&&e.T&&e.T.ny||e.look||e.k;if(e.pl)return new Helt(e);if(k==='imp'&&window.M3&&M3.til('imp'))return new M3.Edderkop(e);const F=FJ(k);if(!F)return null;return e.k==='npc'?new Folk(e,F):new Fjende(e,F)}
 /* dele til portrætter og menubilleder */
 function dele4(look,t){if(KLASSE[look]&&t!=null)return saet(KL(look).b,t);const F=FJ(look);return F?F.dele(i=>[.3,.9,.9][i]??.5):null}
 const udstyr=look=>dele(null,KL(look)||KLASSE.weaver);
-return{laant:l=>KL(l)!==KLASSE[l],varm(){new Spor([0,0,0]).g.setDrawRange(0,0)},dele4,udstyr,merge,lav,TAL,Figur,Helt,Fjende,FJENDE,KLASSE,saet,CH,NAMES,J,JI,setQ,pre,clip,get on(){return on},set on(v){on=v},bind(i,d){I=i;D=d;EFTER.bind(i);if(window.HELT3D)HELT3D.bind(i)},V3,clamp,ease,q1,q3,ax,ay,az}
+return{laant:l=>KL(l)!==KLASSE[l],varm(){new Spor([0,0,0]).g.setDrawRange(0,0)},dele4,udstyr,merge,lav,TAL,Figur,Helt,Fjende,FJENDE,KLASSE,saet,CH,NAMES,J,JI,setQ,pre,clip,get on(){return on},set on(v){on=v},bind(i,d){I=i;D=d;EFTER.bind(i);if(window.HELT3D)HELT3D.bind(i);if(window.M3)M3.bind(i)},V3,clamp,ease,q1,q3,ax,ay,az}
 })();
