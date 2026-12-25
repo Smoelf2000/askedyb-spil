@@ -306,7 +306,7 @@ function update(dt){
     if(p.push){step(p,p.push.x*15*dt,p.push.y*15*dt,.28);if((p.push.t-=dt)<=0)p.push=null}
     if(p.lg){step(p,Math.cos(p.a)*p.lg.v*dt,Math.sin(p.a)*p.lg.v*dt,.28);if((p.lg.t-=dt)<=0)p.lg=null}
     if(!p.hitDone&&p.atk<=p.cdm*(1-BAL.ram)){p.hitDone=1;const A=C.atk,c=BAL.slag[p.ch||0],mul=A.mul*c.mul;
-      if(A.ranged){const n=1+(S.pw.has('extra')?1:0);for(let i=0;i<n;i++)shoot({x:p.x+Math.cos(p.a)*.5,y:p.y+Math.sin(p.a)*.5},p.a+(i-(n-1)/2)*.16,A.spd,0,{mine:1,basic:1,mul,l:.85,s:c.big?1.15:.75,cc:C.fxc,lc:C.lc,st:{w:c.w},...(A.pil?{pil:c.big?2:1,pierce:c.big?3:0,l:.6}:{})})}
+      if(A.ranged){const n=1+(S.pw.has('extra')?1:0);for(let i=0;i<n;i++)shoot({x:p.x+Math.cos(p.a)*.5,y:p.y+Math.sin(p.a)*.5},p.a+(i-(n-1)/2)*.16,A.spd,0,{mine:1,basic:1,mul,l:A.l||.85,s:c.big?1.15:.75,cc:C.fxc,lc:C.lc,st:{w:c.w},...(A.pil?{pil:c.big?2:1,pierce:c.big?3:0,l:.6}:{})})}
       else{let any=0;const reach=A.reach+(c.reach||0),arc=A.arc+(c.arc||0),kb=c.kb||1;crush(p.x,p.y,reach+.2,p.a,arc);for(const e of G.foes){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);let da=Math.abs(Math.atan2(dy,dx)-p.a);if(da>Math.PI)da=TAU-da;if(d<reach+e.T.r&&(da<arc||d<.6)&&los(p,e)){hitFoe(e,mul,dx/(d+.1)*kb,dy/(d+.1)*kb,{w:c.w});any=1}}if(any){p.mp=Math.min(S.mp,p.mp+2.5);if(c.big)shake=Math.max(shake,6)}}}
     if(p.spin>0){p.spin-=dt;p.tick-=dt;if(p.tick<=0){p.tick=.2;p.spinN+=slice(p,p.spinR,p.spinM,p.spinK);if(p.spin>.3)SFX.swing()}}
   }

@@ -5,6 +5,8 @@ window.IKON=(()=>{
 'use strict';
 const ARK={1:['sabre0','sabre1','sabre2','sword0', 'axe0','great0','staffh0','staffh1', 'helm0','helm1','helm2','mail0', 'mail1','mail2','glove0','glove1'],
   2:['N_w00','N_w10','N_w20','staffh2', 'F_w00','F_w10','F_w20','boot0', 'boot1','amulet0','ring0','rubin', 'safir','topas','smaragd','ametyst'],
+  /* kampknapperne: hele små malerier, lavet af tools/evneikoner.py ud fra kilder/ikoner/evner.json */
+  e1:['ev_multi','ev_gennem','ev_regn','ev_faelde','ev_spring','ev_falk','ev_jagt','ult_falk','vaern_falk','ev_spyd','ev_ribben','ev_draen','ev_forband','ev_haand','ev_haer','ev_lig'],e2:['ev_spin','ev_knives','ev_storm','ev_leap','ev_nova','ev_twin','ult_weaver','vaern_weaver','ev_bash','ev_charge','ev_quake','ev_holy','ev_cry','ev_pillar','ult_knight','vaern_knight'],e3:['ev_ball','ev_meteor','ev_ashes','ev_ice','ev_chain','ev_prison','ev_raise','ult_witch','vaern_witch','ult_binder','vaern_binder','rul','klo','snak','tom','laas'],
   3:['ild','is','jern','vind', 'torden','blod','nat','sol', 'sjael','potion','manadrik','coins', 'stoev','kort','bog','knebel']};
 const S=160,N=4,PLADS={},B={},url={},geo={},tex={};
 for(const a in ARK)ARK[a].forEach((n,i)=>{if(n)PLADS[n]=[a,i%N,i/N|0]});
@@ -16,10 +18,14 @@ const her=n=>n&&PLADS[n]&&B[PLADS[n][0]]?n:null;
 /* billedet til en ting, eller med et navn fra arkene. null, til arket er hentet */
 const til=it=>bil(navn(it));
 function bil(n){if(!her(n))return null;if(url[n])return url[n];const[a,x,y]=PLADS[n],c=document.createElement('canvas');c.width=c.height=S;c.getContext('2d').drawImage(B[a],x*S,y*S,S,S,0,0,S,S);return url[n]=c.toDataURL('image/png')}
+/* farven i et maleri, til skæret om knappen: gennemsnittet, gjort klart */
+const farver={};
+function farve(n){if(!her(n))return null;if(farver[n])return farver[n];const[a,x,y]=PLADS[n],c=document.createElement('canvas');c.width=c.height=8;const X=c.getContext('2d');X.drawImage(B[a],x*S+24,y*S+24,S-48,S-48,0,0,8,8);const d=X.getImageData(0,0,8,8).data,s=[0,0,0];for(let i=0;i<d.length;i++)if(i%4<3)s[i%4]+=d[i];
+  const m=Math.max(...s,1),l=Math.min(...s);return farver[n]=`rgb(${s.map(v=>Math.round(((v-l*.7)/(m-l*.7||1))*235)).join()})`}
 /* på jorden ligger billedet som en flad ting, der hælder lidt mod kameraet */
 function ting(l,I){const it=l.item,n=her(l.gold?'coins':l.pot?'potion':navn(it));if(!n)return null;const T=THREE,[a,x,y]=PLADS[n];
   if(!geo[n]){const g=geo[n]=new T.PlaneGeometry(1,1),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,(x+u.getX(i))/N,1-(y+1-u.getY(i))/N)}
   if(!tex[a]){const t=new T.Texture(B[a]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;tex[a]=I.patch(new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.3,alphaTest:.45,roughness:.6,side:T.DoubleSide}),{})}
   const m=new T.Mesh(geo[n],tex[a]);m.rotation.order='YXZ';m.scale.setScalar(!it?.65:it.k==='w'?1.6:it.k==='gem'?.6:/[mr]/.test(it.k)?.75:1.2);m.castShadow=true;return m}
 for(const a in ARK){const i=new Image();i.onload=()=>{B[a]=i;if(IKON.nyt)IKON.nyt()};i.src=`ikoner_${a}.webp`}
-return{ARK,PLADS,trin,navn,til,bil,ting,nyt:null}})();
+return{ARK,PLADS,trin,navn,til,bil,farve,ting,nyt:null}})();

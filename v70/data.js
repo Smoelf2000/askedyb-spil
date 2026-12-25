@@ -158,7 +158,7 @@ const CLS={
       {n:'Lyskors',d:'Søjlerne marcherer ud fra dig i fire retninger.',m:{kors:4,mul:1.35}}]},
     {id:'brand',b:1,t:1,n:'Helligt våben',ic:'sun',p:{burn:8},d:'Dine slag brænder for 8 % af skaden pr. rang.'},
     {id:'iron',b:2,t:0,n:'Jernhud',ic:'helm',p:{arm:7},d:'+7 rustning pr. rang.'},{id:'vital',b:2,t:1,n:'Stålvilje',ic:'heart',p:{hpp:7},d:'+7 % liv pr. rang.'},{id:'thorn',b:2,t:2,n:'Tornepanser',ic:'thorn',p:{thorn:25},d:'Fjender, der rammer dig, tager 25 % af din skade pr. rang.'},{id:'regen',b:2,t:3,n:'Genopretning',ic:'drop',p:{reg:1.5},d:'+1,5 liv i sekundet pr. rang.'}]},
-  witch:{n:'Askeheks',look:'witch',d:'Kaster ild, is og lyn på afstand og kalder de døde til hjælp. Stærk, men skrøbelig.',col:'#ff8a4a',fxc:[1,.4,.1],lc:0xff7a30,main:'ene',base:{str:8,dex:11,vit:11,ene:20},hp:62,hpl:6,mp:72,mpl:5,atk:{t:.48,ranged:1,mul:.72,spd:11},wp:'staff',
+  witch:{n:'Askeheks',look:'witch',d:'Kaster ild, is og lyn på afstand og kalder de døde til hjælp. Stærk, men skrøbelig.',col:'#ff8a4a',fxc:[1,.4,.1],lc:0xff7a30,main:'ene',base:{str:8,dex:11,vit:11,ene:20},hp:78,hpl:6,mp:72,mpl:5,atk:{t:.48,ranged:1,mul:.72,spd:15,l:.65},wp:'staff',
     br:['Ild','Is og lyn','Død'],sk:[
     {id:'ball',b:0,t:0,n:'Ildkugle',ic:'fire',cost:13,cd:.9,use:'proj',cnt:1,spread:.25,mul:1.1,spd:10,aoe:1.7,burn:.3,s:1.3,d:'En kugle af ild, der eksploderer.',valg:[
       {n:'Splintret kugle',d:'Kuglen springer i fem mindre kugler, når den rammer.',m:{klynge:5}},
