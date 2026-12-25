@@ -21,6 +21,46 @@ Monstrenes figurer (alle CC BY 4.0, gjort lettere og givet skelet):
   https://sketchfab.com/3d-models/less-poly-boney-dark-spider-demon-evil-faceless-b52491e11c3e461fb9634e0b7ee51eb5
   "Gravestone Golem - Cemetery Guardian" af Pigcraft
   https://sketchfab.com/3d-models/gravestone-golem-cemetery-guardian-955bcbfe310f459f8ff26d918985cd6e
+  "Ash-Grey Cultist - Ritual Mask & Chains" af Pigcraft
+  https://sketchfab.com/3d-models/ash-grey-cultist-ritual-mask-chains-ead4dc1528374115a9d392ee7c1ef63d
+  "Dark Necromancer - Corrupted Staff & Skulls" af Pigcraft
+  https://sketchfab.com/3d-models/dark-necromancer-corrupted-staff-skulls-10c3bef4113b4e128ad41c9fdcab74e3
+  "Grim Reaper - Glowing Rune Scythe" af Pigcraft
+  https://sketchfab.com/3d-models/grim-reaper-glowing-rune-scythe-d255f770d2af4b31b1922038ed67d7a9
+  "Pale Horror Skeleton Creature" af Pigcraft
+  https://sketchfab.com/3d-models/pale-horror-skeleton-creature-5a77212fcf82401f9ea3b9d7a347d69e
+  "Giant Stone Magma Golem" af Pigcraft
+  https://sketchfab.com/3d-models/giant-stone-magma-golem-6d1a637971a24e54a8a82f9339be97b1
+  "Drowned Hag - Waterlogged Horror Witch" af Pigcraft
+  https://sketchfab.com/3d-models/drowned-hag-waterlogged-horror-witch-9a4cc20c82b84c3989f5b63576eddb19
+  "Realistic Crab 3D Model" af Pigcraft
+  https://sketchfab.com/3d-models/realistic-crab-3d-model-8b971eb9ac534b298b90deb17d0ed0fe
+  "Reef Coral Golem Sea Creature" af Pigcraft
+  https://sketchfab.com/3d-models/reef-coral-golem-sea-creature-54636b8b921e45e496acfbed3e919836
+  "Black Wolf – Pale-Eyed Fierce Dark Predator" af Pigcraft
+  https://sketchfab.com/3d-models/black-wolf-pale-eyed-fierce-dark-predator-d14d5e0957f5450eb025a18635bb0d77
+  "Skeletal Lich King in Bone Crown and Robes" af Pigcraft
+  https://sketchfab.com/3d-models/skeletal-lich-king-in-bone-crown-and-robes-0fa4c6a200444b4abc108a9b0b9edae6
+  "Demon Lord – Ember-Cracked Corrupted Armor" af Pigcraft
+  https://sketchfab.com/3d-models/demon-lord-ember-cracked-corrupted-armor-d85e2bf7adba4c69aa6c7eb24e3aa71a
+  "Dark Faceless cosmic Phantom" af Pigcraft
+  https://sketchfab.com/3d-models/dark-faceless-cosmic-phantom-4f16d9ace2904aafb51757d72c017308
+  "Bone Seraph Skeletal Angel" af Pigcraft
+  https://sketchfab.com/3d-models/bone-seraph-skeletal-angel-adad27453a1c44abad947a435973149d
+  "Faceless Vampire Countess in Veiled Gothic Gown" af Pigcraft
+  https://sketchfab.com/3d-models/faceless-vampire-countess-in-veiled-gothic-gown-a38bdc82f31a4a31b1291ff37be4b4a5
+  "Corrupted King in Black Armor with Bone Crown" af Pigcraft
+  https://sketchfab.com/3d-models/corrupted-king-in-black-armor-with-bone-crown-825419a1d20d4246803d8657d1cea632
+  "Harbour Cutthroat - Iron Hook Brigand" af Pigcraft
+  https://sketchfab.com/3d-models/harbour-cutthroat-iron-hook-brigand-2664d4aba3c544c1b2d0cfc79c436454
+  "Dwarven Runesmith with Rune War Hammer" af Pigcraft
+  https://sketchfab.com/3d-models/dwarven-runesmith-with-rune-war-hammer-5be0c16b2d3540cd8648a65887895cd0
+  "Corrupted Monk - Ash-Grey Ritual Robes" af Pigcraft
+  https://sketchfab.com/3d-models/corrupted-monk-ash-grey-ritual-robes-b45845141ed74a0abc191ac528e3e869
+  "Grim Bounty Hunter - Dark Fantasy Manhunter" af Pigcraft
+  https://sketchfab.com/3d-models/grim-bounty-hunter-dark-fantasy-manhunter-ee10ec89c95741a4b4fe3bce1713c7ee
+  "Dark Forest Witch" af Pigcraft
+  https://sketchfab.com/3d-models/dark-forest-witch-66d6ed8f943e4cd48f514c16c29a04bd
 Bevægelser: Quaternius, Universal Animation Library (CC0), https://quaternius.com
 Bevægelser: KayKit (CC0), https://kaylousberg.com
 3D: three.js (MIT), teksten står herunder
