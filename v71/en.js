@@ -2862,6 +2862,10 @@ Heltenes våben er bygget over|The heroes' weapons are built from
 . Alle har licensen CC BY 4.0. De er gjort lettere.|. All are licensed CC BY 4.0. They were made lighter.
 af Pigcraft. Alle har licensen CC BY 4.0. De er gjort lettere.|by Pigcraft. All are licensed CC BY 4.0. They were made lighter.
 af factaforge,|by factaforge,
+Evnernes tegn er malet over tegn fra|The skill symbols are painted over symbols from
+af Lorc, Delapouite, Skoll og DarkZaitzev. Licensen er|by Lorc, Delapouite, Skoll and DarkZaitzev. The licence is
+CC BY 3.0|CC BY 3.0
+game-icons.net|game-icons.net
 af NicholasDeStefano. Alle har licensen CC BY 4.0. De er gjort lettere.|by NicholasDeStefano. All are licensed CC BY 4.0. They were made lighter.
 Curved Assassin Daggers - Blued Thorn Pair|Curved Assassin Daggers - Blued Thorn Pair
 Executioner Greataxe - Pitted Dark Steel|Executioner Greataxe - Pitted Dark Steel
