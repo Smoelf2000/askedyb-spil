@@ -113,7 +113,7 @@ function knust(f){if(f.gone)return;f.gone=1;f.hp=0;const e=f.ejer,K=e.kz,d=f.del
 
 HOOK.push((t,d)=>{if(!H)return;
   if(t==='enter'&&G.kz)G.goal=[FOES[G.kz.k].n,'Slå delene i stykker, så falder hovedet ned til dig'];
-  if(t==='build'&&G.land)for(const k in KAEMPER)if(KAEMPER[k].land===G.area){const D=KAEMPER[k],c=sted(6.5,{start:16});if(!c)continue;G.gates.push({x:c.x,y:c.y,til:'kaempe',kz:k,op:1,n:FOES[k].n,lv:kaempeLv(k),c:D.c});G.hs.push(c);G.lights.push({x:c.x,y:c.y,r:5.5,i:1.1,c:k==='slagge'?'lava':'cold'});
+  if(t==='build'&&G.land&&!rolig())for(const k in KAEMPER)if(KAEMPER[k].land===G.area){const D=KAEMPER[k],c=sted(6.5,{start:16});if(!c)continue;G.gates.push({x:c.x,y:c.y,til:'kaempe',kz:k,op:1,n:FOES[k].n,lv:kaempeLv(k),c:D.c});G.hs.push(c);G.lights.push({x:c.x,y:c.y,r:5.5,i:1.1,c:k==='slagge'?'lava':'cold'});
     for(let i=0;i<6;i++){const a=i/6*TAU+R()*.5;G.props.push({m:['sten','sten2','rubble'][i%3],x:c.x+Math.cos(a)*1.5,y:c.y+Math.sin(a)*1.5,r:R()*6,s:rnd(.8,1.1)})}G.pots=G.pots.filter(o=>dist(o,c)>1.8);if(H.lvl>=D.lv&&!H.boss[k])G.markers.push({x:c.x,y:c.y})}
   if(t==='boss'&&d.kz){const K=d.kz;K.doed=G.t;K.hoved.mode='doed';toast(FOES[d.k].n+' synker ned i dybet','','#ffd75e');bossSig(d,KAEMPER[d.k].doed);G.goal=[FOES[d.k].n,'Den er faldet. Gå gennem lyset'];const p=kzPos(0,15.2);Object.assign(G.exit,{x:p.x,y:p.y})}
   // de tre kræfter, som kun kæmperne giver

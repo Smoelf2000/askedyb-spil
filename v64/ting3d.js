@@ -17,7 +17,7 @@ const bil=n=>B[n]||(B[n]=Promise.all([I.loadT(`m3_${n}.webp`,1),I.loadT(`m3_${n}
 function hent(k){const F=FIG[k],n=F.f;return V[k]||(V[k]=Promise.all([Promise.resolve(window.M3D&&M3D[n]||script(`m3_${n}.js`)).then(()=>PAKUD.pust(M3D[n])),bil(F.bil||n)]).then(([p,t])=>{
   const d=M3D[n],g=new T.BufferGeometry();HELT3D.lag(d,p,0,['p','no','uv','ix']);const q=new Float32Array(d.n*3);for(let i=0;i<q.length;i++)q[i]=d.p[i]*d.s;
   g.setAttribute('position',new T.BufferAttribute(q,3));g.setAttribute('normal',new T.BufferAttribute(d.no,4,true));g.setAttribute('uv',new T.BufferAttribute(d.uv,2,true));g.setIndex(new T.BufferAttribute(d.ix,1));g.computeBoundingSphere();for(const x of['p','no','uv','ix'])delete d[x];
-  F.geo=g;F.mat=tingflade(t,F);return k}).catch(()=>{delete window.M3D?.[n];delete B[F.bil||n];setTimeout(()=>{delete V[k]},15000)}))}
+  F.geo=g;F.mat=tingflade(t,F);F.bill=t;return k}).catch(()=>{delete window.M3D?.[n];delete B[F.bil||n];setTimeout(()=>{delete V[k]},15000)}))}
 /* det, området skal bruge. Når alt er her, tegnes området igen med det nye */
 function brug(L){if(!paa())return;const M=[...new Set(L)].filter(k=>FIG[k]&&!FIG[k].geo);if(M.length)Promise.all(M.map(hent)).then(r=>r.some(Boolean)&&naar&&naar())}
 const har=k=>paa()&&FIG[k]&&FIG[k].geo?FIG[k]:null;
@@ -25,5 +25,5 @@ const har=k=>paa()&&FIG[k]&&FIG[k].geo?FIG[k]:null;
 const prop=p=>p.m==='arch'&&(p.s||1)>=PORT.fra&&har('port')?['port',Math.min(p.s,PORT.max)]:[p.m,p.s||1];
 /* alt, hvad et område bruger */
 const omraade=G=>[...G.props.map(p=>p.m==='arch'&&(p.s||1)>=PORT.fra?'port':p.m),...(G.things||[]).map(o=>o.m),...(G.chests.length?['chest']:[]),...((G.gates||[]).some(e=>e.til==='hule')?['krypt']:[])].flatMap(k=>k==='chest'?['chest','lid']:[k]);
-return{FIG,brug,har,prop,omraade,paa,set naar(f){naar=f},bind(i){I=i}}
+return{FIG,flade:n=>tingflade(FIG[n].bill,FIG[n]),brug,har,prop,omraade,paa,set naar(f){naar=f},bind(i){I=i}}
 })();

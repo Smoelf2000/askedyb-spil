@@ -39,4 +39,4 @@ HOOK.push((t,d)=>{if(t==='build')G.vandrer=null;const V=G.vandrer;
   // første gang man ser stedet, hvor den står
   if(t==='tick'&&H&&H.saaKolos===1&&G.area==='mark'&&!G.safe&&!H.boss.kolos){const q=G.gates.find(q=>q.kz==='kolos');if(q&&dist(q,G.p)<7){H.saaKolos=2;tale('Stemmen','stemme','Dér står han. Kan du huske klangen fra sandet?')}}});
 /* kameraet: samme retning, så styrepinden passer, men lavere, så man ser hen over klitterne */
-{const f=GFX.frame;GFX.frame=(g,dt,o={})=>{const V=g.vandrer;if(V&&V.kig>0&&!o.film&&typeof kamMix==='function'){const k=V.kig*V.kig*(3-2*V.kig),a=GFX.kamNu(),p=g.p;a.x=o.fx??p.x;a.y=o.fz??p.y;a.h=o.lift??.5;o={...o,film:kamMix(a,{x:a.x-1.5,y:a.y-1.5,h:4.3,hv:15,el:.19,az:a.az},k)}}return f(g,dt,o)}}
+{const f=GFX.frame;GFX.frame=(g,dt,o={})=>{const V=g.vandrer||g.udsigt;if(V&&V.kig>0&&!o.film&&typeof kamMix==='function'){const k=V.kig*V.kig*(3-2*V.kig),a=GFX.kamNu(),p=g.p;a.x=o.fx??p.x;a.y=o.fz??p.y;a.h=o.lift??.5;o={...o,film:kamMix(a,{x:a.x-1.5,y:a.y-1.5,h:4.3,hv:15,el:.19,az:a.az},k)}}return f(g,dt,o)}}
