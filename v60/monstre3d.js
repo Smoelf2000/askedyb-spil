@@ -24,13 +24,18 @@ const KILDE=[['Sjæleløs','Skeleton Warrior','skeleton-warrior-4f0bcf2feb834553
   ['Brok','Dwarven Runesmith with Rune War Hammer','dwarven-runesmith-with-rune-war-hammer-5be0c16b2d3540cd8648a65887895cd0','Pigcraft'],
   ['Munkene','Corrupted Monk - Ash-Grey Ritual Robes','corrupted-monk-ash-grey-ritual-robes-b45845141ed74a0abc191ac528e3e869','Pigcraft'],
   ['Odd','Grim Bounty Hunter - Dark Fantasy Manhunter','grim-bounty-hunter-dark-fantasy-manhunter-ee10ec89c95741a4b4fe3bce1713c7ee','Pigcraft'],
-  ['Sigrid','Dark Forest Witch','dark-forest-witch-66d6ed8f943e4cd48f514c16c29a04bd','Pigcraft']];
+  ['Sigrid','Dark Forest Witch','dark-forest-witch-66d6ed8f943e4cd48f514c16c29a04bd','Pigcraft'],
+  ['Vejsten','Floating Rune Monolith - Ancient Stone','floating-rune-monolith-ancient-stone-b704ecaec4fd4215a775baef7d64924a','Pigcraft'],
+  ['Porte','Ancient Stone Gate Ruin - Moss Covered','ancient-stone-gate-ruin-moss-covered-bb1b8cefb79b45b3b3c771cc0c61bcd7','Pigcraft'],
+  ['Sarkofager','Stone Sarcophagus with Effigy Lid','stone-sarcophagus-with-effigy-lid-4f3d8c87a8614490bb616649d14fd27e','Pigcraft'],
+  ['Gravindgange','Weathered Stone Crypt Entrance','weathered-stone-crypt-entrance-9595297ceeb8487c847e6dba9f875d95','Pigcraft'],
+  ['Kister','Runic Treasure Chest - Iron Bound','runic-treasure-chest-iron-bound-d57648971877449ea0d74ffff95b98ae','Pigcraft']];
 // hvilken figur hver slags bruger
-const TIL={skel:'skel',archer:'skel',vaern:'skel',jager:'loeber',brute:'brute',imp:'imp',cult:'cult',sanger:'cult',stjerne:'cult',aander:'maner',wraith:'wraith',golem:'golem',byld:'golem',isgolem:'golem',druknet:'hag',anker:'anker',krabbe:'krabbe',ulv:'ulv',boss:'abbed',demon:'kharn',stemme:'stemme',lytter:'lytter',ysra:'ysra',sirene:'ysra',hald:'hald',skipper:'rorik',p_brok:'brok',p_mads:'mads',p_odd:'odd',p_sigrid:'sigrid'};
+const TIL={skel:'skel',archer:'skel',vaern:'skel',jager:'loeber',brute:'brute',imp:'imp',cult:'cult',sanger:'cult',stjerne:'cult',aander:'maner',wraith:'wraith',golem:'golem',byld:'golem',isgolem:'golem',druknet:'hag',anker:'anker',krabbe:'krabbe',ulv:'ulv',boss:'abbed',demon:'kharn',stemme:'stemme',lytter:'lytter',ysra:'ysra',sirene:'ysra',hald:'hald',skipper:'rorik',p_brok:'brok',p_mads:'mads',p_odd:'odd',p_sigrid:'sigrid',p_liv:'liv',p_tove:'tove',p_vigga:'vigga'};
 // disse har deres egen figur, selv om de ellers låner en andens udseende
 const EGNE={hald:1,skipper:1,stemme:1};
 // folk i lejren og ude i verden: efter hvem de er, ellers efter deres gamle udseende
-const PERS={brok:'p_brok',ulv:'cult',liv:0},PLOOK={cult:'p_mads',knight:'p_odd',witch:'p_sigrid'},person=(id,l)=>PERS[id]??PLOOK[l]??0;
+const PERS={brok:'p_brok',ulv:'cult',liv:'p_liv',tove:'p_tove',vigga:'p_vigga'},PLOOK={cult:'p_mads',knight:'p_odd',witch:'p_sigrid',weaver:'p_mads'},person=(id,l)=>PERS[id]??PLOOK[l]??0;
 // lys: hvor lyst figurens billede tegnes. ben: hvor langt ud benene skubber stoffet. hjelm: må bære hovedtøj. hoved: midten af hovedet på portrættet, og hvor stort et udsnit
 const FIG={skel:{lys:.95,ben:.7,hjelm:1,hoved:[0,1.66,0],span:.62},brute:{lys:.8,ben:1,hoved:[0,1.45,0],span:1.05},imp:{lys:1.05,hoved:[0,.62,0],span:1.1,drej:-.6},
   // vaab: null betyder, at figuren selv holder sit våben (eller slår med næverne). gloed: farvede sprækker lyser. F: andre bevægelser end den fjende, den afløser
@@ -38,17 +43,19 @@ const FIG={skel:{lys:.95,ben:.7,hjelm:1,hoved:[0,1.66,0],span:.62},brute:{lys:.8
   golem:{lys:.8,ben:1,vaab:null,gloed:.15,hoved:[0,1.4,.1],span:1.2},hag:{lys:1.3,ben:.7,vaab:null,hoved:[0,1.5,.3],span:.75},anker:{lys:1,ben:1,hoved:[0,1.4,.2],span:1.3},krabbe:{lys:1,hoved:[0,.6,0],span:1.4,drej:-.5},ulv:{lys:1.4,hoved:[0,.72,.5],span:.9,drej:-.7},
   abbed:{lys:1.4,ben:.8,vaab:null,gloed:.7,hoved:[0,1.65,0],span:.85},kharn:{lys:1.6,ben:.9,gloed:.8,hoved:[0,1.65,0],span:.95},stemme:{lys:1.2,ben:.6,gloed:.3,hoved:[0,1.65,0],span:.85},lytter:{lys:1.1,ben:.6,vinger:1,hoved:[0,1.7,0],span:1},
   ysra:{lys:1.6,ben:.6,hoved:[0,1.65,0],span:.75,F:{svaev:.03}},hald:{lys:1.6,ben:.9,vaab:null,hoved:[0,1.65,0],span:.85,F:{hvile:0,greb:0,idle:'h_idle',run:'h_walk',walk:'h_walk',hit:['s_hit2'],die:['s_die2'],slag:[['k_a1',.35],['s_a1',.62]],takt:1,boss:1}},rorik:{lys:1.2,ben:.8,vaab:null,hoved:[0,1.6,0],span:.85,F:{hvile:0,greb:0,idle:'h_idle',run:'h_walk',walk:'h_walk',hit:['s_hit2'],die:['s_die2'],slag:[['k_a1',.35],['h_a1',.3]],takt:1.15,boss:1}},
-  brok:{lys:1.1,ben:1,vaab:null,hoved:[0,1.28,0],span:.85,s:1.08,ret:.9},mads:{lys:1.5,ben:.7,hoved:[0,1.62,0],span:.8,s:1.06},odd:{lys:1.4,ben:.8,hoved:[0,1.66,0],span:.8,s:1.06},sigrid:{lys:1.2,ben:.8,hoved:[0,1.5,.35],span:.95,s:1.04,ret:.95,bag:.42}};
+  brok:{lys:1.1,ben:1,vaab:null,hoved:[0,1.28,0],span:.85,s:1.08,ret:.9},mads:{lys:1.5,ben:.7,hoved:[0,1.62,0],span:.8,s:1.06},odd:{lys:1.4,ben:.8,hoved:[0,1.66,0],span:.8,s:1.06},sigrid:{lys:1.2,ben:.8,hoved:[0,1.5,.35],span:.95,s:1.04,ret:.95,bag:.42},
+  // helt: lavet over en af heltenes figurer, i egne farver (FOLK3 i helt3d.js)
+  liv:{helt:1,hoved:[0,1.68,0],span:.85,s:1},tove:{helt:1,hoved:[0,1.62,0],span:.72,s:1},vigga:{helt:1,hoved:[0,1.6,0],span:.75,s:.95}};
 const D={},klar={};
 const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(Error(u));document.head.append(s)});
 function geo(d){const g=new T.BufferGeometry(),A=(k,s,z,N)=>g.setAttribute(k,new T.BufferAttribute(d[s],z,N)),q=d.p,p=new Float32Array(d.n*3);for(let i=0;i<p.length;i++)p[i]=q[i]*d.s;
   g.setAttribute('position',new T.BufferAttribute(p,3));A('normal','no',4,true);A('uv','uv',2,true);A('skinIndex','si',4,false);A('skinWeight','sw',4,true);g.setIndex(new T.BufferAttribute(d.ix,1));g.computeBoundingSphere();for(const k of['p','no','uv','si','sw','ix'])delete d[k];return g}
 /* Figurerne hentes først, når et område har brug for dem. Til den er her, og hvis den mangler, vises den gamle. HOLD er dem, der er brug for nu; resten slippes ud af grafikkortet og lægges selv op igen, hvis de kommer tilbage */
 let hold=new Set(),naar=null;const vent={};
-const enkelt=n=>vent[n]||(vent[n]=Promise.all([Promise.resolve(window.M3D&&M3D[n]||script(`m3_${n}.js`)).then(()=>PAKUD.pust(M3D[n])),I.loadT(`m3_${n}.webp`,1),I.loadT(`m3_${n}_n.webp`),I.loadT(`m3_${n}_rm.webp`)]).then(([p,a,b,c])=>{const d=D[n]=M3D[n],F=FIG[n];HELT3D.lag(d,p,0,['p','no','uv','si','sw','ix']);F.tex=[a,b,c];F.geo=geo(d);if(d.led)F.h3=folk(n,d,F);klar[n]=1;if(naar)naar(n)}).catch(()=>{delete window.M3D?.[n];setTimeout(()=>{delete vent[n]},15000)}));
+const enkelt=n=>vent[n]||(vent[n]=(FIG[n].helt?HELT3D.folk(n,FIG[n]).then(()=>{klar[n]=1;if(naar)naar(n)}):Promise.all([Promise.resolve(window.M3D&&M3D[n]||script(`m3_${n}.js`)).then(()=>PAKUD.pust(M3D[n])),I.loadT(`m3_${n}.webp`,1),I.loadT(`m3_${n}_n.webp`),I.loadT(`m3_${n}_rm.webp`)]).then(([p,a,b,c])=>{const d=D[n]=M3D[n],F=FIG[n];HELT3D.lag(d,p,0,['p','no','uv','si','sw','ix']);F.tex=[a,b,c];F.geo=geo(d);if(d.led)F.h3=folk(n,d,F);klar[n]=1;if(naar)naar(n)})).catch(()=>{delete window.M3D?.[n];setTimeout(()=>{delete vent[n]},15000)}));
 /* områdets fjender: hent det, der mangler, og slip det, der ikke bruges */
 function omraade(L){if(!I||!valgt())return;const h=new Set;for(const k of L)if(TIL[k])h.add(TIL[k]);for(const n of h)if(!klar[n])enkelt(n);
-  for(const n in klar)if(hold.has(n)&&!h.has(n)){const F=FIG[n];for(const x of F.tex)x.dispose();F.geo.dispose()}hold=h}
+  for(const n in klar)if(hold.has(n)&&!h.has(n)){const F=FIG[n];if(F.c&&typeof H!=='undefined'&&H&&H.cls===F.c)continue;if(F.grej){F.grej.dispose();F.grej=null}for(const x of F.tex)x.dispose();F.geo.dispose()}hold=h}
 /* overfladen er heltens, men uden rustning. uGl: x lader de kraftige farver lyse, y bytter rød og blå (isgolem) */
 function mflade(F,rim,is){const m=HELT3D.flade(rim,F.tex,F.lys),u=m.userData.u.uGl={value:new T.Vector2(F.gloed||0,is?1:0)},f=m.onBeforeCompile,A='uniform sampler2D uRM;',B='float hS=0.;';
   m.onBeforeCompile=s=>{f(s);let q=s.fragmentShader;if(!q.includes(A)||!q.includes(B))return console.error('monstre3d: fladen passer ikke');s.uniforms.uGl=u;

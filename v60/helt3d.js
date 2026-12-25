@@ -1,6 +1,6 @@
 /* Askedyb: de færdige 3D-helte. Hver klasse har en figur af Pigcraft (CC BY 4.0, krediteret under Spil).
    Figurerne sidder direkte på spillets eget skelet (look.js), så løb, slag, rul, evner og våben er de samme som før.
-   Kun spillerens egen helt bruger dem. Valget står i menuen under Spil (DB.opt.helt: 'ny' eller 'gl').
+   Spillerens egen helt bruger dem, og Liv, Tove og Vigga i deres egne farver og tøj (FOLK3). Valget står i menuen under Spil (DB.opt.helt: 'ny' eller 'gl').
    Filerne laves af tools/look/nh_*.py (Skyggevæver) og h3_*.py (de fire andre). En figur hentes først, når dens klasse skal bruges */
 window.HELT3D=(()=>{
 'use strict';
@@ -38,8 +38,8 @@ function bygGeo(D){const g=new T.BufferGeometry(),n=D.n,A=(k,s,z,N)=>g.setAttrib
     // Skyggevæver uden koggeret, til når en kappe dækker ryggen
     g.setAttribute('aReg',new T.BufferAttribute(R,4,true));bar=uden(g,ix,i=>K[i])}
   for(const k of['p','no','uv','m','si','sw','ix'])delete D[k];return[g,bar]}
-const REGH='varying vec4 vReg;uniform vec4 uReg[5];uniform vec3 uKan[5];uniform vec3 uTon;',REGF='{float zk=max(-vReg.x,0.);vec4 zr=vec4(max(vReg.xy,0.),vReg.zw);vec4 t=uReg[0]*zr.x+uReg[1]*zr.y+uReg[2]*zr.z+uReg[3]*zr.w+uReg[4]*zk;vec3 kk=uKan[0]*zr.x+uKan[1]*zr.y+uKan[2]*zr.z+uKan[3]*zr.w+uKan[4]*zk;float l=dot(diffuseColor.rgb,vec3(.3,.59,.11))*uTon.x;diffuseColor.rgb=mix(diffuseColor.rgb,mix(t.rgb*clamp(l,.12,2.),kk*clamp(l*.4,.3,1.4),smoothstep(uTon.y,uTon.z,l)),t.a);}',
-  regStd=F=>({uReg:{value:[0,0,0,0,0].map(()=>new T.Vector4(0,0,0,0))},uKan:{value:[0,0,0,0,0].map(()=>new T.Vector3(0,0,0))},uTon:{value:new T.Vector3(...F.ton)}});
+const REGH='varying vec4 vReg;uniform vec4 uReg[5];uniform vec3 uKan[5];uniform vec3 uTon;uniform vec4 uHaar;',REGF='{float zk=max(-vReg.x,0.);vec4 zr=vec4(max(vReg.xy,0.),vReg.zw);vec4 t=uReg[0]*zr.x+uReg[1]*zr.y+uReg[2]*zr.z+uReg[3]*zr.w+uReg[4]*zk;vec3 kk=uKan[0]*zr.x+uKan[1]*zr.y+uKan[2]*zr.z+uKan[3]*zr.w+uKan[4]*zk;float l=dot(diffuseColor.rgb,vec3(.3,.59,.11))*uTon.x;diffuseColor.rgb=mix(diffuseColor.rgb,mix(t.rgb*clamp(l,.12,2.),kk*clamp(l*.4,.3,1.4),smoothstep(uTon.y,uTon.z,l)),t.a);float hm=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b));diffuseColor.rgb=mix(diffuseColor.rgb,uHaar.rgb*clamp(hm*2.2,.15,2.),uHaar.w*step(dot(abs(vReg),vec4(1.)),.3)*smoothstep(.3,.2,(hm-min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)))/(hm+.001)));}',
+  regStd=F=>({uReg:{value:[0,0,0,0,0].map(()=>new T.Vector4(0,0,0,0))},uKan:{value:[0,0,0,0,0].map(()=>new T.Vector3(0,0,0))},uTon:{value:new T.Vector3(...F.ton)},uHaar:{value:new T.Vector4(0,0,0,0)}});
 /* overfladen: figurens egne billeder i spillets lys. aMat (ruhed, metal, glød) læses fra et billede i stedet for fra punkterne. F er heltens figur, og uden den (monstrene) er der ingen farver at skifte */
 function flade(rim,te,lys,F){const m=new T.MeshStandardMaterial({map:te[0],normalMap:te[1]});m.color.multiplyScalar(lys);
   m.userData.u={uRim:{value:new T.Color(...rim).multiplyScalar(.6)},uTint:{value:new T.Vector4(0,0,0,0)},uFlash:{value:0},uRM:{value:te[2]},...(F?regStd(F):{})};I.patch(m,{model:1,ny:1});const f=m.onBeforeCompile,byt=(s,a,b)=>{if(!s.includes(a))console.error('helt3d mangler',a);return s.replace(a,b)};
@@ -62,6 +62,13 @@ const PAL={
   ridder:{m:[.5,.52,.56,.3,.95],k:[.7,.48,.16,.3,.95],s:[.16,.02,.025],f:[.05,.02,.02],g:[1.2,.8,.3],l:.8},
   vaever:{m:[.13,.1,.2,.35,.95],k:[.5,.42,.7,.32,.95],s:[.06,.022,.13],f:[.03,.015,.06],g:[.6,.25,1.4],l:1},
   heks:{m:[.2,.07,.04,.45,.8],k:[.85,.45,.12,.3,.95],s:[.17,.025,.015],f:[.05,.015,.01],g:[1.5,.5,.1],l:1}};
+// folk, der er lavet over en helts figur (c). Hver har to egne farver (p og q), eget tøj og eventuelt egen hårfarve, så ingen af dem kan forveksles med en helt.
+// reg er farven på hætte, krop, arme, ben og kjole, og del er tøjet: [navn, farve]
+const FOLK3={
+  liv:{c:'witch',p:{m:[.3,.33,.42,.4,.9],k:[.75,.78,.9,.35,.9],s:[.05,.13,.42],f:[.02,.04,.12],g:[.3,.6,1.4],l:.8},q:{m:[.5,.55,.65,.4,.9],k:[.75,.78,.9,.35,.9],s:[.3,.36,.5],f:[.1,.12,.2],g:[.3,.6,1.4],l:.8},reg:['pppqp',.9],del:[['hat','p']]},
+  tove:{c:'falk',haar:[.2,.075,.03,1],p:{m:[.17,.15,.1,.6,.4],k:[.4,.27,.1,.6,.3],s:[.05,.15,.045],f:[.2,.13,.07],g:[.5,.6,.2],l:0},q:{m:[.3,.2,.1,.6,.4],k:[.5,.33,.15,.6,.3],s:[.2,.105,.045],f:[.3,.22,.14],g:[.5,.6,.2],l:0},reg:['ppqqp',.9],del:[['c2','p']]},
+  vigga:{c:'binder',p:{m:[.3,.2,.1,.6,.4],k:[.75,.5,.2,.45,.7],s:[.4,.24,.075],f:[.16,.08,.03],g:[.9,.6,.2],l:0},q:{m:[.25,.12,.08,.6,.4],k:[.6,.4,.18,.45,.7],s:[.26,.05,.035],f:[.12,.03,.02],g:[.9,.6,.2],l:0},reg:['qppqp',.88],del:[['c1','q']]}};
+for(const n in FOLK3){const f=FOLK3[n];PAL[n+'_p']=f.p;PAL[n+'_q']=f.q;f.v={L:f.del.map(([d,k])=>[d,n+'_'+k]),reg:[...f.reg[0]].map(k=>[n+'_'+k,f.reg[1]]),f:null}}
 const FARV=['jern','staal','guld','saet','unik'],SLOT={h:['h1','h2','h3'],a:['a1','a2','a3'],g:['g1','g2','g3'],b:['b1','b2','b3']},REG={h:0,a:1,g:2,b:3};
 // samme sjældenhed, ny ting: kantens farve skifter lidt efter tingens navn, så også et bytte mellem to blå ting kan ses
 const hash=n=>{let h=7;for(const c of n||'')h=(h*31+c.charCodeAt(0))>>>0;return h},SKIFT=[[1,1,1],[1.25,.8,.6],[.7,1.05,1.2]];
@@ -83,7 +90,7 @@ function valg(H){const FF=figH(),g=H.gear,u=r=>{const k=H.look&&H.look[r];return
 function palet(navn,F){const[n,h]=navn.split('.'),p=PAL[n],k=SKIFT[+h||0],o=[p.m,p.k.map((v,i)=>i<3?v*k[i]:v),LAE,[...p.s,.88,0],[...p.g,.5,0,p.l],MOE,[...p.f,n==='knogle'?.65:.9,0]].map(q=>[q[0],q[1],q[2],q[3],q[4]||0,q[5]||0]);
   if(F){const l=v=>v[0]*.3+v[1]*.59+v[2]*.11,mal=(q,c,a)=>{for(let i=0;i<3;i++)q[i]=q[i]*(1-a)+c[i]*a};mal(o[0],F.m.map(v=>v*clamp(l(o[0])/(l(F.m)+.01),.35,.9)),.75);mal(o[1],F.m.map(v=>v*1.25),.7);mal(o[2],F.s,.6);mal(o[3],F.s,.9);mal(o[6],F.s.map(v=>v*.5),.8);if(F.lys)o[1][5]=F.lys}return o}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function grej(v){if(!v.L.length)return null;const F=v.f&&window.farvAf(v.f),U=figH().ru,S=U.s,G=v.L.map(q=>[U.l[q[0]],palet(q[1],F)]);let n=0,m=0;for(const[d]of G){n+=d.n;m+=d.ix.length}const p=new Float32Array(n*3),no=new Int8Array(n*4),c=new Float32Array(n*3),a=new Uint8Array(n*4),si=new Uint8Array(n*4),sw=new Uint8Array(n*4),ix=new Uint16Array(m);let o=0,e=0;
+function grej(v,U=figH().ru){if(!v.L.length)return null;const F=v.f&&window.farvAf(v.f),S=U.s,G=v.L.map(q=>[U.l[q[0]],palet(q[1],F)]);let n=0,m=0;for(const[d]of G){n+=d.n;m+=d.ix.length}const p=new Float32Array(n*3),no=new Int8Array(n*4),c=new Float32Array(n*3),a=new Uint8Array(n*4),si=new Uint8Array(n*4),sw=new Uint8Array(n*4),ix=new Uint16Array(m);let o=0,e=0;
   for(const[d,P]of G){for(let i=0;i<d.n*3;i++)p[o*3+i]=d.p[i]*S;no.set(d.no,o*4);si.set(d.si,o*4);sw.set(d.sw,o*4);for(let i=0;i<d.n;i++){const q=P[d.m[i]],k=d.sk[i]/255,j=o+i,l=q[5]?1:k*k*.55+k*.5;for(let b=0;b<3;b++)c[j*3+b]=q[b]*l;a[j*4]=255*q[3];a[j*4+1]=255*q[4];a[j*4+2]=255*q[5]}for(let i=0;i<d.ix.length;i++)ix[e+i]=d.ix[i]+o;o+=d.n;e+=d.ix.length}
   const g=new T.BufferGeometry();for(const[k,x,z,N]of[['position',p,3,false],['normal',no,4,true],['color',c,3,false],['aMat',a,4,true],['skinIndex',si,4,false],['skinWeight',sw,4,true]])g.setAttribute(k,new T.BufferAttribute(x,z,N));g.setIndex(new T.BufferAttribute(ix,1));return g}
 function toner(U,K,v){const F=v.f&&window.farvAf(v.f);for(let i=0;i<5;i++){const q=v.reg[i];if(F){U[i].set(...F.s,.6);K[i].set(...F.m)}else if(q){const[n,h]=q[0].split('.'),p=PAL[n],k=SKIFT[+h||0];U[i].set(...p.s,q[1]);K[i].set(p.k[0]*k[0],p.k[1]*k[1],p.k[2]*k[2])}else U[i].set(0,0,0,0)}}
@@ -92,6 +99,7 @@ const slip=f=>{if(f.gm)f.gm.geometry.dispose();if(f.gmat)f.gmat.dispose()};
 const valgt=()=>!window.DB_opt||window.DB_opt().helt!=='gl',noegle=()=>H?valg(H).key:'';
 /* en klasses figur: det, look.js, gfx.js og ui.js skal bruge */
 function figur(F){let venter=null,ikM=null,D=null,geo=null,bar=null,tex=null;const nh=F.id==='nh',f_='helt_'+F.id,data=()=>nh?window.HELT_NH:window.HELTE&&window.HELTE[F.id],rust=()=>nh?window.HELT_RU:window.HELTR&&window.HELTR[F.id],r_=nh?'helt_ru.js':'helt_ru_'+F.id+'.js';
+  const ikonMat=()=>{const u=regStd(F),m=new T.MeshStandardMaterial({map:tex[0],normalMap:tex[1],roughnessMap:tex[2],metalnessMap:tex[2],roughness:1,metalness:.6,color:new T.Color(.93,.93,1.035).multiplyScalar(F.lys)});m.userData.u=u;m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aReg;varying vec4 vReg;').replace('#include <begin_vertex>','#include <begin_vertex>\nvReg=aReg;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+REGH).replace('#include <roughnessmap_fragment>',REGF+'\n#include <roughnessmap_fragment>')};return m};
   const X={NAVN:F.id,TAL:F.tal,CH:NHCH,klar:0,noegle,slip,get geo(){return geo},get led(){return D.led},
     /* henter figur, rustning og billeder én gang. Går det galt, bliver den gamle figur stående, og der kan prøves igen */
     hent(){return venter||(venter=Promise.all([Promise.all([data()||script(f_+'.js'),rust()||script(r_)]).then(()=>Promise.all([pakUd(data(),[data()]),pakUd(rust(),Object.values(rust().l))])),I.loadT(f_+'.webp',1),I.loadT(f_+'_n.webp'),I.loadT(f_+'_rm.webp')]).then(([,a,b,c])=>{D=data();F.ru=rust();if(D.CH)X.CH=D.CH;F.egen=D.reg&&D.reg[4]>0;if(!geo)[geo,bar]=bygGeo(D);tex=[a,b,c];X.klar=1},e=>{venter=null;throw e}))},
@@ -101,12 +109,20 @@ function figur(F){let venter=null,ikM=null,D=null,geo=null,bar=null,tex=null;con
     tag(f){const v=valg(H);if(f.grejK===v.key)return;f.grejK=v.key;if(f.gm){f.gm.geometry.dispose();f.g.remove(f.gm);f.gm=null}const u=f.mat.userData.u;toner(u.uReg.value,u.uKan.value,v);f.mesh.geometry=v.kappe?bar:geo;f.kappe=v.kappe||!!D.kappe;for(const c of f.ch)if(c.cape)c.ny=1;const g=grej(v);if(!g)return;
       if(!f.gmat){f.gmat=I.charMat([0,0,0],{ny:1});f.gmat.userData.u=u}f.gm=new T.SkinnedMesh(g,f.gmat);f.gm.bind(f.mesh.skeleton,new T.Matrix4());f.gm.castShadow=f.gm.receiveShadow=true;f.gm.frustumCulled=false;f.g.add(f.gm)},
     /* portræt og det store billede i tasken: figuren står, som den er lavet */
-    billede(){if(!ikM){const u=regStd(F);ikM=new T.MeshStandardMaterial({map:tex[0],normalMap:tex[1],roughnessMap:tex[2],metalnessMap:tex[2],roughness:1,metalness:.6,color:new T.Color(.93,.93,1.035).multiplyScalar(F.lys)});ikM.userData.u=u;ikM.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aReg;varying vec4 vReg;').replace('#include <begin_vertex>','#include <begin_vertex>\nvReg=aReg;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+REGH).replace('#include <roughnessmap_fragment>',REGF+'\n#include <roughnessmap_fragment>')}}const u=ikM.userData.u;toner(u.uReg.value,u.uKan.value,H?valg(H):{reg:[]});return ikM},
-    ikon(){const v=H?valg(H):null;return v?{krop:v.kappe?bar:geo,grej:grej(v)}:{krop:geo}}};return X}
+    billede(){ikM=ikM||ikonMat();const u=ikM.userData.u;toner(u.uReg.value,u.uKan.value,H?valg(H):{reg:[]});return ikM},
+    ikon(){const v=H?valg(H):null;return v?{krop:v.kappe?bar:geo,grej:grej(v)}:{krop:geo}},
+    /* en af folkene (FOLK3) på denne figur: egne farver, egne dele, intet våben, og aldrig spillerens tøj */
+    person(n,o){const v=FOLK3[n].v,kappe=v.L.some(q=>q[0][0]==='c');let im=null;const paa=m=>{const u=m.userData.u;toner(u.uReg.value,u.uKan.value,v);if(FOLK3[n].haar)u.uHaar.value.set(...FOLK3[n].haar);return m};
+      return{navn:n,person:1,tag(){},led:D.led,CH:X.CH,geo:kappe?bar:geo,TAL:F.tal,stof:Object.keys(X.CH),binding:X.binding,flade:rim=>paa(X.flade(rim)),
+        klar(f){f.kappe=kappe||!!D.kappe;const m=f.gmat=I.charMat([0,0,0],{ny:1}),q=f.gm=new T.SkinnedMesh(o.grej||(o.grej=grej(v,F.ru)),m);m.userData.u=f.mat.userData.u;q.bind(f.mesh.skeleton,new T.Matrix4());q.castShadow=q.receiveShadow=true;q.frustumCulled=false;f.g.add(q)},
+        ikon:()=>({krop:kappe?bar:geo,grej:grej(v,F.ru)}),billede:()=>im||(im=paa(ikonMat()))}},
+    get tex(){return tex}};return X}
 const FX={};for(const c in FIG)FX[c]=figur(FIG[c]);
 /* Falkejægerens falk: krop og én vinge, der spejles. Den hentes sammen med hende */
 let fugl=null;const hentFugl=()=>fugl?Promise.resolve():Promise.all([(window.HELTR&&HELTR.fug?Promise.resolve():script('helt_fug.js')).then(()=>pakUd(HELTR.fug,Object.values(HELTR.fug.l))),I.loadT('helt_fug.webp',1),I.loadT('helt_fug_n.webp'),I.loadT('helt_fug_rm.webp')]).then(([,...te])=>{const g=D=>{const g=new T.BufferGeometry(),p=new Float32Array(D.n*3);for(let i=0;i<p.length;i++)p[i]=D.p[i]*D.s;g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(D.no,4,true));g.setAttribute('uv',new T.BufferAttribute(D.uv,2,true));g.setIndex(new T.BufferAttribute(D.ix,1));return g},L=HELTR.fug.l;fugl={krop:g(L.krop),vinge:g(L.vinge),mat:flade([.3,.4,.55],te,2.2)}});
 return{KILDE,FIG,lag,flade,valgt,noegle,har:c=>!!FX[c],hent:c=>FX[c]?Promise.all([FX[c].hent(),c==='falk'&&hentFugl()]):Promise.resolve(),fugl:()=>FX.falk.klar&&valgt()?fugl:null,klar:c=>!!(FX[c]&&FX[c].klar),
+  /* henter figuren til en af folkene. o får hele den færdige figur */
+  folk:(n,o)=>FX[FOLK3[n].c].hent().then(()=>{const X=FX[FOLK3[n].c];o.h3=X.person(n,o);o.geo=o.h3.geo;o.tex=X.tex;o.c=FOLK3[n].c}),
   /* figuren til en klasse, hvis den er hentet og valgt */
   til:c=>FX[c]&&FX[c].klar&&valgt()?FX[c]:null,bind(i){I=i}}
 })();

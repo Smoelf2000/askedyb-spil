@@ -2865,11 +2865,11 @@ Monstre|Monsters
 Nye figurer|New figures
 Monstrenes figurer|The monsters' figures
 De gamle|The old ones
-Monstrenes figurer er bygget over|The monsters' figures are built from
+Figurerne til monstre, folk og ting er bygget over|The figures for monsters, people and things are built from
 af Pigcraft|by Pigcraft
 af M ANIMATION,|by M ANIMATION,
 af M ANIMATION|by M ANIMATION
-af Pigcraft. Alle har licensen CC BY 4.0. De er gjort lettere og har fået skelet.|by Pigcraft. All are licensed CC BY 4.0. They were made lighter and given skeletons.
+af Pigcraft. Alle har licensen CC BY 4.0. De er gjort lettere, og de levende har fået skelet.|by Pigcraft. All are licensed CC BY 4.0. They were made lighter, and the living ones were given skeletons.
 Skeleton Warrior|Skeleton Warrior
 Less Poly Boney Dark Spider Demon Evil Faceless|Less Poly Boney Dark Spider Demon Evil Faceless
 Ash-Grey Cultist - Ritual Mask & Chains|Ash-Grey Cultist - Ritual Mask & Chains
@@ -2892,6 +2892,11 @@ Dwarven Runesmith with Rune War Hammer|Dwarven Runesmith with Rune War Hammer
 Corrupted Monk - Ash-Grey Ritual Robes|Corrupted Monk - Ash-Grey Ritual Robes
 Grim Bounty Hunter - Dark Fantasy Manhunter|Grim Bounty Hunter - Dark Fantasy Manhunter
 Dark Forest Witch|Dark Forest Witch
+Floating Rune Monolith - Ancient Stone|Floating Rune Monolith - Ancient Stone
+Ancient Stone Gate Ruin - Moss Covered|Ancient Stone Gate Ruin - Moss Covered
+Stone Sarcophagus with Effigy Lid|Stone Sarcophagus with Effigy Lid
+Weathered Stone Crypt Entrance|Weathered Stone Crypt Entrance
+Runic Treasure Chest - Iron Bound|Runic Treasure Chest - Iron Bound
 Gravestone Golem - Cemetery Guardian|Gravestone Golem - Cemetery Guardian
 CC BY 4.0|CC BY 4.0
 Legendarisk|Legendary
