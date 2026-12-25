@@ -112,3 +112,77 @@ HOOK.push((t,d)=>{if(t==='build'){bobT=3;return}if(t!=='tick'||G.mode!=='play'||
   for(const z of G.zones)if(z.boble&&z.l<=.05&&!z.brast){z.brast=1;SFX.smash('saek');ring(z.x,z.y,z.r*1.2,[.55,1,.15],0xa8ff3a,1,.4);burst(z,12,['#b8ff4a','#5a7a1a'],3,22);const s={x:z.x,y:z.y,r:BOBLE.r,l:BOBLE.sky,m:BOBLE.sky,c:[.4,.85,.12],d:5};
       G.zones.push({...s,tick:.25,dmg:S.hp*BOBLE.skade},{...s,own:1,tick:.3,mul:.3,st:{w:.1},giftsky:1})}
   if((bobT-=d)>0)return;bobT=rnd(...BOBLE.tid);for(let i=0;i<9;i++){const a=R()*TAU,q=rnd(1.5,7),x=p.x+Math.cos(a)*q,y=p.y+Math.sin(a)*q;if(!iVand(x,y)||G.g[(y|0)*N+(x|0)]!==1||G.zones.some(z=>dist(z,{x,y})<2.4))continue;G.zones.push({x,y,r:BOBLE.r*.8,l:BOBLE.vokser,m:BOBLE.vokser,tick:99,dmg:0,c:[.5,.8,.15],d:5,boble:1});break}});
+
+/* ---------- Krystaltinderne: afsatser og stier langs klippen, broer over skyerne og en syngende grotte (niveau 25 til 27, syd for Hvidvidden) ---------- */
+nySlags('klippeulv','rimulv',{n:'Klippeulv',farve:[.85,.72,.62,.75],gore:['#8a7a6a','#5a4a40']});
+nySlags('krystalkryb','imp',{n:'Krystalkryb',farve:[1.3,.6,2.1,.88],hp:26,dmg:9,xp:19,gore:['#b08aff','#4a2a7a']});
+nySlags('toneprast','praest',{n:'Tonepræst',farve:[1.2,.7,1.7,.7],gore:['#5a3a8a','#e8c8ff']});
+nySlags('krystalgolem','isgolem',{n:'Krystalgolem',farve:[1.1,.55,1.9,.85],gore:['#b08aff','#4a3a6a']});
+nytLand('tinder',{n:'Krystaltinderne',akt:3,fra:'vidde',vej:[[31,50],[34,61]],lv:[25,27],d:'Så højt oppe hører man sig selv.',mix:['klippeulv','klippeulv','krystalkryb','toneprast','archer','krystalgolem'],
+  tema:{sprk:[.75,.35,1.5],fog:[.12,.16,.25],warm:[1,.66,.36],amb:[.3,.34,.44],floor:[1,1,1.08],wall:[.95,.95,1.05],fall:[.7,.6,1.2],mote:[[.8,.6,1],[.9,.95,1]],taage:.45,sne:.42,udenRaek:.7,bund:{k:'skyer',y:-7.5,ting:[['tinde',26,-9.5,-6.5,2.2,4.4],['sten2',30,-6,-2,1.4,3]]}},
+  flader:{g:'sten',j:'sne',m:'mur',mos:0,mosC:[0,0,0]},
+  land:{fro:8117,start:'vidde',sten:[36,14],pletter:[[33,10,7,.3],[14,15,6.5,.5],[51,17,6.5,.4],[33,31,8,.25],[12,38,6.5,.55],[53,40,7,.4],[31,53,7,.3]],
+    veje:[[[34,3],[33,10],[33,31],[31,53]],[[33,10],[14,15],[12,38],[31,53]],[[33,10],[51,17],[53,40],[31,53]],[[12,38],[33,31],[53,40]],[[31,53],[45,55]]],
+    ud:[{til:'vidde',x:34,y:3}],porte:[{a:'grotte',x:47,y:54,c:[.75,.35,1],stor:1}],plads:[[14,16],[52,18],[12,37]],
+    aaben:{r:2.7,sti:.42,flok:3,kister:3},bakke:{h:3.6,l:27,trin:3}},
+  pynt({Z,put,house,jars}){const K=['krystal_l','krystal_b','krystal_r'];for(const z of Z){put(z,K[z.i%3],4,{gap:1,s:[.8,1.35],lamp:{cold:1,skjult:1,lr:4.2,li:1}});put(z,K[(z.i+1)%3],1,{s:[.6,.9],lamp:{cold:1,skjult:1,lr:3,li:.8}});put(z,'gran',z.i===1||z.i===4?7:4,{s:[.9,1.35]});put(z,['sten2','sten'],3,{s:[1,1.7]});put(z,'rubble',3,{soft:1});put(z,'graes',4,{soft:1,s:[.8,1.2]});put(z,'brazier',1,{lamp:{lr:7.5}})}
+    house(Z[4],5,4,{hi:1.7});house(Z[2],4,4);house(Z[5],5,4,{hi:1.5});put(Z[3],'pillar',4,{r:0});put(Z[3],'statue',1,{gap:2});put(Z[1],'telt',2,{gap:1});jars(Z[1],3,[3,5])},
+  junk:['kasse','saek','krukke'],huler:['Ørnens sprække','Den blå åre','Minearbejdernes hvil'],faelder:['frost','lyn','krudt'],vejr:['krystalstoev','krystalstoev','sne'],musik:'vidde',klang:{r:.55,l:{vind:.8},e:[['krage',19,'dag'],['ulv',26]]}});
+VEJR.krystalstoev={n:'Krystalstøv',t:'Du får mana hurtigere tilbage',c:'#dcc0ff',mana:4,amb:1.06,taage:.9,ned:7};
+nytSted('grotte',{n:'Den syngende grotte',hjem:'tinder',boss:'stenklang',akt:3,d:'Hver krystal holder på en tone.',
+  tema:{sprk:[.75,.35,1.5],fog:[.045,.035,.09],warm:[.85,.5,.9],amb:[.14,.12,.22],floor:[.95,.9,1.1],wall:[.9,.85,1.1],fall:[.7,.5,1.3],mote:[[.8,.5,1],[.4,.8,1]],klit:{h:1.5,ting:[[['drypsten'],10,.8,1.5],[['drypsoejle'],1.6,.9,1.3],[['krystal_l','krystal_b','krystal_r'],7,.9,1.8],[['sten2','sten'],8,1,2]]}},flader:{g:'sten',j:'aske',m:'mur',mos:0,mosC:[0,0,0]},
+  etager:[{n:'Drypstenshallen',lv:27,rooms:5,mix:['krystalkryb','krystalkryb','toneprast','klippeulv','krystalgolem']},{n:'Den dybe tone',lv:27,rooms:3,mix:['krystalkryb','toneprast'],boss:1}],
+  junk:['kasse','krukke'],faelder:['lyn','frost'],musik:'taarn',klang:{r:.8,l:{vind:.1},e:[['hvisk',14]]},drys:[['krystal_l',7],['krystal_b',7],['krystal_r',5],['drypsten',8]]});
+nyHerre('stenklang',{over:'demon',tal:{n:'Stenklangen',look:'demon',lille:1,farve:[1.05,.55,1.8,.88],kalder:'krystalkryb',hp:2300,dmg:23,fc:[.7,.35,1],lc:0xa060ff,hex:'#d0a0ff',gore:['#b08aff','#3a2a5a'],xp:280},roest:'sten',
+  faser:[{ned:1,t:['klokke','hug','tramp'],cd:1},{ned:.6,t:['straaler','klokke2','hug','kugler'],cd:.85,sig:'Hør, hvor smukt I går i stykker.'},{ned:.3,t:['klokke3','straaler2','tramp','klokker'],cd:.7,sig:'Én tone til. Den sidste.'}],start:'Stille. Den er næsten ren.',
+  bog:['Han slog krystallerne i stykker for at finde den ene tone, der kunne overdøve Stemmen.','Han slår skiftevis tæt på sig og langt fra sig. Lyt efter takten.']});
+nyeOpgaver({id:'v7',who:'edda',open:'tinder',n:'Tre rene toner',t:'Klokkerne i lejren lyder forkert efter alt det her. Der gror krystaller på tinderne, og hver af dem holder på en tone. Hent mig tre, der er rene. Du kan høre det. Alle kan høre det.',type:'touch',a:'tinder',f:0,m:'krystal_b',s:1.1,lab:'En ren krystal',go:'Find tre rene krystaller',num:3,amb:3,r:{gold:420,gem:2},d:'Hør. Sådan lød morgenen, da jeg var barn.'},
+  {id:'v8',who:'brok',open:'tinder',n:'Den hårdeste sten',t:'Jeg har slået på alt, der kan slås på. Nu siger de, at der går en golem rundt deroppe af noget, ingen hammer bider på. Jeg vil have et stykke. Et stort.',type:'bounty',a:'tinder',f:0,k:'krystalgolem',name:'Den ubrudte',mods:['sej','skjold'],sc:1.35,hp:2.3,r:{up:1,gold:400},d:'Hammeren sprang. Endelig noget, der gider kæmpe imod.'});
+
+/* ---------- Vindeby: gader, huse og et torv ved havet, og ingen, der lukker op (niveau 20 til 22, syd for Den druknede kyst). Husene er de samme som i lejren (lejrting.js) ---------- */
+nySlags('byboer','skel',{n:'Bortløben byboer',farve:[.75,.85,1.05,.7],hp:34,dmg:10,xp:20,gore:['#9ab0c0','#3a4a5a']});
+nySlags('byvagt','vaern',{n:'Nattevægter',farve:[.55,.7,1.05,.7]});
+nySlags('sodkryb','imp',{n:'Sodkryb',farve:[.35,.35,.45,.9],hp:26,dmg:8,xp:16,gore:['#2a2a34','#6a7a9a']});
+nySlags('byskygge','wraith',{n:'Husånd',farve:[.7,1,1.5,.7]});
+nySlags('klokkesvend','brute',{n:'Klokkesvend',farve:[.6,.75,1.05,.7]});
+/* byplanen: gaderne er vejene i LAND, og husene står i rækker langs dem med forsiden ud mod gaden. Det, der er tilbage bag husene, er haver */
+const VINDE={gader:{vandret:[[15,8,56],[33,14,50],[50,8,56]],lodret:[[14,15,50],[50,15,50],[32,33,50]]},bred:1.1,hus:{hus_a:[4.2,3.2],hus_b:[3.2,2.8]}};
+function byplan({g,P,lamp,take,clear}){if(!P.length)return;const E=G.earth,K=VINDE,gade=(x,y)=>K.gader.vandret.some(([s,a,b])=>Math.abs(y-s-.5)<2.1&&x>a-2&&x<b+2)||K.gader.lodret.some(([s,a,b])=>Math.abs(x-s-.5)<2.1&&y>a-2&&y<b+2)||Math.hypot(x-32.5,y-33.5)<8.2||Math.abs(x-32.5)<2.2&&y<34;
+  const hus=(m,x,y,r,s)=>{let[w,d]=K.hus[m].map(v=>v*s);if(Math.abs(Math.sin(r))>.5)[w,d]=[d,w];const x0=Math.floor(x-w/2+.25),x1=Math.ceil(x+w/2-.25),y0=Math.floor(y-d/2+.25),y1=Math.ceil(y+d/2-.25);for(let j=y0-1;j<=y1;j++)for(let i=x0-1;i<=x1;i++){const ind=i>=x0&&i<x1&&j>=y0&&j<y1,k=j*N+i;if(ind&&(gade(i+.5,j+.5)||!clear(i,j,0))||!ind&&g[k]>1)return false}
+    for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){g[j*N+i]=2;take(i,j,0)}P(m,x,y,{r,s});const fx=x+Math.sin(r)*(d/2+.8),fy=y+Math.cos(r)*(Math.abs(Math.sin(r))>.5?0:d/2+.8);if(R()<.45){const lx=x+Math.sin(r)*(w/2+.7)+Math.cos(r)*1.6,ly=y+Math.cos(r)*(d/2+.7)+Math.sin(r)*1.6;if(clear(lx|0,ly|0,0,0)){P('lygte',lx,ly,{r});g[(ly|0)*N+(lx|0)]=2;lamp(lx,ly,{h:1.9,s:.5,lr:7.5,li:1.1})}}return true};
+  const raekke=(f,a,b)=>{for(let q=a;q<b;){const m=R()<.55?'hus_a':'hus_b',s=rnd(1.02,1.2);q+=f(m,q+VINDE.hus[m][0]*s/2,s)?VINDE.hus[m][0]*s+(R()<.25?2:1.1):1}};
+  // rådhuset og de to store huse ved siden af vender ud mod torvet
+  for(const x of[26.2,38.8])hus('hus_a',x,22.2,0,1.45);
+  for(const[s,a,b]of K.gader.vandret)for(const v of[-1,1])raekke((m,q,z)=>hus(m,q,s+.5+v*(2.6+VINDE.hus[m][1]*z/2),v<0?0:Math.PI,z),a,b);
+  for(const[s,a,b]of K.gader.lodret)for(const v of[-1,1])raekke((m,q,z)=>hus(m,s+.5+v*(2.6+VINDE.hus[m][1]*z/2),q,v<0?Math.PI/2:-Math.PI/2,z),a,b);
+  // haverne
+  for(let y=5;y<N-5;y++)for(let x=5;x<N-5;x++){const k=y*N+x;if(!g[k]||gade(x+.5,y+.5))continue;E[k]=.9;if(g[k]!==1||!clear(x,y,0))continue;const q=R();if(q<.035&&clear(x,y,1)){P(pick(['loevtrae2','gran']),x+.5,y+.5,{s:rnd(.75,1)});g[k]=2;take(x,y,1)}else if(q<.12){P(pick(['busk','busk','blomst']),x+.5,y+.5,{s:rnd(.7,1.1)})}else if(q<.3)P('graes',x+rnd(.1,.9),y+rnd(.1,.9),{s:rnd(.8,1.3)})}
+  // torvet
+  const T_=(m,x,y,r,s=1,b=0)=>{if(!clear(x|0,y|0,0,0))return;P(m,x,y,{r,s});for(let i=-b;i<=b;i++){const X_=(x+Math.cos(r)*i)|0,Y_=(y-Math.sin(r)*i)|0;if(g[Y_*N+X_]===1)g[Y_*N+X_]=2;take(X_,Y_,0)}};
+  T_('broend',32.5,35.5,0,1.25);take(32,35,1);T_('bod',26.5,31.5,.5,1,1);T_('bod_b',38.5,31.5,-.5,1,1);T_('bod_b',26.5,38.5,2.5,1,1);T_('bod_tom',38.5,38.5,-2.5,1,1);T_('vogn',35.5,40.5,.9,1,1);T_('klokkestol',25.5,35.2,Math.PI/2,1.1);T_('statue',39.8,35,-Math.PI/2,1);
+  for(const[x,y]of[[27.5,28.5],[37.5,28.5],[30.5,41.5],[34.5,27.5]]){T_('lygte',x,y,0);lamp(x,y,{h:1.9,s:.5,lr:8,li:1.15})}for(const x of[29.5,35.5])T_('fane',x,25.5,0,1.1)}
+nytLand('vindeby',{n:'Vindeby',akt:2,fra:'kyst',vej:[[53,49],[52,61]],lv:[20,22],d:'Alle døre er låst indefra.',mix:['byboer','byboer','sodkryb','byvagt','byskygge','archer','klokkesvend'],
+  tema:{fog:[.06,.075,.12],warm:[1.05,.62,.27],amb:[.27,.29,.39],floor:[.95,.95,1.02],wall:[.95,.93,.95],fall:[.25,.45,.6],mote:[[1,.75,.4],[.5,.6,.8]],taage:.85,vaad:.35,udenRaek:.8,bund:{k:'hav',y:-1.5,ting:[['baad',9,-1.65,-1.5,1,1.3],['sten2',40,-1.9,-1.4,1,2.2],['post',24,-1.8,-1.3,1.1,1.7]]}},
+  flader:{g:'klost',j:'jord',m:'mur',mos:.45,mosC:[.06,.1,.045]},
+  land:{fro:9203,start:'kyst',sten:[36,28],pletter:[[32,33,10,.1],[14,15,8,.12],[50,15,8,.12],[14,33,8,.12],[50,33,8,.12],[14,50,8,.12],[50,50,8,.12],[32,50,8,.12],[32,14,8,.12]],
+    veje:[[[32,3],[32,10],[32,15]],[[14,15],[23,15],[32,15],[41,15],[50,15]],[[14,33],[23,33],[32,33],[41,33],[50,33]],[[14,50],[23,50],[32,50],[41,50],[50,50]],[[14,15],[14,24],[14,33],[14,42],[14,50]],[[50,15],[50,24],[50,33],[50,42],[50,50]],[[32,33],[32,42],[32,50]],[[32,33],[32,26]]],
+    ud:[{til:'kyst',x:32,y:3}],porte:[{a:'raadhus',x:32,y:23,c:[.45,.7,1],stor:1}],plads:[[14,33],[50,34],[32,49]],
+    aaben:{r:9,flok:4,kister:3}},
+  pynt({Z,put,jars,g,P,lamp,take,clear}){byplan({g,P,lamp,take,clear});for(const z of Z){put(z,['toende','kasse','braende'],2,{gap:0});put(z,'bones',1,{soft:1});if(z.i)put(z,'brazier',1,{lamp:{lr:7.5}});jars(z,2,[2,5])}put(Z[5],'vogn',1,{gap:1});put(Z[7],'baalsted',1,{gap:1,lamp:{lr:8}})},
+  junk:['toende','kasse','kasse','saek','krukke'],huler:['Bagerens kælder','Den tomme smedje','Under apoteket'],faelder:['krudt','krudt','lyn'],vejr:['regn','taage','torden'],musik:'kyst',klang:{r:.35,l:{vind:.4},e:[['kaede',21],['hvisk',16],['krage',24,'dag'],['ulv',34,'nat']]}});
+nytSted('raadhus',{n:'Vindeby rådhus',hjem:'vindeby',boss:'borgmester',akt:2,d:'Borgmesteren holder stadig møde.',
+  tema:{trae:1,fog:[.045,.05,.085],warm:[1,.64,.3],amb:[.14,.145,.2],floor:[1,.88,.78],wall:[.95,.9,.9],fall:[.3,.5,.9],mote:[[1,.8,.45],[.5,.6,.9]],bund:{k:'hav',y:-3.2,taarn:1}},flader:{g:'planke',j:'jord',m:'mur',mos:.1,mosC:[.06,.08,.05]},
+  etager:[{n:'Arkivet',lv:22,rooms:6,mix:['byboer','byboer','byvagt','byskygge','sodkryb']},{n:'Mødesalen',lv:22,rooms:3,mix:['byboer','byvagt'],boss:1}],
+  junk:['kasse','kasse','toende'],faelder:['krudt','lyn'],musik:'krypt',klang:{r:.5,l:{vind:.1},e:[['knirk',9],['hvisk',12]]},drys:[['bench',8],['candles',8],['book',6]]});
+nyHerre('borgmester',{over:'hald',tal:{n:'Borgmester Tavs',look:'boss',farve:[.6,.8,1.35,.75],kalder:'byboer',hp:2150,dmg:22,fc:[.35,.65,1],lc:0x5aa0ff,hex:'#9fc8ff',gore:['#9ab0c0','#5aa0ff'],xp:255},roest:'munk',
+  faser:[{ned:1,t:['fej','grave','vifte'],cd:1.05},{ned:.6,t:['klokke','fej','straaler','grave'],cd:.85,sig:'Punkt to: Den fremmede er vedtaget væk.'},{ned:.3,t:['klokke2','vifte','straaler2','fej'],cd:.7,sig:'Eventuelt! Er der nogen, der har noget til eventuelt?'}],start:'Mødet er sat. Første punkt er dig.',
+  bog:['Han lod byen stemme om, hvorvidt den skulle høre Stemmen. Der var ingen stemmer imod.','Han følger dagsordenen. Når han banker i bordet, skal du ud til siden.']});
+nyeOpgaver({id:'v9',who:'ylva',open:'vindeby',n:'Post til Vindeby',t:'Jeg har båret breve til Vindeby i tyve år. De tre sidste nåede jeg ikke at hente. Kasserne står der sikkert endnu. Nogen skal læse dem, selv om det er for sent.',type:'touch',a:'vindeby',f:0,m:'kasse',s:.9,lab:'En postkasse',go:'Tøm tre postkasser',num:3,amb:3,r:{gold:340,item:it(2)},d:'"Kom hjem, når du kan." Alle tre. Så læser jeg dem højt i aften.'},
+  {id:'v10',who:'aske',open:'vindeby',n:'Den sidste vagt',t:'Vindeby havde en vægter, der råbte timerne. Han råber dem stadig. Men han går i ring, og hver gang han råber, forsvinder der et lys i et vindue. Lad ham få fri.',type:'bounty',a:'vindeby',f:0,k:'byvagt',name:'Vægteren, der aldrig fik fri',mods:['sej','staerk'],sc:1.35,hp:2.6,r:{gold:320,gem:1},d:'Klokken er mange, og alt er vel. Sådan sagde han det, da jeg var dreng.'});
+/* det, lejren siger, når man kommer hjem fra en af de fem herrer */
+Object.assign(BOSSORD,{
+  solkonge:['Du er solskoldet. Midt om natten.','Så solen er fri igen? Den må gerne vente til i morgen.','Der er sand i din rygsæk. Og i min suppe.'],
+  rodkonge:['Fuglene kom forbi i morges. De sang noget nyt.','Du har blade i håret. Lad dem sidde.','En eg med krone på. Jeg har set dummere konger.'],
+  krofatter:['Du lugter af mose og gammelt øl.','Så er regningen endelig betalt.','Lukketid. Det var også på tide.'],
+  borgmester:['Det var det møde. Endelig.','Der er lys i et vindue i Vindeby. Et rigtigt et.','Ingen stemte imod dig, vel?'],
+  stenklang:['Det ringer for mine ører. Men det er en god tone.','Bjerget er holdt op med at lytte. Det synger bare.','Han ledte efter én tone. Du gav ham den.']});

@@ -1,8 +1,8 @@
 /* Askedyb: livet i lejren. Smeden hamrer, bålet knitrer, folk går rundt og taler sammen, og de har noget at sige, når man kommer forbi.
    Ordene står over hovedet på den, der taler, og forsvinder af sig selv. Intet her åbner et vindue eller venter på et svar. Tallene står i LIVET, og ordene i HILS, BOSSORD og SNAKKE. */
 const LIVET={gang:1.25,naer:3,hils:3.6,igen:100,mellem:6,snak:[9,20],hoer:6,
-  steder:[[23.6,22.6],[20.4,22.4],[23.6,19.6],[20.5,19.9],[22.6,17.9],[27.3,24.6],[19.6,24.2],[17.2,21.4],[25.4,24.6],[35,23.6],[34.8,20.6],[22.4,35.2],[24,31.5]],
-  bliver:['ylva','brok','sigrid','ib','vigga','kaare','odd','liv'],ambolt:{x:25.6,y:20.6},essen:{x:26.7,y:21.2},baal:{x:22,y:21},slag:1.05};
+  steder:[[23.8,22.9],[20.3,22.7],[23.9,19.4],[20.5,19.2],[22.6,17.9],[25.4,25.4],[19.6,26.4],[16.6,22.4],[27.6,20.2],[14.6,22.6],[10.6,17.4],[7.2,19],[10.6,23.4],[6.6,26.2],[34.6,20.6],[37,19.4],[33.2,22.4],[22.4,36.6],[24.4,35.4],[20.4,37],[24.2,41.6],[7,34.6],[9.6,36.6],[36.2,34.6],[39.6,36.4]],
+  bliver:['ylva','brok','sigrid','ib','vigga','kaare','odd','liv'],ambolt:{x:32.3,y:18.3},essen:{x:32.5,y:15.7},baal:{x:22,y:21},slag:1.05};
 /* det første, man hører, når man kommer hjem fra en boss. De første tre, man går forbi, siger hver sit */
 const BOSSORD={
   boss:['Klokken har stået stille siden i går. Tak for det.','Morvar døbte min søn. Jeg er glad for, at det blev dig.','Så abbeden er borte. Hvem holder nu døren?'],
@@ -41,7 +41,7 @@ const SNAKKE=[
   {l:['Du snorker.','Jeg holder dem væk.']}];
 
 const FAST=[{n:'Stig',look:'knight',x:23.5,y:17.6,tint:[.34,.38,.44,.75],sub:'Portvagt',ord:['Porten er åben. Det er dem derude, der er lukkede.','Jeg tæller dem, der går ud. Jeg tæller igen, når de kommer hjem.','Stille nat. Det kan jeg ikke lide.']},
-  {n:'Gerda',look:'witch',x:18.6,y:22.6,tint:[.42,.3,.24,.8],sub:'Holder ilden',ord:['Et stykke brænde til, så holder den til i morgen.','Rør ikke gryden.','Sæt dig. Ilden er for alle.']}];
+  {n:'Gerda',look:'witch',x:21.3,y:38.2,tint:[.42,.3,.24,.8],sub:'Holder ilden',ord:['Et stykke brænde til, så holder den til i morgen.','Rør ikke gryden.','Sæt dig. Ilden er for alle.']}];
 let livT={hils:0,snak:6,snakker:null,slag:0,n:0,pop:0,gnist:0};
 const sig=(n,s,ekstra=0)=>{n.siger={s,t:0,d:1.5+s.length*.06+ekstra}};
 /* nærmeste vej mellem to steder i lejren */
@@ -51,13 +51,14 @@ const optagetSted=(p,n)=>G.npcs.some(q=>q!==n&&(dist(q,p)<1.3||q.maal&&dist(q.ma
 function hilsen(n){
   const s=H.sidst,mig=n.id==='landsby'?n.n:n.id;
   if(s&&s.af.length<3&&!s.af.includes(mig)){const L=BOSSORD[s.k];if(L&&s.af.length<L.length){const t=s.k==='demon'&&mig==='brok'?L[0]:L.find((x,i)=>!(s.sagt||[]).includes(i)&&!(s.k==='demon'&&i===0));if(t){s.af.push(mig);(s.sagt=s.sagt||[]).push(L.indexOf(t));return t}}}
+  if(n.ord&&R()<.6)return n.sidst=pick(n.ord.filter(x=>x!==n.sidst&&x.length<=70));
   if(H.faldt){H.faldt=0;return pick(HILS.fald)}
   const v=typeof vejret==='function'?vejret():'klar',L=[...(H.pots<1?HILS.tom:[]),...(H.kills<60?HILS.ny:[]),...((H.boss||{}).stemme?HILS.stor:[]),...(v==='regn'||v==='torden'?HILS.regn:v==='sne'?HILS.sne:[]),...(typeof erNat==='function'&&erNat()?HILS.nat:[]),...HILS.alle,...(HILS[n.id]||[]),...(HILS[n.id]||[])].filter(x=>x!==n.sidst);
   return n.sidst=pick(L)}
 function gaaTur(n){
   // hver tredje gang går man hen til en anden for at tale
   const ven=R()<.6?pick(G.npcs.filter(q=>q!==n&&!q.vej&&q.id!=='dyr')):null,L=ven?[[ven.x+1.5,ven.y+.8],[ven.x-1.5,ven.y+.8],[ven.x+.8,ven.y+1.5],[ven.x-.8,ven.y-1.5]].map(([x,y])=>({x,y})):[...LIVET.steder.map(([x,y])=>({x,y})),n.hjem,n.hjem],m=pick(L.filter(p=>open(p.x,p.y)&&!optagetSted(p,n)&&dist(p,n)>1));
-  if(!m)return;const v=vejTil(n,m);if(v&&v.length<34){n.vej=v;n.maal=m;n.ven=ven;n.bord=ven?1:0}}
+  if(!m)return;const v=vejTil(n,m);if(v&&v.length<46){n.vej=v;n.maal=m;n.ven=ven;n.bord=ven?1:0}}
 function livFolk(n,d){const p=G.p,taler=samNuMed(n),dp=dist(n,p);
   if(n.siger&&(n.siger.t+=d)>n.siger.d)n.siger=null;
   if(n.id==='brok')return smeden(n,d,taler||dp<2.4);

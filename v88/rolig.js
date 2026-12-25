@@ -93,7 +93,7 @@ function fjernKloster(){
   const w=[],lb=(x,y,z,b,h)=>w.push(x-b,y,z,x+b,y,z,x+b,y+h,z,x-b,y,z,x+b,y+h,z,x-b,y+h,z);for(const[x,y,z,b,h]of[[-3.4,7,1.72,.13,.9],[-1.4,7,1.72,.13,.9],[.6,7,1.72,.13,.9],[-6.4,8.9,2.17,.11,.5],[5.4,9.6,1.92,.12,.7]])lb(x,y,z,b,h);
   const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(w,3));const v=new T.Mesh(q,new T.MeshBasicMaterial({color:new T.Color(.25,.75,1.1),side:T.DoubleSide,fog:false}));v.frustumCulled=false;m.add(v);
   return fjernt=m}
-{const f=GFX.frame;GFX.frame=(g,dt,o)=>{const U=g.udsigt;if(U&&U.kig>0||fjernt&&fjernt.parent){const m=fjernKloster(),s=GFX.inner.scene;if(U&&U.kig>0){if(!m.parent)s.add(m);m.position.set(U.x+UDSIGT.fra[0],-2.9,U.y+UDSIGT.fra[1]);m.visible=true}else m.visible=false}return f(g,dt,o)}}
+{const f=GFX.frame;GFX.frame=(g,dt,o)=>{const U=g.udsigt;if(U&&U.kig>0||fjernt&&fjernt.parent){const m=fjernKloster(),s=GFX.inner.scene;if(U&&U.kig>0){if(!m.parent)s.add(m);const L=U.lejr,F=L?LEJRBY.kig:UDSIGT;m.position.set(U.x+F.fra[0],L?-9:-2.9,U.y+F.fra[1]);m.scale.setScalar(L?1.15:.74);L?m.material.color.setRGB(.2,.48,.95):m.material.color.setRGB(1,1,1);m.visible=true}else m.visible=false}return f(g,dt,o)}}
 HOOK.push((t,d)=>{if(!H||H.laan)return;
   if(t==='build')G.vej=G.udsigt=null;if(!iVej())return;
   if(t==='build'){vejStil();return}

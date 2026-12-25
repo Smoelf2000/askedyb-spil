@@ -135,23 +135,7 @@ function build(a,f){
   const stuck=o=>!ok[(o.y|0)*N+(o.x|0)];for(const o of[...G.foes,...G.chests,...G.shrines])if(stuck(o)){const r=rooms[ri(1,rooms.length-1)];o.x=r.cx+rnd(.2,.8);o.y=r.cy+rnd(.2,.8)}
   G.start={x:s.cx+.5,y:s.cy+.5};const keep=[...G.chests,...G.shrines,G.start,...(G.exit?[G.exit]:[])];G.pots=G.pots.filter(o=>open(o.x,o.y)&&!keep.some(k=>dist(k,o)<1.3));player(s.cx+.5,s.cy+.5);ev('build');
 }
-function camp(){
-  base('camp',0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N);G.rooms=[{x:15,y:16,w:15,h:12,cx:22,cy:22,hall:1}];
-  for(let y=16;y<28;y++)for(let x=15;x<30;x++)if(!((x===15||x===29)&&y===27)){g[y*N+x]=1;room[y*N+x]=1}
-  for(let y=15;y<28;y++)g[y*N+14]=3;for(let x=14;x<30;x++)g[15*N+x]=3;
-  for(let y=10;y<=15;y++)for(const x of[22,23])g[y*N+x]=1;   // porten ud til landet
-  const P=(m,x,y,o={})=>G.props.push({m,x,y,r:0,...o}),B=(x0,y0,x1,y1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y*N+x]=2},lamp=(x,y,o={})=>{G.lamps.push({x,y,...o});G.lights.push({x,y,r:o.lr||6.8,i:o.li||1,c:o.cold?'cold':'warm'})};
-  P('tent',17.2,18,{r:.5});B(16,17,18,19);P('tent',27.6,18.2,{r:-.6});B(27,17,28,19);P('brazier',22,21,{s:1.25});B(21,20,22,21);lamp(22,21,{s:1.7,h:1.2,lr:9,li:1.35});
-  P('bench',22,23.2,{r:Math.PI});P('bench',19.8,21,{r:Math.PI/2});P('anvil',25.6,20.6,{r:.6});B(25,20,25,20);P('brazier',26.7,21.2,{s:.8});B(26,21,26,21);lamp(26.7,21.2,{h:.85,s:.8,lr:4,li:.7});
-  P('waystone',18.5,25);G.lights.push({x:18.5,y:25,r:4,i:1,c:'cold'});P('arch',23,15.6,{r:0,s:1.5});for(const x of[21,24]){P('brazier',x+.5,16.6,{s:.85});g[16*N+x]=2;lamp(x+.5,16.6,{lr:6,li:1})}for(const x of[17,19,26,28]){P(x===19||x===26?'arch':'torch',x+.5,16,{h:x===19||x===26?0:1.35});if(x!==19&&x!==26)lamp(x+.5,16.22,{h:1.5,s:.62,lr:5.5,li:.8})}
-  for(const y of[21,24]){P('torch',15,y+.5,{r:Math.PI/2,h:1.35});lamp(15.22,y+.5,{h:1.5,s:.62,lr:5.5,li:.8})}
-  P('statue',28.5,25.5,{r:-2.2});B(28,25,28,25);for(const[x,y]of[[16.4,22.3],[24.4,17],[28.4,22.6],[20.6,26.8],[25,26.7]]){P('candles',x,y,{r:x});lamp(x,y,{s:.3,h:.36,lr:2.6,li:.6})}
-  for(const[m,x,y]of[['urn',19.4,17],['urn',19.8,17.3],['urn',26.2,17.1],['chest',26.3,18.9],['bones',29.3,20.6],['rubble',15.6,26.4],['rubble',29.2,17]])P(m,x,y,{r:x*3});
-  const npc=(id,n,look,x,y,a,tint,sub,act)=>G.npcs.push({id,k:'npc',look,n,x,y,a,tint,sub,act,T:{r:.3},seed:x,walk:0,mv:0,lk:{wr:null,wl:null},wind:0,hurt:0});
-  P('bord',20.5,18.6,{r:0});B(19,18,21,18);for(const[m,x,s]of[['krukke',19.3,.7],['urn',20,.6],['candles',20.6,1],['book',21.3,.9]])P(m,x,18.6,{h:.58,s,r:x});lamp(20.6,18.6,{s:.3,h:.95,lr:4.5,li:1});P('kasse',18.9,17.4,{s:.9,r:.3});P('toende',22,17.2,{s:.9});
-  npc('ylva','Ylva','witch',20.5,17.5,1.57,[.5,.42,.3,.75],'Købmand','shop');npc('brok','Brok','knight',24.6,21.4,2.2,[.5,.3,.2,.7],'Smed','smith');
-  G.way={x:18.5,y:25};G.start={x:22.5,y:25};player(22.5,25,-2);G.p.a=-2.2;ev('build');
-}
+/* lejren bygges i lejrby.js */
 const kurve=(n,l)=>{const L=BAL.kurve.lv,K=BAL.kurve[n];let i=0;while(i<L.length-2&&l>L[i+1])i++;return K[i]+(K[i+1]-K[i])*clamp((l-L[i])/(L[i+1]-L[i]),0,1)};
 function foe(k,x,y,o={}){
   const T=FOES[k],l=G.lv,mods=[];let hp=T.hp*(T.boss?BAL.bossLiv:(o.el?BAL.liv*BAL.elLiv:T.heavy?BAL.liv:BAL.flok.liv))*HPM(T.boss?Math.max(1,l-3):l)*(T.boss&&l>9?1.4:1),dmg=T.dmg*(T.boss?DMB(Math.max(1,l-2)):DMM(l)),spd=T.spd*BAL.fjendefart,cdm=1;hp*=kurve(T.kz?'kaempe':T.boss?'boss':o.el?'el':'liv',l);dmg*=kurve(T.kz?'kaempeSkade':'skade',l);
@@ -332,7 +316,7 @@ function update(dt){
   G.loot=G.loot.filter(l=>!l.got);
   for(const c of G.chests)if(!c.open&&dist(c,p)<1.15){c.open=1;SFX.chest();burst(c,18,'#f2d35c',2.5);spill(c,'kiste');ev('chest',c)}
   for(const s of G.shrines)if(!s.used&&dist(s,p)<1.1){s.used=1;const d=SHRINES[s.k];addBuff(s.k,30,d[2],'sun');toast(d[0],d[1],'#9fc9ff');SFX.lvl();ring(p.x,p.y,3,[.4,.6,1],0x4aa8ff,1,.6);ev('shrine')}
-  G.use=null;if(G.safe){let b=1.5;for(const n of G.npcs){const d=dist(n,p);if(d<b){b=d;G.use=n}if(d<3)n.a=Math.atan2(p.y-n.y,p.x-n.x)}if(G.way&&dist(G.way,p)<1.5&&dist(G.way,p)<b)G.use={way:1,n:'Vejstenen',sub:'Vælg, hvor du vil hen'}}else{for(const n of G.npcs)if(dist(n,p)<1.5&&n.act)G.use=n;if(!G.use&&G.way&&dist(G.way,p)<1.6&&!G.foes.some(e=>e.awake&&dist(e,p)<8))G.use={way:1,n:'Vejstenen',sub:'Rejs til et andet sted'}}
+  G.use=null;if(G.safe){let b=1.5;for(const n of G.npcs){const d=dist(n,p);if(d<b){b=d;G.use=n}if(d<3)n.a=Math.atan2(p.y-n.y,p.x-n.x)}if(G.way&&dist(G.way,p)<1.5&&dist(G.way,p)<b)G.use={way:1,n:'Vejstenen',sub:'Vælg, hvor du vil hen'};if(G.pletter)pletBrug()}else{for(const n of G.npcs)if(dist(n,p)<1.5&&n.act)G.use=n;if(!G.use&&G.way&&dist(G.way,p)<1.6&&!G.foes.some(e=>e.awake&&dist(e,p)<8))G.use={way:1,n:'Vejstenen',sub:'Rejs til et andet sted'}}
   if(G.exit&&!p.dead){if(G.exit.wait>0)G.exit.wait-=dt;else if(dist(G.exit,p)<.75)leave()}
   for(const f of G.fx){f.l-=dt;if(f.ring||f.bolt||f.stjerne||f.lyn)continue;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=330*dt;if(f.z<0){f.z=0;f.vx*=.5;f.vy*=.5;f.vz=0}}G.fx=G.fx.filter(f=>f.l>0);
   for(const t of G.txt){t.l-=dt*1.15;t.z+=dt*(.5+t.l*1.2)}G.txt=G.txt.filter(t=>t.l>0);

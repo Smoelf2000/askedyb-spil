@@ -54,7 +54,7 @@ function revneSlut(e){if(!revne||revne.slut)return;const r=revne,t=r.t;r.slut=1;
     const P=G.exit;for(let i=0;i<24;i++){const a=i/24*TAU*2,d=3+i*.06,x=P.x+Math.cos(a)*d,y=P.y+Math.sin(a)*d;if(open(x,y)&&at(x,y)===1&&walkable(P,{x,y})){G.gates.push({x,y,til:'revne',trin:ny,lv:trinLv(ny),op:1,n:'Trin '+ny,c:[.7,.3,1],klar:0});break}}}
   else toast('Revnen lukker sig',r.navn,'#ffd75e');persist()}
 HOOK.push((t,d)=>{if(!H)return;
-  if(t==='build'){if(G.area==='camp'&&H.rev&&revneKlar()){const n=trinNu();G.gates.push({x:28.2,y:20.4,til:'revne',trin:n,lv:trinLv(n),op:1,n:'Revnesten, trin '+n,c:[.7,.3,1]})}
+  if(t==='build'){if(G.area==='camp'&&H.rev&&revneKlar()){const n=trinNu();G.gates.push({x:LEJRBY.revne[0],y:LEJRBY.revne[1],til:'revne',trin:n,lv:trinLv(n),op:1,n:'Revnesten, trin '+n,c:[.7,.3,1]})}
     // hvert område har altid én revne, og den er aldrig samme sted
     if(G.land&&H.lvl>=REVNE.fra-3){const c=sted(6,{start:12});if(c){G.gates.push({x:c.x,y:c.y,til:'revne',lv:niveau(c,LANDPORT())+1,op:1,n:'Revne',c:[.7,.3,1]});G.hs.push(c);G.lights.push({x:c.x,y:c.y,r:4.5,i:1,c:'cold'});for(let i=0;i<4;i++){const a=i/4*TAU+R();G.props.push({m:i%2?'rubble':'sten2',x:c.x+Math.cos(a)*1.1,y:c.y+Math.sin(a)*1.1,r:R()*6,s:rnd(.7,1)})}G.pots=G.pots.filter(o=>dist(o,c)>1.4)}}
     if(G.area==='revne'){calc();if(rule('jagt'))for(let i=0;i<REVNE.tyve;i++){const r=G.rooms[ri(1,G.rooms.length-1)];const e=foe('tyv',r.cx+.5,r.cy+.5);e.lv=G.lv}

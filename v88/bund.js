@@ -19,6 +19,7 @@ window.BUND=(()=>{
 'use strict';
 let I=null,m=null,flade=null;const M={};
 const HOVED=`uniform sampler2D uFx,uL,uD,uIs;uniform float uT,uFl;uniform vec3 uFog,uHero,uFall,uWarm,uLava,uKerne;varying vec3 vW;float ns(vec2 p){return texture2D(uFx,p).b;}
+  float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
   uniform sampler2D uAfst;uniform float uStrand,uSand;float vade(){return texture2D(uAfst,(vW.xz+16.)/96.).g;}
   float langt(){return texture2D(uAfst,(vW.xz+16.)/96.).r*8.;} // felter til land
   float strand(){float d=langt();return smoothstep(1.6,.5,d)*smoothstep(.0,.45,d);}
@@ -32,6 +33,7 @@ const F={
   lava:`float w=ns(p*.03+uT*.0022),a=ns(p*.075+vec2(uT*.006,-uT*.004)+w*.22),b=ns(p*.19-uT*.005+a*.2),k=abs(a-.5)*2.6+(b-.42)*.7,re=smoothstep(.2,-.03,k),s=strand();
     float pu=.85+.15*sin(uT*.9+w*14.);c=mix(vec3(.034,.017,.014)*(.35+b*1.1),uLava*.62,re*pu);c+=uKerne*.5*smoothstep(.7,1.,re)*pu;c+=uLava*.05*smoothstep(.45,.0,k);c=mix(c,vec3(.018,.01,.009),smoothstep(.35,.9,s)*.6);`,
   is:`vec3 q=texture2D(uIs,p*.085).rgb,q2=texture2D(uIs,p*.047+.3).rgb;float n=ns(p*.05),d2=ns(p*.021);c=q*q*(.13+.22*n)*vec3(.6,.95,1.2)+q2*.028*vec3(.4,.85,1.2);c*=.5+.7*d2;c=mix(c,vec3(.3,.38,.5),smoothstep(.62,.85,n*.7+ns(p*.21)*.4)*.3);c+=vec3(.1,.17,.24)*strand()*.4;c+=lys()*.12;`,
+  skyer:`vec2 q=p*.11+vec2(uT*.03,uT*.012);float a=vn(q),b=vn(q*2.1+a*1.4-uT*.02),e=vn(q*4.7+b*1.6+uT*.03),k=a*.5+b*.32+e*.18,l=smoothstep(.25,.75,k);c=mix(vec3(.06,.1,.2),vec3(.42,.49,.62),l);c+=vec3(.34,.24,.2)*smoothstep(.55,.85,k)*.55;c*=.8+.3*e;c+=lys()*.03;`,
   himmel:`float a=ns(p*.013+uT*.0012),b=ns(p*.034-uT*.0021+a*.16),t=smoothstep(.42,.9,a*.62+b*.48);c=mix(vec3(.006,.009,.03),vec3(.06,.055,.2),smoothstep(.2,.8,a))+uFall*vec3(.5,.42,.36)*t*t*.42+vec3(.5,.26,.3)*pow(t,5.)*.5;
     for(int i=0;i<3;i++){float f=1.+float(i)*.8;vec2 q=p*f*.8+float(i)*17.3,g=floor(q),u=fract(q)-.5;vec3 r=fract(sin(vec3(dot(g,vec2(127.1,311.7)),dot(g,vec2(269.5,183.3)),dot(g,vec2(419.2,371.9))))*43758.5);vec2 o=(r.xy-.5)*.7;float l=length(u-o),s=step(.84-float(i)*.05,r.z)*(.3+.7*r.x*r.y*2.);c+=mix(vec3(.7,.8,1.),vec3(1.,.85,.6),r.x)*s*(smoothstep(.055*f,.0,l)*1.3+smoothstep(.3,.0,l)*.05)*(.65+.35*sin(uT*(1.+r.y*2.)+r.x*40.))*(1.-t*.7);}`};
 function stof(k){if(M[k])return M[k];const T=THREE;return M[k]=new T.ShaderMaterial({uniforms:{...I.U,uIs:{value:null},uAfst:{value:null},uStrand:{value:0}},transparent:k==='hav',vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
