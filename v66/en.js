@@ -2858,6 +2858,16 @@ Figuren kunne ikke hentes. Prøv igen om lidt.|The figure could not be loaded. T
 Heltenes og falkens figurer er bygget over|The heroes' and the falcon's figures are built from
 af Pigcraft. Alle har licensen|by Pigcraft. All are licensed
 . De er gjort lettere og har fået skelet.|. They were made lighter and given skeletons.
+Heltenes våben er bygget over|The heroes' weapons are built from
+. Alle har licensen CC BY 4.0. De er gjort lettere.|. All are licensed CC BY 4.0. They were made lighter.
+af Pigcraft. Alle har licensen CC BY 4.0. De er gjort lettere.|by Pigcraft. All are licensed CC BY 4.0. They were made lighter.
+af factaforge,|by factaforge,
+af NicholasDeStefano. Alle har licensen CC BY 4.0. De er gjort lettere.|by NicholasDeStefano. All are licensed CC BY 4.0. They were made lighter.
+Curved Assassin Daggers - Blued Thorn Pair|Curved Assassin Daggers - Blued Thorn Pair
+Executioner Greataxe - Pitted Dark Steel|Executioner Greataxe - Pitted Dark Steel
+Crystal Tipped Sorcerer Staff - Violet Gem|Crystal Tipped Sorcerer Staff - Violet Gem
+Bone Carved Shortbow - Recurve Hunter|Bone Carved Shortbow - Recurve Hunter
+Medieval Longsword - Battle-Ready Fantasy Weapon|Medieval Longsword - Battle-Ready Fantasy Weapon
 Fallen Paladin in Corrupted Black Plate Armor|Fallen Paladin in Corrupted Black Plate Armor
 Dark Fantasy Sorceress, Crystal Staff|Dark Fantasy Sorceress, Crystal Staff
 Dark Fantasy Gravekeeper with Lantern|Dark Fantasy Gravekeeper with Lantern
