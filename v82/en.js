@@ -2510,7 +2510,7 @@ Den, der lyttede|The One Who Listened
 Så det var alt. Noget, der råbte ud i mørket og aldrig fik svar.|So that was all it was. Something that called into the dark and never got an answer.
 Det lytter stadig, meget svagt. Hvad vil du sige til det?|It is still listening, very faintly. What will you say to it?
 Fortæl den en historie|Tell it a story
-Du sætter dig ved bålet og begynder forfra: Klokken i Askeklostret har ringet hver nat i tusind år. Langt mod nord er der nogen, der holder vejret for at høre resten.|You sit down by the fire and begin at the beginning: the bell in the Ashen Cloister has rung every night for a thousand years. Far to the north, someone holds their breath to hear the rest.
+Du sætter dig ved bålet og begynder forfra: Klokken i Askeklostret har ringet hver nat i tusind år. Langt mod nord er der nogen, der holder vejret for at høre resten.|You sit down by the fire and begin at the beginning: the bell in the Ashen Abbey has rung every night for a thousand years. Far to the north, someone holds their breath to hear the rest.
 En, der lytter: +15 % erfaring og +20 % chance for sjældne fund for altid.|Someone who listens: +15% experience and +20% chance of rare finds, forever.
 Sig ingenting|Say nothing
 Du siger ikke noget. Efter lang tid lukker det sig som et øje. Natten over Askeporten er igen kun en nat.|You say nothing. After a long while it closes like an eye. The night above Ashgate is only a night again.
@@ -2833,6 +2833,8 @@ De rykker lidt til side, når du sætter dig. Så rykker de tilbage igen.|They s
 Der er en plads til dig ved ilden. Den har været der hele tiden.|There is a place for you by the fire. It was there all along.
 Niveau {0}, {1} fældet, {2} minutter i dybet|Level {0}, {1} slain, {2} minutes in the deep
 Læs historien højt|Read the story aloud
+Fortællerstemme|Narrator voice
+Fortælleren taler engelsk. Teksten på skærmen følger spillets sprog.|The narrator speaks English. The text on screen follows the game's language.
 Telefonens egen stemme læser, mens du spiller.|Your phone's own voice reads while you play.
 Telefonen har ingen engelsk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no English voice. You can get one in the phone's settings.
 Telefonen har ingen dansk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no Danish voice. You can get one in the phone's settings.
@@ -3025,6 +3027,7 @@ De viser, hvad Kharn smeder dernede.|They show what Kharn is forging down there.
 De spærrer vejen ned til Kharn.|They block the way down to Kharn.
 Han smeder en mund til Stemmen.|He is forging a mouth for the Voice.
 Du bærer knebelen. Nu vil den tale gennem dig.|You carry the clapper. Now it wants to speak through you.
+Få Stemmen til at tie. Du bærer knebelen. Nu vil den tale gennem dig.|Silence the Voice. You carry the clapper. Now it wants to speak through you.
 Noget ude i havet svarer Stemmen.|Something out at sea answers the Voice.
 Uden lys går folk ud i vandet.|Without light, people walk into the water.
 Han holder den druknede by lukket.|He keeps the drowned city shut.

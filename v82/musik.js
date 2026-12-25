@@ -94,5 +94,5 @@ let roestT=0,skridtT=0,hjerteT=0,skridtK=0;
 HOOK.push((t,d)=>{if(t==='kill'&&G.t-roestT>.09){roestT=G.t;roest(d,1)}if(t==='fase')MUSIK.fase=1;if(t!=='tick')return;const dt=d,p=G.p;if(!p||p.dead||G.mode!=='play')return;
   // monstre der får øje på helten, siger noget. Højst et ad gangen
   if(G.t-roestT>.5)for(const e of G.foes)if(e.awake&&!e.sagt&&e.hp>0){e.sagt=1;if(!e.boss){roestT=G.t;roest(e,0)}break}
-  if(p.mv>.3){skridtT-=dt;if(skridtT<=0){skridtT=.27;skridtK^=1;SFX.skridt(AREAS[G.area].theme,ude()?vejret():'',skridtK)}}else skridtT=.05;
+  if(p.mv>.3){skridtT-=dt;if(skridtT<=0){skridtT=.27;skridtK^=1;SFX.skridt(AREAS[G.area].theme,iVand(p.x,p.y)?'regn':ude()?vejret():'',skridtK)}}else skridtT=.05;
   if(p.hp<S.hp*.27){hjerteT-=dt;if(hjerteT<=0){hjerteT=.85;SFX.hjerte()}}else hjerteT=0});

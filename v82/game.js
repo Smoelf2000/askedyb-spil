@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),TAU=Math.PI*2,N=64;let R=Math.random;
 const rnd=(a,b)=>a+R()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[ri(0,a.length-1)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const fmt=n=>Math.round(n).toLocaleString('da-DK'),HOOK=[],ev=(t,d)=>{for(const f of HOOK)f(t,d)};
 let G={mode:'title',t:0},H=null,S=null,C=null,shake=0,stop=0;
-const DB={v:2,heroes:{},last:null,opt:{mute:false,vol:.7,music:.5,numbers:true,shake:true,guide:true,lys:.5,omg:.5,film:true,laes:false}};
+const DB={v:2,heroes:{},last:null,opt:{mute:false,vol:.7,music:.5,numbers:true,shake:true,guide:true,lys:.5,omg:.5,film:true,laes:false,fort:true}};
 
 /* ---------- Helt ---------- */
 function newHero(cls){const c=CLS[cls],h={cls,v:HV,lvl:1,xp:0,gold:0,pots:BAL.potion.start,at:{...c.base},ap:0,sp:0,selv:0,fund:null,sk:{[c.sk.find(s=>s.use).id]:1},slots:[c.sk.find(s=>s.use).id,null,null],ult:0,mod:{},gear:{},bag:[],kills:0,time:0,deaths:0,rev:{trin:0,bedst:0,antal:0,tid:0},anf:0,tael:{},folk:{},minde:{},dus:[],svend:null,svende:{},look:{},form:null,former:{},formNy:{},valg:{},gaveK:0,film:{},rival:{ro:2},rivaler:0,ryddet:{},falsk:0,ur:DOGN.start,bog:{},bedr:{},hrang:0,titel:'',mest:{n:0,g:{}},hemm:{rum:0,gaader:0,skatte:0,kort:[],sjael:{},sten:{}},stoev:0,kraft:[],sted:{},open:{kloster:0,glod:0,dyb:0},best:0,boss:{},met:{},q:{}};
@@ -67,7 +67,7 @@ const iname=i=>i.k==='gem'?isRune(i)?'Runen '+RUNER[i.g][0]:GQ[i.t]+' '+GEMS[i.g
 
 /* ---------- Banen ---------- */
 const at=(x,y)=>x<0||y<0||x>=N||y>=N?0:G.g[(y|0)*N+(x|0)],open=(x,y)=>at(x,y)===1;
-function base(a,f){const F=floorOf(a,f);Object.assign(G,{area:a,f,F,lv:F.lv,theme:THEMES[AREAS[a].theme],seed:ri(1,1e9),fresh:1,safe:!!AREAS[a].safe,foes:[],pots:[],acts:[],focus:null,way:null,shots:[],loot:[],fx:[],txt:[],marks:[],lamps:[],lights:[],props:[],chests:[],shrines:[],npcs:[],allies:[],zones:[],corpses:[],use:null,things:[],markers:[],goal:null,seen:new Uint8Array(N*N),flow:new Int16Array(N*N).fill(-1),flowT:0,exit:null,boss:null,won:false,phoenix:0,combo:{n:0,t:0,best:0},rain:[],mor:0,mob:0,rules:null,land:0,gates:[],earth:null,hgt:null,ritual:null,stjerne:null,hs:[],plads:null,herre:null},window.floorMods?floorMods(a,f):{})}
+function base(a,f){const F=floorOf(a,f);Object.assign(G,{area:a,f,F,lv:F.lv,vand:null,dyb:null,theme:THEMES[AREAS[a].theme],seed:ri(1,1e9),fresh:1,safe:!!AREAS[a].safe,foes:[],pots:[],acts:[],focus:null,way:null,shots:[],loot:[],fx:[],txt:[],marks:[],lamps:[],lights:[],props:[],chests:[],shrines:[],npcs:[],allies:[],zones:[],corpses:[],use:null,things:[],markers:[],goal:null,seen:new Uint8Array(N*N),flow:new Int16Array(N*N).fill(-1),flowT:0,exit:null,boss:null,won:false,phoenix:0,combo:{n:0,t:0,best:0},rain:[],mor:0,mob:0,rules:null,land:0,gates:[],earth:null,hgt:null,ritual:null,stjerne:null,hs:[],plads:null,herre:null},window.floorMods?floorMods(a,f):{})}
 function player(x,y,a=.8){const c=CLS[H.cls];G.p={look:c.look,lk:{},x,y,a,hp:S.hp,mp:S.mp,walk:0,mv:0,atk:0,cdm:.4,hitDone:1,cd:0,spin:0,dash:0,dashCd:0,cds:{},potCd:0,hurt:0,dead:0,n:0,cast:0,guard:0,guardCd:0,ulT:0,ch:0,chT:-9,fxc:c.fxc,lc:c.lc,reach:(c.atk.reach||1.6)+.35,T:{r:.3},push:null};wield()}
 function wield(){const w=H.gear.w,p=G.p;if(!p)return;const ic=w?w.ic:null;if(H.cls==='falk'){p.lk={wl:ic};GFX.arm(p,'L',ic);return}p.lk=H.cls==='weaver'?{wr:ic,wl:ic}:{wr:ic};GFX.arm(p,'R',ic);if(H.cls==='weaver')GFX.arm(p,'L',ic)}
 /* en flok fjender om et punkt. plads giver et tilfældigt frit sted i nærheden */

@@ -1,0 +1,33 @@
+/* DREADFALL: de åbne lande. Før var et land pletter i en afgrund med stier imellem. Nu gror jorden ud fra pletterne og stierne, til landet hænger sammen,
+   og der kun er huller i den hist og her: en sø, en kløft eller en lomme af lava. Stierne ligger der stadig og viser vej, men man kan gå, hvor man vil.
+   LAND[a].aaben: {r: hvor langt jorden gror ud, i felter, vand: om det nye er lavt vand, man kan vade i, i stedet for jord, sti: hvor jordet vejen er (0 er fliser), flok: flere flokke, kister: flere kister}
+   G.vand er de felter, hvor man går i vand til knæene. Det gør ingen langsommere; det ses, høres og giver ringe i vandet (GFX.dyb i gfx.js).
+   Formen kommer af landets eget frø og er altid den samme, så man kan lære landet at kende. */
+const AABEN={kant:5,hul:7,   // så langt fra kortets rand holder jorden op, og huller med færre felter end det her bliver fyldt
+  vand:{bund:.42,rand:2.9,bugt:.42}};   // hvor dybt man går i det lave vand, hvor mange felter det er om at blive så dybt, og hvor bugtet vandkanten er
+Object.assign(LAND.mark,{aaben:{r:2.6,flok:2}});
+Object.assign(LAND.skov,{aaben:{r:4.6,sti:.72,flok:3,kister:2}});
+Object.assign(LAND.slagge,{aaben:{r:3.6,sti:.4,flok:3,kister:2}});
+Object.assign(LAND.kyst,{aaben:{r:4.8,sti:.86,vand:1,flok:3,kister:2}});
+Object.assign(LAND.vidde,{aaben:{r:4.8,sti:.66,flok:3,kister:2}});
+/* kaldes af land(), når pletter og stier er lagt, og før noget bliver stillet op */
+function landAaben(L,{g,room,E,pl,Z,ns}){const A=L.aaben;if(!A)return;
+  const D=new Float32Array(N*N).fill(99),W=Math.SQRT2;for(let k=0;k<N*N;k++)if(g[k])D[k]=0;
+  const til=(k,q,v)=>{if(D[q]+v<D[k])D[k]=D[q]+v};
+  for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const k=y*N+x;til(k,k-1,1);til(k,k-N,1);til(k,k-N-1,W);til(k,k-N+1,W)}
+  for(let y=N-2;y>0;y--)for(let x=N-2;x>0;x--){const k=y*N+x;til(k,k+1,1);til(k,k+N,1);til(k,k+N+1,W);til(k,k+N-1,W)}
+  const naermest=(x,y)=>Z.reduce((b,z)=>{const d=Math.hypot(z.x-x,z.y-y)-z.r;return d<b[0]?[d,z]:b},[99])[1],V=A.vand?G.vand=new Uint8Array(N*N):null;
+  const ny=(x,y)=>{const k=y*N+x,z=naermest(x,y);g[k]=1;room[k]=1;pl[k]=z.i+1;E[k]=A.vand?.9:Math.min(1,z.e*(.8+.6*ns(x*.3,y*.3,4)));if(V&&!toer.some(([a,b])=>Math.hypot(a-x,b-y)<3.4))V[k]=1},
+    toer=[...L.porte,...L.ud].map(q=>[q.x,q.y+(L.ud.includes(q)?0:1)]).concat([L.sten]);   // porte og vejsten står altid tørt
+  if(A.sti)for(let k=0;k<N*N;k++)if(g[k]&&(!room[k]||E[k]===.26))E[k]=A.sti;
+  const K=AABEN.kant;for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(!g[k]&&D[k]<A.r*(.2+1.5*ns(x*.1,y*.1,7)))ny(x,y)}
+  // små huller er bare i vejen
+  const set=new Uint8Array(N*N);for(let s=0;s<N*N;s++){if(g[s]||set[s])continue;const q=[s];set[s]=1;for(let i=0;i<q.length;i++){const x=q[i]%N;for(const d of[1,-1,N,-N]){const k=q[i]+d;if(k<0||k>=N*N||d===1&&x===N-1||d===-1&&!x||g[k]||set[k])continue;set[k]=1;q.push(k)}}if(q.length<AABEN.hul)for(const k of q)ny(k%N,k/N|0)}
+  // en plet, der har fået mere jord, skal også have sine ting spredt ud over den
+  for(const z of Z)z.v=1.3}
+const iVand=(x,y)=>!!G.vand&&G.vand[(y|0)*N+(x|0)]===1;
+/* et større land har flere flokke, men ikke tættere sammen */
+const flokAntal=()=>VERDEN.flok.antal+(((LAND[G.area]||{}).aaben||{}).flok||0);
+/* både på Den druknede kyst: nogle er trukket op på sandet, og andre ligger ude på det lave vand. De spærrer de tre felter, de fylder. land() kalder to gange, første gang med et tomt P, og så må intet spærres */
+function baade(Z,g,P){const V=G.vand;if(!V)return;const L=[[],[]];for(let y=6;y<N-6;y++)for(let x=6;x<N-6;x++){const v=V[y*N+x];let ok=1;for(let j=-2;j<=2&&ok;j++)for(let i=-2;i<=2;i++){const k=(y+j)*N+x+i;if(g[k]!==1||V[k]!==v||!v&&Math.abs(G.earth[k]-LAND.kyst.aaben.sti)<.01){ok=0;break}}if(ok&&![G.way,...G.gates].some(q=>Math.hypot(q.x-x,q.y-y)<4))L[v].push([x,y])}
+  const S=[];for(const[v,n]of[[1,5],[0,3]])for(let i=0,t=0;i<n&&t<60&&L[v].length;t++){const[x,y]=L[v][R()*L[v].length|0];if(S.some(q=>Math.hypot(q[0]-x,q[1]-y)<9))continue;S.push([x,y]);i++;const b=R()<.5,r=b?Math.PI/2:0;P('baad',x+.5,y+.5,{r:r+rnd(-.16,.16),h:v?-.24:-.04,s:rnd(1,1.15)});if(P.length)for(let q=-1;q<=1;q++)g[(y+(b?0:q))*N+x+(b?q:0)]=2}}

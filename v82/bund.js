@@ -3,7 +3,7 @@
    Temaet siger, hvad det får: bund:{k, y: hvor højt fladen ligger, taarn: om de gamle broer og tårne stadig står der, ting: [navn, antal, laveste og højeste sted, mindste og største]}
    og klit:{h: hvor høje bakkerne er, ting: [navne, antal pr. 100 felter, mindste og største]}. Det gælder kun den nye verden (Spil, Skærm, Verden); den gamle har stadig afgrunden.
    Alt er én flade med ét program pr. slags, så det koster mindre end de tårne, det står i stedet for. */
-Object.assign(THEMES.kyst,{klit:{h:-1,ting:[]},bund:{k:'hav',y:-.3,strand:1,ting:[['sten2',60,-.8,-.4,.9,2.1],['sten',30,-.9,-.5,1,2],['Q_spant',12,-.8,-.4,1.2,1.9],['Q_busk',20,-.7,-.4,.9,1.6]]},udenRaek:.8});
+Object.assign(THEMES.kyst,{klit:{h:-1,ting:[]},bund:{k:'hav',y:-.12,strand:1,ting:[['sten2',60,-.8,-.4,.9,2.1],['sten',30,-.9,-.5,1,2],['Q_spant',12,-.8,-.4,1.2,1.9],['baad',7,-.32,-.22,1,1.25],['Q_busk',20,-.7,-.4,.9,1.6]]},udenRaek:.8});
 Object.assign(THEMES.hav,{bund:{k:'hav',y:-1.7,taarn:1,ting:[['Q_busk',26,-1.9,-1.6,1.2,2]]}});
 Object.assign(THEMES.skib,{trae:1,bund:{k:'hav',y:-2.3,ting:[['Q_spant',12,-2.9,-2.4,1.4,2.2],['sten2',26,-3,-2.4,1,2.2]]}});
 Object.assign(THEMES.spejl,{bund:{k:'himmel',y:-9,ting:[['Q_krystal',60,-6,-1.8,.9,2.4]]}});
@@ -19,7 +19,8 @@ window.BUND=(()=>{
 'use strict';
 let I=null,m=null,flade=null;const M={};
 const HOVED=`uniform sampler2D uFx,uL,uD,uIs;uniform float uT,uFl;uniform vec3 uFog,uHero,uFall,uWarm,uLava,uKerne;varying vec3 vW;float ns(vec2 p){return texture2D(uFx,p).b;}
-  uniform sampler2D uAfst;uniform float uStrand;float langt(){return texture2D(uAfst,(vW.xz+16.)/96.).r*8.;} // felter til land
+  uniform sampler2D uAfst;uniform float uStrand;float vade(){return texture2D(uAfst,(vW.xz+16.)/96.).g;}
+  float langt(){return texture2D(uAfst,(vW.xz+16.)/96.).r*8.;} // felter til land
   float strand(){float d=langt();return smoothstep(1.6,.5,d)*smoothstep(.0,.45,d);}
   vec3 lys(){vec2 u=vW.xz/64.;float inn=step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.);vec4 l=texture2D(uL,u);return(uWarm*l.r*l.r*uFl+vec3(.13,.42,1.)*l.g*l.g)*inn;}\n`;
 /* hver slags er en funktion, der giver farven. p er stedet, d er afstanden til helten */
@@ -27,7 +28,7 @@ const F={
   hav:`vec2 a=p*.052+vec2(uT*.011,uT*.006),b=p*.121-vec2(uT*.013,-uT*.017);float e=.02,h=ns(a)*.62+ns(b)*.38,hx=ns(a+vec2(e,0.))*.62+ns(b+vec2(e*1.6,0.))*.38-h,hy=ns(a+vec2(0.,e))*.62+ns(b+vec2(0.,e*1.6))*.38-h;
     vec3 n=normalize(vec3(-hx*1.7,1.,-hy*1.7)),v=normalize(cameraPosition-vW);float fr=pow(1.-max(dot(n,v),0.),3.),top=smoothstep(.5,.86,h);
     c=mix(uFog*.22+vec3(.0,.006,.012),uFall*.17,top*.8)+uFall*fr*.34;c+=vec3(.55,.75,.95)*pow(max(dot(reflect(-v,n),normalize(vec3(-.35,.8,-.3))),0.),110.)*.16;
-    float D=langt(),s=strand(),sk=ns(p*.35+uT*.02)*.6+ns(p*.9-uT*.03)*.5;c+=vec3(.42,.62,.64)*smoothstep(.62,1.,s*(.72+.28*sin(uT*1.1+h*9.))+sk*.42-.12)*.2*step(.02,s);c+=vec3(.4,.6,.62)*smoothstep(.84,1.02,h+sk*.18)*.07;c+=lys()*.1*(.4+top);if(uStrand>.5){float bo=fract(D*.42+uT*.16+h*.5),b2=smoothstep(.0,.1,bo)*smoothstep(.5,.1,bo)*smoothstep(4.2,.6,D);c=mix(c,c+uFall*.12+vec3(.0,.03,.03),smoothstep(3.6,.4,D));c+=vec3(.5,.66,.66)*b2*smoothstep(.35,.75,sk+.12)*.5;al=mix(.38,1.,smoothstep(.5,3.4,D));}`,
+    float D=langt(),s=strand(),sk=ns(p*.35+uT*.02)*.6+ns(p*.9-uT*.03)*.5;c+=vec3(.42,.62,.64)*smoothstep(.62,1.,s*(.72+.28*sin(uT*1.1+h*9.))+sk*.42-.12)*.2*step(.02,s);c+=vec3(.4,.6,.62)*smoothstep(.84,1.02,h+sk*.18)*.07;c+=lys()*.1*(.4+top);if(uStrand>.5){float bo=fract(D*.42+uT*.16+h*.5),b2=smoothstep(.0,.1,bo)*smoothstep(.5,.1,bo)*smoothstep(4.2,.6,D);c=mix(c,c+uFall*.12+vec3(.0,.03,.03),smoothstep(3.6,.4,D));c+=vec3(.5,.66,.66)*b2*smoothstep(.35,.75,sk+.12)*.5;float va=vade();al=mix(.34,1.,smoothstep(.5,3.4,D)*(1.-va*.78));c=mix(c,c*.75+uFall*.2*(.5+h)+vec3(.0,.05,.045),va*.75);c+=vec3(.42,.56,.56)*smoothstep(.2,.0,abs(D-1.25-.22*sin(uT*.8+h*7.)-sk*.35))*.3*va;}`,
   lava:`float w=ns(p*.03+uT*.0022),a=ns(p*.075+vec2(uT*.006,-uT*.004)+w*.22),b=ns(p*.19-uT*.005+a*.2),k=abs(a-.5)*2.6+(b-.42)*.7,re=smoothstep(.2,-.03,k),s=strand();
     float pu=.85+.15*sin(uT*.9+w*14.);c=mix(vec3(.034,.017,.014)*(.35+b*1.1),uLava*.62,re*pu);c+=uKerne*.5*smoothstep(.7,1.,re)*pu;c+=uLava*.05*smoothstep(.45,.0,k);c=mix(c,vec3(.018,.01,.009),smoothstep(.35,.9,s)*.6);`,
   is:`vec3 q=texture2D(uIs,p*.085).rgb,q2=texture2D(uIs,p*.047+.3).rgb;float n=ns(p*.05),d2=ns(p*.021);c=q*q*(.13+.22*n)*vec3(.6,.95,1.2)+q2*.028*vec3(.4,.85,1.2);c*=.5+.7*d2;c=mix(c,vec3(.3,.38,.5),smoothstep(.62,.85,n*.7+ns(p*.21)*.4)*.3);c+=vec3(.1,.17,.24)*strand()*.4;c+=lys()*.12;`,
@@ -39,8 +40,9 @@ function stof(k){if(M[k])return M[k];const T=THREE;return M[k]=new T.ShaderMater
     #include <colorspace_fragment>
     }`})}
 /* hvor mange felter der er til banen, 16 felter ud til alle sider. Skum og lavt vand slår op i den i stedet for at lede */
-function afstand(G){const T=THREE,n=96,a=new Float32Array(n*n).fill(99),d=new Uint8Array(n*n*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(G.g[y*64+x])a[(y+16)*n+x+16]=0;const w=Math.SQRT2;
+function afstand(G){const T=THREE,n=96,a=new Float32Array(n*n).fill(99),d=new Uint8Array(n*n*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(G.g[y*64+x]&&!(G.vand&&G.vand[y*64+x]))a[(y+16)*n+x+16]=0;const w=Math.SQRT2;
   for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x;a[i]=Math.min(a[i],a[i-1]+1,a[i-n]+1,a[i-n-1]+w,a[i-n+1]+w)}for(let y=n-2;y>0;y--)for(let x=n-2;x>0;x--){const i=y*n+x;a[i]=Math.min(a[i],a[i+1]+1,a[i+n]+1,a[i+n+1]+w,a[i+n-1]+w)}
+  if(G.vand)for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(G.vand[y*64+x]){const i=(y+16)*n+x+16;d[i*4+1]=255}   // her kan man vade: vandet skal være lyst og klart
   for(let i=0;i<n*n;i++){d[i*4]=Math.min(255,a[i]/8*255);d[i*4+3]=255}const t=new T.DataTexture(d,n,n);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t}
 return{F,bind(i){I=i},
   /* svaret er 1, når fladen er lagt, og tågen nede i dybet ikke skal tegnes */

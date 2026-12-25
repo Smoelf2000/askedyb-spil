@@ -66,7 +66,7 @@ function spillVed(n){const c=G.valgsted||G.p;for(let i=0;i<n;i++)drop(c,{item:ma
 
 /* ---------- Selve valget ude i verden ---------- */
 function valgPlads(V){const vej=reach(),L=[];   // alle felter prøves i tilfældig orden, så der altid er plads
-  for(let i=0;i<N*N;i++)if(vej[i]>(G.land?16:6))L.push([R(),i]);L.sort((a,b)=>a[0]-b[0]);
+  for(let i=0;i<N*N;i++)if(vej[i]>(G.land?16:6)&&!(G.vand&&G.vand[i]))L.push([R(),i]);L.sort((a,b)=>a[0]-b[0]);
   const optaget=[...G.things,...G.npcs,...G.chests,...G.shrines,...(G.gates||[]),...(G.plads||[]),G.exit].filter(Boolean),ting=[...(G.hs||[]),G.gaade].filter(Boolean),fri=(q,r)=>!optaget.some(o=>dist(o,q)<r)&&!ting.some(o=>dist(o,q)<r*2.4)&&!G.props.some(o=>dist(o,q)<r*.6);
   for(const fr of[1.7,1.3,.8])for(const[,i]of L){const c={x:i%N+.5,y:(i/N|0)+.5};if(!fri(c,fr))continue;
     for(const a of fr>1.5?[-Math.PI/4]:[-Math.PI/4,0,Math.PI/2,Math.PI/4]){const D=VREG.afstand,C=[-1,1].map(s=>({x:c.x+Math.cos(a)*D*s,y:c.y+Math.sin(a)*D*s,f:0}));

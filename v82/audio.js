@@ -1,9 +1,9 @@
 /* DREADFALL: lydkanalerne og effekterne. Alt er optagede lyde. Musik, omgivelser og stemmer ligger i musik.js. */
 'use strict';
-let AC=null,busS,busM,busA,verb,verbG;
+let AC=null,busS,busM,busA,verb,verbG,lydUd;
 /* kanalerne: effekter, musik og omgivelser går hver for sig ind i samme kompressor */
 function lydnet(){
-  const cmp=AC.createDynamicsCompressor();cmp.threshold.value=-16;cmp.ratio.value=5;cmp.connect(AC.destination);
+  const cmp=AC.createDynamicsCompressor();cmp.threshold.value=-16;cmp.ratio.value=5;cmp.connect(AC.destination);lydUd=cmp;
   busS=AC.createGain();busM=AC.createGain();busA=AC.createGain();for(const b of[busS,busM,busA])b.connect(cmp);
   verb=AC.createConvolver();const n=AC.sampleRate*2.4,ir=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.8)}verb.buffer=ir;verbG=AC.createGain();verbG.gain.value=.55;verb.connect(verbG);verbG.connect(cmp);
   varme=AC.createWaveShaper();const kv=new Float32Array(1025);for(let i=0;i<1025;i++){const x=i/512-1;kv[i]=Math.tanh(x*2.4)/2.4*1.25}varme.curve=kv;varme.oversample='2x';varme.connect(busS);kanaler={};

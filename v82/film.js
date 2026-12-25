@@ -1,7 +1,7 @@
 /* Askedyb: korte filmscener. De spiller kun første gang en helt møder en af de store bosser, og når historien er slut.
    Mens en scene kører, står spillet stille, så ingen kan slå. Et tryk hvor som helst springer over, og trykket virker også i spillet,
    så man aldrig mister et slag. Scenerne kan slås fra under Spil. Tegningen flytter kun kameraet (o.film i gfx.js).
-   En scene er en række klip: {l: sekunder, fra, til, start(), ord, navn}. Et kamera er {x,y,h,hv,el,az}: hvor det kigger hen, hvor højt,
+   En scene er en række klip: {l: sekunder, fra, til, start(), ord, navn, sig: linjer på dansk, som fortælleren læser (fortael.js)}. Et kamera er {x,y,h,hv,el,az}: hvor det kigger hen, hvor højt,
    hvor mange felter der er i billedet fra top til bund, og vinklerne ned og rundt i grader (rundt regnes fra spillets eget kamera). */
 const FILMREG={ro:.3,ind:1.55,naer:2.75,ud:.85,pause:1.1,luft:.45,laes:.04,laesMin:3.4};
 let FILM=null;
@@ -53,10 +53,10 @@ function filmBoss(e){const B=FILMBOSS[e.k];if(!B||B.a&&landAf(G.area)!==B.a&&G.a
     hver(dt){if(B.kz){if(e.kz.op<1)kzTik(e,dt);return}if(e.wind>0)e.wind=Math.max(.01,e.wind-dt);const v=(45+A*8)*GR,d=Math.atan2(Math.sin(v-e.a),Math.cos(v-e.a));e.a+=d*Math.min(1,dt*5)}};
   F_.klip=B.kz?[
       {l:2.3,fra:'hjem',til:()=>({...kzPos(0,8),h:3.5,hv:14,el:8,az:-10}),ord},
-      {l:2.1,fra:()=>({...kzPos(0,2.2),h:3.4,hv:12,el:9,az:14,til:2.4}),til:()=>({...kzPos(0,2.2),h:3.9,hv:9.4,el:6,az:5,til:2.2}),navn:[tr(navn),tr(B.under)],start(){SFX.roar();shake=Math.max(shake,14)}},
+      {l:2.1,fra:()=>({...kzPos(0,2.2),h:3.4,hv:12,el:9,az:14,til:2.4}),til:()=>({...kzPos(0,2.2),h:3.9,hv:9.4,el:6,az:5,til:2.2}),sig:[B.under],navn:[tr(navn),tr(B.under)],start(){SFX.roar();shake=Math.max(shake,14)}},
       {l:R_.ud,fra:()=>({...kzPos(0,8),h:1.5,hv:15,el:30,az:0}),til:'hjem',ord:''}]
     :[{l:R_.ind,fra:'hjem',til:()=>({x:e.x,y:e.y,h:1.1*s+u,hv:6.6*s+u,el:26,az:A*30}),ord},
-      {l:R_.naer,fra:()=>({x:e.x,y:e.y,h:1.25*s+u,hv:4.7*s+u*1.2,el:12,az:-A*24,til:.95*s}),til:()=>({x:e.x,y:e.y,h:1.35*s+u,hv:4*s+u*1.2,el:9,az:-A*10,til:.95*s}),navn:[tr(navn),tr(B.under)],start:slag},
+      {l:R_.naer,fra:()=>({x:e.x,y:e.y,h:1.25*s+u,hv:4.7*s+u*1.2,el:12,az:-A*24,til:.95*s}),til:()=>({x:e.x,y:e.y,h:1.35*s+u,hv:4*s+u*1.2,el:9,az:-A*10,til:.95*s}),sig:[B.under],navn:[tr(navn),tr(B.under)],start:slag},
       {l:R_.ud,fra:()=>({x:e.x,y:e.y,h:1*s,hv:7.5*s,el:32,az:-A*6}),til:'hjem',ord:''}];
   filmStart(F_)}
 HOOK.push(t=>{if(t!=='tick'||FILM||!H||!G.boss||!G.boss.awake||G.boss.hp<=0||(H.film||(H.film={}))[G.boss.k])return;if(!FILMBOSS[G.boss.k]||G.p.dead)return;if(!filmTil())return;filmBoss(G.boss)});
@@ -75,8 +75,9 @@ const SLUTORD={
   m8:{brok:'Brok nynner igen. Det er altid den samme sang, og den er til to.',moerke:'Brok spørger ikke. Han hamrer bare lidt hårdere, når du går forbi.'},
   m9:{ring:'Klokken ringer hver aften. Nu betyder det bare, at der er mad.',knus:'Der hænger ingen klokke over porten. Børnene tæller stjerneskud i stedet.'},
   i6:{fortael:'Du begynder forfra: Klokken i Askeklostret har ringet hver nat i tusind år. Langt mod nord er der nogen, der holder vejret.',tavshed:'Nogen spørger, hvad der skete deroppe. Du lægger en gren på bålet og siger ingenting.'}};
-const slutLinje=k=>{const L=SLUTORD[k],q=(H.ch||{})[k],v=((H.valg||{})[k]||[])[0];return tr(Array.isArray(L)?v?L[v-1]:L[2]||'':L[q]||'')};
-const slutDom=()=>{const n=vMild();return tr(n>=VREG.mildt?'Der er altid en plads til dig ved ilden, og den er altid den varmeste.':n<=VREG.haardt?'De rykker lidt til side, når du sætter dig. Så rykker de tilbage igen.':'Der er en plads til dig ved ilden. Den har været der hele tiden.')};
+const slutLinje=k=>{const L=SLUTORD[k],q=(H.ch||{})[k],v=((H.valg||{})[k]||[])[0];return Array.isArray(L)?v?L[v-1]:L[2]||'':L[q]||''};
+const SLUTDOM=['Der er altid en plads til dig ved ilden, og den er altid den varmeste.','De rykker lidt til side, når du sætter dig. Så rykker de tilbage igen.','Der er en plads til dig ved ilden. Den har været der hele tiden.'];
+const slutDom=()=>{const n=vMild();return SLUTDOM[n>=VREG.mildt?0:n<=VREG.haardt?1:2]};
 /* stederne: område, tid på dagen, de linjer, der hører til, porten, kameraet kører hen imod, og hvem der er der efter det valg, man traf */
 const SLUTSTED=[
   {a:'mark',ur:'morgen',l:['m4','roever'],port:'kloster',vis:()=>(H.ch||{}).m4==='kraft'&&['skel','archer'],ud(m){if(harValgt('roever',1)){npcAt('halvdan',m.x-1.4,m.y+3.4).a=.9;G.lamps.push({x:m.x-2,y:m.y+3.9,s:1.3,h:1.2,lr:6,li:1.1});G.lights.push({x:m.x-2,y:m.y+3.9,r:6,i:1,c:'warm'})}}},
@@ -90,11 +91,11 @@ const ILD={x:23.1,y:22.5,a:Math.atan2(21-22.5,22-23.1)};   // helten står ved b
 function filmEpilog(){if(FILM||G.area!=='camp')return;const p0={x:G.p.x,y:G.p.y,a:G.p.a},ur0=H.ur,klip=[];let nu='camp';
   const sted=S=>{if(S.a!==nu||S.a!=='camp'){build(S.a,0);nu=S.a;G.mode='play';music(S.a);const v=S.vis&&S.vis()||[];G.foes=G.foes.filter(e=>v.includes(e.k)&&!e.name&&!(e.mods&&e.mods.length));G.valgsted=null;G.gaade=null;G.pots=[];G.chests=[];G.omg=omgTom();G.allies=[];if(S.a!=='camp')G.p.x=G.p.y=2}H.ur=DOGN.faser[S.ur].fra+.03;if(nu==='camp')Object.assign(G.p,ILD)};
   for(const S of SLUTSTED){const T=S.l.map(slutLinje).filter(Boolean);if(S.dom)T.push(slutDom());if(!T.length)continue;let m;
-    const i=klip.length;klip.push({l:Math.max(FILMREG.laesMin,1.5+T.join(' ').length*FILMREG.laes),jaevn:1,ord:T.map(esc).join('<br>'),start(){sted(S);m=slutMaal(S);if(S.ud)S.ud(m)},
+    const i=klip.length;klip.push({l:Math.max(FILMREG.laesMin,1.5+tr(T.join('\n')).length*FILMREG.laes),jaevn:1,sig:T,ord:T.map(l=>esc(tr(l))).join('<br>'),start(){sted(S);m=slutMaal(S);if(S.ud)S.ud(m)},
       fra:()=>S.ud2?{x:22,y:21.6,h:1.2,hv:7,el:20,az:14}:S.hos==='helt'?{x:22.2,y:21.8,h:1.1,hv:7.6,el:22,az:34}:S.hos?{x:m.x,y:m.y,h:1.1,hv:7.5,el:20,az:i%2?-24:24}:{x:m.x+.5,y:m.y+3.4,h:1.6,hv:11.5,el:24,az:i%2?-26:26},
       til:()=>S.ud2?{x:22,y:21.6,h:1.2,hv:10,el:30,az:4}:S.hos==='helt'?{x:22.2,y:21.8,h:1.2,hv:6.4,el:16,az:20}:S.hos?{x:m.x,y:m.y,h:1.2,hv:6,el:17,az:i%2?-8:8}:{x:m.x+.2,y:m.y+1.6,h:1.8,hv:8.6,el:16,az:i%2?-6:6}})}
   const min=Math.round((H.time||0)/60),tal=tr('Niveau {0}, {1} fældet, {2} minutter i dybet').replace('{0}',H.lvl).replace('{1}',fmt(H.kills||0)).replace('{2}',min);
-  klip.push({l:6.5,stor:1,start(){sted({a:'camp',ur:'nat'})},haard:1,fra:()=>({x:22,y:21.6,h:1.2,hv:10,el:30,az:4}),til:()=>({x:22,y:22.4,h:1,hv:25,el:47,az:0}),navn:['DREADFALL',tal],ord:esc(tr('Historien er slut, men dybet er ikke.'))});
+  klip.push({l:6.5,stor:1,start(){sted({a:'camp',ur:'nat'})},haard:1,fra:()=>({x:22,y:21.6,h:1.2,hv:10,el:30,az:4}),til:()=>({x:22,y:22.4,h:1,hv:25,el:47,az:0}),navn:['DREADFALL',tal],sig:['Historien er slut, men dybet er ikke.'],ord:esc(tr('Historien er slut, men dybet er ikke.'))});
   H.film.slut=1;persist();
   filmStart({klip,slut:1,sort:1,efter(){H.ur=ur0;go('camp',0);Object.assign(G.p,p0);persist();const s=G.slutTale;G.slutTale=null;if(s)tale(...s)}})}
 const chooseFilm=choose;choose=function(q,c){chooseFilm(q,c);if(q.id!==STORY[STORY.length-1].id||!filmTil()||H.film.slut)return;const s=['',q.valg.who,c[2]+'\nHistorien er slut, men dybet er ikke.',1];later(.5,()=>{if(G.area!=='camp')return;tales=[];telling();filmEpilog();G.slutTale=s},1)};

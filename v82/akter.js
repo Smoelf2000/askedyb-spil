@@ -49,7 +49,7 @@ LAND.vidde={fro:7717,start:'kyst',sten:[27,35],
   ud:[{til:'kyst',x:3,y:22}],porte:[{a:'taarn',x:54,y:6,c:[.45,.5,1],stor:1},{a:'ulvehi',x:57,y:32,c:[.4,.8,1]}],
   plads:[[13,45],[31,49],[47,38],[41,19]]};
 Object.assign(PYNT,{
-  kyst({Z,put,house,jars}){for(const z of Z){put(z,'Q_busk',5,{s:[.8,1.35]});put(z,'Q_vifte',3,{s:[.9,1.4],lamp:{cold:1,skjult:1,lr:3.6,li:.9}});put(z,'bones',2,{soft:1});put(z,'sten',2)}
+  kyst({Z,put,house,jars,g,P}){baade(Z,g,P);for(const z of Z){put(z,'Q_busk',5,{s:[.8,1.35]});put(z,'Q_vifte',3,{s:[.9,1.4],lamp:{cold:1,skjult:1,lr:3.6,li:.9}});put(z,'bones',2,{soft:1});put(z,'sten',2)}
     for(const i of[1,2,3,6])put(Z[i],'Q_spant',i===3?3:2,{gap:2,s:[.9,1.25]});house(Z[3],6,4,{hi:1.8});house(Z[5],5,4,{hi:1.6});house(Z[0],4,4);put(Z[4],'pillar',5,{r:0});put(Z[4],'statue',2,{gap:1});for(const z of Z)put(z,'brazier',1,{lamp:{lr:7.5}});put(Z[3],'post',3,{r:0});jars(Z[3],3,[3,6]);jars(Z[6],2,[3,5])},
   vidde({Z,put,house,jars}){for(const z of Z){put(z,'Q_krystal',z.i===4?6:4,{s:[.7,1.35],lamp:{cold:1,skjult:1,lr:3.8,li:.9}});put(z,'Q_drive',6,{s:[.9,1.6]});put(z,['trae','trae2'],z.i===1||z.i===5?7:4,{s:[.9,1.3]});put(z,'bones',1,{soft:1})}
     house(Z[1],5,4,{hi:1.6});house(Z[3],5,4,{hi:1.7});house(Z[0],4,3);put(Z[2],['grav','kors'],7,{r:0});put(Z[6],'pillar',4,{r:0});put(Z[4],'statue',2,{gap:1});for(const z of Z)put(z,'brazier',z.i%2?1:2,{lamp:{lr:8}});jars(Z[1],2,[3,5])}});

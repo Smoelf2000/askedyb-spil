@@ -116,8 +116,9 @@ function finish(q,extra){const s=qs(q.id);if(s.s===3)return;s.s=3;const main=STO
 function progress(q,n=1){const s=qs(q.id);if(s.s!==1)return;s.n+=n;const v=q.viser&&q.viser[s.n-1],o=s.n<need(q)&&q.ord&&q.ord[s.n-1];if(v||o)later(.2,()=>{const m=q.mund||'stemme';if(v)tale(PPL.sjael.n,'sjael',v);if(o)tale(PPL[m].n,m,o)});if(s.n>=need(q))complete(q);else{toast('',q.n+': '+Math.min(s.n,need(q))+' af '+need(q),'#ffd75e');SFX.gold()}goal()}
 function complete(q){
   if(STORY.includes(q)){const e=q.end;H.q[q.id].s=3;goal();later(q.type==='boss'?1.6:.3,()=>{if(e)tale(PPL[e[0]].n,e[0],e[1]);finishMain(q)});return}
-  if(q.ch2){qs(q.id).s=2;tale('',q.who,q.lab+' er varm og tungere, end den ser ud. '+PPL[q.who].n+' venter på den i lejren.');toast('',q.lab+' er fundet','#ffd75e');goal();marks();persist();return}
+  if(q.ch2){qs(q.id).s=2;tale('',q.who,fundLinje(q));toast('',q.lab+' er fundet','#ffd75e');goal();marks();persist();return}
   finish(q)}
+const fundLinje=q=>q.lab+' er varm og tungere, end den ser ud. '+PPL[q.who].n+' venter på den i lejren.';
 function finishMain(q){SFX.lvl();const r=reward({gold:50+40*STORY.indexOf(q)},q);toast('Klaret: '+q.n,r,'#ffd75e');startMain();persist()}
 function choose(q,c){(H.ch=H.ch||{})[q.id]=c[1];if(q.id==='m9')H.end=c[1];calc();G.p&&(G.p.hp=S.hp);SFX.lvl();toast(c[0],'','#ffd75e');tale('',q.valg.who,c[2]+(q.id===STORY[STORY.length-1].id?'\nHistorien er slut, men dybet er ikke.':''));marks();persist()}
 function startMain(){const q=mainQ();if(q&&storyOn())qs(q.id).s=1;goal();marks();if(q&&G.g)place(q)}
