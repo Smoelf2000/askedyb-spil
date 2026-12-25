@@ -3,7 +3,7 @@ window.EFTER=(()=>{
 'use strict';
 const T=THREE;
 /* tallene for stemningen: hvor meget afgrund, vandfald, grundlys, fakler, måne, glød, kant og tåge fylder */
-const STEM={fog:.6,graa:.4,fald:.62,amb:1.05,fakkel:1.9,maane:3.1,kegle:.52,gloed:.55,graense:1.1,kant:.42,taage:.42,lys:1.3};
+const STEM={fog:.6,graa:.4,fald:.62,amb:1.05,fakkel:1.9,fakkelNy:1.6,maane:3.1,kegle:.52,gloed:.55,graense:1.1,kant:.42,taage:.42,lys:1.3};
 let I=null,main=null,trin=[],quad=null,cam=null,sc=null,mats={},W=0,H=0,taage=null,Q=-1;
 const VS='varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const mat=(fs,u)=>new T.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:fs,depthTest:false,depthWrite:false});
@@ -29,10 +29,10 @@ function tegn(scene,c,q){const R=I.R,s=R.getDrawingBufferSize(new T.Vector2());s
   const u=mats.ud.uniforms;u.tA.value=main.texture;u.tB.value=src.texture;u.uT.value=I.time%7;u.uK.value=STEM.kant;u.uB.value=STEM.gloed;u.uLys.value=STEM.lys;go(mats.ud,null);R.autoClear=au}
 /* farverne i et område: afgrunden bliver mørk og grå, så ild og magi er det, der lyser */
 function stemning(U,th){const g=c=>{const l=c.r*.3+c.g*.5+c.b*.2;c.r+=(l*.86-c.r)*STEM.graa;c.g+=(l-c.g)*STEM.graa;c.b+=(l*1.3-c.b)*STEM.graa};
-  g(U.uFog.value);U.uFog.value.multiplyScalar(STEM.fog);g(U.uFall.value);U.uFall.value.multiplyScalar(STEM.fald);U.uAmb.value.multiplyScalar(STEM.amb);U.uWarm.value.multiplyScalar(STEM.fakkel);U.uKey.value.setRGB(...th.warm).multiplyScalar(.75)}
+  g(U.uFog.value);U.uFog.value.multiplyScalar(STEM.fog);g(U.uFall.value);U.uFall.value.multiplyScalar(STEM.fald);U.uAmb.value.multiplyScalar(STEM.amb);U.uWarm.value.multiplyScalar(U.uVd.value?STEM.fakkelNy:STEM.fakkel);U.uKey.value.setRGB(...th.warm).multiplyScalar(.75)}
 /* tåge lavt over gulvet, lyst op af faklerne */
 function taager(scene,U,N,level){const ms=[];for(const[y,a,s]of[[.16,1,.085],[.62,.62,.06]]){const m=new T.Mesh(new T.PlaneGeometry(N+30,N+30).rotateX(-Math.PI/2),new T.ShaderMaterial({uniforms:{...U,uA:{value:a*STEM.taage},uS:{value:s}},transparent:true,depthWrite:false,vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-    fragmentShader:`uniform sampler2D uFx,uL;uniform float uT,uA,uS;uniform vec3 uFog,uWarm,uHero;varying vec3 vW;void main(){vec2 p=vW.xz*uS;float a=texture2D(uFx,p+vec2(uT*.006,uT*.003)).b,b=texture2D(uFx,p*2.7+vec2(-uT*.011,uT*.008)+a*.2).b;float f=smoothstep(.42,.95,a*.62+b*.5);vec2 lu=vW.xz/${N}.;vec4 L=texture2D(uL,lu);float inn=step(0.,lu.x)*step(lu.x,1.)*step(0.,lu.y)*step(lu.y,1.);
+    fragmentShader:`uniform sampler2D uFx,uL;uniform float uT,uA,uS,uVd;uniform vec3 uFog,uWarm,uHero;varying vec3 vW;void main(){vec2 p=vW.xz*uS;float a=texture2D(uFx,p+vec2(uT*.006,uT*.003)).b,b=texture2D(uFx,p*mix(vec2(2.7),vec2(1.9,3.1),uVd)+vec2(-uT*.011,uT*.008)+a*mix(.2,.75,uVd)).b;float f=smoothstep(.42,.95,a*.62+b*.5);vec2 lu=vW.xz/${N}.;vec4 L=texture2D(uL,lu);float inn=step(0.,lu.x)*step(lu.x,1.)*step(0.,lu.y)*step(lu.y,1.);
       float hd=length(vW.xz-uHero.xz);vec3 c=uFog*1.1+vec3(.02,.024,.034)+(uWarm*L.r*L.r*.34+vec3(.08,.22,.5)*L.g*L.g*.5)*inn;gl_FragColor=vec4(c,f*uA*(.35+.65*smoothstep(.6,3.6,hd)));
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

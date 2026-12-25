@@ -216,3 +216,7 @@ Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Ty
 
 Verdens overflader og ting: gulve, mure, jord, sand, sne, træer, sten, grave, statuer, krukker, tønder, kasser og græs
   Poly Haven, https://polyhaven.com (CC0, frit at bruge, gjort lettere og lagt sammen)
+
+Evnernes tegn (CC BY 3.0, malet om med farve, lys og baggrund):
+  Tegn fra https://game-icons.net af blandt andre Lorc, Delapouite og sbed
+  https://creativecommons.org/licenses/by/3.0/
