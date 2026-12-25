@@ -301,3 +301,5 @@ Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
   "Orchestra Loop" af HaelDB, https://opengameart.org/content/orchestra-loop
   "The Devil" af Tarush Singhal, https://opengameart.org/content/the-devil
   "The Final Battle" af skrjablin, https://opengameart.org/content/the-final-battle
+
+Fortællerstemmen er lavet med Kokoro-82M af hexgrad (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0), https://github.com/hexgrad/kokoro
