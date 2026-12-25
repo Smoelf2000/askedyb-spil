@@ -217,10 +217,6 @@ Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Ty
 Verdens overflader og ting: gulve, mure, jord, sand, sne, træer, sten, grave, statuer, krukker, tønder, kasser og græs
   Poly Haven, https://polyhaven.com (CC0, frit at bruge, gjort lettere og lagt sammen)
 
-Evnernes tegn (CC BY 3.0, malet om med farve, lys og baggrund):
-  Tegn fra https://game-icons.net af Lorc, Delapouite, Skoll og DarkZaitzev
-  https://creativecommons.org/licenses/by/3.0/
-
 Lydeffekter, monstrenes stemmer og omgivelser (alle CC0 fra OpenGameArt, frit at bruge, klippet og lagt sammen):
   "10 Impact/Shield Blocks" af StarNinjas, https://opengameart.org/content/10-impactshield-blocks
   "100 CC0 metal and wood SFX" af rubberduck, https://opengameart.org/content/100-cc0-metal-and-wood-sfx

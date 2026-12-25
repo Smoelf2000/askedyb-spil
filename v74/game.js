@@ -364,7 +364,7 @@ function strike(e,g,d){
   if(e.sang>0&&!e.sterk){e.sterk=1;const b=e.dmg;e.dmg*=ROLLE.sang.skade;strike(e,g,d);e.dmg=b;e.sterk=0;return}
   const T=e.T,p=G.p,a=Math.atan2(g.y-e.y,g.x-e.x),fr=e.mods&&e.mods.includes('frost'),vio='#b07bff';e.sw=.2;
   const land=v=>{if(g===p){hurt(v,e);if(fr||T.greb)p.slow=Math.max(p.slow||0,fr?1.6:T.greb);if(e.mods&&e.mods.includes('vamp'))e.hp=Math.min(e.max,e.hp+v*1.5)}else{g.hp-=v;g.hurt=.12}};
-  if(T.range){shoot(e,a,e.k==='archer'?10.5:6.6,e.dmg,{c:e.k==='archer'?'#ffd9a0':vio,s:e.k==='archer'?.55:1,slow:fr});SFX.swing(1);return}
+  if(T.range){shoot(e,a,e.k==='archer'?10.5:6.6,e.dmg,{c:e.k==='archer'?'#ffd9a0':vio,s:e.k==='archer'?.55:1,slow:fr});SFX.swing(e.k==='archer'?1:2);return}
   if(T.slam){const r=T.slam*(e.sc||1),ild=e.k==='golem';SFX.boom();shake=Math.max(shake,10);crush(e.x,e.y,r);ring(e.x,e.y,r,ild?[1,.35,.08]:[.3,.5,1],ild?0xff5a1a:0x4a8aff);burst(e,14,'#8a7265',4,4);if(dist(e,p)<r+.1)hurt(e.dmg,e);for(const q of G.allies)if(dist(q,e)<r)q.hp-=e.dmg;return}
   SFX.swing();if(dist(e,g)<T.reach+.45+(e.sc?.2:0))land(e.dmg);
 }
