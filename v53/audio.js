@@ -21,7 +21,7 @@ function nz(f,q,t,d,v,bus=busS,wet=0,f2=f,type='bandpass'){const s=AC.createBuff
 const lastS={};
 /* Hver effekt har sin egen styrke. Tallene er fundet med tools/lyd.js, så slag og eksplosioner også kan høres i en telefons lille
    højttaler, der næsten intet gengiver under 350 Hz. Kanalen "varme" mætter lyden let, og det giver de dybe slag overtoner */
-const STYRKE={klokke:1.1,swing:4.18,hit:6.63,kill:9,hurt:7.89,gold:3.38,item:1.73,rare:0.85,chest:9,lvl:1.07,combo:3.99,bolt:8.55,zap:3.74,boom:9,spin:5.29,dash:6.33,pot:1.71,guard:5.99,parry:6.95,crack:9,ult:1.8,smash:3.71,roar:4.32,die:3.47,ui:5.31,forge:5.62,talk:9,torden:4.52,rune:1.19,skridt:6.87,hjerte:9};
+const STYRKE={tung:6,legende:1.2,serie:2.7,rival:4,frit:.75,vindstoed:2.4,klokke:1.1,swing:4.18,hit:6.63,kill:9,hurt:7.89,gold:3.38,item:1.73,rare:0.85,chest:9,lvl:1.07,combo:3.99,bolt:8.55,zap:3.74,boom:9,spin:5.29,dash:6.33,pot:1.71,guard:5.99,parry:6.95,crack:9,ult:1.8,smash:3.71,roar:4.32,die:3.47,ui:5.31,forge:5.62,talk:9,torden:4.52,rune:1.19,skridt:6.87,hjerte:9};
 let varme=null,lysere=null,kanaler={};
 function kanal(n){let k=kanaler[n];if(!k){k=kanaler[n]=AC.createGain();k.gain.value=STYRKE[n]||1;k.connect(lysere)}return k}
 const sfx=(n,gap,f)=>(...a)=>{if(!AC||DB.opt.mute)return;const t=AC.currentTime;if(t-(lastS[n]||-9)<gap)return;lastS[n]=t;const b=busS;busS=kanal(n);try{f(t,1+Math.random()*.16-.08,...a)}finally{busS=b}};
@@ -32,6 +32,13 @@ const SFX={
   hurt:sfx('hurt',.12,(t,p)=>{osc('sawtooth',190*p,80,t,.2,.3);nz(600,.7,t,.12,.5)}),
   gold:sfx('gold',.05,(t,p)=>{osc('triangle',1500*p,1700,t,.1,.14);osc('triangle',2100*p,2300,t+.05,.16,.12,busS,.2)}),
   item:sfx('item',.1,t=>[392,587,784].forEach((f,i)=>osc('triangle',f,f,t+i*.06,.3,.18,busS,.3))),
+  // et tungt slag: dybt nede for høretelefoner, og en krop omkring 400 Hz, som en telefons lille højttaler også kan give
+  tung:sfx('tung',.09,(t,p,k=1)=>{osc('sine',118*p,34,t,.2+.12*k,.95);osc('triangle',620*p,210,t,.13,1.5*k);osc('square',310*p,90,t,.08,.5);nz(850*p,.7,t,.15,2.6*k,busS,.12,320);nz(2300,.9,t,.02,.8)}),
+  legende:sfx('legende',1.2,t=>{osc('sine',52,36,t,1.6,.9);nz(300,.7,t,.5,.5,busS,.6,90);[196,294,392,587,784,1175].forEach((f,i)=>{osc('sine',f,f,t+.1+i*.07,2.2,.24,busS,.9);osc('triangle',f*2.003,f*2,t+.1+i*.07,.9,.05,busS,.8)});nz(5200,1.4,t+.12,1.1,.12,busS,.9,8200)}),
+  serie:sfx('serie',.2,(t,p,n=1)=>{const g=[262,311,370,440][n-1]||440;[1,1.5,2].slice(0,1+Math.min(2,n)).forEach((q,i)=>osc('triangle',g*q,g*q,t+i*.055,.5,.28,busS,.5));osc('sine',95,45,t,.3,.7);nz(900,.8,t,.22,.4,busS,.2,2600)}),
+  rival:sfx('rival',1,(t,p)=>{osc('sawtooth',92*p,58,t,.9,.3,busS,.4);osc('sawtooth',97*p,55,t,.9,.25,busS,.4,12);osc('triangle',233,220,t+.05,1.1,.25,busS,.7);osc('triangle',247,233,t+.05,1.1,.2,busS,.7);osc('sine',60,34,t,.7,.8)}),
+  frit:sfx('frit',.5,t=>{[392,494,587,784].forEach((f,i)=>osc('sine',f,f,t+i*.13,1.5,.26,busS,.9));nz(700,.6,t,.7,.25,busS,.3,1500)}),
+  vindstoed:sfx('vindstoed',2,t=>{nz(320,.7,t,2.6,.5,busS,.2,900);nz(900,1.2,t+.3,2.2,.35,busS,.2,420);nz(2600,.8,t+.1,1.8,.12,busS,.1,1500)}),
   rare:sfx('rare',.2,(t,p,q)=>{(q>=4?[262,392,523,784,1047]:q===3?[294,440,587,880]:[330,494,659]).forEach((f,i)=>osc('sine',f,f,t+i*.08,1.3,.24,busS,.9));osc('sine',65,48,t,.9,.5)}),
   chest:sfx('chest',.2,t=>{nz(480,2,t,.35,.8,busS,.3,1300);nz(2600,4,t+.02,.05,.3,busS,.4);osc('triangle',90,130,t,.3,.3)}),
   lvl:sfx('lvl',.3,t=>[196,294,392,494,587,784].forEach((f,i)=>osc('triangle',f,f,t+i*.07,1.1,.22,busS,.8))),

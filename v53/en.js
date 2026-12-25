@@ -513,6 +513,14 @@ Lejren|The camp
 Niveau {0} til {1}|Level {0} to {1}
 Vejstenen er ikke fundet|Waystone not found yet
 Ylvas varer|Ylva's Wares
+Stadig i live. Kræfterne beholder jeg, men vejret må du gerne trække lidt endnu.|Still alive. I am keeping your power, but you may go on breathing a little longer.
+Kan du mærke jorden? Han bærer klokken for mig nu.|Do you feel the ground? He carries the bell for me now.
+Et lille stykke af dine kræfter slap ud. Det sker ikke igen.|A small piece of your power got loose. It will not happen again.
+Syv nætter ledte du efter mig. Nu står du her, uden en skramme.|Seven nights you searched for me. Now you stand here without a scratch.
+Sikke mange kræfter. Dem tager jeg.|So much power. I will take it.
+Stormens hjerte|The heart of the storm
+Fæld dem alle|Cut them all down
+Dér står han. Kan du huske klangen fra sandet?|There he stands. Do you remember the sound from the sand?
 Eliksir for {0} guld ({1} af {2})|Potion for {0} gold ({1} of {2})
 Tag en chance for {0} guld|Take a chance for {0} gold
 Køb for {0} guld|Buy for {0} gold
@@ -790,9 +798,6 @@ De faldnes lejr|Camp of the fallen
 Den gamle port|The old gate
 Gå selv ud ad porten. Vejsten og steder, du finder, kommer frem her.|Walk out through the gate. Waystones and places you find appear here.
 De døde holder på dig|The dead are holding on to you
-Der er du. Sandet lukkede sig over dig, men du trækker stadig vejret.|There you are. The sand closed over you, but you are still breathing.
-Ham dér lå også stille. Så spurgte jeg pænt.|That one lay still too. Then I asked nicely.
-Gå bare videre. Vi ses dernede.|Keep walking. I will see you down below.
 Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.|Forty brothers. I learned to know them by their footsteps. Now I know yours.
 Her går alle, der ledte efter hinanden. De er meget tæt på.|Everyone who went looking for each other walks here. They are very close.
 Mærk varmen. Sådan føles det, når nogen er lavet til noget.|Feel the heat. That is what it is like to be made for something.
@@ -2750,8 +2755,95 @@ af Pigcraft,|by Pigcraft,
 Ny figur|New figure
 Den gamle|The old one
 Figuren kunne ikke hentes. Prøv igen om lidt.|The figure could not be loaded. Try again in a moment.
-Skyggevævers nye figur skifter ikke udseende endnu. Magi og fodspor virker. Vælg den gamle under Spil for at se resten.|The new figure does not change its looks yet. Magic and footprints work. Choose the old one under Game to see the rest.
 Skyggevævers nye figur er bygget over|The new figure is built from
 Den er gjort lettere og har fået skelet.|It was made lighter and given a skeleton.
 Night Hunter Assassin - Dark Fantasy|Night Hunter Assassin - Dark Fantasy
-CC BY 4.0|CC BY 4.0`;
+Monstre|Monsters
+Nye figurer|New figures
+Monstrenes figurer|The monsters' figures
+De gamle|The old ones
+Monstrenes figurer er bygget over|The monsters' figures are built from
+af Pigcraft|by Pigcraft
+af M ANIMATION,|by M ANIMATION,
+af M ANIMATION|by M ANIMATION
+af Pigcraft. Alle har licensen CC BY 4.0. De er gjort lettere og har fået skelet.|by Pigcraft. All are licensed CC BY 4.0. They were made lighter and given skeletons.
+Skeleton Warrior|Skeleton Warrior
+Less Poly Boney Dark Spider Demon Evil Faceless|Less Poly Boney Dark Spider Demon Evil Faceless
+Gravestone Golem - Cemetery Guardian|Gravestone Golem - Cemetery Guardian
+CC BY 4.0|CC BY 4.0
+Legendarisk|Legendary
+Blodsmag|Taste of blood
+Rasende|Raging
+Ustoppelig|Unstoppable
+Dødens høst|Death's harvest
+{0} drab|{0} kills
+Så det er dig, de hvisker om dernede. Jeg tager dit hoved med hjem.|So you are the one they whisper about down there. I am taking your head home.
+Stå stille. Så går det hurtigt.|Stand still. It will be quick.
+De andre er bange for dig. Jeg ville se hvorfor.|The others fear you. I wanted to see why.
+Du slog {0} ihjel. Vi lå i samme grav.|You killed {0}. We lay in the same grave.
+Kan du huske mig? Jeg kan huske dig.|Do you remember me? I remember you.
+Det, du skar i mig, er groet skævt sammen. Se selv.|What you cut has grown back crooked. See for yourself.
+Jeg har øvet mig, siden vi sås.|I have practised since we met.
+Du lå så stille sidst. Læg dig igen.|You lay so still last time. Lie down again.
+Jeg har slået dig ihjel én gang. Det er nemmere anden gang.|I have killed you once. It is easier the second time.
+Du gik midt i det hele. Det gør man ikke.|You left in the middle of it. That is not done.
+Løb du fra mig? Jeg fandt dig igen.|Did you run from me? I found you again.
+Jeg er færdig med at løbe. En af os bliver her.|I am done running. One of us stays here.
+Ikke i dag. Men nu ved jeg, hvordan du slår.|Not today. But now I know how you strike.
+Vi er ikke færdige.|We are not finished.
+Godt. Jeg kommer igen, når det er mørkt.|Good. I will be back when it is dark.
+Læg dig ned. Sådan.|Lie down. There.
+Jeg troede, du var større.|I thought you would be bigger.
+Husk mit navn. Det er alt.|Remember my name. That is all.
+Så blev det dig. Godt.|So it was you. Good.
+{0} er tilbage|{0} is back
+Stærkere end sidst|Stronger than last time
+Stærkere end nogensinde|Stronger than ever
+{0} slap væk|{0} got away
+Den har lært dig at kende|It has got to know you
+{0} er besejret|{0} is defeated
+Den kommer ikke igen|It will not return
+Hjemvendt|Returned
+Kommet hjem|Home again
+Bygger op igen|Rebuilding
+Omrejsende købmand|Travelling merchant
+Se varerne|See the goods
+Varer fra vejen|Goods from the road
+Der er du!|There you are!
+Godt at se dig.|Good to see you.
+Kom og få varmen.|Come and get warm.
+Pas på dig selv.|Take care of yourself.
+Det er den, der ryddede her!|That is the one who cleared this place!
+Vi gik herfra med det, vi kunne bære. Nu bærer vi det hjem igen.|We left with what we could carry. Now we are carrying it home.
+I går var her kun knogler. I dag er her suppe.|Yesterday there were only bones here. Today there is soup.
+Børnene tør sove igen. Det gør jeg også næsten.|The children dare to sleep again. So do I, almost.
+Vi har tændt ild. Kan den ses langt væk? Godt. Så ved de, at vi er her.|We have lit a fire. Can it be seen from afar? Good. Then they know we are here.
+Min far er begravet lige derovre. Han blev liggende denne gang.|My father is buried right over there. He stayed down this time.
+Man glemmer, hvordan stilhed lyder. Den er god.|You forget what silence sounds like. It is good.
+Der kommer stadig nogle af dem om natten. Men de er færre.|Some of them still come at night. But there are fewer.
+Jeg så dig slås. Jeg stod bag en sten. Jeg kommer til at fortælle det bedre, end det var.|I saw you fight. I stood behind a rock. I will tell it better than it was.
+Vi samler brædder og sten. Det kan blive til et tag inden vinteren.|We are gathering boards and stones. It may be a roof before winter.
+Her stinker stadig af ham. Men døren er åben.|It still stinks of him here. But the door is open.
+Vi troede, stedet var tabt. Det var det også.|We thought this place was lost. It was, too.
+{0} gik forbi i nat. Den spurgte efter dig.|{0} walked past last night. It asked for you.
+Her. Det er ikke meget. Det er dit alligevel.|Here. It is not much. It is yours all the same.
+{0} af {1} steder er fri|{0} of {1} places are free
+Folk er på vej hjem|People are on their way home
+Bag dig bliver der tændt en ild. Nogen har holdt øje med dig.|Behind you a fire is lit. Someone has been watching you.
+Varer! Ærlige varer!|Goods! Honest goods!
+Sandstorm|Sandstorm
+Ingen kan se langt. Heller ikke dem|No one can see far. Neither can they
+Noget kommer ud af stormen|Something comes out of the storm
+Stormen lægger sig|The storm settles
+Den har gravet noget frem|It has dug something up
+Baghold|Ambush
+De lå og ventede på dig|They lay waiting for you
+Du brød bagholdet|You broke the ambush
+Ikke nu. Du har selskab.|Not now. You have company.
+Kom nærmere. Jeg har kun én vare. Det er dig.|Come closer. I have only one item for sale. It is you.
+Alt er til salg. Også dig.|Everything is for sale. You too.
+Du spurgte ikke, hvad det koster.|You did not ask what it costs.
+Den falske købmand|The false merchant
+Den falske købmand er faldet|The false merchant has fallen
+Varerne var ægte nok|The goods were real enough
+Vibration ved store slag|Vibration on heavy hits`;

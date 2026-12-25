@@ -20,7 +20,7 @@ const gaveB=window.giftStats;window.giftStats=()=>{const o=gaveB();if(H&&H.mest)
 const hitFoeB=hitFoe;hitFoe=function(e,mul,...a){let m=mul;if(H.bog&&BOG[e.k]&&H.bog[e.k])m*=1+bogSider(e.k)*BOGREG.skade/100;if(e.hp>=e.max&&har('kamp',10))m*=1.35;return hitFoeB(e,m,...a)};
 const makeItemB=makeItem;makeItem=function(lv,o={}){if(o.q===undefined&&har('held',20)&&R()/(o.luck||1)/(1+(S?S.mf:0)/100)<RARE.find(r=>r[0]===4)[1])o={...o,q:4};return makeItemB(lv,o)};
 
-HOOK.push((t,d)=>{if(!H||G.area==='bane')return;
+HOOK.push((t,d)=>{if(!H||H.laan||G.area==='bane')return;
   if(t==='build')G.bossRamt=0;
   else if(t==='kill'){if(!(d.genrejst||d.spejl||d.hjaelp||d.selv)&&BOG[d.k]){const a=bogSider(d.k);bogen()[d.k]=(H.bog[d.k]||0)+1;const b=bogSider(d.k);if(b>a){H.stoev=(H.stoev||0)+BOGREG.stoev*b;toast(FOES[d.k].n,b===1?'Første side i monsterbogen er åben':`Side ${b} i monsterbogen er åben`,'#c79bff');SFX.rune&&SFX.rune()}}
     const F=G.flokT=(G.flokT||[]).filter(x=>G.t-x<3);F.push(G.t);rekord('flok',F.length);if(d.boss){if(!G.bossRamt)tael('ren');if(G.p.hp<S.hp*.1)tael('taend')}

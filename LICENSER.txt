@@ -3,6 +3,13 @@ Askedyb bruger arbejde fra andre. Tak til dem.
 Skyggevævers figur: "Night Hunter Assassin - Dark Fantasy" af Pigcraft (CC BY 4.0), gjort lettere og givet skelet
   https://sketchfab.com/3d-models/night-hunter-assassin-dark-fantasy-fae113f949fe49c28d5b82dceb830e05
   https://creativecommons.org/licenses/by/4.0/
+Monstrenes figurer (alle CC BY 4.0, gjort lettere og givet skelet):
+  "Skeleton Warrior" af M ANIMATION
+  https://sketchfab.com/3d-models/skeleton-warrior-4f0bcf2feb8345539017eaab62392900
+  "Less Poly Boney Dark Spider Demon Evil Faceless" af Pigcraft
+  https://sketchfab.com/3d-models/less-poly-boney-dark-spider-demon-evil-faceless-b52491e11c3e461fb9634e0b7ee51eb5
+  "Gravestone Golem - Cemetery Guardian" af Pigcraft
+  https://sketchfab.com/3d-models/gravestone-golem-cemetery-guardian-955bcbfe310f459f8ff26d918985cd6e
 Bevægelser: Quaternius, Universal Animation Library (CC0), https://quaternius.com
 Bevægelser: KayKit (CC0), https://kaylousberg.com
 3D: three.js (MIT), teksten står herunder
