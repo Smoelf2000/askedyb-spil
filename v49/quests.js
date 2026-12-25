@@ -208,7 +208,7 @@ function topics(u){
   return[...o,...(window.talkExtra?window.talkExtra(u):[])]}
 /* den røde tråd går videre, når man har lyttet */
 function hear(q,u){H.q[q.id].s=3;if(u.quest){G.npcs=G.npcs.filter(n=>n!==u);G.markers=G.markers.filter(k=>k.q!==q.id);burst(u,14,'#ffd75e',2)}SFX.talk();tale(u.n,u.id,q.say);finishMain(q)}
-function offer(q,u){dialog({who:u.n,face:u.id,title:q.n,text:q.t+`\n${q.a?'Sted: '+AREAS[q.a].n+', '+where(q)+'. ':''}Belønning: ${q.r?rewText(q.r):'dit eget valg'}.`,opts:[['Tag opgaven',()=>{qs(q.id).s=1;qs(q.id).n=0;SFX.talk();toast('Ny opgave',q.n,'#ffd75e');if(q.ev==='gear'&&q.ok())progress(q);goal();marks();persist()}],['Ikke nu',null,1]]})}
+function offer(q,u){dialog({who:u.n,face:u.id,title:q.n,text:q.t,info:`${q.a?'Sted: '+AREAS[q.a].n+', '+where(q)+'. ':''}Belønning: ${q.r?rewText(q.r):'dit eget valg'}.`,opts:[['Tag opgaven',()=>{qs(q.id).s=1;qs(q.id).n=0;SFX.talk();toast('Ny opgave',q.n,'#ffd75e');if(q.ev==='gear'&&q.ok())progress(q);goal();marks();persist()}],['Ikke nu',null,1]]})}
 window.talkTo=u=>{
   if(u.enc){u.enc();return true}if(!PPL[u.id])return false;
   if(u.quest){hear(u.quest,u);return true}

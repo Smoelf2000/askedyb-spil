@@ -60,8 +60,8 @@ const trDa=new WeakMap();let trSeer=null;
 function trNode(n){const v=n.nodeValue,o=trDa.get(n);if(o&&o.e===v)return;if(!/\S/.test(v))return;const e=tr(v);if(e!==v){trDa.set(n,{d:v,e});n.nodeValue=e}else if(o)trDa.delete(n)}
 function trLabel(b){const v=b.getAttribute('aria-label');if(!v)return;const o=trDa.get(b);if(o&&o.e===v)return;const e=tr(v);if(e!==v){trDa.set(b,{d:v,e});b.setAttribute('aria-label',e)}}
 function trTree(r){
-  if(r.nodeType===3)return trNode(r);if(r.nodeType!==1||r.tagName==='SCRIPT'||r.tagName==='STYLE')return;
-  const w=document.createTreeWalker(r,5,{acceptNode:n=>n.nodeType===1&&/^(SCRIPT|STYLE|svg)$/.test(n.tagName)?2:1});
+  if(r.nodeType===3)return r.parentNode&&r.parentNode.closest&&r.parentNode.closest('[data-tr]')?0:trNode(r);if(r.nodeType!==1||r.tagName==='SCRIPT'||r.tagName==='STYLE'||r.closest('[data-tr]'))return;   // data-tr: teksten er oversat, før den blev sat ind
+  const w=document.createTreeWalker(r,5,{acceptNode:n=>n.nodeType===1&&(/^(SCRIPT|STYLE|svg)$/.test(n.tagName)||n.hasAttribute('data-tr'))?2:1});
   for(let n=r;n;n=w.nextNode())n.nodeType===3?trNode(n):n.hasAttribute('aria-label')&&trLabel(n)}
 function sprog(v){
   SPROG=v==='en'?'en':'da';document.documentElement.lang=SPROG;TR.mem.clear();

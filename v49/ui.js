@@ -14,11 +14,13 @@ const aktFigur=l=>/^(druknet|anker|sirene|ysra|isgolem|stjerne|lytter|krabbe|ulv
 const mangler=c=>nyt()&&CLS[c]&&LOOK.laant(CLS[c].look)||!CLS[c]&&!PAKUD.har('Q_tang')&&aktFigur((PPL[c]||uhyre(c,nyt())).look);   // de to sidste klassers figurer hentes i baggrunden
 const glM=l=>(GFX.KIND[l]||{m:l}).m;
 const h3d=c=>nyt()&&c==='weaver'&&HELT3D.paa;window.DB_opt=()=>DB.opt;
-const portrait=c=>{if(h3d(c))return face.h3||(face.h3=GFX.icon('',{size:192,rot:[.04,-.35,0],at:[0,1.62,0],span:.62,h3:1}));const ny=nyt(),key=c+(ny?'+':'')+(mangler(c)?'?':'');if(face[key])return face[key];if(KAEMPER[c]&&KAEMPER[c].land){GFX.kzGeo(c);return face[key]=GFX.icon('kz_'+c+'hoved',{size:192,rot:[.1,-.45,0]})}const P=CLS[c]||PPL[c]||uhyre(c,ny),m=glM(P.look),big=(ny?{demon:[1.76,.86],boss:[1.74,.72]}:{boss:[2.3,.9],demon:[2.25,1.2]})[m]||(ny?[1.63,.64]:[1.62,.62]);
+// billedet af 3D-helten følger det, han har på. Kun det nyeste gemmes
+const h3bil=(o,c,f)=>{const egen=H,h=H&&H.cls===c?H:DB.heroes[c]||null;H=h;try{const k=HELT3D.noegle();if(o.h3&&o.h3k===k)return o.h3;o.h3k=k;return o.h3=f()}finally{H=egen}};
+const portrait=c=>{if(h3d(c))return h3bil(face,c,()=>GFX.icon('',{size:192,rot:[.04,-.35,0],at:[0,1.62,0],span:.72,h3:1}));const ny=nyt(),key=c+(ny?'+':'')+(mangler(c)?'?':'');if(face[key])return face[key];if(KAEMPER[c]&&KAEMPER[c].land){GFX.kzGeo(c);return face[key]=GFX.icon('kz_'+c+'hoved',{size:192,rot:[.1,-.45,0]})}const P=CLS[c]||PPL[c]||uhyre(c,ny),m=glM(P.look),big=(ny?{demon:[1.76,.86],boss:[1.74,.72]}:{boss:[2.3,.9],demon:[2.25,1.2]})[m]||(ny?[1.63,.64]:[1.62,.62]);
   if(m[0]==='Q'&&PAKUD.har(m)){const u=m==='Q_ulv';return face[key]=GFX.icon(m,{size:192,rot:u?[.12,-.75,0]:[.6,-.5,0],at:u?[-.2,.86,.3]:[-.05,.34,.1],span:u?1.2:1.6,tintv:P.tint})}
   if(m==='imp'||m[0]==='Q')return face[key]=GFX.icon(m,{size:192,rot:[.7,-.5,0],at:[0,.3,0],span:1.25,tintv:P.tint||[.5,.4,.36]});
   return face[key]=GFX.icon(m,{size:192,rot:[.08,-.35,0],at:[0,big[0],0],span:big[1],tintv:P.tint,dele:ny?LOOK.dele4(P.look,CLS[c]?2:1):null})};
-const full={};const figure=c=>{if(h3d(c))return full.h3||(full.h3=GFX.icon('',{size:320,rot:[.04,-.4,0],h3:1}));const ny=nyt(),d=ny?LOOK.udstyr(CLS[c].look):null,key=ny?d.join():c;return full[key]||(full[key]=GFX.icon(glM(CLS[c].look),{size:320,rot:[.06,-.45,0],dele:d}))};
+const full={};const figure=c=>{if(h3d(c))return h3bil(full,c,()=>GFX.icon('',{size:320,rot:[.04,-.4,0],h3:1}));const ny=nyt(),d=ny?LOOK.udstyr(CLS[c].look):null,key=ny?d.join():c;return full[key]||(full[key]=GFX.icon(glM(CLS[c].look),{size:320,rot:[.06,-.45,0],dele:d}))};
 
 /* et rundt mærke med et billede i, tegnet på et lærred */
 const STI={},sti=n=>STI[n]||(STI[n]=new Path2D([...IC[n].matchAll(/ d="([^"]+)"/g)].map(m=>m[1]).join('')));
@@ -33,7 +35,7 @@ function hud(){
   const p=G.p,t=G.t;
   set('hp',Math.ceil(p.hp)+'/'+S.hp,v=>{$('bHp').style.width=p.hp/S.hp*100+'%';$('tHp').textContent=fmt(Math.ceil(p.hp))+' / '+fmt(S.hp)});
   set('mp',Math.floor(p.mp)+'/'+S.mp,()=>{$('bMp').style.width=p.mp/S.mp*100+'%'});
-  set('face',H.cls,v=>{$('face').src=portrait(v);$('bDash').innerHTML=svg('wind');$('bPot').innerHTML=svg('pot')+'<em></em>';delete last.pots});
+  set('face',H.cls+(h3d(H.cls)?HELT3D.noegle():''),()=>{const v=H.cls;$('face').src=portrait(v);$('bDash').innerHTML=svg('wind');$('bPot').innerHTML=svg('pot')+'<em></em>';delete last.pots});
   set('xp',Math.round(H.xp/naeste()*300),v=>$('xp').firstElementChild.style.width=v/3+'%');set('lvl',H.lvl>=MEST.top&&mester().n?'★'+mester().n:H.lvl,v=>{$('lvl').textContent=v;$('lvl').classList.toggle('mester',typeof v==='string')});
   set('nyt',nyFane()||'',v=>{$('nyt').innerHTML=svg({gear:'bag',tree:'tree',char:'man'}[v]||'menu');$('nyt').classList.toggle('paa',!!v)});
   set('pots',H.pots,v=>{$('bPot').querySelector('em').textContent=v});
@@ -100,8 +102,8 @@ function guide(f){const p=G.p;if(G.safe)return;if(G.t>gd.t||gd.t-G.t>1){gd.t=G.t
 
 /* ---------- Menuer ---------- */
 const SCR=['title','menu','way','shop','smith','end','talk','kiste'];
-function show(id){for(const s of SCR)if($(s))$(s).hidden=s!==id;$('hud').hidden=id==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release()}
-function closeAll(){for(const s of SCR)if($(s))$(s).hidden=true;$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release()}
+function show(id){samSlut();for(const s of SCR)if($(s))$(s).hidden=s!==id;$('hud').hidden=id==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release()}
+function closeAll(){samSlut();for(const s of SCR)if($(s))$(s).hidden=true;$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release()}
 const head=(t,x='')=>`<header><h2>${t}</h2>${x}<button class="x" data-do="close" aria-label="Luk">✕</button></header>`;
 const cell=(it,id,sel,ph='')=>`<button class="it${sel?' sel':''}${it?'':' none'}${it&&it.anc?' anc':''}" data-i="${id}" style="${it?'--q:'+(it.k==='gem'?stenC(it):QC[it.q]):''}" aria-label="${it?esc(iname(it)):ph||'Tom plads'}">${it?`<img src="${img(it)}" alt="">${it.up?`<b>+${it.up}</b>`:''}${it.so&&it.so.length?`<span class="so">${it.so.map(g=>`<i class="${isRune(g)?'ru':''}" style="${g?'background:'+stenC(g):''}"></i>`).join('')}</span>`:''}${typeof id==='number'?better(it)?'<u>▲</u>':svBedre(it)?'<u class="sv">▲</u>':'':''}`:`<span class="ph">${ph}</span>`}</button>`;
 const val=(k,v)=>`${v>0?'+':v<0?'−':''}${String(Math.abs(v)).replace('.',',')} ${LAB[k]||k}`.replace(' % ',' % ').replace(/(\d) % /,'$1 % ');
@@ -126,7 +128,7 @@ function draw(){
 const junk=i=>i.k!=='gem'&&i.q<3&&!better(i)&&!svBedre(i);
 function gearTab(){
   const it=typeof sel==='string'?H.gear[sel]:H.bag[sel],worn=typeof sel==='string',g=(k)=>cell(H.gear[k],k,sel===k,SLOTS[k]);
-  let d;if(!it)d=`<p class="hint">Tryk på en ting for at se den. Grøn pil betyder, at den er bedre end det, du har på.</p>`;
+  let d;if(!it)d=`<p style="margin-right:48px" class="hint">Tryk på en ting for at se den. Grøn pil betyder, at den er bedre end det, du har på.</p>`;
   else if(it.k==='gem'){const fits=Object.entries(H.gear).filter(([,x])=>x&&x.so&&x.so.includes(null));d=info(it)+`<div class="row">${fits.map(([k,x])=>`<button class="btn" data-gem="${k}">Sæt i ${esc(SLOTS[k].toLowerCase())}</button>`).join('')||'<p>Du har ingen tomme huller i dit udstyr.</p>'}<button class="btn alt" data-do="sell">Smadr for ${price(it)} guld</button></div>`}
   else d=info(it,worn)+`<div class="row act2">${worn?`<button class="btn alt" data-do="off">Tag af</button>`:`<button class="btn" data-do="wear" ${egen(it)?'':'disabled'}>${egen(it)?'Tag på':'Til en anden klasse'}</button><button class="btn alt" data-do="sell">Smadr for ${fmt(price(it))} guld</button>`}</div>`;
   return`<section class="doll"><div class="slots">${g('h')}${g('m')}${g('w')}<img class="fig" src="${figure(H.cls)}" alt="">${g('a')}${g('g')}${g('b')}${g('r')}${g('r2')}<p class="sub">Taske ${iTasken()} af ${BAL.bag}<br>${fmt(H.gold)} guld, ${fmt(H.stoev||0)} jernstøv</p></div></section><section class="bagg"><div class="grid">${Array.from({length:Math.max(30,Math.ceil((H.bag.length+1)/6)*6)},(_,i)=>cell(H.bag[i],i,sel===i)).join('')}</div><div class="row"><button class="btn alt" data-do="best" ${H.bag.some(better)?'':'disabled'}>Tag det bedste på</button><button class="btn alt" data-do="junk" ${H.bag.some(junk)?'':'disabled'}>Smadr det ringere</button></div></section><section class="det">${d}</section>`;
@@ -203,17 +205,7 @@ const uiFoer=window.uiHook;window.uiHook=(b,d)=>{
   if(b.closest('#smith'))return smedTryk(b,d);
   if(b.closest('#end')){if(d.do==='again'){closeAll();G.mode='play';go(G.area,G.f)}else if(d.do==='camp'){closeAll();G.mode='play';go('camp',0)}return true}
   return window.moreHook&&window.moreHook(b,d)||(uiFoer?uiFoer(b,d):false)};
-function interact(){const u=G.use;if(!u)return false;SFX.ui();if(u.way)way();else if(window.talkTo&&window.talkTo(u));else if(u.act==='shop')shop();else if(u.act==='smith')smith();return true}
-/* samtaler og spørgsmål: valg er [tekst, handling, dæmpet] */
-let dlgO=[],dlgAsk=0;function dialog({who='',face='',title='',text='',opts,ask}){dlgO=opts||[['Luk']];dlgAsk=ask;show('talk');$('talk').classList.toggle('ask',!!ask);$('talk').innerHTML=`<div class="panel dlg${face?' f':''}">${face?`<img src="${portrait(face)}" alt="">`:''}<div><h2>${esc(title||who)}</h2>${text.split('\n').map(t=>`<p>${esc(t)}</p>`).join('')}<div class="row">${dlgO.map((o,i)=>`<button class="btn${o[2]||o[3]?' alt':''}" data-i="${i}">${o[3]?`<i class="${o[4]?'gul':''}">!</i>`:o[5]?svg(o[5]):''}${esc(o[0])}</button>`).join('')}</div></div></div>`}
-$('talk').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b){if(!dlgAsk&&!e.target.closest('.panel'))closeAll();return}SFX.ui();const f=dlgO[+b.dataset.i][1];closeAll();if(f)f()});
-const ask=(title,text,yes,fy,no,fn)=>dialog({title,text,ask:1,opts:[[yes,fy],[no,fn,1]]});
-/* Fortællingen løber forbi nederst på skærmen, mens man spiller. Et tryk springer til næste linje. now: smid det, der ventede, væk */
-let tales=[],taleT=0;
-function tale(who,face,text,now){if(now)tales=[];const idle=!tales.length;for(const t of text.split('\n'))if(t)tales.push({who,face,t});if(idle)telling()}
-function telling(){const l=tales[0],b=$('tale');b.hidden=!l;if(!l)return;taleT=1.5+l.t.length*.052;b.innerHTML=(l.face?`<img src="${portrait(l.face)}" alt="">`:'')+`<span>${l.who?`<b>${esc(l.who)}</b>`:''}${esc(l.t)}</span>`}
-const taleOn=()=>{tales.shift();telling()};$('tale').addEventListener('click',taleOn);
-HOOK.push((t,d)=>{if(t==='tick'&&tales.length&&(taleT-=d)<=0)taleOn()});
+function interact(){if(samNu){samVidere();return true}const u=G.use;if(!u)return false;SFX.ui();if(u.way)way();else if(window.talkTo&&window.talkTo(u));else if(u.act==='shop')shop();else if(u.act==='smith')smith();return true}
 function died(){if(G.area==='bane'){const p=G.p;p.dead=0;p.hp=S.hp;p.mp=S.mp;G.foes=[];G.shots=[];G.zones=[];G.boss=null;toast('Du faldt','Du er på benene igen');music('kloster');return}G.mode='end';const lost=Math.round(H.gold*.1);H.gold-=lost;persist();show('end');$('end').innerHTML=`<div class="panel"><h2>Du faldt</h2><p>${lost?`Dybet tog ${fmt(lost)} guld. `:''}Dit udstyr og dit niveau beholder du.</p><dl><dt>Sted</dt><dd>${esc(G.F.n)}</dd><dt>Niveau</dt><dd>${H.lvl}</dd><dt>Længste rus</dt><dd>x${G.combo.best}</dd></dl><div class="row"><button class="btn" data-do="again">Prøv igen</button><button class="btn alt" data-do="camp">Tilbage til lejren</button></div></div>`}
 
 /* ---------- Forside ---------- */
@@ -249,7 +241,7 @@ for(const n of['touchstart','touchmove','touchend'])document.addEventListener(n,
 for(const n of['gesturestart','dblclick','contextmenu'])document.addEventListener(n,e=>e.preventDefault());
 const KEY={' ':'hit',j:'hit',1:'s0',2:'s1',3:'s2',4:'s3',k:'s0',l:'s1',r:'s3',Shift:'dash',q:'pot',f:'guard'};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
-  if(k==='Escape'){if(G.mode==='play')menu('opt');else if(G.mode==='pause')back();return}if(G.mode!=='play')return;if(k==='i'||k==='b')return menu('gear');if(k==='t')return menu('tree');if(k==='c')return menu('char');if(k==='e'||k==='Enter'){if(interact())return}
+  if(k==='Escape'){if(samNu)return closeAll();if(G.mode==='play')menu('opt');else if(G.mode==='pause')back();return}if(G.mode!=='play'||samNu&&k!==' '&&!/^(arrow|[wasd]$)/i.test(k))return;if(k==='i'||k==='b')return menu('gear');if(k==='t')return menu('tree');if(k==='c')return menu('char');if(k==='e'||k==='Enter'){if(interact())return}
   if(k===' '||k.startsWith('Arrow'))e.preventDefault();if(KEY[k]){if(KEY[k]==='hit'&&G.use&&!e.repeat&&interact())return;if(!e.repeat)press(KEY[k]);else if(!/dash|pot|guard|s3/.test(KEY[k]))held[KEY[k]]=1}else held[k]=1});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;held[KEY[k]||k]=0});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){release();if(G.mode==='play')menu('opt');persist();if(AC)AC.suspend()}else if(AC)AC.resume()});addEventListener('blur',release);addEventListener('pagehide',persist);
@@ -280,7 +272,7 @@ function tick(dt,dry){
   shake=Math.max(0,shake-dt*34);
   if(G.mode==='play'){if(stop>0)stop-=dt;else{const k=slo>0?.35:1;slo-=dt;update(dt*k)}if(G.mode==='play'||G.mode==='end')hud()}else if(G.mode!=='pause')G.t+=dt;
   const o={shake:calm||!DB.opt.shake?0:shake,dry};if(G.mode==='title'){const port=HT>W;Object.assign(o,{zoom:(port?2.5:2.7)/(CAM[DB.opt.cam]||1),lift:port?1.15:.95,fx:G.p.x+(port?.0:-2.1),fz:G.p.y+(port?.0:2.1)})}
-  else if(G.p){const b=G.boss,z=G.kz,on=z?!z.doed||G.t-z.doed<4:b&&b.awake&&b.hp>0&&dist(b,G.p)<12,c=z?{x:KZK+2,y:KZK+2}:b,k=1-Math.exp(-dt*2.2),m=z?.56:.42,dx=on?(c.x-G.p.x)*m:0,dy=on?(c.y-G.p.y)*m:0;zm+=((on?z?.68:.8:1)-zm)*k;bx+=(dx-bx)*k;bz+=(dy-bz)*k;const f=G.focus||G.p;o.zoom=zm;o.fx=f.x+bx;o.fz=f.y+bz}
+  else if(G.p){const b=G.boss,z=G.kz,on=z?!z.doed||G.t-z.doed<4:b&&b.awake&&b.hp>0&&dist(b,G.p)<12,c=z?{x:KZK+2,y:KZK+2}:b,k=1-Math.exp(-dt*2.2),m=z?.56:.42,dx=on?(c.x-G.p.x)*m:0,dy=on?(c.y-G.p.y)*m:0;zm+=((on?z?.68:.8:1)-zm)*k;const u=samNu&&samNu.u,q=u?Math.min(1,k*2.2):k;if(u){zm+=(1.22-zm)*q;bx+=((u.x-G.p.x)/2+.95-bx)*q;bz+=((u.y-G.p.y)/2+.95-bz)*q}else{bx+=(dx-bx)*k;bz+=(dy-bz)*k}const f=G.focus||G.p;o.zoom=zm;o.fx=f.x+bx;o.fz=f.y+bz}
   if(G.p){GFX.frame(G,G.mode==='pause'?0:dt,o);overlay()}
 }
 /* Måleren: billeder i sekundet, det langsomste øjeblik i de sidste ti sekunder og den grafik, telefonen har fået */

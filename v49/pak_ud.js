@@ -40,4 +40,4 @@ const PAKUD=(()=>{
     const P=new Float32Array(v*3),N=new Int8Array(v*4),C=new Float32Array(v*3),M=(1<<BIT)-1;
     for(let i=0;i<v;i++)for(let k=0;k<3;k++){P[i*3+k]=m.lo[k]+p[i*3+k]/M*(m.hi[k]-m.lo[k]);N[i*4+k]=no[i*3+k]/NB*127;C[i*3+k]=Math.pow(co[i*3+k]/CB,2.2)}
     return{p:P,n:N,c:C,mat,si,sw,ix}}
-  return{klar,byg,har:n=>n in her,navne:()=>Object.keys(her),inflate}})();
+  return{klar,pust,byg,har:n=>n in her,navne:()=>Object.keys(her),inflate}})();

@@ -13,7 +13,7 @@ const laesTil=()=>!!(DB.opt.laes&&!DB.opt.mute&&taleSyn());
 function laesStop(){const s=taleSyn();if(laesNu){laesNu=null;if(s)s.cancel()}laesDaemp(0)}
 function laesDaemp(til){if(!AC||DB.opt.mute)return;const v=DB.opt.music*.8*(til?LAES.daemp:1);busM.gain.setTargetAtTime?busM.gain.setTargetAtTime(v,AC.currentTime,.15):busM.gain.value=v}
 function laes(tekst,hvem,slut){if(!laesTil())return null;const s=taleSyn(),v=laesStemme(),t=tr(tekst).replace(/["“”]/g,'').trim();if(!v||!t)return null;const u=new SpeechSynthesisUtterance(t),[p,r]=LAES.folk[hvem]||[LAES.leje,LAES.fart];
-  u.voice=v;u.lang=v.lang;u.pitch=p;u.rate=r;u.volume=Math.min(1,.35+DB.opt.vol*.9);if(laesNu)s.cancel();const n=laesNu={u,slut};u.onend=u.onerror=()=>{if(laesNu!==n)return;laesNu=null;laesDaemp(0);if(slut)slut()};s.speak(u);laesDaemp(1);return u}
+  u.voice=v;u.lang=v.lang;u.pitch=p;u.rate=r;u.volume=Math.min(1,.35+DB.opt.vol*.9);if(laesNu)s.cancel();const n=laesNu={u,slut};u.onboundary=e=>{if(laesNu===n&&e.charIndex>=0)rulTil(samNu?samNu.r:taleR,(e.charIndex+1)/t.length)};u.onend=u.onerror=()=>{if(laesNu!==n)return;laesNu=null;laesDaemp(0);if(slut)slut()};s.speak(u);laesDaemp(1);return u}
 /* fortællingen nederst på skærmen bliver stående, til linjen er læst færdig */
 const tellingL=telling;telling=function(){tellingL();const l=tales[0];if(!l){if(laesNu&&!laesNu.fast)laesStop();return}if(!laesTil())return;const kort=taleT;if(laes(l.t,l.face,()=>{if(tales[0]===l)taleT=Math.min(taleT,.4)}))taleT=Math.max(kort,LAES.ventMest)};
 /* samtaler, man selv har åbnet, og filmscenernes linjer */

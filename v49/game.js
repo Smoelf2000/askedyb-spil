@@ -207,7 +207,7 @@ function heal(v){const p=G.p;if(!p.dead)p.hp=Math.min(S.hp,p.hp+v)}
 function drop(o,it){let x=o.x+rnd(-.7,.7),y=o.y+rnd(-.7,.7);if(!open(x,y)||at(o.x,o.y)===1&&!walkable(o,{x,y})){x=o.x;y=o.y}if(!open(x,y)){let b=G.p,bd=1e9;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++)if(open(o.x+i,o.y+j)&&i*i+j*j<bd){bd=i*i+j*j;b={x:(o.x+i|0)+.5,y:(o.y+j|0)+.5}}x=b.x;y=b.y}
   const l={x,y,z:30,vz:130,t:0,...it};if(l.item){l.q=l.item.k==='gem'?isRune(l.item)?2:1:l.item.q;l.c=l.item.k==='gem'?stenC(l.item):QC[l.item.q];if(l.q>=2)SFX.rare(l.q)}G.loot.push(l)}
 function slay(e){
-  if(e.gone)return;e.gone=1;const lv=e.lv||G.lv,T=e.T,test=G.area==='bane';if(!test)H.kills++;e.dead=.001;e.wind=0;G.corpses.push(e);if(G.corpses.length>16)G.corpses.shift();
+  if(e.gone)return;e.gone=1;const lv=e.lv||G.lv,T=e.T,test=G.area==='bane'||!!H.laan;if(!test)H.kills++;e.dead=.001;e.wind=0;G.corpses.push(e);if(G.corpses.length>16)G.corpses.shift();
   SFX.kill(T.heavy||e.boss);burst(e,18,T.gore,3.4,50);shake=Math.max(shake,T.heavy?9:4);if(T.heavy||e.el)bite(.05);charge(e.el&&e.el!==2?BAL.ult.el:BAL.ult.drab);
   if(!/skel|archer|wraith/.test(e.k)){G.marks.push({x:e.x,y:e.y,r:rnd(.35,.6)*(e.boss?1.9:T.heavy?1.4:1),a:R()*TAU});if(G.marks.length>60)G.marks.shift()}
   const intet=e.genrejst||e.spejl||e.hjaelp||e.selv;if(!intet)gain(T.xp*(e.el?BAL.champ.xp:T.heavy||e.boss?1:BAL.flok.xp)*XPM(lv)*(e.el===2?.5:e.el===3?1.7:1)*clamp(1-(H.lvl-lv+(G.F.op||0)-1)*BAL.xpDrop.per,BAL.xpDrop.min,BAL.xpDrop.max)*(1+Math.min(BAL.combo.xpMax,G.combo.n*BAL.combo.xp)));if(S.kill){heal(S.kill);G.p.mp=Math.min(S.mp,G.p.mp+S.kill)}
@@ -222,7 +222,7 @@ function slay(e){
     toast(T.n+' er faldet','','#ffd75e');music('win');ev('boss',e);persist();return}
   if(!intet)spill(e,e.sjael?'sjaelden':e.el===3?'anfoerer':e.el===2?'flokudv':e.el?'udvalgt':T.heavy?'tung':'fjende',lv);
 }
-function gain(n){if(G.area==='bane')return;if(window.xpBonus)n*=xpBonus();if(G.buffs)for(const b of G.buffs)if(b.k==='guld')n*=1.3;H.xp+=n;let up=0;while(H.lvl<MEST.top&&H.xp>=NEED(H.lvl)){H.xp-=NEED(H.lvl);H.lvl++;H.sp++;H.ap+=3;up=1}if(up){calc();G.p.hp=S.hp;G.p.mp=S.mp;SFX.lvl();burst(G.p,30,['#b58aff','#fff'],3.5);ring(G.p.x,G.p.y,3,[.6,.4,1],0x8a4dff,1,.6);toast('Niveau '+H.lvl,'Et nyt evnepoint','#c79bff');ev('level')}if(H.lvl>=MEST.top)mestOp()}
+function gain(n){if(G.area==='bane'||H.laan)return;if(window.xpBonus)n*=xpBonus();if(G.buffs)for(const b of G.buffs)if(b.k==='guld')n*=1.3;H.xp+=n;let up=0;while(H.lvl<MEST.top&&H.xp>=NEED(H.lvl)){H.xp-=NEED(H.lvl);H.lvl++;H.sp++;H.ap+=3;up=1}if(up){calc();G.p.hp=S.hp;G.p.mp=S.mp;SFX.lvl();burst(G.p,30,['#b58aff','#fff'],3.5);ring(G.p.x,G.p.y,3,[.6,.4,1],0x8a4dff,1,.6);toast('Niveau '+H.lvl,'Et nyt evnepoint','#c79bff');ev('level')}if(H.lvl>=MEST.top)mestOp()}
 function hurt(d,from,src='slag'){
   const p=G.p;if(p.dead||p.dash>0||p.ulT>0||G.mode!=='play')return;if(p.guard>0&&src!=='gulv'){d=parry(d,from);if(!d)return}if(G.god){say(p,'0','#8f98a8',15);return}if(from&&R()*100<S.dodge){say(p,'Undveg','#bfe6ff',15);return}
   d=Math.max(1,Math.round(d*rnd(...BAL.spread)*(1-S.red)*(C.tough||1)));p.hp-=d;p.hurt=.18;charge(BAL.ult.ramt);ev('hurt');shake=Math.max(shake,d>S.hp*.15?9:5);say(p,fmt(d),'#ff6b6b',19,1.9);burst(p,5,'#b0202c');SFX.hurt();G.combo.t=Math.min(G.combo.t,2);

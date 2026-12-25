@@ -50,7 +50,7 @@ class Figur{
     this.w={};this.Q=new Float32Array(NJ*4);this.P=new Float32Array(3);this.S=new Float32Array(NJ*4);this.SP=new Float32Array(3);this.sk=1;this.mv=0;this.t=Math.random()*9;this.ph=Math.random();this.act=null;this.lean=0;this.side=0;this.legY=0;this.first=1;
     if(K.wr)this.arm('R',K.wr);if(K.wl)this.arm('L',K.wl);
   }
-  wear(list){if(this.K.h3)return;const key=list.join('+');if(key===this.key)return;this.key=key;this.mesh.geometry=merge(list)}
+  wear(list){if(this.K.h3)return this.K.h3.tag(this);const key=list.join('+');if(key===this.key)return;this.key=key;this.mesh.geometry=merge(list)}
   arm(s,name){const w=this.w[s];if(w){if(w.n===name)return;w.m.parent.remove(w.m);delete this.w[s]}if(!name)return;const k=s==='L'?1:-1,m=new T.Mesh(I.decode(name),this.vmat);m.position.set(.065*k,-.012,.01);if(name==='K_skjold'||/^R_s/.test(name)){m.position.set(name==='K_skjold'?-.02:-.05,.05,0);m.rotation.set(0,.1,Math.PI/2)}else if(/^K_2bue|^F_w/.test(name))m.quaternion.set(.5,.5,.5,.5);else if(this.K.greb)m.rotation.set(...this.K.greb);m.castShadow=true;m.frustumCulled=false;if(s==='L')m.scale.y=1;this.bn['hand'+s].add(m);this.w[s]={n:name,m}}
   /* starter en handling. fuld: 0 kun overkrop når den løber, 1 hele kroppen */
   play(n,dur,o={}){this.S.set(this.Q);this.SP.set(this.P);this.sk=0;this.skT=o.ind||TAL.ind;this.act={n,t:0,d:dur,...o}}
@@ -78,7 +78,7 @@ class Figur{
     for(const x of['L','R']){cap.push([V3().setFromMatrixPosition(n['leg'+x].matrixWorld),V3().setFromMatrixPosition(n['shin'+x].matrixWorld),.118*s*kr],[V3().setFromMatrixPosition(n['shin'+x].matrixWorld),V3().setFromMatrixPosition(n['foot'+x].matrixWorld),.09*s*kr])}
     cap.push([V3().setFromMatrixPosition(n.hips.matrixWorld),V3().setFromMatrixPosition(n.sp3.matrixWorld),.15*s*kr]);
     const wx=Math.sin(I.time*1.3)*.5+.6,wz=Math.cos(I.time*.9)*.4;
-    for(const c of this.ch){const par=n[c.p];
+    for(const c of this.ch){if(c.cape&&this.K.h3&&!this.kappe)continue;const par=n[c.p];
       for(let i=0;i<c.bs.length;i++){const b=c.bs[i],pq=(i?c.bs[i-1]:par);if(i)b.parent.updateMatrixWorld(true);b.updateMatrixWorld(true);v1.setFromMatrixPosition(b.matrixWorld);pq.getWorldQuaternion(q1);const L=c.d[i].length()*s;v2.copy(c.d[i]).applyQuaternion(q1).normalize();
         const x=c.x[i],o=c.o[i];if(c.ny){x.copy(v1).addScaledVector(v2,L);o.copy(x)}
         v3.copy(x).sub(o).multiplyScalar(Math.pow(c.cape?.025:.004,h));const lim=.35;if(v3.length()>lim)v3.setLength(lim);o.copy(x);x.add(v3);x.y-=TAL.tyngde*h*h*(c.cape?1.1:1.6);x.x+=wx*TAL.vind*h*h*(i+1);x.z+=wz*TAL.vind*h*h*(i+1);
@@ -136,18 +136,18 @@ const KLASSE={
 /* de to nye klassers figurer kommer i deres egen pakke. Til den er hentet, låner de en af de andres */
 const KL=look=>{const k=KLASSE[look];return k&&k.pak&&!PAKUD.har(k.b+'_krop')?KLASSE[k.pak]:k};
 /* Skyggevæveren kan have en færdig 3D-figur (helt3d.js). Den har sit eget skelet og sin egen frakke, men de samme bevægelser */
-const h3=p=>p.look==='weaver'&&window.HELT3D&&HELT3D.paa?{h3:HELT3D,stof:Object.keys(HELT3D.CH)}:null;
+const h3=p=>p.look==='weaver'&&window.HELT3D&&HELT3D.paa?{h3:HELT3D,stof:Object.keys(CH)}:null;
 const OPRET=['sp1','sp2','sp3','neck','head'].map(n=>JI[n]);
 class Helt extends Figur{
   constructor(p){const k=KL(p.look)||KL(H.cls)||KLASSE.weaver;super({...k,dele:dele(p,k),...h3(p)});this.k=k;this.pn=p.n;this.pc=0;this.pd=0;this.spinA=0;this.st=0;this.spor={};this.vaaben(p);const c=p.fxc||[.5,.2,1];if(!k.stav&&!k.bue)for(const s of k.to?['R','L']:['R'])this.spor[s]=new Spor(c)}
-  slut(){if(this.vmat!==this.mat)this.vmat.dispose();for(const s in this.spor)this.spor[s].dispose()}
+  slut(){if(this.K.h3)this.K.h3.slip(this);if(this.vmat!==this.mat)this.vmat.dispose();for(const s in this.spor)this.spor[s].dispose()}
   vaaben(p){const t=trin(H.gear.w),k=this.k;if(k.to){this.arm('R','V_s'+t);this.arm('L','V_s'+t);this.w.R.m.scale.x=-1}else if(k.bue)this.arm('L',k.b+'_w'+t);else{this.arm('R',k.b+'_w'+t);if(k.skjold)this.arm('L',k.b+'_s'+Math.max(trin(H.gear.a),t))}}
   // buen: op i skulderen, når der skydes, strengen trækkes frem til pilen slippes, og armen bliver oppe et øjeblik
   skyd(p,dt){const R=BAL.ram;if(p.n!==this.pn&&p.atk>0){this.slT=p.cdm*R;this.slM=this.slT;this.opT=p.cdm+.35}else if(p.cast>0&&this.pc<=0){this.slT=.07;this.slM=.07;this.opT=.5}
     this.opT=(this.opT||0)-dt;this.slT=(this.slT||0)-dt;if(this.slT<=0&&this.slT+dt>0)this.slip=.12;this.slip=(this.slip||0)-dt;const op=(this.opT>0||p.ulT>0||p.spin>0)&&!p.dead&&!(p.dash>0);this.aim=(this.aim||0)+((op?1:0)-(this.aim||0))*(1-Math.exp(-dt*(op?34:8)));const v=this.slT>0?1:this.slip>0?0:.35;this.sl=(this.sl||0)+(v-(this.sl||0))*(1-Math.exp(-dt*(v>.5?40:26)))}
   haand(p){return!this.k.to?'R':p.big?'LR':p.n%2?'L':'R'}
   styr(p,t,dt){
-    const k=this.k,g=dele(p,k),key=g.join()+trin(H.gear.w);if(key!==this.dk){this.dk=key;this.wear(g);this.vaaben(p)}
+    const k=this.k,g=dele(p,k),key=(this.K.h3?this.K.h3.noegle():g.join())+trin(H.gear.w);if(key!==this.dk){this.dk=key;this.wear(g);this.vaaben(p)}
     const R=BAL.ram;
     if(p.dead){if(!this.doed){this.doed=1;this.play('h_die',1.15,{hold:1,fuld:1})}}else{if(this.doed){this.doed=0;this.stop()}
       if(p.dash>0&&!(this.pd>0)){this.play(p.charge?'h_dash':p.hopB?'h_jump':'h_roll',p.charge?.34:p.hopB?.36:TAL.rul,{fuld:1,ind:.03})}
