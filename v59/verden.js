@@ -84,6 +84,8 @@ const PYNT={
   skov({Z,put,house,jars,P,lamp}){for(const z of Z){put(z,['trae','trae2'],z.i===3?7:11,{s:[.9,1.4]});put(z,'svamp',7,{soft:1,s:[.9,1.7]});put(z,'sten',2);put(z,'bones',2,{soft:1})}for(const p of G.props)if(p.m==='svamp'&&R()<.85)G.lights.push({x:p.x,y:p.y,r:3.2,i:.8,c:'cold'});house(Z[1],4,4);house(Z[5],5,4,{hi:1.6});put(Z[4],'pillar',4,{r:0});put(Z[4],'statue',2);put(Z[3],'brazier',2,{lamp:{lr:7.5}});put(Z[5],'stub',4,{r:0});for(const i of[1,3,5])put(Z[i],'candles',3,{soft:1,lamp:{s:.3,h:.36,lr:3.6,li:.9}})},
   slagge({Z,put,house,jars,cell}){for(const z of Z){for(let i=0;i<6;i++){const c=cell(z,0);if(c)G.lights.push({x:c[0]+.5,y:c[1]+.5,r:rnd(1.8,3.6),i:1.1,c:'lava'})}put(z,'sten',3);put(z,'stub',2,{r:0});put(z,'rubble',3,{soft:1})}put(Z[3],'brazier',4,{lamp:{}});put(Z[3],'anvil',3);house(Z[3],5,4,{hi:1.8});house(Z[2],5,4,{hi:1.6});house(Z[4],5,3,{hi:1.7});house(Z[0],4,3);put(Z[5],'pillar',3,{r:0});put(Z[5],'statue',2,{gap:2});put(Z[6],'pillar',4,{r:0});put(Z[1],'tomb',1,{gap:2,r:0});for(const i of[0,1,2,4,5,6])put(Z[i],'brazier',1,{lamp:{}});for(const z of Z)put(z,'trae2',1,{s:[.8,1]})}};
 
+/* gravindgangen, der rejser sig bag en fundet hule, er i vejen, men kun hvis der er fri plads hele vejen rundt om den */
+function kryptMur(q){if(!window.TING||!TING.paa())return;const x=q.x|0,y=q.y|0,g=G.g;for(let j=-3;j<=0;j++)for(let i=-2;i<=2;i++)if(g[(y+j)*N+x+i]!==1)return;if([G.p,...G.foes,...G.allies||[]].some(e=>Math.abs(e.x-q.x)<2&&e.y>y-2.6&&e.y<y+.4))return;for(let j=-2;j<0;j++)for(let i=-1;i<=1;i++)g[(y+j)*N+x+i]=2}
 /* ---------- Fjender, kister og hændelser: nye, hver gang man kommer ---------- */
 const naa=(x,y)=>G.naas[(y|0)*N+(x|0)]===1&&open(x,y);
 const niveau=(z,s)=>{const F=G.F,t=clamp((dist(z,s)-8)/38,0,1);return F.lv+Math.round((F.til+(F.lv-AREAS[G.area].floors[0].lv)-F.lv)*t)};
@@ -135,7 +137,7 @@ HOOK.push((t,d)=>{if(!H)return;
       if(G.area==='hule')skat()}return}
   if(t==='enter'){const a=G.area;if(!G.safe&&a!=='bane'&&a!=='dag'&&!G.land&&(H.open[a]||0)<G.f+1&&!AREAS[a].kort)H.open[a]=G.f+1;return}
   if(t!=='tick'||G.mode!=='play'||!G.p||G.p.dead)return;const p=G.p;
-  for(const q of G.gates||[]){const e=dist(q,p);if(q.skjult){if(e<4.6&&los(q,p)){q.skjult=0;ring(q.x,q.y,1.8,[.35,.9,.75],0x60ffd0,6,.6);SFX.item();toast('Du fandt en skjult hule',q.n,'#8fe8cf')}continue}if(!q.klar){if(e>VERDEN.klar)q.klar=1;continue}if(e>=VERDEN.port||p.ulT>0){q.staa=0;continue}
+  for(const q of G.gates||[]){const e=dist(q,p);if(q.skjult){if(e<4.6&&los(q,p)){q.skjult=0;kryptMur(q);ring(q.x,q.y,1.8,[.35,.9,.75],0x60ffd0,6,.6);SFX.item();toast('Du fandt en skjult hule',q.n,'#8fe8cf')}continue}if(!q.klar){if(e>VERDEN.klar)q.klar=1;continue}if(e>=VERDEN.port||p.ulT>0){q.staa=0;continue}
     // op og revner kræver, at man bliver stående et øjeblik, så man ikke ryger ud midt i en kamp
     if((q.op||q.til==='revne')&&(q.staa=(q.staa||0)+d)<VERDEN.staa){if(!q.lyst||G.t-q.lyst>1){q.lyst=G.t;ring(q.x,q.y,1.5,q.c||[.5,.3,1],0x8a5aff,5,VERDEN.staa)}continue}
     q.staa=0;gaa(q);return}

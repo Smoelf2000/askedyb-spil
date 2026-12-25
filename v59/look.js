@@ -214,7 +214,7 @@ const hovedOp=(Q,P,f)=>{q1.set(Q[20],Q[21],Q[22],Q[23]);v1.set(1,0,0).applyQuate
 // buen: venstre arm frem, højre hånd ved kinden, kroppen vendt fra siden
 const BUE=(k,s)=>[['sp1',0,-.45,0],['sp2',0,-.85,0],['sp3',0,-1.05,0],['neck',0,-.5,0],['head',0,-.12,0],['shoL',0,-1.2,0],['armL',0,-1.5,-.05],['foreL',0,-1.52,-.03],['handL',-1.57,-1.52,0],['shoR',0,-1.1,0],['armR',0,-.75-.35*k,.05-.1*k],['foreR',0,1.5-.9*(1-k)+s*.8,-.1],['handR',0,1.5,-.1]],BUEM=J.map(n=>/leg|shin|foot|toe|hips/.test(n)?0:1);
 class Fjende extends Figur{
-  constructor(e,F){const r=i=>{const x=Math.sin((e.seed||0)*91.7+i*47.3)*9871.1;return x-Math.floor(x)};const X=window.M3&&M3.h3(FJN.get(F)),dl=F.dele(r);super({...F,dele:dl,wr:F.wr(r),wl:F.wl(r),...(X?{h3:X,stof:X.stof}:{})});if(X&&X.hjelm)this.hat(dl.find(n=>/^K_(hjelm|horn|hue)$/.test(n)));this.F=F;this.r=r;if(!F.boss)this.g.scale.multiplyScalar(.95+r(7)*.12);this.ph=r(8);this.hu=0;this.no=0;this.st=1;this.aim=0;this.sl=0;this.t=r(6)*9;if(e.lk&&F.wr(r)&&this.w.L&&F===FJENDE.weaver)this.w.R.m.scale.x=-1;if(e.born>0)this.play('s_up',Math.max(.5,e.born),{fuld:1,ind:.01});this.first=1}
+  constructor(e,F){const r=i=>{const x=Math.sin((e.seed||0)*91.7+i*47.3)*9871.1;return x-Math.floor(x)};const X=window.M3&&M3.h3(M3.slags(e)),dl=F.dele(r),A=X&&X.F;if(A)F={...F,...A};super({...F,dele:dl,wr:X&&X.vaab!==undefined?X.vaab:F.wr(r),wl:X&&X.vaab!==undefined?null:F.wl(r),...(X?{h3:X,stof:X.stof}:{})});if(X)X.klar(this,e);if(X&&X.hjelm)this.hat(dl.find(n=>/^K_(hjelm|horn|hue)$/.test(n)));this.F=F;this.r=r;if(!F.boss)this.g.scale.multiplyScalar(.95+r(7)*.12);this.ph=r(8);this.hu=0;this.no=0;this.st=1;this.aim=0;this.sl=0;this.t=r(6)*9;if(e.lk&&F.wr(r)&&this.w.L&&F===FJENDE.weaver)this.w.R.m.scale.x=-1;if(e.born>0)this.play('s_up',Math.max(.5,e.born),{fuld:1,ind:.01});this.first=1}
   slut(){if(this.vmat!==this.mat)this.vmat.dispose()}
   // hovedtøj på en færdig 3D-figur: samme hjelm som før, sat fast på hovedet
   hat(n){if(!n)return;const m=new T.Mesh(I.decode(n),this.vmat),h=D.rest.head;m.position.set(-h[0]*HAT,-h[1]*HAT+.012,-h[2]*HAT-.012);m.scale.setScalar(HAT);m.castShadow=true;m.frustumCulled=false;this.bn.head.add(m)}
@@ -227,7 +227,7 @@ class Fjende extends Figur{
       if(e.stag>0&&!(this.sg>0))this.play(F.hit[F.hit.length-1],Math.max(.5,e.stag*1.1),{fuld:1,ind:.04});
       else if(e.hurt>0&&!(this.hu>0)&&!(e.wind>0)&&!this.act&&!e.boss)this.play(F.hit[0],.34,{ind:.04,map:k=>k*.8});
       if(e.wind<=0&&this.wi>0&&e.stag>0)this.stop();if(e.maner&&!this.mn)this.play('c_a1',1.35,{fuld:1});this.mn=!!e.maner;if(e.luft>0&&!this.lu)this.play('h_jump',.34,{fuld:1,ind:.03});this.lu=e.luft>0;if(e.raab!==this.ra){this.ra=e.raab;if(e.raab)this.play('d_raab',1.2,{fuld:1})}}
-    this.wi=e.wind;this.hu=e.hurt;this.sg=e.stag;
+    if(this.vinger){const v=Math.sin(t*2.6+(e.seed||0)),u=e.dead?-.35:.1*v-.35*e.windK+(e.sw>0?.3:0);this.bn.cL0.rotation.set(0,u*1.4,u*.6);this.bn.cR0.rotation.set(0,-u*1.4,-u*.6)}this.wi=e.wind;this.hu=e.hurt;this.sg=e.stag;
     if(F.bue){this.aim+=((e.wind>0||e.sw>0?1:0)-this.aim)*(1-Math.exp(-dt*(e.wind>0?16:7)));this.sl+=((e.wind>0?Math.min(1,e.windK*1.2):0)-this.sl)*(1-Math.exp(-dt*(e.wind>0?14:40)))}
     this.pose({mv:e.dead?0:e.mv||0,takt:F.takt*(e.mv>.7?1:.8)*(e.slow>0?.55:1),more:e.dead||e.falden>0?null:(Q,P)=>{
       if(F.stav&&!(e.stag>0))stavPose(Q,this,dt,0);if(F.bue&&this.aim>.01){for(const[n,x,y,z]of BUE(this.sl,e.sw>0?1:0))setQ(T1,n,x,y,z);mix(Q,T1,this.aim,BUEM)}else hovedOp(Q,P,this);
@@ -237,13 +237,15 @@ class Fjende extends Figur{
 }
 const BOSSKLIP={ring:['h_raise',.55],fan:['h_cast',.4],rain:['h_raise',.55],call:['c_a1',.6],raab:['d_raab',.5],spin:['d_a2',.45]};
 /* folk i lejren: står og taler, uden våben */
+// ret ryggen op: led for led tages en del af hældningen væk, og drejningen bliver. bag: læn den så meget bagud, når figuren er lavet foroverbøjet
+function rank(Q,k,bag=0){for(const j of OPRET){const o=j*4;q1.set(Q[o],Q[o+1],Q[o+2],Q[o+3]);const l=Math.hypot(q1.y,q1.w)||1;q3.set(0,q1.y/l,0,q1.w/l);if(bag)q3.multiply(q2.setFromAxisAngle(ax,-bag));q1.slerp(q3,k);Q[o]=q1.x;Q[o+1]=q1.y;Q[o+2]=q1.z;Q[o+3]=q1.w}}
 class Folk extends Figur{
-  constructor(n,F){const r=i=>{const x=Math.sin((n.seed||0)*13.7+i*7.3)*971.1;return x-Math.floor(x)};super({...F,arms:null,idle:n.act?'n_tale':'h_calm',dele:F.dele(r),wr:F.stav?F.wr(r):n.hammer?'V_hammer':null,wl:null});this.F=F;this.st=1;if(n.hammer&&this.w.R)this.w.R.m.scale.setScalar(.62);this.t=r(1)*3}
+  constructor(n,F){const r=i=>{const x=Math.sin((n.seed||0)*13.7+i*7.3)*971.1;return x-Math.floor(x)};super({...F,arms:null,idle:n.act?'n_tale':'h_calm',dele:F.dele(r),wr:F.stav?F.wr(r):n.hammer&&!F.h3?'V_hammer':null,wl:null});this.F=F;this.st=1;if(F.h3)F.h3.klar(this,n);else if(n.hammer&&this.w.R)this.w.R.m.scale.setScalar(.62);this.t=r(1)*3}
   // gest: [klip, sekunder, hele kroppen]. En ny gest er en ny liste (folkeliv.js)
   styr(e,t,dt){if(e.gest!==this.ge){this.ge=e.gest;if(e.gest)this.play(e.gest[0],e.gest[1],{fuld:e.gest[2]?1:0,ind:.12})}
-    this.pose({mv:e.mv||0,takt:e.mv?TAL.takt*.8:1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0)}},dt);this.cloth(dt,true)}
+    this.pose({mv:e.mv||0,takt:e.mv?TAL.takt*.8:1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0);if(this.F.ret)rank(Q,this.F.ret,this.F.bag)}},dt);this.cloth(dt,true)}
 }
-function lav(e){const k=!e.lk&&e.T&&e.T.ny||e.look||e.k;if(e.pl)return new Helt(e);if(k==='imp'&&window.M3&&M3.til('imp'))return new M3.Edderkop(e);const F=FJ(k);if(!F)return null;return e.k==='npc'?new Folk(e,F):new Fjende(e,F)}
+function lav(e){const k=!e.lk&&e.T&&e.T.ny||e.look||e.k;if(e.pl)return new Helt(e);if(window.M3&&(k==='imp'||k==='krabbe')&&M3.til(k))return new M3.Edderkop(e,k);const F=FJ(k);if(!F)return null;return e.k==='npc'?new Folk(e,{...F,...window.M3&&M3.person(e)}):new Fjende(e,F)}
 /* dele til portrætter og menubilleder */
 function dele4(look,t){if(KLASSE[look]&&t!=null)return saet(KL(look).b,t);const F=FJ(look);return F?F.dele(i=>[.3,.9,.9][i]??.5):null}
 const udstyr=look=>dele(null,KL(look)||KLASSE.weaver);
