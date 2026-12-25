@@ -119,7 +119,7 @@ function valgFoelger(){const a=G.area,f=G.f;
 function valgLejr(){const L=[];if(harValgt('roever',1)&&!vNy('roever'))L.push('halvdan');if(harValgt('fanger',1))L.push('agnes');if(harValgt('fanger',2))L.push('torben');if(harValgt('ovn',1))L.push('traelle','traelle');
   let i=0;for(const k of L)for(const[x,y]of VPLADS.slice(i)){i++;if(!open(x,y)||G.npcs.some(n=>dist(n,{x,y})<1.25))continue;const n=npcAt(k,x,y,'enc',k==='traelle'?'Fra ovnen':'Reddet af dig');if(k==='traelle')n.n=i%2?'Karl':'Rigmor';n.a=Math.atan2(23-y,22-x);n.enc=()=>tale(n.n,k,pick(VSNAK[k]),1);break}
   if(vMild()>=VREG.mildt&&H.kills-(H.gaveK||0)>VREG.gaveDrab&&R()<VREG.gave){H.gaveK=H.kills;later(1.4,()=>{const p=G.p;if(R()<.5&&H.pots<potMax()){H.pots=potMax();toast('Nogen har fyldt dine flasker','','#7dffb0')}else{drop(p,{item:R()<.6?makeGem(H.lvl+1):makeItem(H.lvl,{q:2})});toast('Nogen har lagt noget til dig ved ilden','','#7dffb0')}})}}
-const VPLADS=[[19.5,23.5],[25.5,23.5],[20.5,26.5],[24.5,26.5],[17.5,20.5],[26.5,20.5],[21.5,18.5],[18.5,22.5]];
+const VPLADS=[[16.6,20.8],[25.6,26.6],[20.5,26.5],[26.2,21.4],[16.4,26.4],[24.4,18.4],[22.6,28.6],[18.4,28.2]];
 {const L=CHAT.brok;CHAT.brok=new Proxy(L,{get:(t,k)=>H&&H.ch&&H.ch.m8==='moerke'&&k==='length'?1:H&&H.ch&&H.ch.m8==='moerke'&&k==='0'?'Du var dernede. Du så ham. Du behøver ikke sige noget.':t[k]})}
 
 HOOK.push((t,d)=>{if(!H)return;
