@@ -1,0 +1,3136 @@
+/* Engelsk ordliste: "dansk|engelsk", én pr. linje. Læses af sprog.js. */
+const ENRNA=['Sorrow','Ash','Blood','Night','Bone','Shadow','Death','Winter','Grave','Iron','Soul','Thorn','Lie','Moon'],ENRNB=['bite','claw','song','shear','warden','whisper','oath','embrace','flame','crown','fang','call','swarm','wrath'];
+const ENAFF=[['Cruel','of Wrath'],['Sharp','of Harm'],["Bear's",'of Life'],["Moon's",'of Souls'],['Hardened','of Stone'],["Falcon's",'of Precision'],["Hangman's",'of Murder'],["Vampire's",'of Blood'],["Wind's",'of Haste'],["Stag's",'of Flight'],["Giant's",'of Strength'],["Cat's",'of Cunning'],["Ox's",'of Endurance'],["Scholar's",'of Wisdom'],["Troll's",'of Healing'],['Lucky','of Fortune'],['Timeless','of Calm'],['Flaming','of Fire'],["Ghost's",'of Mist'],['Thorned','of Thorns'],["Master's",'of Mastery']];
+const ENSET={vogter:["Ash Warden's",{h:'Helm',a:'Mail',g:'Gauntlets',b:'Boots'}],hvisken:['Deep Whisperer\'s',{h:'Mask',g:'Grip',m:'Token',r:'Seal'}],
+  danser:["Night Dancer's",{h:'Veil',a:'Garb',g:'Fingers',b:'Shoes',r:'Ring'}],portvagt:["Last Gatekeeper's",{h:'Visor',a:'Plate',g:'Fists',b:'Tread',m:'Key'}],doetre:["Ash Daughters'",{h:'Diadem',a:'Robe',b:'Sandals',m:'Tear',r:'Vow'}],gravkor:["Grave Choir's",{h:'Skull',a:'Robe',g:'Fingers',b:'Feet',r:'Ring'}],vindjaeger:["Wind Hunter's",{h:'Hood',a:'Jerkin',g:'Grip',b:'Boots',m:'Feather'}],arv:["Smith's Heirloom",{a:'Apron',g:'Gloves',m:'Chain',r:'Signet'}]};
+const ENTXT=`DREADFALL|DREADFALL
+Askeporten|Ashgate
+Den sidste lejr før dybet.|The last camp before the deep.
+Askeklostret|Ashen Abbey
+Brændte ruiner over vandfaldene.|Burnt ruins above the waterfalls.
+De knuste haller|The Broken Halls
+Vandfaldsbroen|The Waterfall Bridge
+Klagegangen|The Wailing Gallery
+Abbedens krypt|The Abbot's Crypt
+Glødedybet|Emberdeep
+Smedjen under verden.|The smithy beneath the world.
+Slaggebroerne|The Slag Bridges
+Essen|The Forge
+Lænkeværket|The Chainworks
+Smeltetronen|The Molten Throne
+Klokkens bund|The Bell's End
+Her begyndte det.|This is where it began.
+Det endeløse dyb|The Endless Deep
+Ingen historie, ingen bund. Hver etage er sværere og giver bedre bytte.|No story, no bottom. Every floor is harder and drops better loot.
+Gravmarken|The Grave Fields
+Grave, kapeller og vejen op til klostret.|Graves, chapels and the road up to the abbey.
+Den døde skov|The Dead Forest
+Træerne gror stadig. Bare ikke opad.|The trees still grow. Just not upwards.
+Slaggemarken|The Slag Fields
+Her løb smedjen over.|This is where the smithy boiled over.
+Rugehulen|The Brood Cave
+Noget har lagt æg under kapellet.|Something has laid eggs under the chapel.
+Æggekammeret|The Egg Chamber
+Kong Halds høj|King Hald's Barrow
+En konge, der aldrig lagde sig ned.|A king who never lay down.
+Højens gang|The Barrow Passage
+Kongens kammer|The King's Chamber
+Spejlsalen|The Mirror Hall
+Du er her allerede.|You are already here.
+Glasgangen|The Glass Passage
+Skjult hule|Hidden Cave
+Den druknede kælder|The Drowned Cellar
+Smuglernes hul|Smugglers' Hole
+Rævens grav|The Fox's Den
+Rodkælderen|The Root Cellar
+Svampegrotten|The Mushroom Grotto
+Under den væltede eg|Under the Fallen Oak
+Den kolde skorsten|The Cold Chimney
+Slaggelommen|The Slag Pocket
+Smedens gemme|The Smith's Cache
+Prøvebanen|Training Ground
+Her kan du øve dig. Intet tæller med.|Practise here. Nothing counts.
+Intet tæller med her|Nothing counts here
+Dagens prøve|Daily Trial
+Etage {0}|Floor {0}
+Prøve {0} af 3|Trial {0} of 3
+Sjæleløs|Soulless
+Glødeedderkop|Ember Spider
+Kultist|Cultist
+Gravskytte|Grave Archer
+Klagegenfærd|Wailing Wraith
+Gravvogter|Grave Warden
+Smeltegolem|Slag Golem
+Dødemaner|Deathcaller
+Skjolddrager|Shieldbearer
+Gravløber|Grave Runner
+Slaggebarn|Slagling
+Klagesanger|Dirge Singer
+Skattetyven|Treasure Thief
+Abbed Morvar|Abbot Morvar
+Kharn Smeltefyrste|Kharn, Lord of the Smelt
+Stemmen i dybet|The Voice in the Deep
+Stemmen|The Voice
+Æggemoderen|The Brood Mother
+Kong Hald|King Hald
+Skyggen af dig|The Shadow of You
+Lynhurtig|Swift
+Knusende|Crushing
+Ubøjelig|Unyielding
+Brændende|Burning
+Frostbidt|Frostbitten
+Blodsugende|Bloodsucking
+Tordnende|Thundering
+Skærmet|Shielded
+Flygtig|Fleeting
+Sprængfarlig|Explosive
+Den sultne Asger|Asger the Hungry
+Rane Knoglekæbe|Rane Bonejaw
+Søster Sod|Sister Soot
+Bue-Birthe|Bowstring Birthe
+Den tredje bror|The Third Brother
+Halvard Uden Hoved|Halvard Headless
+Mor Mørke|Mother Murk
+Ligtoget|The Funeral March
+Det kaldte|The Summoned
+Vogteren af {0}|The Keeper of {0}
+Herolden|The Herald
+Skyggevæver|Shadeweaver
+Hurtig snigmorder med to krumme klinger. Rammer mange gange og forsvinder i skyggerne.|A quick assassin with two curved blades. Strikes many times and vanishes into the shadows.
+Klinge|Blade
+Skygge|Shadow
+Instinkt|Instinct
+Skyggehvirvel|Shadow Whirl
+Drej rundt og skær alle omkring dig.|Spin and cut everyone around you.
+Sugende hvirvel|Devouring Whirl
+Trækker fjender ind til dig og heler dig, når du rammer.|Pulls enemies in and heals you when you hit.
+Kastet hvirvel|Thrown Whirl
+Hvirvlen flyver frem og bliver stående i to sekunder, mens du selv kæmper videre.|The whirl flies forward and stays for two seconds while you fight on.
+Dolkeregn|Rain of Daggers
+Kast en vifte af dolke, der går gennem fjender.|Throw a fan of daggers that pass through enemies.
+Nålekrans|Ring of Needles
+Dolkene flyver ud til alle sider på én gang.|The daggers fly out in every direction at once.
+Hjemvendte dolke|Homing Daggers
+Dolkene vender om og rammer igen på vejen tilbage. Hver dolk, du griber, giver mana.|The daggers turn and hit again on the way back. Each one you catch gives mana.
+Klingestorm|Blade Storm
+En lang hvirvel, hvor du frit kan gå.|A long whirl during which you can move freely.
+Stormens øje|Eye of the Storm
+Trækker fjender ind. Hvert drab gør stormen længere.|Pulls enemies in. Every kill makes the storm last longer.
+Løssluppen storm|Unleashed Storm
+Stormen jager selv fjenderne i fem sekunder, mens du gør noget andet.|The storm hunts on its own for five seconds while you do something else.
+Hvæssede klinger|Honed Blades
++7 % skade pr. rang.|+7% damage per rank.
+Hurtige hænder|Quick Hands
++6 % angrebsfart pr. rang.|+6% attack speed per rank.
+Skyggespring|Shadow Leap
+Spring til en fjende, og ram alle ved landingen.|Leap to an enemy and hit everyone where you land.
+Blodspring|Blood Leap
+Dræber du en fjende, når du lander, kan du springe igen med det samme.|If you kill an enemy on landing, you can leap again at once.
+Efterladt skygge|Shadow Left Behind
+En skygge bliver stående, hvor du var. Den lokker fjenderne til sig og eksploderer.|A shadow stays where you were. It lures enemies in and explodes.
+Mørk nova|Dark Nova
+En bølge af mørke, der gør fjender langsomme.|A wave of darkness that slows enemies.
+Frossen nat|Frozen Night
+Fjenderne fryser helt fast i halvandet sekund.|Enemies freeze solid for a second and a half.
+Tre bølger|Three Waves
+Tre bølger efter hinanden. Hver er større end den forrige.|Three waves in a row. Each is larger than the last.
+Skyggetvilling|Shadow Twin
+En skygge af dig selv kæmper med i 12 sekunder.|A shadow of yourself fights along for 12 seconds.
+To skygger|Two Shadows
+To tvillinger i stedet for én. De slår lidt svagere.|Two twins instead of one. They hit a little weaker.
+Spejlbillede|Mirror Image
+Tvillingen gør dine andre evner efter med halv styrke.|The twin copies your other skills at half strength.
+Dødsmærke|Mark of Death
++14 % kritisk skade pr. rang.|+14% critical damage per rank.
+Smidighed|Agility
++3 % undvigelse og +2 % fart pr. rang.|+3% dodge and +2% speed per rank.
+Blodtørst|Bloodthirst
+Du heles for 1 % af din skade pr. rang.|You heal for 1% of your damage per rank.
+Rusens mester|Master of the Frenzy
+Din combo giver 12 % mere skadebonus pr. rang.|Your combo gives 12% more bonus damage per rank.
+Dræberblik|Killer's Eye
++4 % kritisk chance pr. rang.|+4% critical chance per rank.
+Gravridder|Grave Knight
+Tungt pansret kriger med skjold og hellig ild. Tåler meget og slår hårdt.|A heavily armoured warrior with shield and holy fire. Takes a lot and hits hard.
+Våben|Weapon
+Tro|Faith
+Panser|Armour
+Skjoldstød|Shield Bash
+Stød skjoldet frem, og lam fjenderne foran dig.|Thrust your shield forward and stun the enemies in front of you.
+Stormløb|Charge
+Løb gennem fjenderne, og vælt dem omkuld.|Run through your enemies and knock them over.
+Gravhammer|Grave Hammer
+Et slag i jorden, der ryster hele rummet.|A blow to the ground that shakes the whole room.
+Tunge slag|Heavy Blows
++8 % skade pr. rang.|+8% damage per rank.
+Kampraseri|Battle Rage
++5 % angrebsfart og +2 % kritisk pr. rang.|+5% attack speed and +2% critical per rank.
+Hellig ild|Holy Fire
+Flammer brænder omkring dig og følger med.|Flames burn around you and follow you.
+Krigsråb|War Cry
+Mere skade, rustning og fart i 9 sekunder.|More damage, armour and speed for 9 seconds.
+Himmelsøjle|Pillar of Heaven
+Lyssøjler slår ned over fjenderne.|Pillars of light strike your enemies.
+Helligt våben|Sacred Weapon
+Dine slag brænder for 8 % af skaden pr. rang.|Your hits burn for 8% of the damage per rank.
+Jernhud|Iron Skin
++7 rustning pr. rang.|+7 armour per rank.
+Stålvilje|Will of Steel
++7 % liv pr. rang.|+7% life per rank.
+Tornepanser|Thorn Armour
+Fjender, der rammer dig, tager 25 % af din skade pr. rang.|Enemies that hit you take 25% of your damage per rank.
+Genopretning|Recovery
++1,5 liv i sekundet pr. rang.|+1.5 life per second per rank.
+Askeheks|Ash Witch
+Kaster ild, is og lyn på afstand og kalder de døde til hjælp. Stærk, men skrøbelig.|Hurls fire, ice and lightning from afar and calls the dead to help. Powerful but fragile.
+Ild|Fire
+Is og lyn|Ice and Lightning
+Død|Death
+Ildkugle|Fireball
+En kugle af ild, der eksploderer.|A ball of fire that explodes.
+Meteor|Meteor
+Kald en brændende sten ned fra mørket.|Call a burning stone down from the dark.
+Askestorm|Ash Storm
+Ild regner over et stort område.|Fire rains over a large area.
+Glød|Ember
++6 % skade og 4 % brandskade pr. rang.|+6% damage and 4% burn damage per rank.
+Hurtig tunge|Quick Tongue
++5 % kastefart og 4 % kortere ventetid pr. rang.|+5% casting speed and 4% shorter cooldowns per rank.
+Isnova|Ice Nova
+En ring af is, der gør fjender langsomme.|A ring of ice that slows enemies.
+Kædelyn|Chain Lightning
+Lyn, der springer fra fjende til fjende.|Lightning that leaps from enemy to enemy.
+Isgrav|Ice Tomb
+Et felt af is, der bremser og skader.|A field of ice that slows and hurts.
+Isnende blik|Freezing Gaze
++3 % kritisk chance og +6 % kritisk skade pr. rang.|+3% critical chance and +6% critical damage per rank.
+Rejs knogler|Raise Bones
+Et skelet kæmper for dig i 22 sekunder.|A skeleton fights for you for 22 seconds.
+Sjælebrønd|Soul Well
++14 mana og +1 mana i sekundet pr. rang.|+14 mana and +1 mana per second per rank.
+Askeskjold|Ash Shield
++5 % liv og +5 rustning pr. rang.|+5% life and +5 armour per rank.
+Dødshøst|Harvest of Death
+Hvert drab giver 3 liv og 3 mana pr. rang.|Every kill gives 3 life and 3 mana per rank.
+Skyggeparade|Shadow Parry
+Løft klingerne lige før et slag. Slaget preller af, fjenden vakler, og du slår igen. Skud flyver tilbage.|Raise your blades just before a blow. It glances off, the enemy staggers and you strike back. Shots fly back.
+Skjoldmur|Shield Wall
+Stå bag skjoldet et øjeblik og tag næsten ingen skade. Løfter du det lige før et slag, vakler fjenden.|Stand behind your shield for a moment and take almost no damage. Raise it just before a blow and the enemy staggers.
+Askeslør|Ash Veil
+Et slør af aske tager næste slag og kaster fjenderne tilbage. Skud flyver tilbage.|A veil of ash takes the next blow and throws enemies back. Shots fly back.
+Tusind skygger|A Thousand Shadows
+Du bliver til skygge og skærer dig gennem alle fjender omkring dig. Intet kan ramme dig imens.|You turn to shadow and cut through every enemy around you. Nothing can touch you meanwhile.
+Dommens klokke|Bell of Judgement
+Tre klokkeslag ryster jorden, hvert større end det forrige. Du heles for 30 % af dit liv.|Three tolls shake the ground, each greater than the last. You heal for 30% of your life.
+Askens time|Hour of Ash
+Himlen falder ned. Ild rammer fjenderne omkring dig i tre sekunder.|The sky falls. Fire strikes the enemies around you for three seconds.
+Almindelig|Common
+Magisk|Magic
+Sjælden|Rare
+Sæt|Set
+Unik|Unique
+Hjelm|Helmet
+Rustning|Armour
+Handsker|Gloves
+Støvler|Boots
+Amulet|Amulet
+Ring|Ring
+Krumme dolke|Curved Daggers
+Natklinger|Night Blades
+Afgrundssabler|Abyssal Sabres
+Langsværd|Longsword
+Stridsøkse|Battle Axe
+Bøddelsværd|Executioner's Sword
+Askestav|Ash Staff
+Runestav|Rune Staff
+Dybets stav|Staff of the Deep
+Læderhætte|Leather Hood
+Jernhjelm|Iron Helm
+Kronehjelm|Crowned Helm
+Læderkofte|Leather Tunic
+Ringbrynje|Ring Mail
+Pladepanser|Plate Armour
+Læderhandsker|Leather Gloves
+Jernhandsker|Iron Gauntlets
+Rejsestøvler|Travelling Boots
+Jernstøvler|Iron Boots
+Rustne klinger|Rusty Blades
+skade|damage
+% skade|% damage
+liv|life
+% liv|% life
+mana|mana
+rustning|armour
+% kritisk chance|% critical chance
+% kritisk skade|% critical damage
+% livsdræn|% life steal
+% angrebsfart|% attack speed
+% fart|% speed
+styrke|strength
+behændighed|dexterity
+udholdenhed|vitality
+energi|energy
+liv i sekundet|life per second
+% flere fund|% better finds
+% kortere ventetid|% shorter cooldowns
+% brandskade|% burn damage
+% undvigelse|% dodge
+% torne|% thorns
+til alle lærte evner|to all learned skills
+% guld|% gold
+mana i sekundet|mana per second
+% combo-bonus|% combo bonus
+liv og mana pr. drab|life and mana per kill
+kritisk chance|critical chance
+kritisk skade|critical damage
+livsdræn|life steal
+angrebsfart|attack speed
+fart|speed
+flere fund|more finds
+kortere ventetid|shorter cooldowns
+brandskade|burn damage
+undvigelse|dodge
+torne|thorns
+guld|gold
+combo-bonus|combo bonus
+Kritiske slag udløser nogle gange en skyggenova.|Critical hits sometimes trigger a shadow nova.
+Du efterlader ild, når du ruller.|You leave fire behind when you roll.
+Dine slag kaster nogle gange lyn mod tre fjender.|Your hits sometimes cast lightning at three enemies.
+Dine projektiler får følge af et ekstra.|Your projectiles are joined by an extra one.
+Fjender eksploderer, når de dør.|Enemies explode when they die.
+Eliksirer udløser en brændende nova.|Potions trigger a burning nova.
+Dine slag gør fjender langsomme.|Your hits slow enemies.
+Fjender under 15 % liv dør med det samme. Gælder ikke bosser.|Enemies below 15% life die at once. Does not affect bosses.
+Én gang pr. etage rejser du dig igen med halvt liv.|Once per floor you rise again with half your life.
+Guld heler dig.|Gold heals you.
+Mens hvirvlen drejer, flyver der dolke ud til alle sider.|While the whirl spins, daggers fly out in every direction.
+Dolkene eksploderer i alt, de rammer.|The daggers explode in everything they hit.
+Når du lander, slår en Mørk nova ud fra dig.|When you land, a Dark Nova bursts from you.
+Novaen trækker fjender ind og sætter ild til dem.|The nova pulls enemies in and sets them on fire.
+Tvillingen forsvinder aldrig, og dens slag heler dig.|The twin never fades, and its hits heal you.
+Når stormen slutter, slipper den al sin kraft i ét brag.|When the storm ends, it releases all its power in one blast.
+Kritiske slag kalder nogle gange en brændende sten ned.|Critical hits sometimes call down a burning stone.
+Under 35 % liv slår du 60 % hårdere.|Below 35% life you hit 60% harder.
+Dine evner har 20 % chance for at gentage sig selv gratis.|Your skills have a 20% chance to repeat themselves for free.
+Når du ruller, eksploderer det sted, du lander.|When you roll, the place you land explodes.
+Tusind nåle|A Thousand Needles
+Danserens fangarme|The Dancer's Tentacles
+Den, der falder|The One Who Falls
+Sugende mørke|Devouring Dark
+Den andens ansigt|The Other's Face
+Kappen fra stormens øje|Cloak from the Eye of the Storm
+Morvars sidste bøn|Morvar's Last Prayer
+Klokkeknuser|Bellbreaker
+Den tavse abbeds stav|Staff of the Silent Abbot
+Kharns hjørnetænder|Kharn's Fangs
+Smeltefyrstens dom|Judgement of the Smelt Lord
+Essens hjerte|Heart of the Forge
+Den hule krone|The Hollow Crown
+Druknet ansigt|Drowned Face
+Nattens hud|Skin of the Night
+Glødekappen|The Ember Cloak
+Tyvens sidste greb|The Thief's Last Grip
+Bødlens håndtryk|The Hangman's Handshake
+Askefjed|Ashstep
+Vandfaldets skridt|Steps of the Waterfall
+Dybets øje|Eye of the Deep
+Lænken fra smedjen|Chain from the Smithy
+Sjælebryder|Soulbreaker
+Skillingen fra det hinsides|Shilling from Beyond
+Natten før verden|The Night Before the World
+Den sidste klokke|The Last Bell
+Stemmens strube|Throat of the Voice
+Askekongens kåbe|Robe of the Ash King
+Tordenens hæle|Heels of Thunder
+Ekko af i går|Echo of Yesterday
+Den niende ed|The Ninth Oath
+Rubin|Ruby
+Safir|Sapphire
+Topas|Topaz
+Smaragd|Emerald
+Ametyst|Amethyst
+Flækket|Cracked
+Klar|Clear
+Fejlfri|Flawless
+Kampens alter|Altar of Battle
++40 % skade|+40% damage
+Vindens alter|Altar of the Wind
++25 % fart og angrebsfart|+25% speed and attack speed
+Stenens alter|Altar of Stone
++60 rustning|+60 armour
+Sjælens alter|Altar of the Soul
+Meget hurtig mana|Very fast mana
+Rigdommens alter|Altar of Riches
+Flere fund og mere guld|Better finds and more gold
+Normal|Normal
+Første rejse|First Journey
+Rejse|Journey
+Nem|Easy
+Svær|Hard
+Iron|Iron
+Blood|Blood
+Bone|Bone
+Som dybet er flest.|The deep as most know it.
+Mareridt|Nightmare
+Fjender er op til 11 niveauer højere, hurtigere og oftere udvalgte. Ældgamle ting kan falde.|Enemies are up to 11 levels higher, faster and more often chosen. Ancient items can drop.
+Askens dom|Ash Judgement
+Fjender er op til 23 niveauer højere. Her falder det bedste, der findes.|Enemies are up to 23 levels higher. The best there is drops here.
+Vrimmel|Swarm
+Der er flere fjender i hvert rum|There are more enemies in every room
+Glasknive|Glass Knives
+Du slår dobbelt så hårdt og tåler det halve|You hit twice as hard and take twice the damage
+Stormfart|Storm Speed
+Alt går hurtigere, også dig|Everything is faster, you too
+Efterglød|Afterglow
+Døde fjender efterlader ild|Dead enemies leave fire behind
+De udvalgte|The Chosen
+Langt flere lysende fjender med bedre bytte|Far more glowing enemies with better loot
+Frostnat|Frost Night
+Fjendernes slag gør dig langsom|Enemy hits slow you down
+Kæmper|Giants
+Fjender er større, sejere og mere værd|Enemies are bigger, tougher and worth more
+Guldfeber|Gold Fever
+Tre gange så meget guld|Three times as much gold
+Lænket lyn|Chained Lightning
+Dine slag springer videre som lyn|Your hits leap on as lightning
+Blodmåne|Blood Moon
+Du heles, når du dræber, men eliksirer virker kun halvt|You heal when you kill, but potions only work half as well
+Tænder faklerne|Lighting the torches
+Kunne ikke starte 3D-grafikken|Could not start the 3D graphics
+Spillebane|Playing field
+Karakter|Character
+Taske|Bag
+Evner|Skills
+Menu|Menu
+Rul|Roll
+Drik eliksir|Drink potion
+Angrib|Attack
+Tom plads|Empty slot
+Luk|Close
+Udstyr|Gear
+Opgaver|Quests
+Spil|Game
+Tryk på en ting for at se den. Grøn pil betyder, at den er bedre end det, du har på.|Tap an item to look at it. A green arrow means it is better than what you wear.
+Sæt i {0}|Set in {0}
+Du har ingen tomme huller i dit udstyr.|You have no empty sockets in your gear.
+Smadr for {0} guld|Scrap for {0} gold
+Tag af|Take off
+Tag på|Equip
+Taske {0} af {1}|Bag {0} of {1}
+{0} guld|{0} gold
+Tag det bedste på|Equip the best
+Smadr det ringere|Scrap the rest
+Sættes i udstyr med et tomt hul.|Goes into gear with an empty socket.
+I våben: {0}|In weapons: {0}
+I andet udstyr: {0}|In other gear: {0}
+{0}, {1}, niveau {2}|{0}, {1}, level {2}
+Sæt, {0} af 4 på.|Set, {0} of 4 worn.
+2 dele: {0}|2 pieces: {0}
+4 dele: {0}|4 pieces: {0}
+Skade|Damage
+Overlevelse|Survival
+{0} {1} % af din skade.|{0} {1}% of your damage.
+{0} {1} % af din skade flere gange i sekundet.|{0} {1}% of your damage several times a second.
+Forsvar|Defence
+Ultimativ|Ultimate
+Altid med|Always ready
+Du kan vælge én af de to fra rang {0}.|You can pick one of the two from rank {0}.
+Vælg én af de to. Du kan altid skifte.|Pick one of the two. You can always switch.
+Koster ikke mana. Ventetid {0} sek., kortere når du parerer|Costs no mana. Cooldown {0} s, shorter when you parry
+Fyldes, når du slår, dræber og parerer|Fills when you hit, kill and parry
+Åbner på niveau {0}|Unlocks at level {0}
+Har sin egen knap og skal ikke læres|Has its own button and needs no learning
+{0} af {1}|{0} of {1}
+{0} mana, ventetid {1} sek.|{0} mana, cooldown {1} s
+{0} mana, ventetid {1} sek. Næste rang: {2} % skade|{0} mana, cooldown {1} s. Next rank: {2}% damage
+Virker altid.|Always active.
+Kræver niveau {0}|Requires level {0}
+Fuldt lært|Fully learned
+Forbedr|Improve
+Lær|Learn
+Forbedr, {0} point|Improve, {0} points
+Lær, {0} point|Learn, {0} points
+Læg den på en knap|Put it on a button
+Knap {0}|Button {0}
+Nulstil alle evner for {0} guld|Reset all skills for {0} gold
+Styrke|Strength
+rustning og skade|armour and damage
+Behændighed|Dexterity
+kritisk chance og fart|critical chance and speed
+kritisk chance og fart, skade|critical chance and speed, damage
+Udholdenhed|Vitality
+Energi|Energy
+mana og skade|mana and damage
+Skade i sekundet|Damage per second
+Liv|Liv
+Mana|Mana
+{0} ({1} % mindre skade)|{0} ({1}% less damage)
+Kritisk chance|Critical chance
+Kritisk skade|Critical damage
+Angrebsfart|Attack speed
+Fart|Speed
+Undvigelse|Dodge
+Livsdræn|Life steal
+Flere fund|Better finds
+Fældede fjender|Enemies slain
+Dybeste etage i dybet|Deepest floor in the deep
+ingen endnu|none yet
+{0}, niveau {1}|{0}, level {1}
+Du har {0} egenskabspoint|You have {0} attribute points
+Du får 3 egenskabspoint pr. niveau|You get 3 attribute points per level
+Mere {0}|More {0}
+Fordel for mig|Spend them for me
+Lyd|Sound
+Effekter|Effects
+Musik|Music
+Slå al lyd fra|Mute all sound
+Skærm|Screen
+Vis skadetal|Show damage numbers
+Rystelser|Screen shake
+Spar strøm (30 billeder i sekundet)|Save power (30 frames per second)
+Pil, der viser vej|Arrow that shows the way
+Vis billeder i sekundet|Show frames per second
+Mål en stor kamp|Measure a big fight
+Mål igen|Measure again
+Sidste måling: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Last result: {0} frames per second, {1} at the heaviest, {2} stutters, {3}
+Store kampe: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Big fights: {0} frames per second, {1} at the heaviest, {2} stutters, {3}
+Måler. {0} sekunder igen|Measuring. {0} seconds left
+Rejs hjem til lejren|Travel home to camp
+Skift helt|Change hero
+Spillet gemmer selv. Du kan stoppe når som helst.|The game saves by itself. You can stop at any time.
+Look|Look
+Nyt|New
+Gammelt|Old
+Grafik|Graphics
+Automatisk|Automatic
+Flot|High
+Mellem|Medium
+Let|Low
+Kamera|Camera
+Tæt|Close
+Langt|Far
+Sprog|Language
+Du kan ikke gå uden våben|You cannot go without a weapon
+Der var intet at smadre|There was nothing to scrap
+Du har taget {0} ting på|You have equipped {0} items
+Du har allerede det bedste på|You already wear the best
+Du mangler guld|You need more gold
+Vejstenen|The Waystone
+Porten står i {0}. Gå selv derhen første gang.|The gate is in {0}. Go there yourself the first time.
+Porten står i {0}, men den er låst, til {1} er faldet. Gå selv derhen første gang.|The gate is in {0}, but it is locked until {1} has fallen. Go there yourself the first time.
+{0} Niveau {1} til {2}.|{0} Level {1} to {2}.
+{0} Niveau {1}.|{0} Level {1}.
+Du er her|You are here
+Lejren|The camp
+Niveau {0} til {1}|Level {0} to {1}
+Vejstenen er ikke fundet|Waystone not found yet
+Ylvas varer|Ylva's Wares
+Stadig i live. Kræfterne beholder jeg, men vejret må du gerne trække lidt endnu.|Still alive. I am keeping your power, but you may go on breathing a little longer.
+Kan du mærke jorden? Han bærer klokken for mig nu.|Do you feel the ground? He carries the bell for me now.
+Et lille stykke af dine kræfter slap ud. Det sker ikke igen.|A small piece of your power got loose. It will not happen again.
+Syv nætter ledte du efter mig. Nu står du her, uden en skramme.|Seven nights you searched for me. Now you stand here without a scratch.
+Sikke mange kræfter. Dem tager jeg.|So much power. I will take it.
+Stormens hjerte|The heart of the storm
+Fæld dem alle|Cut them all down
+Dér står han. Kan du huske klangen fra sandet?|There he stands. Do you remember the sound from the sand?
+Klokken har stået stille siden i går. Tak for det.|The bell has been still since yesterday. Thank you for that.
+Morvar døbte min søn. Jeg er glad for, at det blev dig.|Morvar christened my son. I am glad it was you.
+Så abbeden er borte. Hvem holder nu døren?|So the abbot is gone. Who holds the door now?
+Kharn var min bror. Du gjorde det, jeg ikke kunne.|Kharn was my brother. You did what I could not.
+Der er ingen røg over Glødkløften i dag.|There is no smoke over the Ember Rift today.
+De siger, at du slog en dæmon. Du ser mindre ud, end jeg troede.|They say you slew a demon. You look smaller than I thought.
+Jeg sov hele natten. Det har jeg ikke gjort i syv år.|I slept all night. I have not done that in seven years.
+Hør. Der er ingen, der hvisker.|Listen. No one is whispering.
+Du er kommet op igen. Det gør folk ellers ikke.|You came back up. People do not usually do that.
+Jorden rystede, og så blev der stille. Var det ham med klokken?|The ground shook, and then it went quiet. Was it the one with the bell?
+Så stor som en bakke, siger de. Og du slog den ned.|Big as a hill, they say. And you brought it down.
+Jeg så den gå forbi som barn. Nu går den ikke mere.|I saw it walk by as a child. It walks no more.
+Skoven lugter af regn igen.|The forest smells of rain again.
+De gamle træer knirker anderledes i dag.|The old trees creak differently today.
+Så den kunne altså dø. Godt at vide.|So it could die after all. Good to know.
+Noget stort væltede ude ved karrene. Vi kunne høre det her.|Something big fell over out by the vats. We could hear it here.
+Slaggekongen? Ham skræmte min mor os med.|The Slag King? My mother used to scare us with him.
+Du har aske i håret. Det klæder dig.|You have ash in your hair. It suits you.
+En konge mindre. Det er sjældent en dårlig dag.|One king less. That is rarely a bad day.
+Hald lå i sin grav, til nogen kaldte. Nu ligger han der igen.|Hald lay in his grave until someone called. Now he lies there again.
+Færgen ligger stille. Endelig.|The ferry lies still. At last.
+Rorik skyldte mig for tre tønder sild. Det er glemt nu.|Rorik owed me for three barrels of herring. That is forgotten now.
+Man siger, at havet gik ud i nat.|They say the sea went out last night.
+En dronning. Du har slået en dronning ihjel.|A queen. You have killed a queen.
+Ulvene hyler ikke mere om natten.|The wolves no longer howl at night.
+Er det dens tand, du går med?|Is that its tooth you are wearing?
+Man kan tænke højt igen.|One can think out loud again.
+Den hørte alt. Jeg håber, den ikke nåede at sige det videre.|It heard everything. I hope it had no time to pass it on.
+Du ser ud, som om du har været død.|You look as if you have been dead.
+Rejs dig, børst støvet af, og gå derned igen.|Get up, brush off the dust and go back down.
+Vi hørte dig falde helt herop.|We heard you fall all the way up here.
+Dit bælte er tomt. Gå ikke ud sådan.|Your belt is empty. Do not go out like that.
+Ingen eliksirer? Du er modig. Eller glemsom.|No potions? You are brave. Or forgetful.
+Regn igen. Bålet hader det.|Rain again. The fire hates it.
+Søg ly, før du ruster.|Find shelter before you rust.
+Kom hen til bålet. Du fryser jo.|Come to the fire. You are freezing.
+Du burde sove.|You should be asleep.
+Om natten går de tættere på muren.|At night they come closer to the wall.
+Hold dig i lyset.|Stay in the light.
+Dér går den, der gik hele vejen ned.|There goes the one who went all the way down.
+Flyt jer. Lad vores helt komme til ilden.|Move over. Let our hero get to the fire.
+Min datter vil være som dig. Jeg har sagt nej.|My daughter wants to be like you. I said no.
+Et nyt ansigt. De plejer ikke at komme gående.|A new face. They do not usually come walking.
+Du har sand i støvlerne. Kom du den vej?|You have sand in your boots. Did you come that way?
+Sæt dig ved ilden, hvis du vil.|Sit by the fire if you like.
+Se dig om. Det koster kun noget, hvis du tager det med.|Look around. It only costs something if you take it with you.
+Har du tasken fuld igen?|Is your bag full again?
+Vis mig klingen. Nej, den anden side.|Show me the blade. No, the other side.
+Jernet er varmt. Sig til, hvis du skal bruge noget.|The iron is hot. Say so if you need anything.
+Jeg kendte dine skridt.|I knew your steps.
+Klokken er stille. Det er værre, end når den ringer.|The bell is quiet. That is worse than when it rings.
+Du går for højt. De kan høre dig.|You walk too loudly. They can hear you.
+Der er spor ude ved porten. Friske.|There are tracks out by the gate. Fresh ones.
+Må asken falde let på dig.|May the ash fall lightly on you.
+Jeg bad for dig. Det hjalp vist.|I prayed for you. It seems to have helped.
+Godt at se dig på benene.|Good to see you on your feet.
+Hej igen.|Hello again.
+Er der mange af dem derude?|Are there many of them out there?
+Pas på dig selv derude.|Take care of yourself out there.
+Du tager for meget for de pile.|You charge too much for those arrows.
+Du tager for lidt for dine sværd.|You charge too little for your swords.
+Mine sværd knækker ikke.|My swords do not break.
+Nej. Derfor kommer ingen igen.|No. That is why no one comes back.
+Hører du klokken?|Do you hear the bell?
+Den ringer ikke.|It is not ringing.
+Nej. Det er det, jeg mener.|No. That is what I mean.
+Du larmer, Brok. De kan høre dig helt ude i skoven.|You are noisy, Brok. They can hear you all the way out in the forest.
+Godt. Så ved de, at vi har våben.|Good. Then they know we have weapons.
+En lille gave til klostret?|A small gift for the monastery?
+Klostret er fuldt af døde.|The monastery is full of the dead.
+Så en lille gave til mig.|Then a small gift for me.
+Der var tre ved porten i nat.|There were three at the gate last night.
+Fire. Den ene trak ikke vejret.|Four. One of them was not breathing.
+Er suppen færdig?|Is the soup ready?
+Den har været færdig siden i går.|It has been ready since yesterday.
+Hvem har taget min kande?|Who took my jug?
+Den står, hvor du stillede den.|It is where you put it.
+Det var dér, den ikke var.|That is where it was not.
+Tror du, vi kommer hjem igen?|Do you think we will ever get home?
+Jeg tror, vi får spist i aften. Længere er jeg ikke nået.|I think we will eat tonight. I have not got further than that.
+Den nye helt spiser for tre.|The new hero eats for three.
+Og slår for ti. Lad være med at tælle.|And fights for ten. Stop counting.
+Jeg drømte om havet.|I dreamed of the sea.
+Så vågn op. Det kommer her aldrig.|Then wake up. It never comes here.
+Du snorker.|You snore.
+Jeg holder dem væk.|I am keeping them away.
+Portvagt|Gatekeeper
+Holder ilden|Keeps the fire
+Stig|Stig
+Gerda|Gerda
+Porten er åben. Det er dem derude, der er lukkede.|The gate is open. It is those out there who are shut.
+Jeg tæller dem, der går ud. Jeg tæller igen, når de kommer hjem.|I count those who go out. I count again when they come home.
+Stille nat. Det kan jeg ikke lide.|A quiet night. I do not like it.
+Et stykke brænde til, så holder den til i morgen.|One more log and it will last until morning.
+Rør ikke gryden.|Do not touch the pot.
+Sæt dig. Ilden er for alle.|Sit down. The fire is for everyone.
+Eliksir for {0} guld ({1} af {2})|Potion for {0} gold ({1} of {2})
+Tag en chance for {0} guld|Take a chance for {0} gold
+Køb for {0} guld|Buy for {0} gold
+Tryk på en vare for at se den. Hun har nye varer, hver gang du er steget i niveau.|Tap an item to look at it. She has new wares every time you gain a level.
+Broks esse|Brok's Forge
+Vælg det udstyr, Brok skal arbejde på.|Pick the gear Brok should work on.
+Smelt 3 {0} {1} til 1 {2}|Fuse 3 {0} {1} into 1 {2}
+Kan ikke blive bedre|Cannot get any better
+Forstærk for {0} guld|Reinforce for {0} gold
+Bor et hul for {0} guld|Drill a socket for {0} gold
+Byt {0} ud for {1} guld|Swap {0} for {1} gold
+Hver forstærkning gør alle tal på tingen 10 % bedre.|Each reinforcement makes every number on the item 10% better.
+Der er ikke noget her endnu.|There is nothing here yet.
+Tasken er fuld|Your bag is full
+Du faldt|You fell
+Du er faldet|You have fallen
+Sted|Place
+Prøv igen|Try again
+Til lejren|To the camp
+Rejs til lejren|Travel to camp
+Sværhedsgrad|Difficulty
+Fæld Kharn Smeltefyrste for at åbne Mareridt.|Slay Kharn to unlock Nightmare.
+Klaret på {0}. Prøv igen|Done in {0}. Try again
+Gå ind|Enter
+Dage i træk: {0}|Days in a row: {0}
+Tid: {0}|Time: {0}
+Tid: {0}, din bedste i dag|Time: {0}, your best today
+Du fik {0} og {1} guld.|You got {0} and {1} gold.
+Du fik {0}|You got {0}
+Dage i træk: {0}. Hver tredje dag giver en unik ting mere.|Days in a row: {0}. Every third day gives one more unique item.
+Belønningen er hentet i dag. I morgen er der en ny prøve.|You have claimed today's reward. There is a new trial tomorrow.
+Dagens prøve er klaret|Daily Trial complete
+Dagens prøve igen|Daily Trial again
+Dagens prøve {0}|Daily Trial {0}
+Tre etager med to regler, som kun gælder i dag.|Three floors with two rules that only apply today.
+Klaret i dag. Bedste tid: {0}.|Done today. Best time: {0}.
+Belønning: en sætdel eller en unik ting, en ædelsten og guld.|Reward: a set piece or a unique item, a gem and gold.
+Ikke nu|Not now
+Etage {0} af 3: find lysporten|Floor {0} of 3: find the gate of light
+Ny rejse: {0}|New journey: {0}
+Sværhedsgrad: {0}|Difficulty: {0}
+Fjender slår mildere og falder hurtigere|Enemies hit softer and fall faster
+Fjender slår mildere|Enemies hit softer
+og falder hurtigere|and fall faster
+Fjender er langt farligere,|Enemies are far deadlier,
+men giver bedre bytte|but drop better loot
+Sådan er spillet tænkt|The way the game is meant to be
+Fjender er langt farligere, men giver bedre bytte|Enemies are far deadlier, but drop better loot
+De tre porte|The three gates
+Gå gennem Iron, Blood eller Bone|Walk through Iron, Blood or Bone
+Tre porte. Vælg selv, hvor ondt det skal gøre.|Three gates. Choose for yourself how much it should hurt.
+Du skifter ved vejstenen i lejren|You change it at the waystone in camp
+Dybets mærke {0}|Mark of the Deep {0}
++3 % skade og +2 % liv for altid|+3% damage and +2% life forever
+Ekko|Echo
+Begynd|Begin
+Fortsæt|Continue
+Start forfra|Start over
+Ny helt|New hero
+Niveau {0}|Level {0}
+Slet helten? Tryk igen|Delete the hero? Tap again
+Hvil, handl, og gå ud ad porten|Rest, trade, and walk out of the gate
+Gå, hvorhen du vil|Go wherever you like
+Find skattekammeret|Find the treasure chamber
+Fæld {0}|Slay {0}
+{0}: find lysporten|{0}: find the gate of light
+Træk her for at gå|Drag here to walk
+Gå med W A S D, eller hold musen nede|Walk with W A S D, or hold the mouse button
+Hold knappen nede for at slå|Hold the button to strike
+Hold mellemrum nede for at slå|Hold space to strike
+Din evne rammer alle omkring dig. Den koster mana, det lilla|Your skill hits everyone around you. It costs mana, the purple
+Træk i en evneknap for selv at sigte. Evnen kommer, når du slipper|Drag a skill button to aim yourself. The skill comes when you let go
+Rul væk, når gulvet bliver rødt, eller en fjende løfter armen|Roll away when the floor turns red or an enemy raises an arm
+Slå med den blå knap nederst, lige før fjenden rammer. Så vakler den|Tap the blue button at the bottom just before the enemy hits. Then it staggers
+Din ultimative evne er fyldt op. Brug den, når der er mange|Your ultimate is full. Use it when there are many
+Krukker, kasser og tønder kan smadres. Nogle gange ligger der lidt i dem|Jars, crates and barrels can be smashed. Sometimes there is a little something inside
+Du bløder. Drik en eliksir|You are bleeding. Drink a potion
+Pilen på gulvet viser vejen, når der er roligt|The arrow on the floor shows the way when it is quiet
+Du har fundet noget bedre. Tryk på dit billede for at tage det på|You found something better. Tap your portrait to put it on
+Du er steget et niveau. Tryk på dit billede, og vælg en evne|You have gained a level. Tap your portrait and pick a skill
+En af dine evner kan nu virke på to måder. Tryk på dit billede, og vælg|One of your skills can now work in two ways. Tap your portrait and pick
+Løb hen til kister og lysende altre for at bruge dem|Run up to chests and glowing altars to use them
+Lyset fører ned til næste etage. Gå ind i det, når du er klar|The light leads down to the next floor. Step into it when you are ready
+Her er du i sikkerhed. Tal med folk på den store knap, og tag vejstenen ned igen|You are safe here. Talk to people with the big button, and take the waystone back down
+Ændrer {0}|Changes {0}
+Tag på: skade {0} %|Equip: damage {0}%
+Tag på: overlevelse {0} %|Equip: survival {0}%
+Råd undervejs|Tips along the way
+Hjælp til styringen|Help with the controls
+Venstre tommel|Left thumb
+Træk for at løbe. Et lille træk får dig til at gå|Drag to run. A small drag makes you walk
+Stor knap|Big button
+Hold nede for at slå, eller tal med folk|Hold to strike, or talk to people
+Tre små knapper|Three small buttons
+Dine evner. Tryk for at ramme den nærmeste, eller træk i knappen for selv at sigte|Your skills. Tap to hit the nearest, or drag the button to aim yourself
+Stor violet knap|Big violet button
+Ultimativ evne. Fyldes, når du slår og dræber|Ultimate. Fills when you hit and kill
+Løbende mand|Running man
+Rul væk. Du kan ikke rammes imens|Roll away. You cannot be hit meanwhile
+Krydsede klinger|Crossed blades
+{0}. Tryk lige før et slag, så vakler fjenden|{0}. Tap just before a blow and the enemy staggers
+Flaske|Bottle
+Drik en eliksir|Drink a potion
+Gå|Walk
+Mellemrum|Space
+Slå, eller tal med folk|Strike, or talk to people
+1 til 3|1 to 3
+Dine evner|Your skills
+4 eller R|4 or R
+I og T|I and T
+Taske og evner|Bag and skills
+Sådan spiller du|How to play
+Rødt på gulvet|Red on the floor
+Flyt dig, før cirklen er fuld|Move before the circle is full
+Lyssøjler|Pillars of light
+Bytte. Gul er sjælden, grøn er sæt, orange er unik|Loot. Yellow is rare, green is set, orange is unique
+Pil på gulvet|Arrow on the floor
+Viser vejen til opgaven eller lysporten|Shows the way to the quest or the gate of light
+Dybderus|Deep Frenzy
+Slå uden pause, så slår du hårdere|Strike without pause and you hit harder
+Tilbage|Back
+Vis rådene igen|Show the tips again
+Rådene kommer igen undervejs|The tips will come back along the way
+Åben!|Open!
+Urørlig|Untouchable
+Perfekt!|Perfect!
+Pareret|Parried
+Ikke klar endnu|Not ready yet
+Sjæleløse|Soulless
+Edderkopper|Spiders
+Skytter|Archers
+Udvalgt|Chosen
+Igen!|Again!
+Skjold brudt|Shield broken
+Blokeret|Blocked
+Fang den, før den slipper væk|Catch it before it gets away
+Skattetyven slap væk|The thief got away
+Skattetyven er fanget|The thief is caught
+Porten er låst|The gate is locked
+Kharn Smeltefyrste bærer nøglen|Kharn, Lord of the Smelt, carries the key
+Op til {0}|Up to {0}
+Låst|Locked
+Du fandt en skjult hule|You found a hidden cave
+Vejstenen er vækket|The waystone has awakened
+Du kan rejse hertil fra andre vejsten|You can travel here from other waystones
+Et ritual er i gang|A ritual has begun
+Stop dem, før det lykkes|Stop them before it succeeds
+Ritualet er stoppet|The ritual is stopped
+Ritualet lykkedes|The ritual succeeded
+Noget svarede dem|Something answered them
+En stjerne falder|A star is falling
+Nå den, før gløden dør|Reach it before the glow dies
+Faldet stjerne|Fallen star
+Stjernens kraft|Power of the star
+{0}, og din store evne er klar|{0}, and your ultimate is ready
+Din gemte helt er fundet|Your saved hero was found
+En {0} på niveau {1} ligger gemt fra sidst.|A {0} at level {1} was saved last time.
+Hent den|Load it
+Behold den nye|Keep the new one
+Købmand|Merchant
+Smed|Smith
+Henrettet|Executed
+{0} er faldet|{0} have fallen
+Et nyt evnepoint|A new skill point
+Et nyt evnepoint og 3 egenskabspoint|A new skill point and 3 attribute points
+Undveg|Dodged
+Druknet ansigt giver dig livet tilbage|Drowned Face gives your life back
+Mangler mana|Not enough mana
+Vælg, hvor du vil hen|Choose where to go
+Rejs til et andet sted|Travel somewhere else
+Tal|Talk
+Handl|Trade
+Smedje|Smithy
+Rejs|Travel
+Ryd|Clear
+Mindre|Less
+Mere|More
+Krukker|Jars
+Udødelig|Immortal
+Frie evner|Free skills
+{0} skade i sekundet|{0} damage per second
+Fæld den|Slay it
+Ny etage|New floor
+Drejer din skærm|Turn your screen
+{0} billeder/s, lavest {1}, {2}|{0} frames/s, lowest {1}, {2}
++1 evnepoint|+1 skill point
++1 eliksir|+1 potion
+-1 eliksir|-1 potion
++{0} guld|+{0} gold
+Kritisk|Critical
+Tre sorte lys|Three Black Candles
+Sluk de tre sorte lys på Gravmarken|Snuff the three black candles in the Grave Fields
+Sort lys|Black candle
+Et af mine øjne. Tag det. Jeg har flere, end du har hænder.|One of my eyes. Take it. I have more of them than you have hands.
+Hvorfor hvisker du ikke tilbage? Alle de andre gjorde det.|Why do you not whisper back? All the others did.
+Nu kan jeg ikke se dig. Det gør ikke noget. Jeg kan høre dig trække vejret.|Now I cannot see you. It does not matter. I can hear you breathe.
+Kom op til klostret. Abbeden holder døren for dig. Det gjorde han også for mig.|Come up to the abbey. The abbot is holding the door for you. He did the same for me.
+Klokken, der tav|The Bell That Fell Silent
+Find munken, der overlevede|Find the monk who survived
+Stop! Sig noget. Godt. Det er din egen stemme.|Stop! Say something. Good. That is your own voice.
+Det er sådan, man kender dem. De taler alle sammen med den samme. Den kom op ad brønden for syv nætter siden, og den bad Abbed Morvar om knebelen fra klokken. Han gav den bort.|That is how you know them. They all speak with the same one. It came up the well seven nights ago and asked Abbot Morvar for the clapper of the bell. He gave it away.
+Jeg løber til lejren. Gå over Vandfaldsbroen. De druknede brødre finder ingen ro, før nogen tænder deres lys.|I am running for the camp. Cross the Waterfall Bridge. The drowned brothers find no peace until someone lights their candles.
+Jeg finder abbeden|I will find the abbot
+De druknedes lys|Lights of the Drowned
+Tænd de tre sjælelys|Light the three soul candles
+Sjælelys|Soul candle
+Lad dem ligge i mørket. De synger smukkere der.|Leave them in the dark. They sing more beautifully there.
+Én til, og de holder op med at synge for mig.|One more, and they will stop singing for me.
+Tre stemmer hvisker tak gennem vandet. Så hvisker de i munden på hinanden: "Den har ingen mund. Den har aldrig haft en mund. Lad den ikke få en."|Three voices whisper their thanks through the water. Then they whisper over each other: "It has no mouth. It never had a mouth. Do not let it get one."
+Den lille klokke|The Little Bell
+Ring med den lille klokke, og hold stand|Ring the little bell and hold your ground
+Klokken revner på det sidste slag. Et øjeblik er der helt stille.|The bell cracks on the last stroke. For a moment everything is still.
+Så svarer noget nedefra. Det ringer ikke. Det efterligner lyden, og det rammer næsten rigtigt.|Then something answers from below. It does not ring. It mimics the sound, and it gets it almost right.
+Abbedens bøn|The Abbot's Prayer
+Fæld Abbed Morvar|Defeat Abbot Morvar
+Nu er her stille. Det er første gang i syv nætter, at det er mig selv, der taler.|It is quiet now. For the first time in seven nights, it is I who speak.
+Klokken holdt den ikke nede. Den ringede, så vi ikke kunne høre den bede. Knebelen er smedet af det samme, som Stemmen er lavet af. Den, der bærer den, kan den tale igennem.|The bell never held it down. It rang so that we could not hear it beg. The clapper is forged from the same thing the Voice is made of. It can speak through whoever carries it.
+Tag den. Bær den ikke længe.|Take it. Do not carry it for long.
+Morvars sidste ønske|Morvar's Last Wish
+Morvar ånder stadig deroppe. Han beder om fred.|Morvar is still breathing up there. He asks for peace.
+Men Stemmen har efterladt en kraft i ham, og den kunne blive din.|But the Voice has left a power in him, and it could be yours.
+Giv ham fred|Give him peace
+Morvar lukker øjnene. Hans sidste velsignelse bliver hos dig: +25 liv for altid.|Morvar closes his eyes. His last blessing stays with you: +25 life forever.
+Tag hans kraft|Take his power
+Kulden løber op ad din arm og bliver der: +8 % skade for altid. Et sted under dig ler nogen.|The cold runs up your arm and stays there: +8% damage forever. Somewhere beneath you, someone laughs.
+Smedens mærke|The Smith's Mark
+Vis Brok knebelen i lejren|Show Brok the clapper in camp
+Lad mig se den knebel. Læg den på bordet. Ikke tæt på mig.|Let me see that clapper. Put it on the table. Not close to me.
+Se mærket her under kanten. Det er min brors. Kharn gik ned i smedjen under verden for tyve år siden, og jeg har fortalt alle, at han var død.|See the mark here under the rim. It is my brother's. Kharn went down to the smithy beneath the world twenty years ago, and I told everyone he was dead.
+Hvis han kan smede en knebel, kan han også smede en mund. Gå gennem Den døde skov og videre til Slaggemarken. Men skoven hvisker, og folk går i ring derude.|If he can forge a clapper, he can forge a mouth. Go through the Dead Forest and on to the Slag Fields. But the forest whispers, and people walk in circles out there.
+Jeg finder ham|I will find him
+Hviskestenene|The Whispering Stones
+Knus de tre hviskesten i Den døde skov|Break the three whispering stones in the Dead Forest
+Hviskesten|Whispering stone
+Du går i ring. Du har været her før. Du har altid været her.|You are walking in circles. You have been here before. You have always been here.
+Din mor kalder på dig. Hører du det ikke? Det er mig, der gør det.|Your mother is calling you. Do you not hear it? That is me doing it.
+Der blev helt stille i skoven. Jeg kunne høre min egen buestreng for første gang i en uge.|The forest went completely quiet. I could hear my own bowstring for the first time in a week.
+Vejen mod Slaggemarken er åben. Pas på. Den, der taler højest derude, er ikke en smed.|The road to the Slag Fields is open. Be careful. The one who talks loudest out there is no smith.
+Fæld Herolden på Slaggemarken|Slay the Herald in the Slag Fields
+Det var min bedste mund. Han kunne så mange sange.|That was my best mouth. He knew so many songs.
+Kharn er næsten færdig med den nye. Kom ned og se den. Den har din størrelse.|Kharn is almost done with the new one. Come down and see it. It is your size.
+Brødrenes esse|The Brothers' Forge
+Find Kharns tre ambolte|Find Kharn's three anvils
+Kharns ambolt|Kharn's anvil
+Han hamrede her, til hans hænder glemte, hvad de var.|He hammered here until his hands forgot what they were.
+Han spurgte aldrig, hvem den var til. Ingen spørger nogensinde.|He never asked who it was for. Nobody ever asks.
+På den sidste ambolt har Kharn ridset en linje:|On the last anvil Kharn has scratched a line:
+"Den lovede mig, at jeg måtte holde op, når munden passer. Den passer aldrig."|"It promised I could stop when the mouth fits. It never fits."
+Bryd de tre lænker om porten|Break the three chains around the gate
+Lænke|Chain
+Lænkerne er ikke for at holde dig ude.|The chains are not there to keep you out.
+Han satte dem selv på. For at blive.|He put them on himself. So that he would stay.
+Den tredje lænke falder. Langt under dig ler nogen, og midt i latteren er der en, der græder.|The third chain falls. Far below you someone laughs, and in the middle of the laughter someone is crying.
+Vejen til Smeltetronen er åben.|The way to the Molten Throne is open.
+Smeltefyrsten|The Smelter Lord
+Fæld Kharn Smeltefyrste|Defeat Kharn, Lord of the Melt
+Du lugter af Broks esse. Lever han?|You smell of Brok's forge. Is he alive?
+Jeg smedede den en mund. Den kunne ikke bruge jern. Den vil have én, der er gået hele vejen derned af sig selv. Én, der bærer knebelen.|I forged it a mouth. It could not use iron. It wants one who has walked all the way down on their own. One who carries the clapper.
+Det er dig, den har kaldt på. Siden den første nat. Gå ned, og sig nej til den. Det har ingen prøvet.|It is you it has been calling. Since the first night. Go down and tell it no. Nobody has tried that.
+Broks bror|Brok's Brother
+Du har set Kharn. Det kan jeg se på dig.|You have seen Kharn. I can tell by looking at you.
+Er der noget, jeg skal vide?|Is there something I should know?
+Sig, at han spurgte efter ham|Say that he asked for him
+Brok hører det uden at sige noget. Så smiler han for første gang. Fra nu af tager han kun halv pris for sit arbejde.|Brok hears it without a word. Then he smiles for the first time. From now on he charges only half for his work.
+Behold det for dig selv|Keep it to yourself
+Kharns glød slukkes i din hånd. Du beholder varmen: +10 % kritisk skade og +5 % angrebsfart for altid.|Kharn's ember goes out in your hand. You keep the warmth: +10% critical damage and +5% attack speed forever.
+Få Stemmen til at tie|Silence the Voice
+I tusind år har I ringet, så I slap for at høre mig bede. Jeg bad om at måtte sove.|For a thousand years you have rung, so that you would not have to hear me beg. I begged to be allowed to sleep.
+Nu holder du knebelen. Ring, og jeg sover, så længe nogen husker at ringe. Knus den, og jeg er væk. Så er her ingen, der svarer jer mere.|Now you hold the clapper. Ring, and I sleep for as long as someone remembers to ring. Crush it, and I am gone. Then no one here will ever answer you again.
+Klokken venter|The Bell Waits
+Knebelen er din nu, og klokken hænger deroppe.|The clapper is yours now, and the bell hangs up there.
+Ring, og Stemmen sover, så længe nogen husker det. Knus knebelen, og den er væk for altid. Så er vi alene hernede.|Ring, and the Voice sleeps for as long as someone remembers. Crush the clapper, and it is gone forever. Then we are alone down here.
+Ring med klokken|Ring the bell
+Klokken lyder over Askeporten for første gang i ugevis. Børnene græder ikke længere om natten. Nogen skal ringe igen i morgen, og alle ved, at det bliver dig.|The bell sounds over Ashgate for the first time in weeks. The children no longer cry at night. Someone must ring again tomorrow, and everyone knows it will be you.
+Klokkens fred: +20 % erfaring og guld for altid.|Peace of the bell: +20% experience and gold forever.
+Knus knebelen|Crush the clapper
+Der kommer ingen lyd. Så ånder hele dybet ud på én gang, og stjernerne over Askeporten ser nærmere ud. Ingen ved, hvad der kommer nu. For første gang er det ikke bestemt på forhånd.|There is no sound. Then the whole deep breathes out at once, and the stars above Ashgate look closer. Nobody knows what comes next. For the first time it has not been decided beforehand.
+Dybets kræfter: +30 % chance for sjældne fund for altid.|Powers of the deep: +30% chance of rare finds forever.
+Det tavse sand|The Silent Sand
+Kom gennem muren|Get through the wall
+Find den gamle port|Find the old gate
+Hvor du vågnede|Where you woke
+De faldnes lejr|Camp of the fallen
+Den gamle port|The old gate
+Gå selv ud ad porten. Vejsten og steder, du finder, kommer frem her.|Walk out through the gate. Waystones and places you find appear here.
+De døde holder på dig|The dead are holding on to you
+Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.|Forty brothers. I learned to know them by their footsteps. Now I know yours.
+Her går alle, der ledte efter hinanden. De er meget tæt på.|Everyone who went looking for each other walks here. They are very close.
+Mærk varmen. Sådan føles det, når nogen er lavet til noget.|Feel the heat. That is what it is like to be made for something.
+Bank, bank. Han hamrer stadig. Han tror, det er hans egen idé.|Knock, knock. He is still hammering. He thinks it is his own idea.
+Der er du. Jeg har holdt en plads.|There you are. I have saved you a seat.
+Herfra er der ingen bund. Jeg har selv ledt.|There is no bottom from here. I have looked for it myself.
+Shh. Hun ruger.|Shh. She is brooding.
+Han var konge. Jeg lod ham beholde kronen.|He was a king. I let him keep the crown.
+Se dig godt for. En af jer går ud igen.|Look carefully. One of you will walk out again.
+Du finder alt det, de gemte. Selv det, de gemte for mig.|You find everything they hid. Even what they hid from me.
+Au. Nej, det gør ikke ondt. Jeg ville bare se, om du stoppede.|Ow. No, it does not hurt. I only wanted to see if you would stop.
+Tresindstyve. Du tæller ikke. Det gør jeg.|Sixty. You are not counting. I am.
+De bliver ikke færre, når du slår dem ihjel. Kun mere stille.|There are no fewer of them when you kill them. They are only quieter.
+Du er blevet god til det her. Hvem tror du, du øver dig for?|You have become good at this. Who do you think you are practising for?
+Læg dig ned. Jeg skal nok sige det til dem deroppe.|Lie down. I will tell the ones up there.
+Sådan. Det var ikke så svært.|There. That was not so hard.
+Du kommer igen. Det gør du altid. Derfor valgte jeg dig.|You will come back. You always do. That is why I chose you.
+Hils Edda. Hun svarede mig engang.|Say hello to Edda. She answered me once.
+Dit hjerte larmer. Jeg kunne få det til at tie.|Your heart is loud. I could make it be quiet.
+Du slog en konge ihjel for at komme forbi. Det gjorde jeg også.|You killed a king to get past. So did I.
+De døde på Gravmarken taler alle med den samme stemme. Ingen ved, hvis den er.|The dead in the Grave Fields all speak with the same voice. Nobody knows whose it is.
+Den kom op ad klostrets brønd for syv nætter siden og bad abbeden om klokkens knebel.|It came up the abbey well seven nights ago and asked the abbot for the clapper of the bell.
+Den har ingen mund. Den, der bærer knebelen, kan den tale igennem. Nu bærer du den.|It has no mouth. It can speak through whoever carries the clapper. Now you carry it.
+Den har kaldt på dig fra den første nat. Den venter på Klokkens bund.|It has been calling you since the first night. It waits at the Bell's End.
+Stemmen er tavs. Klokken venter på din beslutning.|The Voice is silent. The bell awaits your decision.
+Klokken i Askeklostret har ringet hver nat i tusind år. For syv nætter siden holdt den op.|The bell of the Ashen Abbey has rung every night for a thousand years. Seven nights ago it stopped.
+Nu går de døde, og de taler alle med den samme stemme.|Now the dead walk, and they all speak with the same voice.
+Rejs jer, brødre. Han vil lukke jeres øjne igen.|Rise, brothers. This one wants to close your eyes again.
+Hør den. Den har aldrig tiet. Den har kun ventet på dig.|Hear it. It was never silent. It was only waiting for you.
+Du hørte klokken og kom alligevel. Stemmen sagde, at du ville.|You heard the bell and came anyway. The Voice said you would.
+Gulvet er mit. Stå, hvor du kan.|The floor is mine. Stand where you can.
+Kæderne brast for hans skyld! For hans skyld!|The chains broke for its sake! For its sake!
+Endnu et stykke jern til hans klokke.|One more piece of iron for its bell.
+Hvem af os er dig?|Which one of us is you?
+Bliv stille. Bliv her. Bliv min.|Be still. Be here. Be mine.
+Endelig. Jeg har kaldt på dig, siden du fik dit navn.|At last. I have been calling you since you got your name.
+Den hvæser, og gulvet svarer.|It hisses, and the floor answers.
+Jeg var konge, da jeres sten var sand.|I was a king when your stones were sand.
+Hvem løfter låget på min kiste?|Who lifts the lid of my coffin?
+Jeg kender dit næste skridt.|I know your next step.
+Jeg er den, du var, før du gik herned.|I am who you were before you came down here.
+Edda|Edda
+Tove|Tove
+Ylva|Ylva
+Brok|Brok
+Broder Aske|Brother Ash
+Kharn|Kharn
+Morvar|Morvar
+Kætteren Ulv|Ulv the Heretic
+Den blinde klokker|The blind bell-ringer
+Jæger|Hunter
+Den sidste munk|The last monk
+Tal med ham|Talk to him
+Han giver op|He yields
+Forbandet kiste|Cursed chest
+Bind op|Untie
+Giv ham en eliksir|Give him a potion
+Fanget kone|Captive woman
+Fangen|The captive
+Såret soldat|Wounded soldier
+Fange|Captive
+Ylvas kasse|Ylva's crate
+Jeg tabte en kasse i De knuste haller, da klokken tav. Den er tung, og den klirrer. Kig ikke i den.|I dropped a crate in the Broken Halls when the bell went silent. It is heavy, and it clinks. Do not look inside.
+Du kiggede. Det er helt i orden. Jeg havde også kigget.|You looked. That is quite all right. I would have looked too.
+Glødesilke|Ember Silk
+Glødeedderkopper spinder silke, der ikke kan brænde. Skaf mig otte tråde, og lad være med at spørge, hvem der køber dem.|Ember spiders spin silk that cannot burn. Get me eight threads, and do not ask who buys them.
+Skaf glødesilke fra glødeedderkopper|Take ember silk from ember spiders
+Smukt. Kunden er mig. Jeg sover tæt på bålet.|Beautiful. The customer is me. I sleep close to the fire.
+Det, de gemte|What They Hid
+Munkene gemte alt i kister, også deres synder. Åbn fem af dem, og fortæl mig, hvad der var i.|The monks hid everything in chests, their sins included. Open five of them and tell me what was inside.
+Åbn kister|Open chests
+Guld og knogler. Det siger nok om et kloster.|Gold and bones. That says enough about an abbey.
+Vand, der husker|Water That Remembers
+Vandet under Vandfaldsbroen har smag af gamle ord. Fyld mine to krukker. Drik ikke af dem.|The water under the Waterfall Bridge tastes of old words. Fill my two jars. Do not drink from them.
+Ylvas krukke|Ylva's jar
+Fyld Ylvas krukker|Fill Ylva's jars
+Tak. En slurk af det her, og man husker sin mors stemme.|Thank you. One sip of this and you remember your mother's voice.
+Kun det bedste|Only the Best
+Mine kunder vil have ting med navne. Find tre sjældne eller bedre, så lærer jeg dig at kende dem på lyden.|My customers want things with names. Find three that are rare or better, and I will teach you to know them by their sound.
+Saml sjældne ting op|Pick up rare items
+Hør, sådan ringer en god ring. Tag den her. Den ringer ikke for mig længere.|Listen, that is how a good ring rings. Take this one. It no longer rings for me.
+Perlen i slaggen|The Pearl in the Slag
+I Essen ligger en ædelsten, som smeden Kharn aldrig fik brugt. Golemerne passer på den. Hent den.|In the Forge lies a gem that Kharn the smith never got to use. The golems guard it. Fetch it.
+Kharns perle|Kharn's pearl
+Giv den til Ylva|Give it to Ylva
+Hun holder den op mod ilden og siger ikke noget længe. Så betaler hun det dobbelte.|She holds it up to the fire and says nothing for a long time. Then she pays double.
+Behold den|Keep it
+Ylva ser på din taske og smiler. "Det havde jeg også gjort."|Ylva looks at your bag and smiles. "I would have done the same."
+Godt jern|Good Iron
+Sjæleløse går rundt med gode klinger og dårlige hænder. Bring mig seks sværdstumper, så gør jeg dit våben bedre.|The soulless walk around with good blades and bad hands. Bring me six broken swords and I will make your weapon better.
+sværdstump|broken sword
+Tag sværdstumper fra sjæleløse|Take broken swords from the soulless
+Det her var engang min fars arbejde. Nu er det dit.|This was once my father's work. Now it is yours.
+Min anden hammer|My Other Hammer
+Jeg kastede min bedste hammer efter et genfærd i Klagegangen. Den gik lige igennem. Hent den.|I threw my best hammer at a wraith in the Wailing Gallery. It went straight through. Fetch it.
+Broks hammer|Brok's hammer
+Der er du, gamle ven. Nej, ikke dig. Hammeren.|There you are, old friend. No, not you. The hammer.
+Prøvestenen|The Touchstone
+Alle vil have ny rustning. Ingen vil passe på den gamle. Forstærk én ting hos mig, så taler vi samme sprog.|Everyone wants new armour. Nobody wants to look after the old. Reinforce one thing with me and we speak the same language.
+Forstærk en ting hos Brok|Reinforce an item with Brok
+Kan du høre forskellen? Det kan den, du slår, også.|Can you hear the difference? So can whoever you hit.
+Hjerter af slagge|Hearts of Slag
+Slaggegolemer har en kerne, der aldrig bliver kold. Fire af dem kan holde min esse i gang hele vinteren.|Slag golems have a core that never goes cold. Four of them can keep my forge going all winter.
+Tag hjerter fra slaggegolemer|Take hearts from slag golems
+Varm som den dag, de blev lavet. Stakkels dyr.|Warm as the day they were made. Poor beasts.
+Ambolten synger|The Anvil Sings
+I Essen står en ambolt, der selv kalder på jernet. Slå på den, og hold stand, til den er færdig med at synge.|In the Forge stands an anvil that calls to the iron by itself. Strike it, and hold your ground until it is done singing.
+Syngende ambolt|Singing anvil
+Den sang for dig. Den har ikke sunget for nogen siden Kharn.|It sang for you. It has not sung for anyone since Kharn.
+Brevet|The Letter
+Kharn skrev altid breve, han ikke sendte. Hvis der ligger et i Lænkeværket, vil jeg have det. Læs det ikke højt.|Kharn always wrote letters he never sent. If there is one in the Chainworks, I want it. Do not read it aloud.
+Et brev|A letter
+"Kære Brok. Du sagde, jeg ville brænde mig." Det er alt, der står.|"Dear Brok. You said I would burn myself." That is all it says.
+Lys til de døde|Candles for the Dead
+Jeg er blind, men jeg kan mærke, når et lys mangler. Der mangler fire i Klagegangen.|I am blind, but I can feel when a candle is missing. Four are missing in the Wailing Gallery.
+Dødslys|Death candle
+Tænd dødslysene|Light the death candles
+Nu kan de se vejen. Det er mere, end jeg kan.|Now they can see the way. That is more than I can.
+Søster Alvild|Sister Alvild
+Min søster gik ind i Klagegangen for at trøste genfærdene. Nu er hun et af dem. Hjælp hende ud.|My sister went into the Wailing Gallery to comfort the wraiths. Now she is one of them. Help her out.
+Hun sang, da du slog. Det var godt gjort. Tag hendes smykke.|She sang when you struck. That was well done. Take her jewel.
+Hundrede slag|A Hundred Blows
+Klokken slog hundrede slag ved midnat. Kan du? Uden at tabe rytmen?|The bell struck a hundred times at midnight. Can you? Without losing the rhythm?
+Nå en Dybderus på x100|Reach a Deep Frenzy of x100
+Jeg talte med. Hundrede. Måske et mere.|I counted along. A hundred. Perhaps one more.
+Under alting|Beneath Everything
+Dybet har ingen bund. Det siger de. Gå fem etager ned, og fortæl mig, om de lyver.|The deep has no bottom. So they say. Go five floors down and tell me if they are lying.
+Nå etage 5 i Det endeløse dyb|Reach floor 5 of the Endless Deep
+Ingen bund. Hm. Så faldt min tro i det mindste ikke på noget hårdt.|No bottom. Hm. Then at least my faith did not land on anything hard.
+Den tørstige bøn|The Thirsty Prayer
+Munkene fastede, før de gik i kamp. Gå gennem en hel etage uden at drikke en eliksir.|The monks fasted before they went into battle. Walk through a whole floor without drinking a potion.
+Klar en etage uden eliksir|Finish a floor without a potion
+Så er du stærkere end abbeden. Han havde altid en flaske i ærmet.|Then you are stronger than the abbot. He always had a bottle up his sleeve.
+Rosenkranse|Rosaries
+Kultisterne var mine brødre for en uge siden. Bring mig deres rosenkranse. Seks er nok. Jeg kan navnene.|The cultists were my brothers a week ago. Bring me their rosaries. Six is enough. I know the names.
+Tag rosenkranse fra kultister|Take rosaries from cultists
+Anders. Mathis. Den lille Povl. Tak.|Anders. Mathis. Little Povl. Thank you.
+Den sidste salme|The Last Hymn
+Salmebogen blev revet i tre på Vandfaldsbroen. Uden den husker jeg kun omkvædet.|The hymnal was torn in three on the Waterfall Bridge. Without it I only remember the chorus.
+Side af salmen|Page of the hymn
+Find siderne fra salmebogen|Find the pages of the hymnal
+Åh. Det er ikke en salme. Det er en advarsel.|Oh. It is not a hymn. It is a warning.
+Kætteren|The Heretic
+Broder Ulv sagde, at klokken var ond. Vi smed ham ud. Nu går han rundt i Vandfaldsbroens skygger. Stands ham, hvis du må.|Brother Ulv said the bell was evil. We threw him out. Now he walks in the shadows of the Waterfall Bridge. Stop him if you must.
+Bær dem hjem|Carry Them Home
+Der ligger fem brødre i Klagegangen, som ingen har begravet. Læg en hånd på dem, så er de ikke glemt.|Five brothers lie in the Wailing Gallery whom nobody has buried. Lay a hand on them, and they are not forgotten.
+En glemt broder|A forgotten brother
+Læg en hånd på de glemte brødre|Lay a hand on the forgotten brothers
+Fem mere. Snart er jeg den eneste, der mangler.|Five more. Soon I am the only one missing.
+Første jagt|First Hunt
+Du ligner en, der kan holde på en klinge. Fæld tredive af dem, så lærer jeg dit navn.|You look like someone who can hold a blade. Slay thirty of them and I will learn your name.
+Fæld fjender|Slay enemies
+Tredive. Jeg hedder Tove.|Thirty. My name is Tove.
+Gravvogteren Grum|Grum the Grave Warden
+Der går en gravvogter på Vandfaldsbroen med et navn. Dem med navne er værst. Han hedder Grum.|A grave warden walks the Waterfall Bridge with a name. The ones with names are the worst. His is Grum.
+Så blev broen lidt bredere.|Now the bridge is a little wider.
+Krumme buer|Bent Bows
+Gravskytter bruger sener af gud ved hvad. De holder bedre end mine. Fem af dem.|Grave archers use strings of God knows what. They last longer than mine. Five of them.
+Tag buesener fra gravskytter|Take bowstrings from grave archers
+De lugter. De virker.|They smell. They work.
+Nogle af dem lyser. Dybet har valgt dem. Fæld otte af de lysende.|Some of them glow. The deep has chosen them. Slay eight of the glowing ones.
+Fæld lysende fjender|Slay glowing enemies
+Otte. Dybet må finde nogle nye.|Eight. The deep must find new ones.
+Moder Glød|Mother Ember
+Hver edderkop har en mor. Hun bor på Slaggebroerne, og hun er større end mit telt.|Every spider has a mother. She lives on the Slag Bridges, and she is bigger than my tent.
+Større end teltet, ikke? Ingen tror mig nogensinde.|Bigger than the tent, was she not? Nobody ever believes me.
+Den, der ikke brænder|The One That Does Not Burn
+I Lænkeværket går en golem, som selv lavaen er bange for. Kald ham Slukkeren.|In the Chainworks walks a golem that even the lava fears. Call him the Quencher.
+Slukkeren|The Quencher
+Den er kold nu. Altså helt kold.|It is cold now. Quite cold, I mean.
+Dybets jæger|Hunter of the Deep
+Gå ned i Det endeløse dyb, og fæld femten af de lysende dernede. Så har jeg ikke mere at lære dig.|Go down into the Endless Deep and slay fifteen of the glowing ones there. Then I have nothing more to teach you.
+Fæld lysende fjender i Dybet|Slay glowing enemies in the Deep
+Tag den her. Den var min, dengang jeg var den bedste.|Take this. It was mine back when I was the best.
+Uden en skramme|Without a Scratch
+En rigtig jæger bliver ikke ramt. Fæld tyve uden at tage skade.|A real hunter does not get hit. Slay twenty without taking damage.
+Fæld fjender i træk uden at blive ramt|Slay enemies in a row without being hit
+Tyve. Og ikke en plet på dig. Det er næsten uhøfligt.|Twenty. And not a mark on you. It is almost rude.
+Fuld opsætning|Full Kit
+En kæde er kun så god som det led, du glemte. Hav noget på alle otte pladser, og kom tilbage.|A chain is only as good as the link you forgot. Wear something in all eight slots and come back.
+Hav udstyr på alle pladser|Wear gear in every slot
+Nu ligner du en, der har tænkt sig at komme hjem igen.|Now you look like someone who plans on coming home again.
+Alterets pris|The Price of the Altar
+De gamle altre giver kraft, men ingen har skrevet ned, hvad de tager. Rør ved fire, og sig, hvordan du har det.|The old altars give power, but nobody has written down what they take. Touch four, and tell me how you feel.
+Rør ved altre|Touch altars
+Du ser ud, som du plejer. Det skriver jeg ned.|You look the same as always. I will write that down.
+et evnepoint|a skill point
+dit våben er forstærket|your weapon is reinforced
+Historien er slut, men dybet er ikke.|The story is over, but the deep is not.
+Nok! Jeg sagde det til dem. Klokken var forkert. De smed mig i vandet for det.|Enough! I told them. The bell was wrong. They threw me in the water for it.
+Morvar ved det nu. Lad mig gå, så hjælper jeg dig, når du står foran ham.|Morvar knows it now. Let me go, and I will help you when you stand before him.
+Lad ham gå|Let him go
+Ulv var altid den eneste, der stillede spørgsmål. Måske skulle vi have svaret.|Ulv was always the only one who asked questions. Perhaps we should have answered.
+Afslut det|End it
+Bliv ved lyden, til den er færdig|Stay by the sound until it is done
+Ulv kommer dig til hjælp|Ulv comes to your aid
+"Jeg skylder dig en."|"I owe you one."
+Du gik for langt væk. Prøv igen, når du vil|You went too far away. Try again whenever you like
+Forbandelsen er brudt|The curse is broken
+Kisten var forbandet|The chest was cursed
+Overlev, så er den din|Survive, and it is yours
+Ikke endnu! De er her stadig!|Not yet! They are still here!
+De ville give mig til dybet. Jeg har kun det her at give dig.|They were going to give me to the deep. This is all I have to give you.
+Jeg hørte klokken svare nede fra. Sig til Edda, at hun har ret.|I heard the bell answer from below. Tell Edda that she is right.
+Tak. Jeg finder selv vejen op.|Thank you. I will find my own way up.
+Den tog min arm og min kammerat. Har du en eliksir? Jeg kan ikke betale. Ikke i dag.|It took my arm and my comrade. Do you have a potion? I cannot pay. Not today.
+Det glemmer jeg ikke. Måske ses vi igen.|I will not forget that. Perhaps we will meet again.
+Folk tror, jeg savner at se. Jeg savner at høre klokken.|People think I miss seeing. I miss hearing the bell.
+Når du går ned, så tæl trinene. Når du går op, så lad være.|When you go down, count the steps. When you go up, do not.
+Dybet er ikke ondt. Det er sultent. Det er noget andet.|The deep is not evil. It is hungry. That is something else.
+Der er stille i nat. Det plejede at være et godt tegn.|It is quiet tonight. That used to be a good sign.
+Jeg jager ikke for sjov. Jeg jager, fordi jeg er god til det.|I do not hunt for fun. I hunt because I am good at it.
+Rul altid mod siden. Aldrig bagud. Bagud er der altid en til.|Always roll sideways. Never back. There is always one more behind you.
+Rødt på gulvet betyder flyt dig. Det er hele undervisningen.|Red on the floor means move. That is the whole lesson.
+Jeg ringer stadig med hånden i søvne.|My hand still rings the bell in my sleep.
+Vi var fyrre brødre. Nu er jeg en god samling.|We were forty brothers. Now I am quite a gathering.
+Morvar lærte mig at læse. Det gør det sværere.|Morvar taught me to read. That makes it harder.
+Priserne er høje, fordi kunderne dør. Det er ikke personligt.|Prices are high because the customers die. It is nothing personal.
+Slå hårdt, og passer du på klingen, passer den på dig.|Hit hard, and if you look after the blade, it will look after you.
+Du fandt den. Må jeg få den?|You found it. May I have it?
+dit eget valg|your own choice
+Tag opgaven|Take the quest
+Ny opgave|New quest
+En soldat med én arm var her. Han sagde ikke dit navn, men han efterlod den her til dig.|A soldier with one arm was here. He did not say your name, but he left this for you.
+Ja?|Yes?
+Køb og sælg|Buy and sell
+Brug essen|Use the forge
+Farvel|Goodbye
+ædelsten|gem
+en ædelsten|a gem
+et bedre våben|a better weapon
+ringe med klokken|ring the bell
+knuse knebelen|crush the clapper
+Klokken venter på dig.|The bell awaits you.
+Du har ingen opgaver lige nu. Folk med et udråbstegn i lejren har brug for hjælp.|You have no quests right now. People with an exclamation mark in camp need help.
+Lysporten til lejren|Gate of light to camp
+Ned til næste etage|Down to the next floor
+Du er på benene igen|You are back on your feet
+Spillet kunne ikke starte 3D-grafikken på denne enhed.|The game could not start the 3D graphics on this device.
+Dansk|Dansk
+English|English
+Etage|Floor
+Niveau|Level
+Lejren, {0}|The camp, {0}
+{0} ({1} af {2})|{0} ({1} of {2})
+Find {0} steder: {1}|Find {0} places: {1}
+Find {0}|Find {0}
+Skaf {0} fra {1}|Take {0} from {1}
+Rør ved {0}, og hold stand|Touch {0} and hold your ground
+Klaret: {0}|Done: {0}
+Belønning: {0}|Reward: {0}
+Belønning: {0}.|Reward: {0}.
+Sted: {0}. Belønning: {1}.|Place: {0}. Reward: {1}.
+{0} er varm og tungere, end den ser ud. {1} venter på den i lejren.|{0} is warm and heavier than it looks. {1} is waiting for it in camp.
+{0} er fundet|{0} found
+{0}: {1} af {2}|{0}: {1} of {2}
+{0}: {1}|{0}: {1}
+{0}: {1}.|{0}: {1}.
+{0} eliksirer|{0} potions
+Du har reddet {0} fange|You have rescued {0} captive
+Du har reddet {0} fanger|You have rescued {0} captives
+Akt {0}, kapitel {1} af {2}, {3}. Følg den, når du har lyst.|Act {0}, chapter {1} of {2}, {3}. Follow it when you feel like it.
+Historien er slut. Du valgte at {0}.|The story is over. You chose to {0}.
+Historien|The Story
+Fortalt indtil nu|Told so far
+Sideopgaver|Side Quests
+Tal med {0} i lejren|Talk to {0} in camp
+Tal med {0}|Talk to {0}
+{0} af {1} klaret|{0} of {1} done
+{0} af {1} klaret. {2} venter i lejren|{0} of {1} done. {2} waiting in camp
+Hold stand i {0}|Hold your ground for {0}
+Gå ud ad porten, eller tag vejstenen. Målet er {0}|Walk out of the gate or take the waystone. The goal is {0}
+Følg vejen mod {0}|Follow the road to {0}
+Gå ind i {0}|Enter {0}
+Find lysporten til {0}|Find the gate of light to {0}
+Det skal ske på {0}|It must happen on {0}
+Ældgammel {0}|Ancient {0}
+Gå ned til {0}|Go down to {0}
+Prøve {0}|Trial {0}
+Hold stand i {0} sekunder|Hold your ground for {0} seconds
+Tal med {0} her i lejren|Talk to {0} here in camp
+{0} sekunder|{0} seconds
+{0} % af din skade.|{0}% of your damage.
+{0} % af din skade flere gange i sekundet.|{0}% of your damage several times a second.
+eliksirer|potions
+erfaring|experience
+Det endeløse dyb {0}|The Endless Deep {0}
+Dybet tog {0} guld. Dit udstyr og dit niveau beholder du.|The deep took {0} gold. You keep your gear and your level.
+Længste rus|Longest frenzy
+Tilbage til lejren|Back to camp
+KRIT!|CRIT!
+KRIT|CRIT
+Det gamle look kunne ikke hentes|The old look could not be loaded
+Brydende bølge|Breaking Wave
+Stødet fortsætter som en bølge gennem jorden og lammer alt på en lang linje.|The bash carries on as a wave through the ground and stuns everything in a long line.
+Kastet skjold|Thrown Shield
+Skjoldet flyver ud, springer mellem op til fem fjender og kommer tilbage til dig.|The shield flies out, leaps between up to five enemies and returns to you.
+Flammespor|Trail of Flame
+Du efterlader et spor af ild, som fjenderne må gå igennem.|You leave a trail of fire that enemies must walk through.
+Tre stormløb|Three Charges
+Du kan storme tre gange lige efter hinanden. De to sidste er gratis.|You can charge three times in a row. The last two are free.
+Efterskælv|Aftershocks
+Jorden ryster tre gange mere på det samme sted.|The ground shakes three more times in the same place.
+Revnen|The Rift
+Slaget åbner en lang, brændende revne foran dig.|The blow opens a long, burning rift in front of you.
+Viet jord|Consecrated Ground
+Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den.|The fire stays in place, covers more ground and heals you while you stand in it.
+Tre sole|Three Suns
+Tre kugler af ild kredser om dig og brænder alt, de rører.|Three balls of fire circle you and burn everything they touch.
+Skrækråb|Cry of Terror
+Fjenderne omkring dig stivner i to sekunder, og du heles for hver af dem.|Enemies around you freeze in fear for two seconds, and you heal for each of them.
+De gamle riddere|The Old Knights
+To riddere af lys rejser sig og kæmper ved din side, så længe råbet varer.|Two knights of light rise and fight at your side for as long as the cry lasts.
+Dommens søjle|Pillar of Judgement
+Én kæmpe søjle, der bliver ved med at brænde i fire sekunder.|One giant pillar that keeps burning for four seconds.
+Lyskors|Cross of Light
+Søjlerne marcherer ud fra dig i fire retninger.|The pillars march out from you in four directions.
+Splintret kugle|Splintered Ball
+Kuglen springer i fem mindre kugler, når den rammer.|The ball bursts into five smaller balls when it hits.
+Den lille sol|The Little Sun
+En stor, langsom sol ruller fremad og brænder alt omkring sig.|A big, slow sun rolls forward and burns everything around it.
+Tre sten|Three Stones
+Tre mindre meteorer falder efter hinanden.|Three smaller meteors fall one after another.
+Krater|Crater
+Stenen efterlader et krater af lava, der brænder i fem sekunder.|The stone leaves a crater of lava that burns for five seconds.
+Stormens herre|Lord of the Storm
+Ilden falder omkring dig og følger med, hvor du går.|The fire falls around you and follows where you walk.
+Askens øje|Eye of Ash
+Al ilden falder på ét sted og trækker fjenderne ind.|All the fire falls in one place and pulls enemies in.
+Dybfrost|Deep Frost
+Istapper|Icicles
+Tolv istapper skyder ud fra dig og går gennem fjender.|Twelve icicles shoot out from you and pass through enemies.
+Kuglelyn|Ball Lightning
+En kugle af lyn driver langsomt fremad og rammer alt, den kommer nær.|A ball of lightning drifts slowly forward and strikes everything it comes near.
+Voksende lyn|Growing Lightning
+Lynet springer dobbelt så langt og slår hårdere for hvert hop.|The lightning leaps twice as far and hits harder with every jump.
+Isfængsel|Ice Prison
+Fjenderne fryser fast fra start, og isen sprænges, når den slipper.|Enemies freeze solid from the start, and the ice shatters when it lets go.
+Snestorm|Blizzard
+Kulden følger med dig i otte sekunder.|The cold follows you for eight seconds.
+Knoglekæmpe|Bone Giant
+Ét kæmpe skelet i stedet for flere små. Det slår i jorden og tåler meget.|One giant skeleton instead of several small ones. It pounds the ground and can take a lot.
+Skeletskytter|Skeleton Archers
+Skeletterne skyder på afstand og bliver tæt på dig.|The skeletons shoot from afar and stay close to you.
+Skjoldstødet slår tre gange, og hvert slag når længere.|Shield Bash strikes three times, and each strike reaches further.
+Stormløbet ender i et brag, der vælter alle.|The charge ends in a blast that knocks everyone over.
+Gravhammeren kalder fem lyssøjler ned over fjenderne.|Grave Hammer calls five pillars of light down on your enemies.
+Fjender, der dør i din hellige ild, eksploderer.|Enemies that die in your holy fire explode.
+Krigsråbet gør dine andre evner klar igen med det samme.|War Cry makes your other skills ready again at once.
+Hver lyssøjle, der rammer, heler dig og giver mana.|Every pillar of light that hits heals you and gives mana.
+Hver tredje ildkugle er kæmpestor.|Every third fireball is gigantic.
+Meteoren får følge af fire små.|The meteor is followed by four small ones.
+Mens askestormen raser, koster dine evner ingen mana.|While the ash storm rages, your skills cost no mana.
+Fjender, der dør af din isnova, springer i en ny isnova.|Enemies that die from your ice nova burst into a new ice nova.
+Kædelynet slår to gange og giver mana for hver, det rammer.|Chain Lightning strikes twice and gives mana for each enemy it hits.
+Fjender i isgraven tager 40 % mere skade af alt.|Enemies in the ice tomb take 40% more damage from everything.
+Dine skeletter eksploderer, når de falder, og rejser sig én gang mere.|Your skeletons explode when they fall, and rise one more time.
+Den tredje hånd|The Third Hand
+Stormens hove|Hooves of the Storm
+Klokkerens hammer|The Bell-Ringer's Hammer
+Ligbålets glød|Embers of the Pyre
+Råbets maske|Mask of the Cry
+Søjlebærerens kåbe|Robe of the Pillar Bearer
+Tre brændte fingre|Three Burnt Fingers
+Faldet stjernesten|Fallen Starstone
+Kåben af aske|The Robe of Ash
+Vinterskridt|Winterstep
+Fanget torden|Captured Thunder
+Isdronningens krone|Crown of the Ice Queen
+Knoglekongens scepter|Sceptre of the Bone King
+Hvert tiende slag sender en trykbølge ud omkring dig.|Every tenth strike sends a shockwave out around you.
+Dine evner koster liv i stedet for mana, og du slår 20 % hårdere.|Your skills cost life instead of mana, and you hit 20% harder.
+Står du stille et øjeblik, får du et skjold, der tager det næste slag.|Stand still for a moment to gain a shield that takes the next hit.
+Du slår 30 % hårdere mod udvalgte fjender og bosser.|You hit 30% harder against champions and bosses.
+Jo færre fjender omkring dig, jo hårdere slår du. Op til 40 % mod en enkelt.|The fewer enemies around you, the harder you hit. Up to 40% against a single one.
+Krukker, kasser og tønder eksploderer, når de går i stykker.|Jars, crates and barrels explode when they break.
+Fjender tæt på dig brænder.|Enemies close to you burn.
+Når du parerer, går alle fjender i stå et øjeblik.|When you parry, all enemies freeze for a moment.
+Din ultimative evne fyldes 60 % hurtigere.|Your ultimate charges 60% faster.
+Under halvt liv heler hvert drab dig.|Below half life, every kill heals you.
+Når du ruller, flyver der tre dolke mod de nærmeste fjender.|When you roll, three daggers fly at the nearest enemies.
+Når du parerer, slår en lyssøjle ned på fjenden.|When you parry, a pillar of light strikes the enemy.
+Hver femte evne er gratis og slår dobbelt så hårdt.|Every fifth skill is free and hits twice as hard.
+Bosser og kister giver altid jernstøv, og alt guld tæller 25 % mere.|Bosses and chests always give iron dust, and all gold counts for 25% more.
+Den ellevte klang|The Eleventh Chime
+Blodpagten|The Blood Pact
+Den stilles krone|Crown of the Still
+Jægerens hjørnetand|The Hunter's Fang
+Den sidste mands greb|Grip of the Last Man
+Gravrøverens støvler|The Grave Robber's Boots
+Fakkelbærerens dragt|The Torchbearer's Garb
+Det stoppede ur|The Stopped Clock
+Utålmodighed|Impatience
+Vægterens blik|The Watchman's Gaze
+Nattens dansers|Night Dancer's
+Den sidste portvagts|Last Gatekeeper's
+Askens døtres|Ash Daughters'
+Smedeslægtens|Smith's Heirloom
+Runen {0}|{0} Rune
+Is|Ice
+Jern|Iron
+Vind|Wind
+Torden|Thunder
+Blod|Blood
+Nat|Night
+Sol|Sun
+Sjæl|Soul
+Smedens vrede|Wrath of the Smith
+Stormkald|Stormcall
+Natterov|Night Raid
+Himlens dom|Judgement of Heaven
+Det sidste ord|The Last Word
+Vinterens mur|Wall of Winter
+Kødets ed|Oath of Flesh
+Skyggegang|Shadow Walk
+Daggry|Daybreak
+Dæmonens blik|The Demon's Gaze
+Rasende kald|Raging Call
+Klart hoved|Clear Mind
+Forstærk|Reinforce
+Runer|Runes
+Kræfter|Powers
+Smed nyt|Craft new
+{0} for {1} guld og {2} jernstøv|{0} for {1} gold and {2} iron dust
+{0} jernstøv|{0} iron dust
++{0} jernstøv|+{0} iron dust
++{0} guld, +{1} jernstøv|+{0} gold, +{1} iron dust
+Gratis|Free
+Indgraveret|Engraved
+Indgår i runeordene {0}|Part of the rune words {0}
+Kan blive bedre fra niveau {0}|Can be improved further from level {0}
+Forstærk til +{0} for {1} guld|Reinforce to +{0} for {1} gold
+Forstærk til +{0} for {1} guld og {2} jernstøv|Reinforce to +{0} for {1} gold and {2} iron dust
+Tag stenene ud for {0} guld|Take the stones out for {0} gold
+Hver forstærkning gør alle tal på tingen 10 % bedre. Fra +{0} koster det også jernstøv.|Each reinforcement improves every number on the item by 10%. From +{0} it also costs iron dust.
+Runeordet sidder i dit udstyr.|The rune word is in your gear.
+Du har ikke noget på som {0}.|You have nothing equipped as {0}.
+Dit {0} skal have to huller. Brok kan bore dem.|Your {0} needs two sockets. Brok can drill them.
+Du mangler en rune. De falder fra udvalgte fjender, bosser og kister.|You are missing a rune. They drop from champions, bosses and chests.
+Hullerne er optaget. Lad Brok tage stenene ud først.|The sockets are taken. Let Brok take the stones out first.
+Smelt 3 {0} til en sjældnere rune for {1} guld|Fuse 3 {0} into a rarer rune for {1} gold
+Runeord til {0}|Rune word for {0}
+Runeord|Rune word
+Sættes i {0}|Goes into {0}
+Sæt runerne i|Set the runes
+Skriv kraften i bogen for {0} guld|Write the power in the book for {0} gold
+Den kraft står allerede i din bog.|That power is already in your book.
+Tingen går til grunde, men kraften er din for altid.|The item is destroyed, but the power is yours forever.
+Vælg det udstyr, kraften skal ind i. Det skal være sjældent eller bedre.|Choose the gear for the power. It must be rare or better.
+Erstatter: {0}|Replaces: {0}
+Indgraver for {0} guld og {1} jernstøv|Engrave for {0} gold and {1} iron dust
+Tag en legendarisk ting fra tasken og lad Brok skrive dens kraft i din bog. Bagefter kan kraften indgraveres i andet udstyr, så tit du vil.|Pick a legendary item from your bag and let Brok write its power in your book. After that the power can be engraved into other gear as often as you like.
+Legendariske ting i tasken|Legendary items in your bag
+Du har ingen lige nu.|You have none right now.
+Din bog, {0} af {1} kræfter|Your book, {0} of {1} powers
+Hvad skal Brok lave?|What should Brok make?
+Eller en del til et sæt|Or a piece of a set
+{0} af 4 på|{0} of 4 worn
+Du får helst en del, du ikke har i forvejen.|You are most likely to get a piece you do not have yet.
+Smed en del for {0} guld og {1} jernstøv|Craft a piece for {0} gold and {1} iron dust
+Smed den for {0} guld og {1} jernstøv|Craft it for {0} gold and {1} iron dust
+Du skal være niveau {0}.|You must be level {0}.
+Tasken er fuld.|Your bag is full.
+Altid sjælden eller bedre og et niveau over dig selv. En gang imellem bliver det en legendarisk ting.|Always rare or better and one level above you. Now and then it turns out legendary.
+Jernstøv får du, når du smadrer ting, du ikke skal bruge.|You get iron dust when you scrap items you do not need.
+Strålende|Radiant
+Giftig|Venomous
+Dragende|Pulling
+Mangfoldig|Manifold
+Helende|Mending
+Opildnende|Rallying
+Genfødt|Reborn
+Regnende|Raining
+Lænket|Chained
+Trukket ind|Pulled in
+Anfører fældet|Leader slain
+Knogletand|Bonetooth
+Stenhjerte|Stoneheart
+Ravneklo|Ravenclaw
+Asketunge|Ashtongue
+Blodskæg|Bloodbeard
+Nattesang|Nightsong
+Kædebryder|Chainbreaker
+Gravøje|Graveye
+Ormebid|Wormbite
+Frostånd|Frostbreath
+Lysslukker|Candlesnuffer
+Klokkedøv|Belldeaf
+Halvhoved|Halfhead
+Sjælebid|Soulbite
+Jernlunge|Ironlung
+Tusindsår|Thousandwounds
+Mosefod|Bogfoot
+Tågegænger|Mistwalker
+Benknuser|Bonebreaker
+Sidstebørn|Lastborn
+Revne|Rift
+Vogterens kammer|The Keeper's Chamber
+Den {0} {1}|The {0} {1}
+glemte|Forgotten
+druknede|Drowned
+hule|Hollow
+sovende|Sleeping
+blinde|Blind
+syvende|Seventh
+kolde|Cold
+brændte|Burnt
+forseglede|Sealed
+grådige|Greedy
+tavse|Silent
+sorte|Black
+grotte|Grotto
+mine|Mine
+have|Garden
+bro|Bridge
+borg|Keep
+brønd|Well
+labyrint|Labyrinth
+katakombe|Catacomb
+sal|Hall
+katedral|Cathedral
+krypt|Crypt
+passage|Passage
+kælder|Cellar
+Stenregn|Rockfall
+Loftet falder ned, og stenene rammer alle|The ceiling comes down, and the stones hit everyone
+Manakilde|Wellspring
+Dine evner er hurtigere klar, og mana vender hurtigt tilbage|Your skills recharge faster, and mana returns quickly
+Skattejagt|Treasure Hunt
+Tyve med fyldte poser løber rundt et sted herinde|Thieves with full bags are running around in here
+Revnesten, trin {0}|Rift Stone, tier {0}
+Trin {0}|Tier {0}
+Revnen lukker sig|The rift closes
+Revnen lukker sig: {0}|The rift closes: {0}
+Så hurtigt, at du springer {0} trin op|Fast enough to jump {0} tiers
+Næste trin er åbent|The next tier is open
+Lukket på {0}|Closed in {0}
+{0} · Fæld vogteren|{0} · Slay the keeper
+{0} · Find vejen ned|{0} · Find the way down
+Fæld vogteren|Slay the keeper
+Find vejen ned|Find the way down
+Tilbage til {0}|Back to {0}
+Tre revner|Three Rifts
+Der er kommet revner i landet. Bag dem ligger der steder, som ikke var der i går. I hver af dem står der en vogter. Fæld tre, og se, om det stopper.|Rifts have opened in the land. Behind them lie places that were not there yesterday. In each of them stands a keeper. Slay three and see if it stops.
+Fæld vogterne i tre revner|Slay the keepers of three rifts
+Det stoppede ikke. Men du kom hjem med noget, der skinner. Det er også en slags svar.|It did not stop. But you came home with something that shines. That is an answer too, of a kind.
+Revner|Rifts
+Et nyt sted hver gang. Fæld vogteren hurtigt, så springer du flere trin.|A new place every time. Slay the keeper quickly to jump several tiers.
+Trin {0}, niveau {1}|Tier {0}, level {1}
+Højeste trin: {0}, på {1}|Highest tier: {0}, in {1}
+Slå til tønder, der gløder. De ruller mod fjenden og springer i luften|Strike glowing barrels. They roll at the enemy and explode
+Revnede søjler og mure vælter ned over fjenderne, når du slår til dem|Cracked pillars and walls topple onto enemies when you strike them
+Den blå bro falder, når du er kommet over og fjenderne følger efter|The blue bridge falls once you are across and enemies follow
+Fælder rammer alle. Lok fjenderne ind i dem|Traps hit everyone. Lure enemies into them
+Tunge slag kan skubbe fjender ud over kanten|Heavy hits can knock enemies over the edge
+Glødende ting|Glowing things
+Tønder, revnede søjler og mure kan bruges mod fjenderne|Barrels, cracked pillars and walls can be used against enemies
+Kanten|The edge
+Tunge slag sender fjender i dybet|Heavy hits send enemies into the depths
+Faldt i dybet|Fell into the depths
+Ud over kanten|Over the edge
+Greb fat|Held on
+Du fandt et skjult rum|You found a hidden room
+Munkenes gemme|The monks' cache
+Det tilmurede kapel|The walled-up chapel
+Smedens kammer|The smith's chamber
+Den tavse celle|The silent cell
+Relikviekammeret|The reliquary
+Kong Halds skatkiste|King Hald's coffer
+Mindebog|Book of memory
+Gådestenen|The riddle stone
+Gåden er løst|Riddle solved
+Stenen åbner sig|The stone opens
+Forkert rækkefølge|Wrong order
+Stenen kalder på nogen|The stone calls someone
+Skattekort|Treasure map
+Et kryds på Gravmarken|A cross in the Grave Fields
+Krydset er her|The cross is here
+Bliv stående på det for at grave|Stand on it to dig
+Skatten er din|The treasure is yours
+Du har et kort mere til dette sted|You have another map for this place
+Nogen ville også have den|Someone else wanted it too
+Et sjældent væsen|A rare creature
+Hemmeligheder|Secrets
+Skjulte rum|Hidden rooms
+Gåder|Riddles
+Skatte|Treasures
+Sjældne væsner|Rare creatures
+Et kryds på Den døde skov|A cross in the Dead Forest
+Et kryds på Slaggemarken|A cross in the Slag Fields
+Rod|Root
+Smeden tændte sin esse, til skoven var væk. Så kom røgen, sort som nat. Til sidst lå jernet koldt.|The smith burned his forge until the forest was gone. Then came the smoke, black as night. In the end the iron lay cold.
+Natten kom først. Et bål holdt den ude, til frosten slukkede det. Kun det, der gror, sov videre.|Night came first. A bonfire held it off until the frost put it out. Only what grows slept on.
+Det grønne brød stenen. Vinteren fyldte sprækken. Flammen åbnede den, og mørket slap ud.|The green broke the stone. Winter filled the crack. The flame opened it, and the dark got out.
+Alt var frosset. Så faldt mørket. I mørket groede det, og solen brændte det af.|All was frozen. Then darkness fell. In the dark it grew, and the sun burned it away.
+Mørket under et træ, træet under sneen, sneen over gløderne.|The dark beneath a tree, the tree beneath the snow, the snow above the embers.
+Ilden døde i sneen. Rødderne drak vandet, og så faldt natten.|The fire died in the snow. The roots drank the water, and then night fell.
+Først vinter, så forår, så sommerens hede, så lange nætter.|First winter, then spring, then the heat of summer, then long nights.
+Et frø i jorden. Et lyn i træet. En skygge af aske. En tavs frost.|A seed in the soil. A bolt in the tree. A shadow of ash. A silent frost.
+Ridset i væggen: "Abbeden gik ned med knebelen. Han kom op uden skygge."|Scratched in the wall: "The abbot went down with the clapper. He came up without a shadow."
+Ridset i væggen: "Vi murede os inde. Den kan ikke låne en mund, der er lukket."|Scratched in the wall: "We walled ourselves in. It cannot borrow a mouth that is closed."
+Ridset i væggen: "Tæl slagene. Når der er tretten, er det ikke klokken, der ringer."|Scratched in the wall: "Count the strokes. When there are thirteen, it is not the bell that rings."
+Ridset i væggen: "Brok smedede døren. Han bad os om ikke at sige, hvad den skulle holde ude."|Scratched in the wall: "Brok forged the door. He asked us not to say what it was meant to keep out."
+Ridset i væggen: "Den lærte min mors stemme på én nat. Jeg svarede. Undskyld."|Scratched in the wall: "It learned my mother's voice in one night. I answered. I am sorry."
+Ridset i væggen: "Kong Hald betalte for tavshed. Han fik den."|Scratched in the wall: "King Hald paid for silence. He got it."
+Ridset i væggen: "Syv dybder. Vi talte kun til fem, før rebet slap op."|Scratched in the wall: "Seven depths. We counted only five before the rope ran out."
+Ridset i væggen: "Hvis du læser det her, så grav aldrig ved det sorte kryds om natten."|Scratched in the wall: "If you read this, never dig at the black cross at night."
+Guldkongen|The Golden King
+Den hvide jæger|The White Hunter
+Slaggehjertet|The Slag Heart
+Den trettende munk|The Thirteenth Monk
+Klokkestøberen|The Bellfounder
+Den ældste af de blege|The Eldest of the Pale
+Sorte Signe|Black Signe
+Tusindben|Thousandleg
+Den, der gik forkert|The One Who Went Wrong
+Krukkeånden|The Jar Spirit
+Han blev begravet med alt sit guld. Han er vågnet for at tælle det.|He was buried with all his gold. He has woken to count it.
+Tove siger, at han jagede her, før skoven døde.|Tove says he hunted here before the forest died.
+Et stykke af smedjen, der blev ved med at slå.|A piece of the forge that kept on beating.
+Klostret havde tolv munke. Ingen ved, hvem han er.|The monastery had twelve monks. No one knows who he is.
+Han støbte klokken og bad om at blive glemt.|He cast the bell and asked to be forgotten.
+Den faldt længe før dig.|It fell long before you.
+Hun solgte kort til skatte, der ikke var der.|She sold maps to treasures that were not there.
+Æggemoderens første barn.|The Broodmother's first child.
+Den ligner en helt. Den har dit sværd.|It looks like a hero. It has your sword.
+Nogen boede i de krukker.|Someone lived in those jars.
+{0} er i din samling|{0} joined your collection
+{0} fundet|{0} found
+{0} løst|{0} solved
+{0} gravet op|{0} dug up
+{0} af {1} fældet|{0} of {1} slain
+{0} kort. Krydset står på det lille kort, når du er der|{0} maps. The cross is on the minimap once you are there
+Krydset står på det lille kort, når du er der|The cross is on the minimap once you are there
+Set ved {0}|Seen near {0}
+Bor i noget, der kan gå i stykker|Lives in something breakable
+Sigrid|Sigrid
+Gamle Ib|Old Ib
+Vigga|Vigga
+Kåre|Kåre
+Odd|Odd
+Reddet|Rescued
+Urtekone|Herbalist
+Kistevogter|Keeper of the chest
+Kortmager|Mapmaker
+Dusørjæger|Bounty hunter
+Stenhugger|Stonecutter
+Skjald|Bard
+Sigrid, urtekone|Sigrid, herbalist
+Vigga, kortmager|Vigga, mapmaker
+Kåre, dusørjæger|Kåre, bounty hunter
+Odd, stenhugger|Odd, stonecutter
+Liv, skjald|Liv, bard
+Herovre! De tager mine urter, og så tager de mig!|Over here! They take my herbs, and then they take me!
+Jeg kan koge noget stærkt af næsten ingenting. Vis mig bare vejen til jeres lejr.|I can brew something strong from almost nothing. Just show me the way to your camp.
+Her lugter af aske og våd uld. Jeg får gang i gryden.|It smells of ash and wet wool here. I will get the pot going.
+Jeg har nøglerne! De får dem ikke! Hører du? De får dem ikke!|I have the keys! They will not get them! You hear? They will not get them!
+Jeg har passet på andres ting i fyrre år. Jeg kan passe på dine.|I have looked after other people's things for forty years. I can look after yours.
+Læg det, du ikke kan bære, hos mig. Alle dine helte kan hente det igen.|Leave what you cannot carry with me. All your heroes can fetch it again.
+Du der! Jeg ved, hvor der ligger noget. Få mig ud, så siger jeg det.|You there! I know where something lies. Get me out and I will tell you.
+Jeg har tegnet hver sten herude. Også dem, der flytter sig.|I have drawn every stone out here. Even the ones that move.
+Godt lys her. Kom forbi, hvis du vil vide, hvor du skal grave.|Good light here. Come by if you want to know where to dig.
+Fire mod én. Det plejer at være mig, der er de fire.|Four against one. Usually I am the four.
+Jeg skylder dig. Og jeg betaler altid. Det er hele mit fag.|I owe you. And I always pay. That is my whole trade.
+Jeg har sat en tavle op. Der er penge i at gøre det, du gør i forvejen.|I have put up a board. There is money in doing what you already do.
+De vil have mig til at hugge et ansigt. Jeg vil ikke se det ansigt.|They want me to carve a face. I do not want to see that face.
+Jeg hugger hellere dit. Sten husker længere end folk.|I would rather carve yours. Stone remembers longer than people.
+Tre blokke, tre støtter. Bring mig guld og jernstøv, så gør stenen dig stærkere.|Three blocks, three statues. Bring me gold and iron dust, and the stone makes you stronger.
+Den bad mig synge. Jeg har bidt mig i tungen i tre dage.|It asked me to sing. I have bitten my tongue for three days.
+Endelig. Jeg har en sang til dig. Du skal bare vælge hvilken.|At last. I have a song for you. You only have to choose which.
+Her er stille nok til at synge. Vælg en sang, så følger den dig ned.|It is quiet enough to sing here. Choose a song and it will follow you down.
+{0} er fri|{0} is free
+Urtekone i lejren|Herbalist in the camp
+Kistevogter i lejren|Keeper of the chest in the camp
+Kortmager i lejren|Mapmaker in the camp
+Dusørjæger i lejren|Bounty hunter in the camp
+Stenhugger i lejren|Stonecutter in the camp
+Skjald i lejren|Bard in the camp
+Ét bryg ad gangen, ellers bliver du syg. Det holder i otte minutter.|One brew at a time, or you will be sick. It lasts eight minutes.
+{0}: {1}, {2} guld|{0}: {1}, {2} gold
+Klingebryg|Blade brew
+Barkbryg|Bark brew
+Guldbryg|Gold brew
+Nattebryg|Night brew
+mere skade|more damage
+mere liv|more life
+flere fund og mere guld|more finds and more gold
+kritisk chance og angrebsfart|critical chance and attack speed
+Udvid boden|Expand the stall
+Udvid boden for {0}|Expand the stall for {0}
+Ja, for {0}|Yes, for {0}
+Boden er udvidet|The stall has been expanded
+{0} er på trin {1}|{0} is at tier {1}
+To eliksirer mere i bæltet og stærkere bryg.|Two more potions in your belt and stronger brews.
+Tolv pladser mere i kisten.|Twelve more slots in the chest.
+Kortene viser de bedste steder.|The maps show the best places.
+Én dusør mere ad gangen og bedre løn.|One more bounty at a time and better pay.
+Støtterne bliver billigere.|The statues become cheaper.
+Sangene bliver stærkere.|The songs become stronger.
+Jeg sælger kort, og jeg sælger rygter. Rygterne er billigere, men de bider.|I sell maps, and I sell rumours. The rumours are cheaper, but they bite.
+Du har allerede et kort fra før. Krydset står på det lille kort, når du er der.|You already have a map. The cross is on the minimap once you are there.
+Du har allerede {0} kort fra før. Krydset står på det lille kort, når du er der.|You already have {0} maps. The cross is on the minimap once you are there.
+Køb et skattekort for {0} guld|Buy a treasure map for {0} gold
+Køb et rygte om et sjældent væsen for {0} guld|Buy a rumour of a rare creature for {0} gold
+Du leder efter {0}|You are looking for {0}
+Set ved {0}. Gå derhen, så finder den dig.|Seen near {0}. Go there and it will find you.
+{0} er set ved {1}.|{0} has been seen near {1}.
+Tavlen er din. Gør det, du gør i forvejen, og kom og hent pengene.|The board is yours. Do what you already do, and come and get the money.
+Hent {0} guld: {1}|Collect {0} gold: {1}
+{0} ({1} af {2}), {3} guld|{0} ({1} of {2}), {3} gold
+Dusør betalt|Bounty paid
+Ny dusør på tavlen|New bounty on the board
+Dusøren er klar|The bounty is ready
+{0}. Hent lønnen hos Kåre|{0}. Collect the pay from Kåre
+Klar. Hent lønnen hos Kåre|Ready. Collect the pay from Kåre
+Dusører|Bounties
+Fæld anførere med navn|Slay named leaders
+Skub fjender ud over kanten|Knock enemies over the edge
+Spræng tønder i kamp|Blow up barrels in combat
+Luk revner|Close rifts
+Find skjulte rum|Find hidden rooms
+Vælt søjler og mure|Topple pillars and walls
+Løs en gåde|Solve a riddle
+Fæld en boss|Slay a boss
+Ryd op|Clean up
+Spræng eller knus tre på én gang|Blast or crush three at once
+Lad en bro falde under dem|Let a bridge fall beneath them
+Grav en skat op|Dig up a treasure
+Hver støtte gør dig stærkere for altid.|Each statue makes you stronger forever.
+Ulvestøtten|The Wolf Statue
+Bjergstøtten|The Mountain Statue
+Kragestøtten|The Crow Statue
+fund og guld|finds and gold
+{0} er færdig: +{1} % {2}|{0} is finished: +{1}% {2}
+{0} trin {1}: +{2} % {3}, {4}|{0} tier {1}: +{2}% {3}, {4}
++{0} % {1}|+{0}% {1}
+Én sang ad gangen. Den følger dig, til du vælger en anden.|One song at a time. It follows you until you choose another.
+Synges nu: {0}: {1}|Now sung: {0}: {1}
+Vejsangen|The Road Song
+Sangen om sølvet|The Song of Silver
+Vagtsangen|The Watch Song
+Klingernes vise|The Ballad of Blades
+liv, der kommer igen|life that returns
+Ibs kiste|Ib's chest
+Kisten|The chest
+Tasken|The bag
+Tag op|Take out
+Læg i kisten|Put in the chest
+Tolv pladser mere for {0}|Twelve more slots for {0}
+Alle dine helte deler den samme kiste. Tryk på en ting for at flytte den.|All your heroes share the same chest. Tap an item to move it.
+Lejren vokser|The camp grows
+{0} er flyttet ind|{0} moved in
+Reddet af dig|Rescued by you
+Du mangler jernstøv|You need more iron dust
+Jeg sover med åbne øjne her. Men jeg sover.|I sleep with my eyes open here. But I sleep.
+Er det rigtigt, at den taler med min brors stemme dernede?|Is it true that it speaks with my brother's voice down there?
+Jeg kan ikke slås. Men jeg kan passe ilden.|I cannot fight. But I can tend the fire.
+De siger, at du går ned igen. Hvorfor går du ned igen?|They say you are going down again. Why are you going down again?
+I går lo en af os. Det var en fremmed lyd.|Yesterday one of us laughed. It was a strange sound.
+Hvis du finder en rød kasket, så er den min.|If you find a red cap, it is mine.
+Klokkekolossen|The Bell Colossus
+Den gamle rod|The Old Root
+Slaggekongen|The Slag King
+Klokkeskrænten|Bell Scarp
+Rodens rand|Rim of the Root
+Slaggekongens kar|The Slag King's Vat
+Kæmpens afsats|The Giant's Ledge
+Kæmpens del|Part of the giant
+Venstre næve|Left fist
+Højre næve|Right fist
+Den stjålne klokke|The stolen bell
+Den krumme gren|The crooked branch
+Den lange gren|The long branch
+Rodhjertet|The root heart
+Den hule klo|The hollow claw
+Hammerhånden|The hammer hand
+Ovnen|The furnace
+Klokken. Jeg bar den op. Lad mig få lov at sætte den.|The bell. I carried it up. Let me set it down.
+Jeg er træt. Hvorfor er jeg så træt?|I am tired. Why am I so tired?
+Nu er der stille. Tak.|Now it is quiet. Thank you.
+Den vågner ikke for lyd. Den vågner for varme.|It does not wake to sound. It wakes to warmth.
+Barken åbner sig. Der er nogen derinde.|The bark opens. There is someone inside.
+Skoven trækker vejret igen.|The forest breathes again.
+Kharn smed mig væk. Jeg blev bare ved med at størkne.|Kharn threw me away. I just kept hardening.
+Hældt ud. Hældt ud. Altid hældt ud.|Poured out. Poured out. Always poured out.
+Kold. Endelig kold.|Cold. Cold at last.
+Kolossens greb|The Colossus's Grip
+Rodens trin|Steps of the Root
+Slaggekongens krone|The Slag King's Crown
+Hvert tiende slag i træk får jorden til at skælve.|Every tenth hit in a row makes the ground quake.
+Står du stille, griber rødder fat i fjenderne omkring dig.|When you stand still, roots grab the enemies around you.
+Når du bliver ramt, sprøjter glohed slagge ud over fjenderne.|When you are hit, white-hot slag sprays over your enemies.
+Den sover endnu|It is still asleep
+Kom igen på niveau {0}|Come back at level {0}
+Slå delene i stykker, så falder hovedet ned til dig|Break the parts and the head will fall within reach
+Den er faldet. Gå gennem lyset|It has fallen. Walk through the light
+{0} er knust|{0} is broken
+{0} synker ned i dybet|{0} sinks into the abyss
+Faldet én gang|Defeated once
+Faldet {0} gange|Defeated {0} times
+Venter i {0}|Waiting in {0}
+Vågner på niveau {0}|Wakes at level {0}
+Asger|Asger
+Thyra|Thyra
+Broder Mads|Brother Mads
+Nøgle|Key
+Skjoldbærer|Shield-bearer
+Den, der huskede|The one who remembered
+Lægemunk|Healing monk
+Tam edderkop|Tame spider
+Asger, skjoldbærer|Asger, shield-bearer
+Thyra, den, der huskede|Thyra, the one who remembered
+Broder Mads, lægemunk|Brother Mads, healing monk
+Nøgle, tam edderkop|Key, tame spider
+Skjoldbrag|Shield Crash
+Slår skjoldet i jorden. Fjender tæt på bliver svimle, og du får mere rustning et øjeblik.|Slams the shield into the ground. Nearby enemies are stunned, and you gain armour for a moment.
+Pilevifte|Arrow Fan
+Skyder fem pile gennem rækken og mærker den stærkeste. Mærkede fjender tager 18 % mere skade.|Fires five arrows through the line and marks the strongest. Marked enemies take 18% more damage.
+Håndspålæggelse|Laying on of Hands
+Heler dig, når du er hårdt såret, og brænder de fjender, der står tæt på dig.|Heals you when you are badly hurt and burns the enemies close to you.
+Spind|Web
+Kaster et net, der holder fjender fast. Den henter også guld, sten og eliksirer til dig.|Throws a web that holds enemies. It also fetches gold, stones and potions for you.
+Tag dem fra venstre! Nej, dit venstre!|Take them from the left! No, your left!
+Jeg har båret skjold for fire herrer. De er døde. Du ser ud til at kunne holde dig på benene.|I have carried a shield for four lords. They are dead. You look like you can stay on your feet.
+Skal vi?|Shall we?
+Skjoldet er tungt. Det er meningen.|The shield is heavy. That is the point.
+Jeg går forrest. Det plejer jeg.|I go first. I usually do.
+Min far ligger her et sted. Vi lader ham ligge.|My father lies here somewhere. We let him lie.
+Træer uden fugle. Hold øje med rødderne.|Trees without birds. Watch the roots.
+Varmen kryber op gennem støvlerne.|The heat creeps up through my boots.
+Jeg har stået vagt ved den dør. Den gang sang de derinde.|I stood guard at that door. Back then they sang in there.
+Smeder. Jeg skylder altid smeder penge.|Smiths. I always owe smiths money.
+Hvis den kalder på mig med min mors stemme, så slå mig.|If it calls me with my mother's voice, hit me.
+Hvor langt ned har du tænkt dig?|How far down are you planning to go?
+Det her sted findes ikke i morgen. Godt.|This place will not exist tomorrow. Good.
+Den der er større end mit skjold.|That one is bigger than my shield.
+Lavt til loftet. Pas på hjelmen.|Low ceiling. Mind your helmet.
+Den bliver liggende.|That one stays down.
+Godt. Næste.|Good. Next.
+Jeg sætter mig lige lidt.|I will just sit down for a bit.
+Bag mig! Nu!|Behind me! Now!
+Skyd ikke. Jeg er en af dem, men jeg husker mit navn.|Do not shoot. I am one of them, but I remember my name.
+Thyra. Jeg siger det hver morgen, så det bliver siddende. Thyra.|Thyra. I say it every morning so that it sticks. Thyra.
+Jeg sover ikke. Jeg tæller.|I do not sleep. I count.
+Thyra. Ja, det er mig.|Thyra. Yes, that is me.
+Buen knirker. Det gør jeg også.|The bow creaks. So do I.
+Jeg vågnede tre rækker derfra. Alene.|I woke three rows from there. Alone.
+Her blev jeg skudt. Pilen sad i mange år.|This is where I was shot. The arrow stayed in for many years.
+Det tørrer mine knogler ud. Det er næsten rart.|It dries out my bones. It is almost nice.
+De sang mig ned i jorden herinde.|They sang me into the ground in here.
+Kæder til de levende. Klokker til de døde.|Chains for the living. Bells for the dead.
+Den siger mit navn. Den siger det forkert.|It says my name. It says it wrong.
+Jo længere ned, jo færre husker noget.|The deeper down, the fewer remember anything.
+Det flimrer. Som dengang jeg var ny.|It flickers. Like when I was new.
+Sigt efter hænderne.|Aim for the hands.
+Stille. Jeg kan høre vand.|Quiet. I can hear water.
+Hvil. Rigtigt, denne gang.|Rest. Properly, this time.
+Den glemte at dukke sig.|It forgot to duck.
+Jeg har prøvet det før. Vent på mig.|I have done this before. Wait for me.
+Du bløder. Jeg misunder dig lidt.|You are bleeding. I envy you a little.
+Bror! Søster! Hvem du end er! Skynd dig!|Brother! Sister! Whoever you are! Hurry!
+Jeg sprang fra, da de begyndte at messe baglæns. Jeg kan lægge forbindinger, og jeg kan bede højt.|I left when they began to chant backwards. I can dress wounds, and I can pray loudly.
+Har du drukket vand i dag?|Have you had any water today?
+Jeg beder for os begge. Mest for dig.|I pray for us both. Mostly for you.
+Klokken er tavs. Det er den bedste lyd, jeg ved.|The bell is silent. It is the best sound I know.
+Så mange kors, og ingen til at læse navnene.|So many crosses, and nobody to read the names.
+Vi samlede urter her om foråret.|We gathered herbs here in spring.
+Asken er fra klostret. Jeg kan lugte røgelsen.|The ash is from the monastery. I can smell the incense.
+Min celle var den tredje til venstre. Lad os ikke kigge.|My cell was the third on the left. Let us not look.
+Jeg troede, at helvede var et billede.|I thought hell was a picture.
+Morvar hørte den i syv år. Hold dig for ørerne.|Morvar listened to it for seven years. Cover your ears.
+Jeg har ikke flere bønner til de her etager.|I have no more prayers for these floors.
+Skabt i går, væk i morgen. Herren har humor.|Made yesterday, gone tomorrow. The Lord has a sense of humour.
+Det der er ikke med i bogen.|That one is not in the book.
+Nogen har boet her. Se, et leje.|Someone has lived here. Look, a bed.
+Gå i fred. Eller bare gå.|Go in peace. Or just go.
+Amen. Hvem har mere vand?|Amen. Who has more water?
+Åh. Så ondt gør det altså.|Oh. So that is how much it hurts.
+Hold stille, så jeg kan komme til!|Hold still so I can reach you!
+Klik. Klik klik.|Click. Click click.
+Klik! (Den lægger en rusten nøgle foran dig og ser stolt ud.)|Click! (It places a rusty key in front of you and looks proud.)
+Klik.|Click.
+Klik klik klik.|Click click click.
+(Den sover med alle otte øjne åbne.)|(It sleeps with all eight eyes open.)
+Klik. (Den graver. Der er ingenting.)|Click. (It digs. There is nothing.)
+(Den gemmer sig bag dit ben.)|(It hides behind your leg.)
+Klik! Klik! (Den danser på de varme sten.)|Click! Click! (It dances on the hot stones.)
+(Den spinder en tråd fra dør til dør.)|(It spins a thread from door to door.)
+Klik. (Den er hjemme.)|Click. (It is home.)
+(Den siger ingenting. Det har den aldrig gjort før.)|(It says nothing. It has never done that before.)
+Klik? (Den kigger ned. Så på dig.)|Click? (It looks down. Then at you.)
+(Den prøver at æde væggen.)|(It tries to eat the wall.)
+(Den måler kæmpen med et forben.)|(It measures the giant with a front leg.)
+Klik klik! (Den har fundet en ske.)|Click click! (It has found a spoon.)
+Klik!|Click!
+(Den sætter sig på toppen.)|(It sits on top.)
+(Den ruller sig sammen til en kugle.)|(It curls up into a ball.)
+KLIK!|CLICK!
+Ræk hånden frem|Hold out your hand
+Går med dig|Travels with you
+Bliv her|Stay here
+Gå med mig|Come with me
+går med dig nu|is with you now
+bliver i lejren|stays in the camp
+Se udstyr|See gear
+{0} går med dig|{0} is with you
+Giv svenden udstyr under Svend|Give your companion gear under Companion
+{0} venter i lejren|{0} is waiting in the camp
+Du kan have én svend med ad gangen|You can bring one companion at a time
+Svend|Companion
+Ikke fundet|Not found
+Skal være i {0}|Said to be in {0}
+{0} % mindre skade|{0}% less damage
+Legendarisk udstyr gør evnen stærkere.|Legendary gear makes the ability stronger.
+Bliv i lejren|Stay in the camp
+Tag med|Bring along
+Giv det bedste|Give the best
+Tag tilbage|Take back
+Giv til {0}|Give to {0}
+Tryk på en ting for at se den.|Tap an item to see it.
+Du har intet i tasken, som passer til {0}.|You have nothing in your bag that fits {0}.
+Tungt våben|Heavy weapon
+Stav|Staff
+Til en anden klasse|For another class
+Mærket|Marked
+Monsterbog|Monster Book
+Bedrifter|Feats
+Mesterskab|Mastery
+Mesterskab {0}|Mastery {0}
+{0} bedrifter klaret|{0} feats done
+Se dem under Opgaver|See them under Quests
+Første side i monsterbogen er åben|The first page in the Monster Book is open
+Side {0} i monsterbogen er åben|Page {0} in the Monster Book is open
+Side {0} i monsterbogen|Page {0} in the Monster Book
+{0} af {1} sider er åbne. Hver side giver {2} % mere skade mod netop den slags.|{0} of {1} pages are open. Each page gives {2}% more damage against that very kind.
+Ukendt|Unknown
+Du har ikke mødt den endnu.|You have not met it yet.
+Én er faldet|One has fallen
+{0}. Du gør {1} % mere skade mod dem|{0}. You deal {1}% more damage to them
+Alle sider er åbne.|All pages are open.
+Første side fortæller, hvem den var.|The first page tells who it was.
+Anden side fortæller, hvordan den fældes lettest.|The second page tells how to bring it down.
+Svaghed.|Weakness.
+Hæder|Honour
+Næste titel er|Your next title is
+, og med den følger {0}.|, and with it comes {0}.
+{0} af {1}. Du har alle titler.|{0} of {1}. You have every title.
+Din titel|Your title
+Tæt på|Close to done
+Ny titel og {0}|New title and {0}
+Verden|World
+Omgivelser|Surroundings
+Bytte|Loot
+Folk|People
+Mesterskab {0}. Du har {1} mesterpoint.|Mastery {0}. You have {1} mastery points.
+Mesterskab {0}. Næste point kommer af sig selv, når du fælder fjender.|Mastery {0}. The next point comes on its own as you defeat enemies.
+Niveauerne stopper ved {0}. Derefter giver erfaring mesterpoint, som aldrig hører op.|Levels stop at {0}. After that, experience gives mastery points that never end.
+{0} pr. point|{0} per point
+Giv et point|Spend a point
+Fordel pointene igen|Spend the points again
+Et mesterpoint venter under Karakter|A mastery point is waiting under Character
+Værnet holdt dig oppe|Your ward kept you standing
+En, der blev lagt i jorden og rejst igen. Den ved ikke, hvem den var.|One who was laid in the ground and raised again. It does not know who it was.
+Langsom og modig. Slå flere på én gang, så når den aldrig at løfte armen.|Slow and brave. Hit several at once and it never gets to raise its arm.
+Klækket i varm aske. Den spiser gløder og bider alt, der ikke er en glød.|Hatched in warm ash. It eats embers and bites everything that is not an ember.
+Kommer altid i flok og tåler næsten intet.|Always comes in a pack and can take almost nothing.
+Han meldte sig frivilligt. Det er det værste ved ham.|He volunteered. That is the worst thing about him.
+Kaster på afstand og går baglæns. Rul hen til ham.|Casts from afar and walks backwards. Roll to him.
+Buen er vokset fast i hånden. Pilene laver den af sine egne ribben.|The bow has grown into its hand. It makes the arrows from its own ribs.
+Står stille, når den sigter. Et sidelæns skridt er nok.|Stands still when it aims. One step to the side is enough.
+Det, der er tilbage af et skrig, når ingen hørte det.|What is left of a scream when nobody heard it.
+Bliver usynlig og dukker op bag dig. Vent, og slå så.|Turns invisible and appears behind you. Wait, then strike.
+Den vogtede de døde. Nu vogter den dem mod at blive døde igen.|It guarded the dead. Now it guards them from being dead again.
+Slår i en ring om sig selv. Gå ud af ringen, og gå så ind igen.|Strikes in a ring around itself. Step out of the ring, then step back in.
+Slagge i form af en mand. Smedene lavede den for at få fri om søndagen.|Slag in the shape of a man. The smiths made it to get Sundays off.
+Efterlader brændende jord, når den falder. Bliv ikke stående.|Leaves burning ground when it falls. Do not stay there.
+En dødemaner læser navne op, og navnene rejser sig.|A necromancer reads names aloud, and the names get up.
+Fæld den først, ellers bliver du aldrig færdig.|Bring it down first, or you will never be done.
+Skjoldet er en kirkedør. Man kan stadig se hængslerne.|The shield is a church door. You can still see the hinges.
+Skjoldet dækker forfra. Kom om på siden, eller slå hårdt.|The shield covers the front. Get round the side, or hit hard.
+Den løb hjem fra krigen. Den er ikke holdt op med at løbe.|It ran home from the war. It has not stopped running.
+Springer i en lige linje. Rul til siden, når den dukker sig.|Leaps in a straight line. Roll aside when it ducks.
+Et barn af smeltediglen. Den vil bare være tæt på nogen.|A child of the crucible. It only wants to be close to someone.
+Eksploderer. Få den til at gøre det hos sine venner.|It explodes. Make it do that among its friends.
+Hun synger den samme linje, og alle omkring hende bliver stærkere.|She sings the same line, and everyone around her grows stronger.
+Afbryd sangen med et tungt slag eller en svimlende evne.|Break the song with a heavy hit or a skill that stuns.
+Den stjæler ikke for at blive rig. Den stjæler, fordi det rasler.|It does not steal to get rich. It steals because it jingles.
+Den løber fra dig og taber guld for hvert slag. Skær vejen af.|It runs from you and drops gold with every hit. Cut it off.
+Abbed Morvar hørte Stemmen i syv år. Så begyndte han at svare.|Abbot Morvar heard the Voice for seven years. Then he began to answer.
+Når klokken lyser, så stil dig der, hvor ringen ikke er.|When the bell glows, stand where the ring is not.
+Kharn smedede kæden, der skulle holde Stemmen fast. Han smedede den for kort.|Kharn forged the chain meant to hold the Voice. He forged it too short.
+Efter det store slag sidder hammeren fast. Det er dit øjeblik.|After the big swing the hammer is stuck. That is your moment.
+Den har aldrig haft en krop før. Den lånte denne af alle, der lyttede.|It never had a body before. It borrowed this one from everyone who listened.
+Den lyver om, hvor den er. Se på gulvet, ikke på den.|It lies about where it is. Watch the floor, not the Voice.
+Hver rede har en moder. Denne her har aldrig forladt sin.|Every nest has a mother. This one never left hers.
+Knus æggene, før de klækker.|Crush the eggs before they hatch.
+Kong Hald tog sin hær med i graven. Ingen spurgte hæren.|King Hald took his army to the grave. Nobody asked the army.
+Når han kalder på hæren, står han selv stille.|When he calls the army, he stands still himself.
+Den gør alt det, du gør. Den mener det bare.|It does everything you do. It just means it.
+Den bruger dine egne evner. Du ved, hvornår de er brugt op.|It uses your own skills. You know when they are spent.
+Et klokketårn, der rejste sig, da klokken faldt.|A bell tower that stood up when the bell fell.
+Slå hånden, når den ligger på broen. Falder begge, falder hovedet.|Strike the hand while it lies on the bridge. When both fall, the head falls.
+Skoven døde. Roden fik ikke besked.|The forest died. The root was not told.
+Knus æggene, og bliv ikke stående på det bløde.|Crush the eggs, and do not stand on the soft ground.
+Alt det, smedjen smed væk i hundrede år, smeltet sammen og fornærmet.|Everything the forge threw away in a hundred years, melted together and insulted.
+Han køler af, når han har spyttet. Slå brystet der.|He cools down after he has spat. Strike the chest then.
+Mange af dem|Many of them
+Fæld {0} fjender|Defeat {0} enemies
+Navnløse nu|Nameless now
+Fæld {0} anførere|Defeat {0} champions
+Høje fald|Tall falls
+Fæld {0} bosser|Defeat {0} bosses
+Tårnfald|Towerfall
+Fæld {0} forskellige kæmper|Defeat {0} different giants
+Uden at trække vejret|Without drawing breath
+Nå en kæde på {0} slag|Reach a chain of {0} hits
+Alle på én gang|All at once
+Fæld {0} fjender på tre sekunder|Defeat {0} enemies in three seconds
+Det så jeg komme|I saw that coming
+Lav {0} perfekte parader|Make {0} perfect parries
+Ikke en skramme|Not a scratch
+Fæld {0} bosser uden at blive ramt|Defeat {0} bosses without being hit
+På et hængende hår|By a hair
+Fæld {0} bosser med under en tiendedel af dit liv tilbage|Defeat {0} bosses with less than a tenth of your life left
+Nogen har muret en dør til|Someone has walled up a door
+Find {0} skjulte rum|Find {0} hidden rooms
+Svaret er nej|The answer is no
+Løs {0} gåder|Solve {0} riddles
+Kryds på kortet|X on the map
+Grav {0} skatte op|Dig up {0} treasures
+Sjældne bekendtskaber|Rare acquaintances
+Fæld {0} forskellige sjældne væsner|Defeat {0} different rare creatures
+Trin for trin|Step by step
+Nå trin {0} i revnerne|Reach tier {0} in the rifts
+Ingen bund|No bottom
+Nå etage {0} i det endeløse dyb|Reach floor {0} in the endless deep
+Pas på, den er tung|Careful, it is heavy
+Spræng {0} tønder|Blow up {0} barrels
+Storbrag|Big bang
+Ram mindst tre fjender med samme brag {0} gange|Hit at least three enemies with one blast {0} times
+Den korte vej ned|The short way down
+Skub {0} fjender ud over kanten|Push {0} enemies over the edge
+Det holder nok|It will probably hold
+Lad en bro falde under dine fjender {0} gange|Let a bridge fall beneath your enemies {0} times
+Løst murværk|Loose masonry
+Vælt {0} søjler og mure|Topple {0} pillars and walls
+Husundersøgelse|House search
+Smadr {0} krukker, kasser og tønder|Smash {0} jars, crates and barrels
+Den orange stråle|The orange beam
+Saml {0} legendariske ting op|Pick up {0} legendary items
+Det passer sammen|It goes together
+Bær fire dele af samme sæt|Wear four pieces of the same set
+Rigtigt stavet|Correctly spelled
+Lav {0} runeord|Make {0} rune words
+Slidte ambolte|Worn anvils
+Forstærk udstyr {0} gange|Strengthen gear {0} times
+Det rasler|It jingles
+Saml {0} guld op|Pick up {0} gold
+Et stykke af en kæmpe|A piece of a giant
+Knus {0} dele af kæmper|Break {0} parts of giants
+Ingen efterlades|Nobody left behind
+Red {0} folk til lejren|Rescue {0} people for the camp
+Ikke alene længere|Not alone any more
+Find {0} følgesvende|Find {0} companions
+Småting er også ting|Small things are things too
+Klar {0} sideopgaver|Complete {0} side quests
+Tavshed|Silence
+Hør Stemmen holde op|Hear the Voice stop
+Hver sin dag|A day at a time
+Klar dagens prøve {0} gange|Clear the daily trial {0} times
+Flere liv|More lives
+Hav {0} helte på niveau 10|Have {0} heroes at level 10
+Den, der læser|The one who reads
+Åbn {0} sider i monsterbogen|Open {0} pages in the Monster Book
+Efter toppen|Beyond the top
+Nå mesterskab {0}|Reach mastery {0}
+Askefødt|Ashborn
+Lygtebærer|Lantern-bearer
+Broløber|Bridge-runner
+Klokkehører|Bell-hearer
+Navnekender|Name-knower
+Kæmpefælder|Giant-feller
+Dybets gæst|Guest of the Deep
+Den, der bliver|The one who stays
+to evnepoint|two skill points
+{0} egenskabspoint|{0} attribute points
+en legendarisk ting|a legendary item
+to legendariske ting|two legendary items
+Værn|Ward
+Færd|Journey
+Held|Luck
++3 % skade|+3% damage
++2 % liv|+2% life
++0,5 % fart og hurtigere evner|+0.5% speed and faster skills
++4 % flere fund og 5 % mere guld|+4% more finds and 5% more gold
++6 % kritisk chance|+6% critical chance
+35 % mere skade mod fjender, der ikke er såret endnu|35% more damage to enemies that are not hurt yet
+Den ultimative evne lades 30 % hurtigere|The ultimate skill charges 30% faster
++3 rustning pr. niveau|+3 armour per level
+Eliksirer heler 15 % mere og giver rustning i fire sekunder|Potions heal 15% more and give armour for four seconds
+Et dræbende slag efterlader dig med 30 % liv. Højst hvert andet minut|A killing blow leaves you with 30% life. At most every other minute
++3 mana i sekundet|+3 mana per second
+25 % mere skade i to sekunder efter et rul|25% more damage for two seconds after a roll
+Rullet er klar 25 % hurtigere|The roll is ready 25% faster
+Plads til to eliksirer mere|Room for two more potions
+Anførere og bosser taber en ting mere|Champions and bosses drop one more item
+Dobbelt så stor chance for legendariske ting|Double chance of legendary items
+Kamp|Combat
+Himlen hjalp til|The sky lent a hand
+Lad himlen ramme {0} fjender|Let the sky strike {0} enemies
+Natarbejde|Night work
+Fæld {0} fjender ude i natten|Defeat {0} enemies out in the night
+Morgen|Morning
+Dag|Day
+Skumring|Dusk
+Det bliver lyst|It is getting light
+Nattens væsner går hjem|The creatures of the night go home
+Natten falder på|Night is falling
+Fjenderne slår hårdere, men giver mere erfaring og bedre fund|Enemies hit harder but give more experience and better finds
+Regn|Rain
+Ild slukker dobbelt så hurtigt|Fire goes out twice as fast
+Tordenvejr|Thunderstorm
+Lynet slår ned, hvor ringen lyser. Lok fjenderne derhen|Lightning strikes where the ring glows. Lure the enemies there
+Tåge|Fog
+Fjenderne ser dig først, når du er tæt på|Enemies only see you when you are close
+Sne|Snow
+Fjenderne går langsommere|Enemies walk more slowly
+Askeregn|Ashfall
+Ild brænder længere|Fire burns longer
+Glødestorm|Ember storm
+Gløder falder, hvor ringen lyser. Lok fjenderne derhen|Embers fall where the ring glows. Lure the enemies there
+Lysende sporer|Glowing spores
+Du får mana hurtigere tilbage|You regain mana faster
+Hvil til det bliver lyst|Rest until it gets light
+Hvil til det bliver nat|Rest until nightfall
+Bålet er gået ud|The fire has gone out
+Bålet er tændt igen|The fire is lit again
+Lysstyrke|Brightness
+Udseende|Looks
+Nyt udseende|New look
+{0} af {1} fundet. Alle dine helte deler dem.|{0} of {1} found. All your heroes share them.
+Som udstyret|Same as the gear
+Hoved|Head
+Dragt|Outfit
+Kappe|Cape
+Farve|Colour
+Magi|Magic
+Fodspor|Footprints
+hoved: {0}|head: {0}
+dragt: {0}|outfit: {0}
+kappe: {0}|cape: {0}
+farve: {0}|colour: {0}
+magi: {0}|magic: {0}
+fodspor: {0}|footprints: {0}
+Farver ligger i kister, i skjulte rum og hos anførere|Colours lie in chests, in hidden rooms and with champions
+Uden hjelm|No helmet
+De dødes hjelm|Helmet of the dead
+Skyttens hue|The archer's hood
+Løberens horn|The runner's horns
+Kultens maske|The cult's mask
+Dødemanerens horn|The necromancer's horns
+Kongehjelmen|The king's helmet
+Glødehatten|The ember hat
+Den hornede hætte|The horned hood
+Stemmens krone|The Voice's crown
+Åbn første side om de sjæleløse|Open the first page on the soulless
+Åbn første side om gravskytterne|Open the first page on the grave archers
+Åbn første side om gravløberne|Open the first page on the grave runners
+Åbn første side om kultisterne|Open the first page on the cultists
+Åbn første side om dødemanerne|Open the first page on the necromancers
+Åbn anden side om gravvogterne|Open the second page on the grave wardens
+Fæld Kong Hald|Defeat King Hald
+Fæld Skyggen af dig|Defeat the Shadow of you
+Fæld Stemmen i dybet|Defeat the Voice in the Deep
+Fæld Klokkekolossen|Defeat the Bell Colossus
+Fæld Den gamle rod|Defeat the Old Root
+Fæld Slaggekongen|Defeat the Slag King
+Fæld Æggemoderen|Defeat the Egg Mother
+Rejsetøj|Travel clothes
+Fuld dragt|Full regalia
+Knogledragten|The bone suit
+Gravridderens panser|The Grave Knight's plate
+Skyggevæverens læder|The Shadow Weaver's leather
+Askeheksens klæder|The Ash Witch's garments
+Få titlen Lygtebærer|Earn the title Lantern-bearer
+Uden kappe|No cape
+Den lange kappe|The long cape
+Lasekappen|The ragged cape
+Riddernes skørt|The knights' tabard
+Heksens sløjfer|The witch's ribbons
+Morvars kappe|Morvar's cape
+Find tre følgesvende|Find three companions
+Red to folk til lejren|Rescue two people for the camp
+Find fem skjulte rum|Find five hidden rooms
+Løs fire gåder|Solve four riddles
+Midnat|Midnight
+Mos|Moss
+Ben|Bone
+Kongeguld|King's gold
+Ravn|Raven
+Rust|Rust
+Dybt vand|Deep water
+Munkeviolet|Monk's violet
+Nyfalden sne|Fresh snow
+Gløder|Embers
+Fæld 25 fjender i snevejr|Defeat 25 enemies in snow
+Fæld 25 fjender i en glødestorm|Defeat 25 enemies in an ember storm
+Gift|Poison
+Helligt lys|Holy light
+Sjæle|Souls
+Stjernelys|Starlight
+Spræng 25 tønder|Blow up 25 barrels
+Nå trin 3 i revnerne|Reach tier 3 in the rifts
+Lav 20 perfekte parader|Make 20 perfect parries
+Fæld fem bosser|Defeat five bosses
+Fæld fem sjældne væsner|Defeat five rare creatures
+Fæld 100 fjender ude i natten|Defeat 100 enemies out in the night
+Nå mesterskab 5|Reach mastery 5
+Aske|Ash
+Frost|Frost
+Sporer|Spores
+Guldstøv|Gold dust
+Skygger|Shadows
+Fæld 100 fjender på Slaggemarken|Defeat 100 enemies in the Slag Fields
+Fæld 60 fjender i snevejr|Defeat 60 enemies in snow
+Fæld 100 fjender i Den døde skov|Defeat 100 enemies in the Dead Forest
+Saml 10.000 guld op|Pick up 10,000 gold
+Nå niveau 20|Reach level 20
+Sjælebinder|Soulbinder
+Høster med en lang le og rejser de fjender, der falder, til sin egen hær. Jo flere der dør, jo stærkere bliver du.|Reaps with a long scythe and raises fallen enemies as an army. The more that die, the stronger you grow.
+Knogler|Bones
+De døde|The Dead
+Knoglespyd|Bone Spear
+Et spyd af ben, der går gennem alle på en lang linje.|A spear of bone that passes through everyone in a long line.
+Splintrende spyd|Splintering Spear
+Hver fjende, spyddet rammer, sender tre splinter videre.|Every enemy the spear hits throws three splinters onward.
+Tre spyd|Three Spears
+Tre spyd på én gang i en smal vifte.|Three spears at once in a narrow fan.
+Knoglefængsel|Bone Prison
+Ribben skyder op af jorden, holder fjenderne fast og klemmer dem.|Ribs burst from the ground, hold the enemies and squeeze them.
+Tornekrans|Crown of Thorns
+Knoglerne kredser om dig i syv sekunder og flår alt, de rører.|The bones circle you for seven seconds and tear at all they touch.
+Sammenbrud|Collapse
+Fængslet falder sammen til sidst og knuser alle, der er inde i det.|The prison collapses at the end and crushes everyone inside.
+Slebet ben|Honed Bone
+Marvknuser|Marrow Breaker
++3 % kritisk chance og +8 % kritisk skade pr. rang.|+3% critical chance and +8% critical damage per rank.
+Blodhøst|Blood Harvest
+Et langt sving med leen, der heler dig for hver fjende, du rammer.|A long sweep of the scythe that heals you for every enemy hit.
+Rund høst|Full Harvest
+Leen svinger hele vejen rundt og når længere ud.|The scythe swings all the way around and reaches farther.
+Kastet le|Thrown Scythe
+Leen flyver ud, skærer alle på vejen og kommer tilbage til din hånd.|The scythe flies out, cuts everyone on its way and returns to your hand.
+Forbandelse|Curse
+Et mærke på alle i området. De tager 30 % mere skade af alt i otte sekunder.|A mark on everyone in the area. They take 30% more damage from everything for eight seconds.
+Livets tyv|Thief of Life
+Når du rammer en forbandet fjende, heler du dig.|Hitting a cursed enemy heals you.
+Smitte|Contagion
+Dør en forbandet fjende, springer forbandelsen videre til alle omkring den.|When a cursed enemy dies, the curse leaps to everyone around it.
+Gravens hænder|Hands of the Grave
+Hænder griber op af jorden, holder fjenderne og river i dem.|Hands reach out of the ground, hold the enemies and tear at them.
+Massegrav|Mass Grave
+Graven er meget større og trækker alle ind mod midten.|The grave is much larger and drags everyone toward its centre.
+Vandrende grav|Wandering Grave
+Hænderne følger dig i otte sekunder.|The hands follow you for eight seconds.
+Tykt blod|Thick Blood
++6 % liv og 0,5 % livsdræn pr. rang.|+6% life and 0.5% life steal per rank.
+Rejs de faldne|Raise the Fallen
+Knoglegolem|Bone Golem
+Ligene samles til én kæmpe, der slår i jorden og tager slagene for dig.|The corpses gather into one giant that pounds the ground and takes the blows for you.
+Blodofre|Blood Offerings
+Dine faldne eksploderer, når de falder igen eller tiden går ud.|Your fallen explode when they fall again or their time runs out.
+Ligsprængning|Corpse Explosion
+Et lig eksploderer. Er der ingen, springer det mindre brag i fjenden selv.|A corpse explodes. With none near, a smaller blast bursts in the enemy itself.
+Kædesprængning|Chain Explosion
+Dør nogen af braget, eksploderer de også.|Anyone killed by the blast explodes too.
+Ligdunst|Corpse Gas
+Hvert brag efterlader en grøn sky, der æder af fjenderne i fire sekunder.|Every blast leaves a green cloud that eats at the enemies for four seconds.
+De dødes herre|Lord of the Dead
++14 % skade fra dem, der kæmper for dig, pr. rang.|+14% damage from those who fight for you, per rank.
+Sjælehøst|Soul Harvest
+Hvert drab giver 3 liv og 3 mana, og du får 0,6 mana i sekundet, pr. rang.|Every kill gives 3 life and 3 mana, and you gain 0.6 mana per second, per rank.
+Falkejæger|Falconer
+Skyder hurtigt på lang afstand, lægger fælder og har en falk, der selv finder sit bytte.|Shoots fast from afar, lays traps and has a falcon that finds its own prey.
+Bue|Bow
+Fælder|Traps
+Falk|Falcon
+Fem pile i en vifte.|Five arrows in a fan.
+Søgende pile|Seeking Arrows
+Pilene drejer selv efter fjenderne.|The arrows turn toward the enemies by themselves.
+Splintpile|Shatter Arrows
+Hver pil springer i stumper, der rammer alle tæt på.|Every arrow bursts into shards that hit everyone close by.
+Gennemborer|Piercer
+En tung pil, der går gennem alt på sin vej.|A heavy arrow that passes through everything in its way.
+Lynpil|Lightning Arrow
+Hver fjende, pilen rammer, sender et lyn videre til to andre.|Every enemy the arrow hits sends lightning on to two others.
+Eksplosiv pil|Explosive Arrow
+Pilen eksploderer i den første, den rammer.|The arrow explodes in the first one it hits.
+Himmel af pile|Sky of Arrows
+Pile falder tæt over et stort område.|Arrows fall thick over a large area.
+Skyen følger med|Following Cloud
+Pilene falder omkring dig i fire sekunder, hvor du end går.|The arrows fall around you for four seconds, wherever you go.
+Brændende himmel|Burning Sky
+Pilene brænder, og ilden bliver liggende.|The arrows burn, and the fire stays on the ground.
+Stram streng|Tight String
+Rolig hånd|Steady Hand
++3 % kritisk chance og +3 % angrebsfart pr. rang.|+3% critical chance and +3% attack speed per rank.
+Klingefælde|Blade Trap
+En fælde, der klapper sammen om den første, der træder i den. Du kan have tre.|A trap that snaps shut on the first to step in it. You can have three.
+Frostfælde|Frost Trap
+Fælden fryser alle omkring den i to sekunder.|The trap freezes everyone around it for two seconds.
+Kasteminer|Thrown Mines
+Tre små miner, der også springer af sig selv efter et øjeblik.|Three small mines that also go off by themselves after a moment.
+Baglæns spring|Backward Leap
+Spring væk fra fjenden, og send tre pile af sted i luften.|Leap away from the enemy and loose three arrows in the air.
+Efterladt fælde|Parting Trap
+Der ligger en klingefælde, hvor du stod.|A blade trap lies where you stood.
+Dobbeltspring|Double Leap
+Du kan springe to gange i træk, og du skyder hurtigere bagefter.|You can leap twice in a row, and you shoot faster afterwards.
+Let til bens|Light on Your Feet
+Jægerens snilde|Hunter's Cunning
+4 % kortere ventetid og 0,5 mana i sekundet pr. rang.|4% shorter cooldowns and 0.5 mana per second per rank.
+Overlever|Survivor
+Falkens angreb|Falcon Strike
+Falken styrtdykker. Den ramte bliver mærket og tager 20 % mere skade i seks sekunder.|The falcon dives. The one it hits is marked and takes 20% more damage for six seconds.
+Falkens runde|Falcon's Round
+Falken flyver tæt om dig i seks sekunder og rammer alt, der kommer nær.|The falcon flies close around you for six seconds and strikes all that come near.
+To falke|Two Falcons
+En falk mere jager med dig i 15 sekunder, og de styrter begge.|A second falcon hunts with you for 15 seconds, and both dive.
+Jagtens time|Hour of the Hunt
+Hurtigere, skarpere og lettere til bens i ti sekunder.|Faster, sharper and lighter on your feet for ten seconds.
+Skyggejagt|Shadow Hunt
+Røg skjuler dig. Fjenderne mister dig af syne i to sekunder, og du slår 25 % hårdere.|Smoke hides you. The enemies lose sight of you for two seconds, and you hit 25% harder.
+Åndeflokken|Spirit Flock
+Tre åndefalke jager med dig, så længe jagten varer.|Three spirit falcons hunt with you for as long as the hunt lasts.
+Skarpe kløer|Sharp Talons
++16 % skade fra din falk pr. rang.|+16% damage from your falcon per rank.
+Ørneblik|Eagle Eye
+Høstle|Reaping Scythe
+Sjælele|Soul Scythe
+Dybets le|Scythe of the Deep
+Jagtbue|Hunting Bow
+Langbue|Longbow
+Dybets bue|Bow of the Deep
+Dræber dit knoglespyd, eksploderer den døde.|When your bone spear kills, the dead explode.
+Ligsprængning tager tre lig på én gang.|Corpse Explosion takes three corpses at once.
+Mens knoglerne er ude, tager du 35 % mindre skade.|While the bones are out, you take 35% less damage.
+Hver fjende, Blodhøst rammer, giver dig 5 % mere skade i seks sekunder.|Every enemy hit by Blood Harvest gives you 5% more damage for six seconds.
+Forbandede fjender, der dør, rejser sig og kæmper for dig i ti sekunder.|Cursed enemies that die rise and fight for you for ten seconds.
+Du kan have to faldne mere, og de slår 25 % hårdere.|You can have two more fallen, and they hit 25% harder.
+Hver pil i viften springer videre til én fjende mere.|Every arrow in the fan leaps on to one more enemy.
+Gennemborer slår 25 % hårdere for hver fjende, den går igennem.|Piercer hits 25% harder for every enemy it passes through.
+Mens pilene falder, angriber du 40 % hurtigere.|While the arrows fall, you attack 40% faster.
+Du lægger tre klingefælder på én gang.|You lay three blade traps at once.
+Når du springer baglæns, skyder du en pil mod alle nær dig.|When you leap backward, you shoot an arrow at everyone near you.
+Falken slår ned på tre fjender i træk.|The falcon strikes three enemies in a row.
+Hvert ottende drab rejser den faldne af sig selv.|Every eighth kill raises the fallen by itself.
+Hvert tredje skud med buen sender falken af sted.|Every third shot with the bow sends the falcon off.
+Ti nøgne fingre|Ten Bare Fingers
+Kirkegårdens ring|Ring of the Churchyard
+Ribbenskåben|The Rib Robe
+Hjerteblod|Heart's Blood
+Den forbandedes maske|Mask of the Cursed
+Hærførerens le|The Warlord's Scythe
+Fire fjedre|Four Springs
+Pilens øje|Eye of the Arrow
+Stjernekappen|The Star Cloak
+Krybskyttens nøgle|The Poacher's Key
+Den, der aldrig lander|One Who Never Lands
+Falkonerens hætte|The Falconer's Hood
+Klokkerens høst|The Bell Ringer's Harvest
+Klokkestrengen|The Bell String
+Smeltedigelens le|Scythe of the Crucible
+Glødestreng|Ember String
+Den sidste høst|The Last Harvest
+Himlens ryg|Spine of the Sky
+Knoglepanser|Bone Armour
+Ben vokser op omkring dig og tager slaget. Så springer panseret, og splinterne flyver ud i fjenderne.|Bone grows up around you and takes the blow. Then the armour bursts, and the splinters fly into the enemies.
+Sidespring|Sidestep
+Vig uden om slaget i sidste øjeblik. Falken slår straks ned på den, der prøvede. Skud flyver tilbage.|Slip past the blow at the last moment. The falcon strikes whoever tried it. Shots fly back.
+De dødes march|March of the Dead
+Ni faldne rejser sig på én gang og kaster sig over fjenderne. Efter syv sekunder eksploderer de.|Nine fallen rise at once and throw themselves at the enemies. After seven seconds they explode.
+Tusind pile|A Thousand Arrows
+Pile flyver til alle sider i tre sekunder og finder selv fjenderne, mens du løber frit.|Arrows fly in every direction for three seconds and find the enemies by themselves, while you run freely.
+Blodrus|Blood Frenzy
+Stjernehimmel|Starry Sky
+De sidste to, der faldt, rejser sig og kæmper for dig i 22 sekunder. Er der ingen lig, kommer der skeletter op af jorden.|The last two to fall rise and fight for you for 22 seconds. With no corpses, skeletons climb out of the ground.
+% skade fra hjælpere|% damage from helpers
+skade fra hjælpere|damage from helpers
+Dine forvandlinger varer fire sekunder længere.|Your transformations last four seconds longer.
+Når en forvandling slutter, er en tredjedel af den ultimative evne allerede fyldt.|When a transformation ends, a third of your ultimate is already charged.
+Når du ruller som en skikkelse, slår du jorden i stykker dér, hvor du ruller fra.|When you roll in another form, you shatter the ground where you rolled from.
+Hamskifterens tand|Shapeshifter's Tooth
+Tom ham|Empty Skin
+Såler uden skygge|Shadowless Soles
+Klagegenfærdet|The Wailing Wraith
+Svæver hurtigt og er svær at ramme. Hvert drab giver liv.|Glides fast and is hard to hit. Every kill restores life.
+Gennem alt|Through All
+Far lige igennem fjenderne og skær dem alle.|Rush straight through your foes and cut them all.
+Klagesang|Lament
+Et skrig, der lammer alle omkring dig.|A scream that stuns everyone around you.
+Høst|Reap
+Træk fjenderne ind, og mej dem ned med ét sving. Hver, du rammer, giver liv.|Pull foes in and mow them down with one swing. Each one you hit restores life.
+Smeltekolossen|The Molten Colossus
+Tåler næsten dobbelt så meget og slår, så jorden ryster.|Takes nearly twice the punishment and hits so hard the ground shakes.
+Glødende klippe|Burning Boulder
+Kast en klippe, der sprænger der, hvor den rammer.|Hurl a boulder that bursts where it lands.
+Jordskælv|Earthquake
+Tre bølger gennem jorden, hver større end den forrige.|Three waves through the ground, each larger than the last.
+Hærdet skal|Hardened Shell
+Næsten intet kan skade dig i et par sekunder. Så sprænger skallen.|Almost nothing can hurt you for a few seconds. Then the shell bursts.
+Alt, du rammer, bliver forgiftet, og giften springer videre, når nogen dør.|Everything you hit is poisoned, and the poison spreads when something dies.
+Giftspyt|Venom Spit
+Fem klatter gift i en vifte.|Five globs of venom in a fan.
+Et spind klæber fjenderne fast til gulvet.|A web glues your foes to the floor.
+Udklækning|Hatching
+Fem unger kravler frem og jager for dig. De sprænger til sidst.|Five hatchlings crawl out and hunt for you. They burst in the end.
+Kharns egen krop. Alt, du rammer, brænder.|Kharn's own body. Everything you hit burns.
+Buldr frem gennem alt, og efterlad brændende jord.|Thunder through everything and leave burning ground.
+Økseorkan|Axe Storm
+Sving øksen rundt, mens du går, hvorhen du vil.|Swing the axe around you while you walk wherever you like.
+Ildregn|Rain of Fire
+Smedjens gløder falder ned over fjenderne.|The embers of the forge fall on your foes.
+Klokkeabbeden|The Bell Abbot
+Kæmper på afstand. Hvert tredje slag er et klokkeslag.|Fights from afar. Every third strike tolls like a bell.
+Klokkeslag|Bell Toll
+Lyden kaster alle væk og lammer dem.|The sound throws everyone back and stuns them.
+Rejs brødrene|Raise the Brothers
+Fire brødre kæmper ved din side.|Four brothers fight by your side.
+Dommens lys|Light of Judgement
+Seks søjler af lys slår ned i de nærmeste.|Six pillars of light strike the nearest foes.
+Den, der kaldte. Leen skærer på lang afstand, og alt adlyder.|The one who called. The scythe cuts from afar, and everything obeys.
+Kuglespiral|Orb Spiral
+En spiral af mørke kugler ud til alle sider.|A spiral of dark orbs in every direction.
+Stilhed|Silence
+Alt omkring dig går i stå.|Everything around you stops.
+Spejle|Mirrors
+Tre genskær med le høster sammen med dig.|Three reflections with scythes reap alongside you.
+Du tager deres kroppe på. Jeg gjorde det samme, dengang jeg havde en.|You wear their bodies. I did the same, back when I had one.
+Pas på. En dag passer den for godt.|Careful. One day it will fit too well.
+Sådan begyndte jeg også.|That is how I began, too.
+Skikkelsen tog slaget for dig|Your form took the blow for you
+har nået trin|has reached rank
+Ny skikkelse|New form
+Du ligner dem mere, for hver af dem du fælder. Vælg en skikkelse under dine evner, hvis du tør.|You resemble them more with each one you slay. Choose a form among your skills, if you dare.
+klagegenfærd|wailing wraiths
+smeltegolemer|molten golems
+for at få den|to earn it
+Varer|Lasts
+sekunder og længere, når du dræber. Tryk igen for at slutte med et brag.|seconds, and longer when you kill. Press again to end it with a blast.
+Næste trin om|Next rank in
+drab.|kills.
+Skikkelser tager den ultimative knaps plads, når du vælger dem.|A form takes the place of your ultimate when you choose it.
+Varer {0} sekunder og længere, når du dræber.|Lasts {0} seconds, and longer when you kill.
+Tryk igen for at slutte med et brag.|Press again to end it with a blast.
+Næste trin om {0} drab.|Next rank in {0} kills.
+Fæld {0} klagegenfærd for at få den: {1} af {2}|Slay {0} wailing wraiths to earn it: {1} of {2}
+Fæld {0} smeltegolemer for at få den: {1} af {2}|Slay {0} molten golems to earn it: {1} of {2}
+Fæld {0} for at få den|Slay {0} to earn it
+har nået trin {0}|has reached rank {0}
+trin {0} af {1}|rank {0} of {1}
+Vejen er skyllet væk|The road is washed away
+Vandet trækker sig først, når Stemmen i dybet er tavs|The water will not draw back until the Voice below is silent
+Vejen ligger under vand|The road is under water
+Den dukker op, når Dronning Ysra er faldet|It will rise when Queen Ysra has fallen
+Den druknede kyst|The Drowned Coast
+Vandet står højere, end det må.|The water stands higher than it should.
+Morgenrøden|The Dawn
+Et skib, der sejler videre uden hav.|A ship that sails on without a sea.
+Lastrummet|The Hold
+Agterdækket|The Quarterdeck
+Den sunkne by|The Sunken City
+Tårnene stikker op af vandet igen.|The towers rise from the water again.
+Havneporten|The Harbour Gate
+De druknede gader|The Drowned Streets
+Klokkegården|The Bell Yard
+Dronningens sal|The Queen's Hall
+Hvidvidden|The White Waste
+Solen er ikke stået op i dag.|The sun did not rise today.
+Ulvenes hi|The Wolves' Den
+Sporene går kun ind.|The tracks only lead in.
+Den blå gang|The Blue Passage
+Hiet|The Den
+Stjernetårnet|The Star Tower
+Ingen har bygget det.|No one built it.
+Foden af tårnet|The Foot of the Tower
+Linsegangen|The Hall of Lenses
+Uret i skyerne|The Clock in the Clouds
+Det lyttende rum|The Listening Room
+Smuglernes sidste gemme|The Smugglers' Last Cache
+Den tørre lomme|The Dry Pocket
+Under kølen|Beneath the Keel
+Den sovende sprække|The Sleeping Crevasse
+Jægerens sidste lejr|The Hunter's Last Camp
+Under isen|Beneath the Ice
+Nordlys|Northern lights
+Druknet|Drowned
+Klippekrabbe|Rock Crab
+Sirene|Siren
+Ankerbærer|Anchor Bearer
+Rimulv|Rime Wolf
+Isgolem|Ice Golem
+Stjernepræst|Star Priest
+Kaptajn Rorik|Captain Rorik
+Fenrisungen|The Fenris Cub
+Dronning Ysra|Queen Ysra
+Lytteren|The Listener
+Lokket|Lured
+På ryggen!|On its back!
+Alle mand på dæk. Også dem uden ben.|All hands on deck. Even those without legs.
+Passagerer betaler forud. Har du ikke mønt, tager jeg vejret fra dig.|Passengers pay in advance. No coin? Then I will take your breath.
+Han sang for mig, før jeres første sten blev lagt.|He sang to me before your first stone was laid.
+Hør, hvor stille her er. Hør det!|Hear how quiet it is here. Hear it!
+Du lugter af aske og klokkemetal. Hvad gjorde du ved ham?|You smell of ash and bell metal. What did you do to him?
+"Hvem af os er dig?"|"Which of us is you?"
+"Bliv stille. Bliv her. Bliv min."|"Be quiet. Be here. Be mine."
+"Der er du. Jeg har holdt en plads."|"There you are. I saved you a seat."
+Tavs:|Silenced:
+Salt i brønden|Salt in the Well
+Smag på vandet sammen med Edda|Taste the water with Edda
+Hør på brønden. Den plejer at tie. I nat har den skvulpet.|Listen to the well. It is usually silent. Tonight it has been lapping.
+Smag på vandet. Salt. Vi bor fem dage fra havet.|Taste the water. Salt. We live five days from the sea.
+Stemmen talte ikke kun til os. Langt ude under vandet var der én, der sang tilbage. Nu hører hun ham ikke mere, og så kommer hun selv op for at finde ham. Vejen går gennem Slaggemarken og ned til kysten.|The Voice did not only speak to us. Far out beneath the water, someone sang back. Now she cannot hear him any more, so she is coming up to find him herself. The road runs through the Slag Fields and down to the coast.
+Tre slukkede fyr|Three Dead Beacons
+Tænd de tre fyr på kysten|Light the three beacons on the coast
+Slukket fyr|Dead beacon
+Hvem tænder lys på min kyst? Er det dig, der har gjort ham tavs?|Who lights fires on my coast? Are you the one who silenced him?
+Han sang for mig hver nat i tusind år. Hvad sagde du til ham?|He sang to me every night for a thousand years. What did you say to him?
+Jeg kan se fyrene helt herfra. Folk er begyndt at gå væk fra vandet i stedet for ned i det.|I can see the beacons all the way from here. People have started walking away from the water instead of into it.
+Der ligger en by derude. Den har ligget på bunden, siden min oldemor var lille. Nu stikker tårnene op.|There is a city out there. It has lain on the bottom since my great-grandmother was small. Now its towers are showing.
+Havnefogeden|The Harbour Warden
+Fæld Havnefogeden ved byens port|Slay the Harbour Warden at the city gate
+Min havnefoged. Han holdt porten lukket i tre hundrede år, og det var for jeres skyld.|My harbour warden. He kept that gate shut for three hundred years, and he did it for your sake.
+Kom så ned. Jeg vil se den, der har bragt tavsheden.|Come down, then. I want to see the one who brought the silence.
+De tre sluser|The Three Sluices
+Luk de tre sluser i de druknede gader|Close the three sluices in the drowned streets
+Slusehåndtag|Sluice lever
+Vandet gør ikke ondt på dem. Det holder dem sammen.|The water does not hurt them. It holds them together.
+Vi ringede også med klokker engang. Så holdt vi op. Så kom havet. Tænk over det.|We rang bells too, once. Then we stopped. Then the sea came. Think about that.
+Brønden er faldet en alen. Børnene danser omkring den.|The well has dropped two feet. The children are dancing round it.
+Men hørte du, hvad hun sagde? De holdt op med at ringe, og så kom havet. Det var ikke hende, der sendte det.|But did you hear what she said? They stopped ringing, and then the sea came. She was not the one who sent it.
+Den druknede klokke|The Drowned Bell
+Ring med den druknede klokke, og hold stand|Ring the drowned bell and hold your ground
+Den klang. Jeg havde glemt den klang.|That sound. I had forgotten that sound.
+Kom op i min sal, og sig det til mig selv. Hvorfor måtte han ikke tale mere?|Come up to my hall and tell me yourself. Why could he not go on speaking?
+Dronningen under havet|The Queen Beneath the Sea
+Fæld Dronning Ysra|Slay Queen Ysra
+Han bad ikke om at måtte sove. Han larmede. Det var for jeres skyld.|He was not asking to sleep. He was making noise. It was for your sake.
+Der er noget i nord, som lytter. Det kan kun finde den, der er alene. Så længe han talte, og jeg sang, og I ringede, kunne det ikke skelne os fra hinanden.|There is something in the north that listens. It can only find those who are alone. As long as he spoke, and I sang, and you rang your bell, it could not tell us apart.
+Nu er her helt stille. Hør selv. Det er ikke en god stilhed.|Now it is perfectly quiet. Listen. It is not a good quiet.
+Havets krone|The Crown of the Sea
+Du har hendes krone med. Den drypper stadig.|You brought her crown. It is still dripping.
+Havet vil altid have en, der bærer den. Det behøver ikke være dig.|The sea will always want someone to wear it. It does not have to be you.
+Giv havet kronen tilbage|Give the crown back to the sea
+Kronen synker, og for første gang i tusind år går tidevandet ud til tiden. De druknede lægger sig ned, én efter én.|The crown sinks, and for the first time in a thousand years the tide goes out on time. The drowned lie down, one by one.
+Havets fred: +3 liv i sekundet for altid.|Peace of the sea: +3 life per second, forever.
+Behold kronen|Keep the crown
+Den passer. Det er næsten det værste ved den.|It fits. That is almost the worst thing about it.
+Havets magt: +8 % skade og +20 mana for altid.|Might of the sea: +8% damage and +20 mana, forever.
+Solen, der blev væk|The Sun That Stayed Away
+Tal med Broder Aske om mørket|Talk to Brother Aske about the dark
+Solen stod ikke op i morges. Jeg har siddet hele natten med vores gamle salmebog.|The sun did not rise this morning. I have sat up all night with our old hymn book.
+"Syng, til det bliver lyst. Syng, hvis du er alene. Den hører dem, der tier." Vi har sunget det forkert i tusind år. Det er ikke en salme. Det er en advarsel.|"Sing until the light comes. Sing if you are alone. It hears those who are silent." We have sung it wrong for a thousand years. It is not a hymn. It is a warning.
+Gå mod nord, forbi kysten. Der står et tårn derude, som ingen har bygget.|Go north, past the coast. There is a tower out there that no one built.
+De frosne klokker|The Frozen Bells
+Ring med de tre frosne klokker på Hvidvidden|Ring the three frozen bells on the White Waste
+Frossen klokke|Frozen bell
+"Hvorfor hvisker du ikke tilbage? Alle de andre gjorde det."|"Why don't you whisper back? All the others did."
+"Så er vi alene hernede."|"Then we are alone down here."
+Vi kan høre klokkerne helt hertil. Alle ringer med, hvad de har. Gryder, spande, Broks hammer.|We can hear the bells all the way here. Everyone is ringing whatever they have. Pots, buckets, Brok's hammer.
+Det er den værste musik, jeg har hørt. Den bliver ved, til du er hjemme.|It is the worst music I have ever heard. It will go on until you are home.
+Stjernetyderen|The Stargazer
+Fæld Stjernetyder Ormhild på Hvidvidden|Slay Stargazer Ormhild on the White Waste
+Stjernetyder Ormhild|Stargazer Ormhild
+"Vi ville bare vide, om der var nogen derude." Det sagde hun, den første nat.|"We only wanted to know if anyone was out there." She said that, the first night.
+Hun talte ikke til mig. Men jeg hørte det.|She was not speaking to me. But I heard it.
+Linserne|The Lenses
+Vend de tre linser væk fra jorden|Turn the three lenses away from the earth
+Stjernelinse|Star lens
+"Når du går ned, så tæl trinene. Når du går op, så lad være."|"When you go down, count the steps. When you come up, don't."
+"Jeg savner at høre klokken."|"I miss hearing the bell."
+Den sagde mine egne ord til dig. Dem sagde jeg ved bålet for en uge siden.|It said my own words to you. I said those by the fire a week ago.
+Den har hørt alt, hvad vi har sagt til hinanden. Så lad den også høre det her: Vi er stadig mange.|It has heard everything we ever said to each other. Then let it hear this too: there are still many of us.
+Træk stjerneuret op, og hold stand|Wind the star clock and hold your ground
+Stjerneuret|The star clock
+Solen! Det er kun en stribe, men den er der. Børnene står på taget og råber til den.|The sun! It is only a sliver, but it is there. The children are on the roof shouting at it.
+Tårnet er kortere nu. Den sidste etage er den, hvor den selv bor.|The tower is shorter now. The last floor is the one where it lives.
+Få Lytteren til at lukke ørerne|Make the Listener stop listening
+"Er der nogen?"|"Is anyone there?"
+Det var det første, jeg sagde, og det var mine egne ord. Ingen svarede. Så begyndte jeg at lytte.|That was the first thing I ever said, and the words were my own. No one answered. So I began to listen.
+I var så mange på én gang. Jeg ville bare høre jer én ad gangen.|There were so many of you at once. I only wanted to hear you one at a time.
+Den, der lyttede|The One Who Listened
+Så det var alt. Noget, der råbte ud i mørket og aldrig fik svar.|So that was all it was. Something that called into the dark and never got an answer.
+Det lytter stadig, meget svagt. Hvad vil du sige til det?|It is still listening, very faintly. What will you say to it?
+Fortæl den en historie|Tell it a story
+Du sætter dig ved bålet og begynder forfra: Klokken i Askeklostret har ringet hver nat i tusind år. Langt mod nord er der nogen, der holder vejret for at høre resten.|You sit down by the fire and begin at the beginning: the bell in the Ashen Abbey has rung every night for a thousand years. Far to the north, someone holds their breath to hear the rest.
+En, der lytter: +15 % erfaring og +20 % chance for sjældne fund for altid.|Someone who listens: +15% experience and +20% chance of rare finds, forever.
+Sig ingenting|Say nothing
+Du siger ikke noget. Efter lang tid lukker det sig som et øje. Natten over Askeporten er igen kun en nat.|You say nothing. After a long while it closes like an eye. The night above Ashgate is only a night again.
+Stilhedens styrke: +10 % skade og +4 % kritisk chance for altid.|Strength of silence: +10% damage and +4% critical chance, forever.
+En dronning under havet sang med Stemmen hver nat i tusind år. Nu er han tavs, og hun leder efter grunden.|A queen beneath the sea sang with the Voice every night for a thousand years. Now he is silent, and she is looking for the reason.
+Byen holdt op med at ringe med sine klokker. Så kom havet. Det var ikke hende, der sendte det.|The city stopped ringing its bells. Then the sea came. She was not the one who sent it.
+Den kan kun finde den, der er alene. Stemmen, dronningen og klokkerne larmede for at gemme os alle sammen.|It can only find those who are alone. The Voice, the queen and the bells made their noise to hide us all.
+Den har ingen egne ord. Den gentager kun det, den har hørt andre sige.|It has no words of its own. It only repeats what it has heard others say.
+Den bor øverst i tårnet, og den har hørt alt, hvad I har sagt ved bålet.|It lives at the top of the tower, and it has heard everything you said by the fire.
+Den råbte engang ud i mørket, og ingen svarede. Nu venter den på, hvad du vil sige.|It once called into the dark, and no one answered. Now it waits for what you will say.
+Told|Customs Duty
+Der ligger tre kister på kysten, som aldrig blev fortoldet. Jeg vil gerne rette op på den fejl.|There are three chests on the coast that never cleared customs. I would like to correct that mistake.
+Ufortoldet kiste|Undeclared chest
+Find de ufortoldede kister|Find the undeclared chests
+Fuldt lovligt nu. Næsten.|Fully legal now. Almost.
+Skibsnagler|Ship's Rivets
+De druknede har nagler i støvlerne. Det er godt jern, som har været under vand i hundrede år. Skaf mig otte.|The drowned have rivets in their boots. Good iron that has been under water for a hundred years. Get me eight.
+Tag skibsnagler fra de druknede|Take ship's rivets from the drowned
+Det ruster ikke mere. Det har rustet færdig.|It won't rust any more. It is done rusting.
+Forsangersken|The Lead Singer
+Der er én, der synger for de andre under vandet. Hun synger rent. Det er derfor, de følger hende ned.|There is one who leads the others in song beneath the water. She sings in tune. That is why they follow her down.
+Nu synger de hver sin melodi. Det er meget bedre.|Now they each sing their own tune. That is much better.
+Den, der gik forrest|The One in Front
+Hver flok har en, der går forrest. Jeg har jaget den ulv i elleve vintre. Jeg er for gammel til sneen nu.|Every pack has one that walks in front. I have hunted that wolf for eleven winters. I am too old for the snow now.
+Elleve Vintre|Eleven Winters
+Hun var smuk, ikke? Sig, at hun var smuk.|She was beautiful, wasn't she? Tell me she was beautiful.
+Is i essen|Ice in the Forge
+Jeg har hørt, at isgolemer har en kerne, der ikke kan smelte. Jeg vil se, hvem der giver op først. Den eller min esse.|I hear ice golems have a core that cannot melt. I want to see which gives up first. That or my forge.
+Tag iskerner fra isgolemer|Take ice cores from ice golems
+Uafgjort. Det er første gang.|A draw. That is a first.
+De, der gik først|Those Who Went First
+En lille flok munke gik mod nord for at finde solen. Det er længe siden. Læg en hånd på dem, hvis du ser dem.|A small band of monks went north to find the sun. That was long ago. Lay a hand on them if you see them.
+En frossen munk|A frozen monk
+Find munkene i sneen|Find the monks in the snow
+De var kun en dagsrejse fra tårnet. Tak, fordi du gik resten af vejen.|They were only a day's walk from the tower. Thank you for going the rest of the way.
+Det var her, han plejede at svare mig. Nu er der kun måger.|This is where he used to answer me. Now there are only gulls.
+Rorik sejlede ud for at finde ham. Han leder stadig.|Rorik sailed out to find him. He is still looking.
+Tør dine fødder. Her boede fire tusind.|Wipe your feet. Four thousand people lived here.
+"Kom ind. Det er kun regnen."|"Come in. It's only the rain."
+"Stille. Den hører os."|"Hush. It can hear us."
+"Hallo? Hallo?"|"Hello? Hello?"
+Læg dig ned. Vandet bærer dig.|Lie down. The water will carry you.
+Du kan blive her. Her er plads til alle.|You can stay here. There is room for everyone.
+Endnu en, der tier.|One more who is silent.
+"Mor? Er det dig?"|"Mother? Is that you?"
+"Det var ikke meningen, at det skulle være sådan."|"It wasn't supposed to be like this."
+"Læg dig ned. Jeg skal nok sige det til dem deroppe."|"Lie down. I'll tell them up there."
+Hvert femte slag sender en bølge ud foran dig, som skubber alle væk.|Every fifth strike sends out a wave in front of you that pushes everyone back.
+Et halvt sekund efter hver evne slår et ekko ned, dér hvor du stod.|Half a second after each skill, an echo strikes where you stood.
+Når du parerer, trækker kæder alle fjender i nærheden ind til dig.|When you parry, chains drag every nearby enemy to you.
+Ysras tidevand|Ysra's Tide
+Havnefogedens anker|The Harbour Warden's Anchor
+Trefork af koral|Coral Trident
+Den, der høster havet|Reaper of the Sea
+Harpens sidste streng|The Harp's Last String
+To skår af natten|Two Shards of Night
+Det sidste klokkeslag|The Last Toll
+Stjernetyderens stav|The Stargazer's Staff
+Den tavse måne|The Silent Moon
+Buen, der lytter|The Bow That Listens
+Dykkerens hjelm|The Diver's Helm
+Rebslagerens greb|The Ropemaker's Grip
+Rimulvens poter|The Rime Wolf's Paws
+Ringen, der svarer|The Ring That Answers
+Stjernetyderens øje|The Stargazer's Eye
+Den gik i land for at finde nogen at holde i hånden.|It came ashore to find someone's hand to hold.
+Får den fat i dig, bliver du langsom. Slå først, eller rul fri.|If it grabs you, you slow down. Strike first, or roll free.
+Den har boet i en rustning. Nu er den en rustning.|It used to live in a suit of armour. Now it is one.
+Skallen holder til det meste. Et tungt slag eller en parade vender den om på ryggen.|The shell stops almost anything. A heavy blow or a parry flips it onto its back.
+Hun synger om et sted, der er varmt. Det passer ikke.|She sings of a place that is warm. It isn't true.
+Ringen viser, hvor langt sangen når. Rul, når den lukker sig, så slipper den dig.|The ring shows how far the song reaches. Roll as it closes, and it lets you go.
+Han kastede anker, da skibet sank. Han har ikke sluppet det siden.|He dropped anchor when the ship went down. He has not let go of it since.
+Kæden flyver i en lige linje. Gå til siden, eller rul igennem den.|The chain flies in a straight line. Step aside, or roll through it.
+Flokken jager i en ring. Den, du ser, er ikke den, der springer.|The pack hunts in a ring. The one you see is not the one that leaps.
+Kommer mange på én gang, men tåler ikke meget.|They come in numbers but cannot take much.
+En gletsjer, der huskede, at den engang var en mand.|A glacier that remembered it was once a man.
+Når den falder, springer den i stykker. Gå væk fra ringen.|When it falls, it shatters. Get out of the ring.
+Han peger på en stjerne, og stjernen ser ned.|He points at a star, and the star looks down.
+Lyset følger efter dig, men det er langsommere, end du er.|The light follows you, but it is slower than you are.
+Kaptajn Rorik har aldrig indrømmet, at Morgenrøden sank.|Captain Rorik has never admitted that the Dawn sank.
+Rul gennem kæden. Lader du den ramme, står du lige foran ham.|Roll through the chain. If it hits, you end up right in front of him.
+Den er kun en unge. Ingen har fundet moderen.|It is only a cub. No one has found the mother.
+Løber den ind i en mur, har du god tid.|If it runs into a wall, you have plenty of time.
+Dronning Ysra regerede en by. Så regerede hun en havbund.|Queen Ysra ruled a city. Then she ruled a seabed.
+Der er altid ét hul i bølgen. Find det, før du slår.|There is always one gap in the wave. Find it before you strike.
+Den har hørt alt, hvad der nogensinde er sagt. Ingen har sagt noget til den.|It has heard everything ever said. No one has ever said anything to it.
+Den slår dér, hvor du lige har stået. Bliv aldrig stående.|It strikes where you have just been. Never stand still.
+Perlekongen|The Pearl King
+Han har samlet på dem hele livet. Den sidste er han selv.|He collected them all his life. The last one is himself.
+Fimbul|Fimbul
+Vinteren, før den blev til en årstid.|Winter, before it became a season.
+Rustning og saltvand. Det bliver en dyr tur.|Armour and salt water. This will be an expensive trip.
+De har stadig fane på tårnet. Den hænger opad i vandet.|They still fly a flag on the tower. It hangs upward in the water.
+Jeg har sovet i sne før. Det gør man kun én gang.|I have slept in snow before. You only do that once.
+Hvem bygger et tårn uden dør? Åh. Der er døren.|Who builds a tower without a door? Oh. There's the door.
+Havet tog dem og gav dem igen. Det kender jeg godt.|The sea took them and gave them back. I know how that is.
+Ingen af dem husker deres navn. Jeg har prøvet at spørge.|None of them remember their names. I tried asking.
+Kulden kan jeg ikke mærke. Det er næsten det værste.|I cannot feel the cold. That is almost the worst part.
+Tal lavt. Nej. Tal højt. Hele tiden.|Speak softly. No. Speak up. All the time.
+Her plejede vi at velsigne bådene.|This is where we used to bless the boats.
+Se, de havde et kapel. Bænkene er fulde.|Look, they had a chapel. The pews are full.
+Lad os synge. Jeg mener det. Nu.|Let us sing. I mean it. Now.
+Der står noget på væggen. Det er alt, hvad jeg har sagt i dag.|There is writing on the wall. It is everything I have said today.
+(Den prøver at skræmme en krabbe. Krabben vinder.)|(It tries to scare a crab. The crab wins.)
+(Den går på loftet, hvor der er tørt.)|(It walks on the ceiling, where it is dry.)
+Klik. (Den er kravlet ind under din kappe.)|Click. (It has crawled under your cloak.)
+(Den siger ingenting. Det gør den ellers altid.)|(It says nothing. It usually always does.)
+Et kryds på Den druknede kyst|A cross on the Drowned Coast
+Et kryds på Hvidvidden|A cross on the White Waste
+Tavs: {0}|Silenced: {0}
+Valg|Choices
+Du har ingen eliksir|You have no potion
+Guld|Gold
+Halvdan|Halvdan
+Signe|Signe
+Agnes|Agnes
+Torben|Torben
+Karl|Karl
+Rigmor|Rigmor
+Folkene ved ovnen|The furnace folk
+Passageren|The Passenger
+Lyt|Listen
+Fra ovnen|From the furnace
+Røveren ved vejen|The Robber by the Road
+Vent. Jeg ved godt, hvad jeg er. Men det gør ondt.|Wait. I know what I am. But it hurts.
+Forbind ham|Bandage him
+Koster en eliksir|Costs a potion
+Halvdan. Sådan hedder jeg. Jeg glemmer det ikke. Det her, mener jeg.|Halvdan. That's my name. I won't forget it. This, I mean.
+Du brugte din eliksir på en røver.|You spent your potion on a robber.
+Halvdan stod ved vejen i Slaggemarken, da du kom. Nu bor han i lejren og passer på alles punge.|Halvdan stood by the road in the Slag Fields when you came. Now he lives in the camp and looks after everyone's purses.
+Tag hans pung|Take his purse
+Min søster finder dig. Hun finder altid folk.|My sister will find you. She always finds people.
+Du tog hans pung og gik.|You took his purse and left.
+Signe ventede på dig i Den døde skov. Hun ville have sin brors pung tilbage.|Signe was waiting for you in the Dead Forest. She wanted her brother's purse back.
+To bure, én nøgle|Two Cages, One Key
+To bure. Én nøgle, og den er rustet næsten igennem. Den holder til én lås.|Two cages. One key, and it is almost rusted through. It will last for one lock.
+Hun kan brygge|She can brew
+Tak. Jeg brygger det stærkeste, jeg kan. Det skal jo bruges til noget, at det blev mig.|Thank you. I'll brew the strongest I can. It has to count for something that it was me.
+Du låste Agnes ud. Nøglen knækkede.|You let Agnes out. The key broke.
+Agnes brygger i lejren: +1 eliksir. Torben gik igen i Glødedybet, til du fandt ham.|Agnes brews in the camp: +1 potion. Torben walked the Ember Deep until you found him.
+Han kan smede|He can forge
+Jeg er stærk. Jeg kan bære. Sig, hvad jeg skal bære.|I am strong. I can carry. Tell me what to carry.
+Du låste Torben ud. Nøglen knækkede.|You let Torben out. The key broke.
+Torben hjælper Brok: smedjen er 15 % billigere. Agnes gik igen i Glødedybet, til du fandt hende.|Torben helps Brok: the forge is 15% cheaper. Agnes walked the Ember Deep until you found her.
+Den gamle eg|The Old Oak
+Egen lever stadig. Den er den eneste herinde, der gør.|The oak is still alive. It is the only thing in here that is.
+Vand den|Water it
+Et enkelt blad folder sig ud. Resten af skoven holder vejret.|A single leaf unfolds. The rest of the forest holds its breath.
+Du gav den gamle eg din eliksir.|You gave the old oak your potion.
+Under egen står der nu altid et alter, og lysende sporer driver gennem skoven.|There is always an altar beneath the oak now, and glowing spores drift through the forest.
+Brænd den|Burn it
+Ilden tager skoven med|The fire takes the forest too
+Ilden springer fra træ til træ. Det hvisker ikke længere. Det skriger.|The fire leaps from tree to tree. It no longer whispers. It screams.
+Du brændte den gamle eg.|You burned the old oak.
+Den døde skov brænder stadig. Alt derinde har mistet en femtedel af sit liv.|The Dead Forest is still burning. Everything in it has lost a fifth of its life.
+Vi må ikke gå. Går ilden ud, kommer han op efter os.|We are not allowed to leave. If the fire goes out, he comes up for us.
+Sluk ovnen|Put out the furnace
+Så kan de gå|Then they can leave
+Er det sandt? Bare gå? Hvilken vej er der, hvor det ikke er varmt?|Really? Just leave? Which way is it not hot?
+Du slukkede ovnen, og de gik.|You put out the furnace, and they left.
+Folkene fra ovnen bor i lejren. Tre af dem fulgte med dig ned til Klokkens bund.|The furnace folk live in the camp. Three of them went with you down to the Bottom of the Bell.
+Tag jernet|Take the iron
+Støv og en rune|Dust and a rune
+Nå. Så fortsætter vi. Der er jo ild endnu.|I see. Then we go on. There is still fire, after all.
+Du tog jernet og lod ovnen brænde.|You took the iron and let the furnace burn.
+Kharn gav dem rustning på. De stod i Glødedybet og kendte dig igen.|Kharn put them in armour. They stood in the Ember Deep and recognised you.
+Den sidste passager|The Last Passenger
+Undskyld. Er det her, man venter på færgen?|Excuse me. Is this where you wait for the ferry?
+Giv hende en lygte|Give her a lantern
+Så kan hun finde hjem|So she can find her way home
+Så lys! Nu kan jeg se gaden. Jeg bor lige derhenne, under vandet.|So bright! Now I can see the street. I live just over there, under the water.
+Du gav hende en lygte.|You gave her a lantern.
+Hun gik foran dig i Den sunkne by. Hvor hun har været, kan du se hele kortet.|She walked ahead of you in the Sunken City. Where she has been, you can see the whole map.
+Vis hende vandet|Show her the water
+Der kommer ingen færge|There is no ferry coming
+Nå. Det var det, jeg var bange for.|Oh. That is what I was afraid of.
+Du sagde, at der ikke kom nogen færge.|You told her no ferry was coming.
+Hun lærte at synge. Hun ventede på dig i Klokkegården.|She learned to sing. She waited for you in the Bell Yard.
+Spilledåsen|The Music Box
+En spilledåse på bunden af en by. Den spiller stadig, meget langsomt.|A music box at the bottom of a city. It is still playing, very slowly.
+Lad den spille|Let it play
+Byen lytter til den|The city is listening to it
+Oppe over dig bliver der stille i gaderne. De lytter.|Above you the streets fall quiet. They are listening.
+Du trak spilledåsen op og lod den stå.|You wound the music box and left it there.
+De druknede i byen ser dig først, når du er tæt på. De hører efter noget andet.|The drowned in the city only notice you when you are close. They are listening to something else.
+Knus den|Smash it
+Der er perler i låget|There are pearls in the lid
+Den sagde aldrig den sidste tone. Et sted oppe i byen rejser nogen sig.|It never played the last note. Somewhere up in the city, someone rises.
+Du knuste spilledåsen og tog perlerne.|You smashed the music box and took the pearls.
+Det var Ysras. Hun havde mere liv, da du nåede op til hende, og hun gav mere fra sig.|It was Ysra's. She had more life when you reached her, and she left more behind.
+Ulven i saksen|The Wolf in the Trap
+En ung rimulv sidder fast i en saks. Den knurrer, men den kigger på dine hænder.|A young rime wolf is caught in a trap. It growls, but it is watching your hands.
+Åbn saksen|Open the trap
+Den kan bide|It may bite
+Den slikker poten. Så kigger den på dig, længere end en ulv plejer.|It licks its paw. Then it looks at you, longer than a wolf usually does.
+Du åbnede saksen.|You opened the trap.
+Den fulgte dig ind i Ulvenes hi og hele vejen op i tårnet.|It followed you into the Wolves' Den and all the way up the tower.
+Tag skindet|Take the pelt
+Det er varme støvler. Langt væk bliver der hylet, længe.|They are warm boots. Far away something howls, for a long time.
+Du tog skindet og fik et par gode støvler.|You took the pelt and got a good pair of boots.
+Fenrisungen kunne lugte støvlerne. Den havde mere liv og ventede ikke på dig.|The Fenris Cub could smell the boots. It had more life and did not wait for you.
+Din egen stemme|Your Own Voice
+"Er du der stadig? Svar mig. Jeg er jo bare dig."|"Are you still there? Answer me. I am only you."
+Svar den|Answer it
+Så kender den dig|Then it knows you
+"Tak. Nu ved jeg, hvordan du lyder."|"Thank you. Now I know what you sound like."
+Du svarede din egen stemme.|You answered your own voice.
+Dit eget billede ventede i Uret i skyerne. Men Lytteren kunne ikke længere tage dine evner fra dig.|Your own image was waiting in the Clock in the Clouds. But the Listener could no longer take your skills from you.
+Et evnepoint|A skill point
+Linsen drejer lidt på hovedet. Så ser den væk.|The lens tilts its head a little. Then it looks away.
+Du lod den spørge.|You let it ask.
+Du lærte noget af stilheden. Det gjorde Lytteren også: Den tog dine evner i længere tid.|You learned something from the silence. So did the Listener: it took your skills for longer.
+Abbedens sal er stille. Der brænder lys, og der står altid et alter.|The Abbot's hall is quiet. Candles burn there, and there is always an altar.
+Morvars skygge går igen i Abbedens sal. Den vil have sin kraft tilbage.|Morvar's shade haunts the Abbot's hall. It wants its power back.
+Brok tager halv pris og nynner, når han tror, at ingen hører det.|Brok charges half and hums when he thinks no one can hear.
+Brok ved det godt. Han venter på, at du selv siger det.|Brok knows. He is waiting for you to say it yourself.
+Klokken ringer over Askeporten hver aften, når solen går ned.|The bell rings over Ashgate every evening when the sun goes down.
+Stjernerne står tættere over Askeporten nu, og der falder flere af dem.|The stars stand closer over Ashgate now, and more of them fall.
+Havet er roligt. På kysten er en tredjedel af de druknede gået hjem.|The sea is calm. A third of the drowned on the coast have gone home.
+De druknede på kysten bøjer hovedet for dig. De slår kun, hvis du slår først.|The drowned on the coast bow their heads to you. They only strike if you strike first.
+Hver nat er der nogen langt mod nord, der holder vejret, når I fortæller historier.|Every night someone far to the north holds their breath while you all tell stories.
+Natten er kun en nat. Du hører selv, hvor stille den er.|The night is only a night. You can hear for yourself how quiet it is.
+Jeg passer på pungene. Ja, jeg kan selv høre det.|I look after the purses. Yes, I can hear it myself.
+Signe skriver, at jeg er blevet kedelig. Det er det pæneste, hun har skrevet.|Signe writes that I have become boring. It is the nicest thing she has ever written.
+Hvis nogen mangler en ske, så er det ikke mig.|If anyone is missing a spoon, it wasn't me.
+Torben havde en bror. Jeg tænker på det hver dag.|Torben had a brother. I think about it every day.
+Drik det hurtigt. Det er bedst, hvis man ikke når at smage det.|Drink it fast. It is best if you don't have time to taste it.
+Brok siger, at jeg slår skævt. Han siger det hver dag. Han siger det pænt.|Brok says my strokes are crooked. He says it every day. He says it kindly.
+Agnes sang for mig dernede. Gennem tremmerne.|Agnes sang to me down there. Through the bars.
+Her er koldt om morgenen. Det er vidunderligt.|It is cold here in the mornings. It is wonderful.
+Vi vågner stadig for at passe ilden. Så husker vi det.|We still wake up to tend the fire. Then we remember.
+Ingen har råbt ad os i dag.|No one has shouted at us today.
+Halvdan går med dig|Halvdan walks with you
+Du ser træt ud. Jeg går med her igennem. Så er vi lige.|You look tired. I'll walk with you through here. Then we're even.
+Du tog min brors pung. Nu tager jeg din.|You took my brother's purse. Now I'll take yours.
+Han var ikke engang en god røver. Han var bare min bror.|He wasn't even a good robber. He was just my brother.
+Agnes, der blev tilbage|Agnes, Who Was Left Behind
+Torben, der blev tilbage|Torben, Who Was Left Behind
+Der var kun én nøgle. Jeg har talt det efter mange gange.|There was only one key. I have counted many times.
+Hils Agnes. Sig, at det var i orden.|Give Agnes my regards. Tell her it was all right.
+Hils Torben. Sig, at det var i orden.|Give Torben my regards. Tell him it was all right.
+Vi holder trappen. Gå du ned og sluk den sidste ild.|We'll hold the stairs. You go down and put out the last fire.
+Formanden fra ovnen|The Furnace Foreman
+En af folkene ved ovnen|One of the furnace folk
+Det er jer med jernet. Vi husker jeres støvler.|You're the one with the iron. We remember your boots.
+Så fik vi fri alligevel.|So we got the day off after all.
+Kom, jeg går foran. Pas på trinnet. Der er et trin.|Come, I'll go first. Mind the step. There is a step.
+Der kom ingen færge. Så lærte jeg at synge efter den.|No ferry came. So I learned to sing for it.
+Er det dig? Så kan jeg vist godt gå nu.|Is that you? Then I think I can go now.
+Min fader gav mig den dåse. Den kunne tre melodier.|My father gave me that box. It knew three tunes.
+Et sted bag dig knaser det i sneen. Ulven fra saksen er fulgt med.|Somewhere behind you the snow crunches. The wolf from the trap has followed you.
+Den har allerede lugtet dine støvler.|It has already smelled your boots.
+Dit eget billede|Your Own Image
+"Jeg har øvet mig på dig hele natten."|"I have been practising you all night."
+"Så er der kun én tilbage. Hvem af os var det?"|"Then only one is left. Which of us was it?"
+Morvars skygge|Morvar's Shade
+Du har noget, der er mit.|You have something that is mine.
+Nogen har fyldt dine flasker|Someone has filled your flasks
+Nogen har lagt noget til dig ved ilden|Someone has left something for you by the fire
+Du var dernede. Du så ham. Du behøver ikke sige noget.|You were down there. You saw him. You don't have to say anything.
+Sådan ser de på dig|How They See You
+Den milde|The Gentle
+Folk lægger små gaver til dig ved ilden.|People leave small gifts for you by the fire.
+Den hårde|The Hard
+Fjender med under 35 % liv tager 12 % mere skade. De er bange for dig.|Enemies below 35% life take 12% more damage. They are afraid of you.
+Midt imellem|In Between
+Ingen ved helt, hvor de har dig.|No one quite knows where they stand with you.
+Hård|Hard
+Mild|Gentle
+Valg ude i verden træffer du ved at stille dig i en af de to cirkler. {0} af {1} er truffet.|You make choices out in the world by standing in one of the two circles. {0} of {1} have been made.
+Det, du har valgt|What You Have Chosen
+Det er ikke glemt.|It has not been forgotten.
+Du har ikke truffet nogen store valg endnu.|You have not made any big choices yet.
++{0} støv|+{0} dust
+Tryk for at springe over|Tap to skip
+Spring slutningen over|Skip the ending
+Korte filmscener|Short film scenes
+Se slutningen igen|Watch the ending again
+Slutningen kan ses igen hjemme i lejren.|You can watch the ending again back at camp.
+Han lånte dybet en klokke. Det beholdt hans mund.|He lent the deep a bell. It kept his mouth.
+Broks bror. Han lovede sig selv, at det kun var for en tid.|Brok's brother. He promised himself it was only for a while.
+Den har kaldt på dig fra den første nat|It has called to you since the first night
+Færgen sejler stadig. Den tager bare ingen med hjem.|The ferry still sails. It just takes no one home.
+Hun sang, så noget værre ikke skulle høre jer|She sang so something worse would not hear you
+Vinteren har fået tænder|Winter has grown teeth
+Den løfter hovedet. Sneen holder op med at falde.|It lifts its head. The snow stops falling.
+Den har hørt alt, hvad du har sagt ved bålet|It has heard everything you said by the fire
+Den bar klokken op ad skrænten og fik aldrig lov at hvile|It carried the bell up the slope and was never allowed to rest
+Den er ældre end skoven, den holder fast i|It is older than the forest it holds on to
+Alt det, Kharn smed væk|Everything Kharn threw away
+De døde på Gravmarken ligger stille nu. Nogen har plantet noget mellem stenene.|The dead on the Grave Fields lie still now. Someone has planted something between the stones.
+På Gravmarken er der stadig fodspor om morgenen. De går samme vej som dig.|On the Grave Fields there are still footprints in the morning. They go the same way as you.
+Halvdan går vejen igennem hver aften med en lygte, hvis nogen er faret vild.|Halvdan walks the road every evening with a lantern, in case someone is lost.
+Huset ved vejen er tomt. Folk siger, at der boede to søskende.|The house by the road is empty. People say a brother and a sister lived there.
+Den gamle eg har fået blade. Børnene har talt dem. Der er syv.|The old oak has leaves. The children have counted them. There are seven.
+Den døde skov brænder stadig. Man kan se den fra muren om natten.|The Dead Forest is still burning. You can see it from the wall at night.
+I Den døde skov er det første græs kommet op. Ingen tør træde på det.|The first grass has come up in the Dead Forest. No one dares step on it.
+Ovnene på Slaggemarken er kolde, og der bor svaler i den største.|The furnaces on the Slag Fields are cold, and swallows live in the biggest one.
+Ovnene på Slaggemarken brænder endnu. Ingen siger højt, hvem der passer dem.|The furnaces on the Slag Fields still burn. No one says out loud who tends them.
+Slaggen er størknet. Man kan gå over den nu, hvis man går hurtigt.|The slag has set. You can walk across it now, if you walk fast.
+Havet går ud og kommer igen, som det skal. De druknede er gået hjem.|The sea goes out and comes back, as it should. The drowned have gone home.
+Havet gør, hvad du siger. Det spørger hver morgen.|The sea does as you say. It asks every morning.
+Nede i gaderne under vandet brænder der én lygte.|Down in the streets under the water, one lantern burns.
+Når vinden er rigtig, kan man høre en kvinde synge ude fra molen.|When the wind is right, you can hear a woman singing out by the pier.
+På Hvidvidden løber en ung ulv foran sit eget spor. Den ser sig tilbage efter dig.|On the White Waste a young wolf runs ahead of its own tracks. It looks back for you.
+På Hvidvidden hyler de, når du går forbi. De kender støvlerne.|On the White Waste they howl when you pass. They know the boots.
+Navnet passer på Hvidvidden igen. Sneen var grå, så længe nogen kan huske.|The White Waste fits its name again. The snow was grey for as long as anyone remembers.
+Somme tider, når du taler, er der lidt for længe stille bagefter. Som om nogen nikker.|Sometimes, when you speak, it is quiet a little too long afterwards. As if someone nods.
+Du taler ikke højt med dig selv mere. Det gør ingen, der har været deroppe.|You no longer talk to yourself out loud. No one does who has been up there.
+Agnes og Torben spiser ved det samme bord. De taler ikke om nøglen.|Agnes and Torben eat at the same table. They do not talk about the key.
+Torben og Agnes spiser ved det samme bord. De taler ikke om nøglen.|Torben and Agnes eat at the same table. They do not talk about the key.
+Brok nynner igen. Det er altid den samme sang, og den er til to.|Brok is humming again. It is always the same song, and it is for two.
+Brok spørger ikke. Han hamrer bare lidt hårdere, når du går forbi.|Brok does not ask. He just hammers a little harder when you walk past.
+Klokken ringer hver aften. Nu betyder det bare, at der er mad.|The bell rings every evening. Now it only means that supper is ready.
+Der hænger ingen klokke over porten. Børnene tæller stjerneskud i stedet.|No bell hangs over the gate. The children count shooting stars instead.
+Du begynder forfra: Klokken i Askeklostret har ringet hver nat i tusind år. Langt mod nord er der nogen, der holder vejret.|You start from the beginning: The bell in the Ashen Abbey has rung every night for a thousand years. Far to the north, someone holds their breath.
+Nogen spørger, hvad der skete deroppe. Du lægger en gren på bålet og siger ingenting.|Someone asks what happened up there. You put a branch on the fire and say nothing.
+Der er altid en plads til dig ved ilden, og den er altid den varmeste.|There is always a place for you by the fire, and it is always the warmest one.
+De rykker lidt til side, når du sætter dig. Så rykker de tilbage igen.|They shift aside a little when you sit down. Then they shift back again.
+Der er en plads til dig ved ilden. Den har været der hele tiden.|There is a place for you by the fire. It was there all along.
+Niveau {0}, {1} fældet, {2} minutter i dybet|Level {0}, {1} slain, {2} minutes in the deep
+Læs historien højt|Read the story aloud
+Fortællerstemme|Narrator voice
+Fortælleren taler engelsk. Teksten på skærmen følger spillets sprog.|The narrator speaks English. The text on screen follows the game's language.
+Telefonens egen stemme læser, mens du spiller.|Your phone's own voice reads while you play.
+Telefonen har ingen engelsk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no English voice. You can get one in the phone's settings.
+Telefonen har ingen dansk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no Danish voice. You can get one in the phone's settings.
+Sæt dig. Jeg fortæller, mens du slås.|Sit down. I will tell the story while you fight.
+Udmattet!|Worn out!
+Flyt helte|Move heroes
+Send herfra|Send from here
+Hent hertil|Bring here
+Kode|Code
+Kopiér koden, åbn spillet det nye sted, og vælg Hent hertil.|Copy the code, open the game in the new place and choose Bring here.
+Kopiér koden|Copy the code
+Her er ingen helte endnu.|There are no heroes here yet.
+Vælg de helte, der skal hentes.|Choose the heroes to bring.
+Erstatter din på niveau {0}|Replaces yours at level {0}
+Hent heltene|Bring the heroes
+Fortryd|Undo
+Sæt koden fra det andet sted ind her.|Paste the code from the other place here.
+Sæt ind|Paste
+Brug koden|Use the code
+Koden er kopieret|The code is copied
+Hold fingeren på koden, og vælg Kopiér|Hold your finger on the code and choose Copy
+Hold fingeren på feltet, og vælg Sæt ind|Hold your finger on the field and choose Paste
+Heltene kunne ikke gemmes på telefonen|The heroes could not be saved on this phone
+Koden kunne ikke læses. Kopiér den igen, og tag det hele med|The code could not be read. Copy it again and take all of it
+Slutningen af koden mangler. Kopiér den igen, og tag det hele med|The end of the code is missing. Copy it again and take all of it
+Det ligner ikke en kode fra DREADFALL|That does not look like a code from DREADFALL
+Der er ingen helte i koden|There are no heroes in the code
+Helten er fra en nyere udgave af spillet. Luk spillet helt, og åbn det igen|The hero is from a newer version of the game. Close the game completely and open it again
+Gør til app|Make it an app
+1. Tryk på Del i Safari. Den kan ligge under de tre prikker.|1. Tap Share in Safari. It may be under the three dots.
+2. Vælg Føj til hjemmeskærm, og tryk Tilføj.|2. Choose Add to Home Screen, then tap Add.
+3. Åbn DREADFALL fra det nye ikon.|3. Open DREADFALL from the new icon.
+Appen har sine egne helte. Flyt dem med Flyt helte.|The app has its own heroes. Move them with Move heroes.
+Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADFALL fra det nye ikon.|Open the browser menu and choose Add to Home screen or Install app. Then open DREADFALL from the new icon.
+Heltens figur|The hero's figure
+Ny|New
+af Pigcraft,|by Pigcraft,
+Ny figur|New figure
+Den gamle|The old one
+Figuren kunne ikke hentes. Prøv igen om lidt.|The figure could not be loaded. Try again in a moment.
+Heltenes og falkens figurer er bygget over|The heroes' and the falcon's figures are built from
+af Pigcraft. Alle har licensen|by Pigcraft. All are licensed
+. De er gjort lettere og har fået skelet.|. They were made lighter and given skeletons.
+Heltenes våben er bygget over|The heroes' weapons are built from
+. Alle har licensen CC BY 4.0. De er gjort lettere.|. All are licensed CC BY 4.0. They were made lighter.
+af Pigcraft. Alle har licensen CC BY 4.0. De er gjort lettere.|by Pigcraft. All are licensed CC BY 4.0. They were made lighter.
+af factaforge,|by factaforge,
+af NicholasDeStefano. Alle har licensen CC BY 4.0. De er gjort lettere.|by NicholasDeStefano. All are licensed CC BY 4.0. They were made lighter.
+Curved Assassin Daggers - Blued Thorn Pair|Curved Assassin Daggers - Blued Thorn Pair
+Executioner Greataxe - Pitted Dark Steel|Executioner Greataxe - Pitted Dark Steel
+Crystal Tipped Sorcerer Staff - Violet Gem|Crystal Tipped Sorcerer Staff - Violet Gem
+Bone Carved Shortbow - Recurve Hunter|Bone Carved Shortbow - Recurve Hunter
+Medieval Longsword - Battle-Ready Fantasy Weapon|Medieval Longsword - Battle-Ready Fantasy Weapon
+Fallen Paladin in Corrupted Black Plate Armor|Fallen Paladin in Corrupted Black Plate Armor
+Dark Fantasy Sorceress, Crystal Staff|Dark Fantasy Sorceress, Crystal Staff
+Dark Fantasy Gravekeeper with Lantern|Dark Fantasy Gravekeeper with Lantern
+High Elf Archer with Recurve Longbow|High Elf Archer with Recurve Longbow
+Night Falcon, Dark Fantasy Amber-Eyed Bird|Night Falcon, Dark Fantasy Amber-Eyed Bird
+Night Hunter Assassin - Dark Fantasy|Night Hunter Assassin - Dark Fantasy
+Monstre|Monsters
+Nye figurer|New figures
+Monstrenes figurer|The monsters' figures
+De gamle|The old ones
+Figurerne til monstre, folk og ting er bygget over|The figures for monsters, people and things are built from
+af Pigcraft|by Pigcraft
+af M ANIMATION,|by M ANIMATION,
+af M ANIMATION|by M ANIMATION
+af Pigcraft. Alle har licensen CC BY 4.0. De er gjort lettere, og de levende har fået skelet.|by Pigcraft. All are licensed CC BY 4.0. They were made lighter, and the living ones were given skeletons.
+Skeleton Warrior|Skeleton Warrior
+Less Poly Boney Dark Spider Demon Evil Faceless|Less Poly Boney Dark Spider Demon Evil Faceless
+Ash-Grey Cultist - Ritual Mask & Chains|Ash-Grey Cultist - Ritual Mask & Chains
+Dark Necromancer - Corrupted Staff & Skulls|Dark Necromancer - Corrupted Staff & Skulls
+Grim Reaper - Glowing Rune Scythe|Grim Reaper - Glowing Rune Scythe
+Pale Horror Skeleton Creature|Pale Horror Skeleton Creature
+Giant Stone Magma Golem|Giant Stone Magma Golem
+Drowned Hag - Waterlogged Horror Witch|Drowned Hag - Waterlogged Horror Witch
+Realistic Crab 3D Model|Realistic Crab 3D Model
+Reef Coral Golem Sea Creature|Reef Coral Golem Sea Creature
+Black Wolf – Pale-Eyed Fierce Dark Predator|Black Wolf – Pale-Eyed Fierce Dark Predator
+Skeletal Lich King in Bone Crown and Robes|Skeletal Lich King in Bone Crown and Robes
+Demon Lord – Ember-Cracked Corrupted Armor|Demon Lord – Ember-Cracked Corrupted Armor
+Dark Faceless cosmic Phantom|Dark Faceless cosmic Phantom
+Bone Seraph Skeletal Angel|Bone Seraph Skeletal Angel
+Faceless Vampire Countess in Veiled Gothic Gown|Faceless Vampire Countess in Veiled Gothic Gown
+Corrupted King in Black Armor with Bone Crown|Corrupted King in Black Armor with Bone Crown
+Harbour Cutthroat - Iron Hook Brigand|Harbour Cutthroat - Iron Hook Brigand
+Dwarven Runesmith with Rune War Hammer|Dwarven Runesmith with Rune War Hammer
+Corrupted Monk - Ash-Grey Ritual Robes|Corrupted Monk - Ash-Grey Ritual Robes
+Grim Bounty Hunter - Dark Fantasy Manhunter|Grim Bounty Hunter - Dark Fantasy Manhunter
+Dark Forest Witch|Dark Forest Witch
+Floating Rune Monolith - Ancient Stone|Floating Rune Monolith - Ancient Stone
+Ancient Stone Gate Ruin - Moss Covered|Ancient Stone Gate Ruin - Moss Covered
+Stone Sarcophagus with Effigy Lid|Stone Sarcophagus with Effigy Lid
+Weathered Stone Crypt Entrance|Weathered Stone Crypt Entrance
+Runic Treasure Chest - Iron Bound|Runic Treasure Chest - Iron Bound
+Gravestone Golem - Cemetery Guardian|Gravestone Golem - Cemetery Guardian
+CC BY 4.0|CC BY 4.0
+Legendarisk|Legendary
+Blodsmag|Taste of blood
+Rasende|Raging
+Ustoppelig|Unstoppable
+Dødens høst|Death's harvest
+{0} drab|{0} kills
+Så det er dig, de hvisker om dernede. Jeg tager dit hoved med hjem.|So you are the one they whisper about down there. I am taking your head home.
+Stå stille. Så går det hurtigt.|Stand still. It will be quick.
+De andre er bange for dig. Jeg ville se hvorfor.|The others fear you. I wanted to see why.
+Du slog {0} ihjel. Vi lå i samme grav.|You killed {0}. We lay in the same grave.
+Kan du huske mig? Jeg kan huske dig.|Do you remember me? I remember you.
+Det, du skar i mig, er groet skævt sammen. Se selv.|What you cut has grown back crooked. See for yourself.
+Jeg har øvet mig, siden vi sås.|I have practised since we met.
+Du lå så stille sidst. Læg dig igen.|You lay so still last time. Lie down again.
+Jeg har slået dig ihjel én gang. Det er nemmere anden gang.|I have killed you once. It is easier the second time.
+Du gik midt i det hele. Det gør man ikke.|You left in the middle of it. That is not done.
+Løb du fra mig? Jeg fandt dig igen.|Did you run from me? I found you again.
+Jeg er færdig med at løbe. En af os bliver her.|I am done running. One of us stays here.
+Ikke i dag. Men nu ved jeg, hvordan du slår.|Not today. But now I know how you strike.
+Vi er ikke færdige.|We are not finished.
+Godt. Jeg kommer igen, når det er mørkt.|Good. I will be back when it is dark.
+Læg dig ned. Sådan.|Lie down. There.
+Jeg troede, du var større.|I thought you would be bigger.
+Husk mit navn. Det er alt.|Remember my name. That is all.
+Så blev det dig. Godt.|So it was you. Good.
+{0} er tilbage|{0} is back
+Stærkere end sidst|Stronger than last time
+Stærkere end nogensinde|Stronger than ever
+{0} slap væk|{0} got away
+Den har lært dig at kende|It has got to know you
+{0} er besejret|{0} is defeated
+Den kommer ikke igen|It will not return
+Hjemvendt|Returned
+Kommet hjem|Home again
+Bygger op igen|Rebuilding
+Omrejsende købmand|Travelling merchant
+Se varerne|See the goods
+Varer fra vejen|Goods from the road
+Der er du!|There you are!
+Godt at se dig.|Good to see you.
+Kom og få varmen.|Come and get warm.
+Pas på dig selv.|Take care of yourself.
+Det er den, der ryddede her!|That is the one who cleared this place!
+Vi gik herfra med det, vi kunne bære. Nu bærer vi det hjem igen.|We left with what we could carry. Now we are carrying it home.
+I går var her kun knogler. I dag er her suppe.|Yesterday there were only bones here. Today there is soup.
+Børnene tør sove igen. Det gør jeg også næsten.|The children dare to sleep again. So do I, almost.
+Vi har tændt ild. Kan den ses langt væk? Godt. Så ved de, at vi er her.|We have lit a fire. Can it be seen from afar? Good. Then they know we are here.
+Min far er begravet lige derovre. Han blev liggende denne gang.|My father is buried right over there. He stayed down this time.
+Man glemmer, hvordan stilhed lyder. Den er god.|You forget what silence sounds like. It is good.
+Der kommer stadig nogle af dem om natten. Men de er færre.|Some of them still come at night. But there are fewer.
+Jeg så dig slås. Jeg stod bag en sten. Jeg kommer til at fortælle det bedre, end det var.|I saw you fight. I stood behind a rock. I will tell it better than it was.
+Vi samler brædder og sten. Det kan blive til et tag inden vinteren.|We are gathering boards and stones. It may be a roof before winter.
+Her stinker stadig af ham. Men døren er åben.|It still stinks of him here. But the door is open.
+Vi troede, stedet var tabt. Det var det også.|We thought this place was lost. It was, too.
+{0} gik forbi i nat. Den spurgte efter dig.|{0} walked past last night. It asked for you.
+Her. Det er ikke meget. Det er dit alligevel.|Here. It is not much. It is yours all the same.
+{0} af {1} steder er fri|{0} of {1} places are free
+Folk er på vej hjem|People are on their way home
+Bag dig bliver der tændt en ild. Nogen har holdt øje med dig.|Behind you a fire is lit. Someone has been watching you.
+Varer! Ærlige varer!|Goods! Honest goods!
+Sandstorm|Sandstorm
+Ingen kan se langt. Heller ikke dem|No one can see far. Neither can they
+Noget kommer ud af stormen|Something comes out of the storm
+Stormen lægger sig|The storm settles
+Den har gravet noget frem|It has dug something up
+Baghold|Ambush
+De lå og ventede på dig|They lay waiting for you
+Du brød bagholdet|You broke the ambush
+Ikke nu. Du har selskab.|Not now. You have company.
+Kom nærmere. Jeg har kun én vare. Det er dig.|Come closer. I have only one item for sale. It is you.
+Alt er til salg. Også dig.|Everything is for sale. You too.
+Du spurgte ikke, hvad det koster.|You did not ask what it costs.
+Den falske købmand|The false merchant
+Den falske købmand er faldet|The false merchant has fallen
+Varerne var ægte nok|The goods were real enough
+Vibration ved store slag|Vibration on heavy hits
+Vejen til Askeporten|The Road to Ashgate
+Følg vejen op til lejren|Follow the road up to the camp
+Vejen op|The way up
+Bag den gamle port|Behind the old gate
+Udsigten|The view
+Under lejren|Below the camp
+Gå bare. Jeg ved, hvor vejen ender.|Go on. I know where the road ends.
+Stemmen ser dig gennem dem.|The Voice sees you through them.
+Han så, hvordan Stemmen kom op.|He saw how the Voice came up.
+De druknede spærrer vejen, til de får fred.|The drowned block the way until they find peace.
+Klangen kan måske holde Stemmen nede.|Its ring may keep the Voice down.
+Han gav Stemmen klokkens knebel.|He gave the Voice the clapper of the bell.
+Brok kan se, hvem der har smedet den.|Brok can tell who forged it.
+De leder folk i ring, så ingen når smedjen.|They lead people in circles, so no one reaches the forge.
+Han taler for Stemmen og vogter vejen.|He speaks for the Voice and guards the road.
+De viser, hvad Kharn smeder dernede.|They show what Kharn is forging down there.
+De spærrer vejen ned til Kharn.|They block the way down to Kharn.
+Han smeder en mund til Stemmen.|He is forging a mouth for the Voice.
+Du bærer knebelen. Nu vil den tale gennem dig.|You carry the clapper. Now it wants to speak through you.
+Få Stemmen til at tie. Du bærer knebelen. Nu vil den tale gennem dig.|Silence the Voice. You carry the clapper. Now it wants to speak through you.
+Noget ude i havet svarer Stemmen.|Something out at sea answers the Voice.
+Uden lys går folk ud i vandet.|Without light, people walk into the water.
+Han holder den druknede by lukket.|He keeps the drowned city shut.
+Vandet holder de druknede fast.|The water holds the drowned in place.
+Klangen kan få dronningen til at huske.|Its ring may make the queen remember.
+Havet stiger, så længe hun kalder.|The sea rises as long as she calls.
+Solen stod ikke op i morges.|The sun did not rise this morning.
+Lytteren tager kun den, der er alene.|The Listener only takes those who are alone.
+Hun åbnede døren for det, der lytter.|She opened the door to that which listens.
+Gennem dem hører den alt, hvad I siger.|Through them it hears everything you say.
+Uret kan få solen op igen.|The clock can raise the sun again.
+Mørket varer, så længe den lytter.|The dark lasts as long as it listens.
+Døren giver sig ikke|The door will not budge
+Den ser dig gennem de sorte lys. Sluk dem først|It sees you through the black candles. Put them out first
+Vejen er spærret|The way is blocked
+Den åbner sig, når de sorte lys er slukket|It opens when the black candles are out
+Du kom op af sandet. Du er den første i syv nætter.|You came up out of the sand. You are the first in seven nights.
+Jeg ringede med klokken, før jeg blev blind. Nu tier den, og noget taler gennem de døde. Vi kalder det Stemmen.|I rang the bell before I went blind. Now it is silent, and something speaks through the dead. We call it the Voice.
+Den ser os gennem tre sorte lys ude på Gravmarken. Sluk dem, før den finder herind.|It sees us through three black candles out on the Grave Fields. Put them out before it finds its way in here.
+Hvad er der sket?|What has happened?
+Du rører ikke mine lys. Du slår bare. Så lærer jeg dig at kende på larmen.|You leave my candles alone. You only strike. Then I will know you by the noise.
+Vejene er åbne|The roads are open
+Der er huler, fremmede og folk, der har brug for dig|There are caves, strangers and people who need you
+Tak. Det var ikke mig, der talte. Den låner os, når vi er døde.|Thank you. That was not me speaking. It borrows us when we are dead.
+Den ligger under klostret. Så længe klokken ringede, kunne vi ikke høre den.|It lies beneath the monastery. As long as the bell rang, we could not hear it.
+Den leder efter én, der stadig trækker vejret. Den har spurgt os alle om dig.|It is looking for someone who still draws breath. It has asked all of us about you.
+En befriet død|A freed soul
+Tre lys, sagde hun. Hun har aldrig set dem. Det er mig, der har set hende.|Three candles, she said. She has never seen them. It is I who have seen her.
+Den låner de dødes stemmer. Den ligger under klostret, og den leder efter dig.|It borrows the voices of the dead. It lies beneath the monastery, and it is looking for you.
+Den tavse klokke|The silent bell
+Edda ved porten|Edda at the gate
+Folk i lejren har brug for hjælp, når de tre lys er slukket.|People in the camp need help once the three candles are out.
+Gå ud ad porten til Gravmarken|Go out through the gate to the Grave Fields
+i hvert slag|with every hit
+så meget kan du tåle|is how much you can take
+stopper {0} % af skaden|stops {0}% of the damage
+{0} % af vejen til niveau {1}|{0}% of the way to level {1}
+Vis mere|Show more
+Vis mindre|Show less
+Fordel selv|Spend them myself
+Helten bliver stærkere af sig selv, hver gang du stiger i niveau.|The hero grows stronger automatically every time you level up.
+Alle egenskabspoint er brugt|All attribute points are spent
+egenskabspoint|attribute points
+Tag alle point tilbage|Take all points back
+{0} egenskabspoint er fordelt for dig|{0} attribute points were spent for you
++3 egenskabspoint|+3 attribute points
+evnepoint. Vælg en evne, der lyser|skill points. Pick a glowing skill
+Ingen evnepoint lige nu|No skill points right now
+Ingen evnepoint lige nu. Du får ét på niveau {0}|No skill points right now. You get one at level {0}
+Forbedr for 1 point|Improve for 1 point
+Lær for 1 point|Learn for 1 point
+Køb|Buy
+Sælg|Sell
+Eliksirer|Potions
+Eliksir|Potion
+Dagens fund|Today's find
+Ukendt ting|Unknown item
+Solgt. Der kommer et nyt i morgen|Sold. A new one comes tomorrow
+Du mangler {0} guld|You need {0} more gold
+Tasken er fuld. Sælg noget først|Your bag is full. Sell something first
+Køb og tag på for {0} guld|Buy and equip for {0} gold
+Kun køb|Just buy
+Du ser først, hvad det er, når du har betalt. Det kan være alt fra almindeligt til legendarisk.|You only see what it is after you have paid. It can be anything from common to legendary.
+Den er din. Der kommer et nyt fund i morgen.|It is yours. A new find comes tomorrow.
+Tryk på en vare for at se den. Grøn pil betyder, at den er bedre end det, du har på.|Tap an item to see it. A green arrow means it is better than what you are wearing.
+Dagens fund er en legendarisk ting, som skifter hver dag.|Today's find is a legendary item that changes every day.
+Der er nye varer, hver gang du er steget i niveau.|There are new wares every time you have levelled up.
+Sælg alt skrammel for {0} guld|Sell all junk for {0} gold
+Du har intet skrammel|You have no junk
+Én ting.|One item.
+{0} ting.|{0} items.
+Det, der er bedre end dit eget, bliver aldrig solgt.|Anything better than your own is never sold.
+Tasken er tom.|Your bag is empty.
+Sælg for {0} guld|Sell for {0} gold
+Tryk på en ting for at se den og sælge den alene. Tallet under tingen er prisen.|Tap an item to see it and sell it on its own. The number below it is the price.
+Når du sælger udstyr, får du også lidt jernstøv, som Brok bruger i smedjen.|Selling gear also gives you a little iron dust, which Brok uses in the smithy.
+Giver {0} % af dit liv og {1} % af din mana med det samme.|Restores {0}% of your life and {1}% of your mana at once.
+Dit bælte|Your belt
+Bæltet er fyldt.|Your belt is full.
+Fyld bæltet for {0} guld|Fill your belt for {0} gold
+Køb {0} for {1} guld|Buy {0} for {1} gold
+Her gør dit guld dig stærkere. Vælg dit yndlingsudstyr.|Here your gold makes you stronger. Pick your favourite gear.
+Akt {0}|Act {0}
+Akt {0}: {1}|Act {0}: {1}
+Mere at finde|More to find
+Der er nu fremmede og hemmeligheder i {0}|There are now strangers and secrets in {0}
+De druknede|The Drowned
+Den lange nat|The Long Night
+Stemmen er tavs. Nu stiger havet, og noget derude leder efter den.|The Voice is silent. Now the sea is rising, and something out there is looking for it.
+Havet har lagt sig. Men i morges stod solen ikke op.|The sea has settled. But this morning the sun did not rise.
+De døde herude taler alle med den samme stemme.|The dead out here all speak with the same voice.
+Munkene ringede med klokken her. Nu er den tavs, og abbeden lukker ingen ind.|The monks rang the bell here. Now it is silent, and the abbot lets no one in.
+Noget har lagt æg under det gamle kapel.|Something has laid eggs beneath the old chapel.
+Stemmen får folk til at gå i ring herude. Smedjen ligger på den anden side.|The Voice makes people walk in circles out here. The forge lies on the other side.
+En konge ligger begravet her. Han ligger bare ikke stille.|A king is buried here. He just does not lie still.
+Ingen historie og ingen bund. Gå, så langt du tør.|No story and no bottom. Go as far as you dare.
+Her løb smedjen over. Porten ned til Kharn er for enden af vejen.|This is where the forge ran over. The gate down to Kharn is at the end of the road.
+Glasset husker alle, der går forbi. Også dig.|The glass remembers everyone who passes. You too.
+Brok og Kharns gamle smedje. I bunden smeder Kharn en mund til Stemmen.|Brok and Kharn's old forge. At the bottom, Kharn is forging a mouth for the Voice.
+Her ligger Stemmen. Den vil tale gennem den knebel, du bærer.|Here lies the Voice. It wants to speak through the clapper you carry.
+Havet stiger hver nat, og de druknede går i land.|The sea rises every night, and the drowned come ashore.
+Skibet sank for længe siden. Kaptajnen har ikke opdaget det.|The ship sank long ago. The captain has not noticed.
+Byen lå på havets bund. Dronning Ysra har løftet den op for at lede efter Stemmen.|The city lay on the sea floor. Queen Ysra has raised it to search for the Voice.
+Her er nat hele døgnet. Det, der lytter, tager dem, der går alene.|Here it is night all day long. The thing that listens takes those who walk alone.
+Flokken kommer herfra. Den største er stadig kun en unge.|The pack comes from here. The biggest is still only a cub.
+Øverst bor Lytteren. Den hører alt, hvad du siger.|At the top lives the Listener. It hears everything you say.`;
