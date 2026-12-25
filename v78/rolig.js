@@ -44,15 +44,21 @@ PLAN.start.push({rum:[
    ' ................',
    '  .....k........',
    '     .........']},
-  {n:'Under lejren',x:24,y:7,k:[
-   '    P %...% P',
+  // pladsen med de tre portaler: Iron, Blood og Bone (grad.js)
+  {n:'De tre porte',x:24,y:4,k:[
+   '    .......',
    '   .........',
+   '  ...........',
+   ' .............',
    ' .............',
    '...............',
    '...............',
-   'o..............',
-   ' .............o',
+   '...............',
+   '...............',
+   ' .............',
+   ' .............',
    '  ...........',
+   '   .........',
    '    .......']}],
   bro:[[29,35,4,14],[29,15,4,13]]});
 const UDSIGT={tid:7.6,ned:5.6,fra:[-25,-27]};   // hvor længe man ser, hvornår kameraet går op igen, og hvor klostret ligger fra udsigten
@@ -60,12 +66,11 @@ const lysR=window.lysNu;window.lysNu=dt=>G&&H&&iVej()?ROLIG.sol:lysR?lysR(dt):nu
 function vejStil(){
   const g=G.g,E=G.earth=new Float32Array(N*N).fill(1),P=(m,x,y,o={})=>G.props.push({m,x,y,r:R()*6,...o}),lys=(x,y)=>{P('brazier',x,y,{r:0,s:.75});g[(y|0)*N+(x|0)]=2;G.lamps.push({x,y,h:.85,s:.7,lr:3,li:.3});G.lights.push({x,y,r:4.5,i:.3,c:'warm'})};
   for(let y=8;y<53;y++)for(let x=29;x<33;x++)if(R()<.36+(53-y)*.012)E[y*N+x]=.05+R()*.3;   // mere og mere brolægning, jo tættere man kommer på folk
-  G.foes=[];G.chests=[];G.gates=[{x:32.5,y:8.5,til:'camp',ud:1,n:'Askeporten',c:[1,.72,.4]}];G.lights.push({x:32.5,y:8.5,r:4,i:.3,c:'warm'});
-  P('arch',32.5,7.5,{r:0,s:1.5});lys(29.5,10.5);lys(35.5,10.5);lys(28.5,17.5);
+  G.foes=[];G.chests=[];G.gates=[];for(const[x,y]of gradPlads())lys(x,y);lys(28.5,19.5);
   for(const[m,x,y,s,r]of[['stub',27.5,44.5,1,0],['pillar',35.5,42.5,1,.1],['statue',36.500,35,1.2,-.7],['stub',26,20.5,1.1,0],['pillar',36.5,22.5,1,0],['kors',21.5,37.5,1.3,.1],['grav',23.2,37.8,1.2,0],['grav',37.8,17.5,1.2,.1]])P(m,x,y,{s,r,klit:1});
   klitSten();for(const[x,y]of[[24.5,44],[38.5,28],[23.5,14.5],[40.5,12.5]])P(R()<.5?'trae':'trae2',x,y,{s:rnd(.75,.95),klit:1});
-  heap(35,52,3,JUNK.start);heap(34.2,28.8,3,JUNK.start);heap(25.6,12.8,3,JUNK.start);
-  for(const[k,x,y]of[['skel',31,43.5],['skel',30.3,24],['imp',31.7,23],['skel',30,13],['imp',33.5,13.5]]){const e=foe(k,x,y);e.hp=e.max*=ROLIG.liv;e.dmg*=ROLIG.skade}
+  heap(35,52,3,JUNK.start);heap(34.2,28.8,3,JUNK.start);heap(37.2,12.8,3,JUNK.start);
+  for(const[k,x,y]of[['skel',31,43.5],['skel',30.3,24],['imp',31.7,23],['skel',30,20.5],['imp',31.8,20]]){const e=foe(k,x,y);e.hp=e.max*=ROLIG.liv;e.dmg*=ROLIG.skade}
   G.vej={sted:G.plads&&G.plads[0]||{x:23.5,y:31.5}};goal()}
 /* klostret i det fjerne: en mørk silhuet på et bjerg. Tårnet har en bue, hvor klokken skulle hænge, og den er tom */
 let fjernt=null;

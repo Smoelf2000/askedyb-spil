@@ -224,11 +224,13 @@ const hovedOp=(Q,P,f)=>{q1.set(Q[20],Q[21],Q[22],Q[23]);v1.set(1,0,0).applyQuate
 // buen: venstre arm frem, højre hånd ved kinden, kroppen vendt fra siden
 const BUE=(k,s)=>[['sp1',0,-.45,0],['sp2',0,-.85,0],['sp3',0,-1.05,0],['neck',0,-.5,0],['head',0,-.12,0],['shoL',0,-1.2,0],['armL',0,-1.5,-.05],['foreL',0,-1.52,-.03],['handL',-1.57,-1.52,0],['shoR',0,-1.1,0],['armR',0,-.75-.35*k,.05-.1*k],['foreR',0,1.5-.9*(1-k)+s*.8,-.1],['handR',0,1.5,-.1]],BUEM=J.map(n=>/leg|shin|foot|toe|hips/.test(n)?0:1);
 class Fjende extends Figur{
-  constructor(e,F){const r=i=>{const x=Math.sin((e.seed||0)*91.7+i*47.3)*9871.1;return x-Math.floor(x)};const X=window.M3&&M3.h3(M3.slags(e)),dl=F.dele(r),A=X&&X.F;if(A)F={...F,...A};super({...F,dele:dl,wr:X&&X.vaab!==undefined?X.vaab:F.wr(r),wl:X&&X.vaab!==undefined?null:F.wl(r),...(X?{h3:X,stof:X.stof}:{})});if(X)X.klar(this,e);if(X&&X.hjelm)this.hat(dl.find(n=>/^K_(hjelm|horn|hue)$/.test(n)));this.F=F;this.r=r;if(!F.boss)this.g.scale.multiplyScalar(.95+r(7)*.12);this.ph=r(8);this.hu=0;this.no=0;this.st=1;this.aim=0;this.sl=0;this.t=r(6)*9;if(e.lk&&F.wr(r)&&this.w.L&&F===FJENDE.weaver)this.w.R.m.scale.x=-1;if(e.born>0)this.play('s_up',Math.max(.5,e.born),{fuld:1,ind:.01});this.first=1}
+  constructor(e,F){const r=i=>{const x=Math.sin((e.seed||0)*91.7+i*47.3)*9871.1;return x-Math.floor(x)};const X=window.M3&&M3.h3(M3.slags(e)),dl=F.dele(r),A=X&&X.F;if(A)F={...F,...A};super({...F,dele:dl,wr:X&&X.vaab!==undefined?X.vaab:F.wr(r),wl:X&&X.vaab!==undefined?null:F.wl(r),...(X?{h3:X,stof:X.stof}:{})});if(X)X.klar(this,e);this.vb=X?M3.vaaben(e):null;if(this.vb)this.greb(e);if(X&&X.hjelm)this.hat(dl.find(n=>/^K_(hjelm|horn|hue)$/.test(n)));this.F=F;this.r=r;if(!F.boss)this.g.scale.multiplyScalar(.95+r(7)*.12);this.ph=r(8);this.hu=0;this.no=0;this.st=1;this.aim=0;this.sl=0;this.t=r(6)*9;if(e.lk&&F.wr(r)&&this.w.L&&F===FJENDE.weaver)this.w.R.m.scale.x=-1;if(e.born>0)this.play('s_up',Math.max(.5,e.born),{fuld:1,ind:.01});this.first=1}
   slut(){this.vmat.dispose()}
+  /* de færdige våben hentes første gang, de skal bruges. Til da holder figuren spillets egne */
+  greb(e){const v=M3.vaaben(e);this.vb=v;for(const s of['R','L'])if(v&&v[s]){const n=VAABEN.til(v[s],()=>{this.vb={}});if(n){this.arm(s,n);if(s==='R'&&v.L===v.R)this.w.R.m.scale.x=-Math.abs(this.w.R.m.scale.x)}}}
   // hovedtøj på en færdig 3D-figur: samme hjelm som før, sat fast på hovedet
   hat(n){if(!n)return;const m=new T.Mesh(I.decode(n),this.vmat),h=D.rest.head;m.position.set(-h[0]*HAT,-h[1]*HAT+.012,-h[2]*HAT-.012);m.scale.setScalar(HAT);m.castShadow=true;m.frustumCulled=false;this.haeng(this.bn.head,m)}
-  styr(e,t,dt){const F=this.F;if(LET.ro(this,e))return;
+  styr(e,t,dt){const F=this.F;if(LET.ro(this,e))return;if(this.vb){const v=M3.vaaben(e);if(v&&(v.R!==this.vb.R||v.L!==this.vb.L))this.greb(e)}
     if(e.dead){if(!this.doed){this.doed=1;const n=F.die[this.no=Math.floor(this.r(9)*F.die.length)];this.play(n,clip(n).t*(F.boss?1.3:.8),{hold:1,fuld:1,ind:.05})}}
     else{
       if(this.doed){this.doed=0;this.stop()}

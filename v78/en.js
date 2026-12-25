@@ -363,6 +363,13 @@ Meget hurtig mana|Very fast mana
 Rigdommens alter|Altar of Riches
 Flere fund og mere guld|Better finds and more gold
 Normal|Normal
+Første rejse|First Journey
+Rejse|Journey
+Nem|Easy
+Svær|Hard
+Iron|Iron
+Blood|Blood
+Bone|Bone
 Som dybet er flest.|The deep as most know it.
 Mareridt|Nightmare
 Fjender er op til 11 niveauer højere, hurtigere og oftere udvalgte. Ældgamle ting kan falde.|Enemies are up to 11 levels higher, faster and more often chosen. Ancient items can drop.
@@ -661,7 +668,18 @@ Klaret i dag. Bedste tid: {0}.|Done today. Best time: {0}.
 Belønning: en sætdel eller en unik ting, en ædelsten og guld.|Reward: a set piece or a unique item, a gem and gold.
 Ikke nu|Not now
 Etage {0} af 3: find lysporten|Floor {0} of 3: find the gate of light
-Ny sværhedsgrad: {0}|New difficulty: {0}
+Ny rejse: {0}|New journey: {0}
+Sværhedsgrad: {0}|Difficulty: {0}
+Fjender slår mildere og falder hurtigere|Enemies hit softer and fall faster
+Fjender slår mildere|Enemies hit softer
+og falder hurtigere|and fall faster
+Fjender er langt farligere,|Enemies are far deadlier,
+men giver bedre bytte|but drop better loot
+Sådan er spillet tænkt|The way the game is meant to be
+Fjender er langt farligere, men giver bedre bytte|Enemies are far deadlier, but drop better loot
+De tre porte|The three gates
+Gå gennem Iron, Blood eller Bone|Walk through Iron, Blood or Bone
+Tre porte. Vælg selv, hvor ondt det skal gøre.|Three gates. Choose for yourself how much it should hurt.
 Du skifter ved vejstenen i lejren|You change it at the waystone in camp
 Dybets mærke {0}|Mark of the Deep {0}
 +3 % skade og +2 % liv for altid|+3% damage and +2% life forever
