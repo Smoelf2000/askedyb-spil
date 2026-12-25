@@ -3279,6 +3279,11 @@ Skibet, som han huskede det.|The ship, as he remembered it.
 Havet lukkede sig om den.|The sea closed around it.
 En mælketand.|A milk tooth.
 Tal frit.|Speak freely.
+Solen står op uden ham nu.|The sun rises without him now.
+Fuglene synger over ham.|The birds sing above him.
+Der er lukket.|We are closed.
+Mødet er hævet.|The meeting is adjourned.
+Bank på den. Den synger.|Knock on it. It sings.
 Bager|Baker
 Brødet er fra i går. Jeg er fra i forgårs.|The bread is from yesterday. I'm from the day before.
 Tag et. Du ser tynd ud under alt det jern.|Take one. You look thin under all that iron.

@@ -257,7 +257,7 @@ class Folk extends Figur{
   styr(e,t,dt){if(e.gest!==this.ge){this.ge=e.gest;if(e.gest)this.play(e.gest[0],e.gest[1],{fuld:e.gest[2]?1:0,ind:.12})}
     this.pose({mv:e.mv||0,takt:e.mv?TAL.takt*.8:1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0);if(this.F.ret)rank(Q,this.F.ret,this.F.bag)}},dt);this.cloth(dt,true)}
 }
-function lav(e){const k=!e.lk&&e.T&&e.T.ny||e.look||e.k;if(e.pl)return new Helt(e);if(window.M3&&(k==='imp'||k==='krabbe')&&M3.til(k))return new M3.Edderkop(e,k);const F=FJ(k);if(!F)return null;return e.k==='npc'?new Folk(e,{...F,...window.M3&&M3.person(e)}):new Fjende(e,F)}
+function lav(e){const k=!e.lk&&e.T&&e.T.ny||e.look||e.k;if(e.pl)return new Helt(e);const s3=window.M3&&M3.til(M3.slags(e));if(s3&&M3.ben8(s3))return new M3.Edderkop(e,s3);const F=FJ(k);if(!F)return null;return e.k==='npc'?new Folk(e,{...F,...window.M3&&M3.person(e)}):new Fjende(e,F)}
 /* dele til portrætter og menubilleder */
 function dele4(look,t){if(KLASSE[look]&&t!=null)return saet(KL(look).b,t);const F=FJ(look);return F?F.dele(i=>[.3,.9,.9][i]??.5):null}
 const udstyr=look=>dele(null,KL(look)||KLASSE.weaver);

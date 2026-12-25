@@ -26,10 +26,10 @@ const nyeOpgaver=(...L)=>{SIDE.push(...L);for(const q of L)Q[q.id]=q};
 HOOK.push(t=>{if(t==='enter'&&H&&!H.laan&&G.land&&!(H.open[G.area]>0))H.open[G.area]=1});   // opgaverne om et land kommer, når man har set det
 
 /* ---------- Det store sand: klitter, oaser og et begravet tempel (niveau 14 til 16, syd for Slaggemarken) ---------- */
-nySlags('mumie','druknet',{n:'Sandsvøbt',farve:[2,1.55,.95,.88],gore:['#c9a56a','#7a5a34'],hp:34,xp:17});
-nySlags('skarab','krabbe',{n:'Skarabæ',farve:[.5,1.1,.75,.85],gore:['#2f6a5a','#ffcf5a'],hp:36,xp:21});
+nySlags('mumie','druknet',{fig:'mumie',n:'Sandsvøbt',farve:[2,1.55,.95,.88],gore:['#c9a56a','#7a5a34'],hp:34,xp:17});
+nySlags('skarab','krabbe',{fig:'skarab',glod:[1,.7,.2],n:'Skarabæ',farve:[.5,1.1,.75,.85],gore:['#2f6a5a','#ffcf5a'],hp:36,xp:21});
 nySlags('solpraest','cult',{n:'Solpræst',farve:[2,1.2,.35,.8]});
-nySlags('sandgolem','golem',{n:'Sandgolem',farve:[1.7,1.2,.65,.85],gore:['#c9a56a','#8a6a3a']});
+nySlags('sandgolem','golem',{fig:'sandgolem',glod:[1,.7,.2],glodL:0xffb040,n:'Sandgolem',farve:[1.7,1.2,.65,.85],gore:['#c9a56a','#8a6a3a']});
 nytLand('oerken',{n:'Det store sand',akt:1,fra:'slagge',vej:[[25,37],[27,48],[24,60]],lv:[14,16],d:'Et hav uden vand.',mix:['mumie','mumie','skarab','mumie','solpraest','sandgolem'],
   tema:{sand:1,nowater:1,sprk:[1.3,.8,.2],fog:[.2,.125,.075],warm:[.48,.28,.13],amb:[.17,.135,.112],floor:[.7,.62,.51],wall:[2.2,1.65,1.12],fall:[.25,.8,.78],mote:[[1,.75,.4],[.8,.55,.3]],taage:.6,bund:{k:'hav',y:-.12,strand:1}},
   flader:{g:'klost',j:'sand',m:'mur',mos:0,mosC:[0,0,0]},
@@ -52,10 +52,10 @@ nyeOpgaver({id:'v1',who:'ylva',open:'oerken',n:'Karavanen',t:'Min bror førte en
   {id:'v2',who:'brok',open:'oerken',n:'Solens guld',t:'En konge dernede gik i graven med solen på hovedet. Det er ikke guld. Det er noget, der er varmere. Jeg vil se, om han kan undvære den.',type:'bounty',a:'oerken',f:0,k:'sandgolem',name:'Gravens vogter',mods:['sej','ild'],sc:1.35,hp:2.4,r:{up:1,gold:260},d:'Se, den gløder stadig. Den må du have med i essen.'});
 
 /* ---------- Sangskoven: levende skov med høje træer, bregner, bække og sol gennem bladene (niveau 5 til 7, øst for Gravmarken) ---------- */
-nySlags('loevkryb','imp',{n:'Løvkryb',farve:[.5,1.25,.3,.85],gore:['#6fae3a','#2c4a1c']});
+nySlags('loevkryb','imp',{fig:'loevkryb',glod:[1,.8,.2],n:'Løvkryb',farve:[.5,1.25,.3,.85],gore:['#6fae3a','#2c4a1c']});
 nySlags('rodskytte','archer',{n:'Rodskytte',farve:[.95,.85,.4,.8],gore:['#7a6a3a','#4a6a2a']});
-nySlags('skovaand','wraith',{n:'Skovånd',farve:[.7,1.6,.6,.8],gore:['#a8ff8a','#3a6a30']});
-nySlags('barktrold','golem',{n:'Barktrold',farve:[.7,.85,.35,.9],gore:['#5a4a2a','#6fae3a'],hp:88,dmg:19});
+nySlags('skovaand','wraith',{fig:'skovaand',glod:[.55,1,.35],n:'Skovånd',farve:[.7,1.6,.6,.8],gore:['#a8ff8a','#3a6a30']});
+nySlags('barktrold','golem',{fig:'barktrold',glod:[.45,.9,.2],glodL:0x8aff50,n:'Barktrold',farve:[.7,.85,.35,.9],gore:['#5a4a2a','#6fae3a'],hp:88,dmg:19});
 nytLand('lund',{n:'Sangskoven',akt:1,fra:'mark',vej:[[50,48],[61,49]],lv:[5,7],d:'Et sted, ingen har nået at slå ihjel.',mix:['loevkryb','loevkryb','rodskytte','skovaand','loevkryb','barktrold'],
   tema:{fog:[.085,.15,.045],warm:[.95,.75,.32],amb:[.5,.56,.26],floor:[1.5,1.7,.8],wall:[1.1,1.3,.75],bund:{k:'hav',y:-.12,strand:1},fall:[.22,.7,.55],mote:[[1,1,.4],[.6,1,.3]],taage:.25,straaler:{n:34,c:[.3,.27,.11]},klit:{h:.7,ting:[[['loevtrae','loevtrae2'],6.2,1.05,1.65],[['busk','bregne'],12,.9,1.6],[['sten2','sten'],2.5,.9,1.6],[['blomst'],7,1,1.5]]}},
   flader:{g:'jord',j:'skov',m:'mur',mos:1,mosC:[.075,.16,.035]},
@@ -78,9 +78,9 @@ nyeOpgaver({id:'v3',who:'edda',open:'lund',n:'Tre urter',t:'Jeg troede, urterne 
   {id:'v4',who:'aske',open:'lund',n:'Den, der tier',t:'Hele skoven synger, undtagen ét sted. Dér går en trold, og hvor den går, holder fuglene op. Jeg kan ikke lide stilhed længere. Ikke den slags.',type:'bounty',a:'lund',f:0,k:'barktrold',name:'Den tavse trold',mods:['sej','helende'],sc:1.3,hp:2,r:{gold:160,item:it(2)},d:'Hør. Nu synger de igen. Tak.'});
 
 /* ---------- Tågemosen: mudder, siv, tåge og giftige bobler (niveau 9 til 11, syd for Den døde skov) ---------- */
-nySlags('mosefolk','druknet',{n:'Mosefolk',farve:[.75,.85,.4,.85],gore:['#5a6a2a','#2c331a'],hp:30,dmg:9,xp:15});
-nySlags('mosekrabbe','krabbe',{n:'Mudderklo',farve:[.8,.55,.3,.85],gore:['#4a3a24','#8a9a3a'],hp:30,dmg:9,xp:17});
-nySlags('lygtemand','wraith',{n:'Lygtemand',farve:[1.8,1.7,.5,.85],gore:['#e8ff7a','#5a6a2a']});
+nySlags('mosefolk','druknet',{fig:'mosefolk',n:'Mosefolk',farve:[.75,.85,.4,.85],gore:['#5a6a2a','#2c331a'],hp:30,dmg:9,xp:15});
+nySlags('mosekrabbe','krabbe',{fig:'mosekrabbe',n:'Mudderklo',farve:[.8,.55,.3,.85],gore:['#4a3a24','#8a9a3a'],hp:30,dmg:9,xp:17});
+nySlags('lygtemand','wraith',{n:'Lygtemand',glod:[1,.9,.25],farve:[1.8,1.7,.5,.85],gore:['#e8ff7a','#5a6a2a']});
 nySlags('muddergolem','golem',{n:'Muddergolem',farve:[.62,.52,.3,.92],gore:['#4a3a24','#6a7a2a']});
 /* gangbroer dér, hvor vejen går gennem vandet, og siv og åkander langs med */
 function moseVej(a,P){const V=G.vand;if(!V||!P.length)return;const set=new Set;for(const v of LAND[a].veje)for(let i=0;i<v.length-1;i++){const[x0,y0]=v[i],[x1,y1]=v[i+1],n=Math.hypot(x1-x0,y1-y0)*1.02,r=Math.atan2(x1-x0,y1-y0);for(let t=0;t<n;t++){const x=x0+(x1-x0)*t/n+.5,y=y0+(y1-y0)*t/n+.5,k=(y|0)*N+(x|0);if(!V[k])continue;P('gangbro',x,y,{r,h:-.02});for(const f of[-.45,0,.45])set.add((y-Math.sin(r)*f|0)*N+(x+Math.cos(r)*f|0))}}
@@ -115,9 +115,9 @@ HOOK.push((t,d)=>{if(t==='build'){bobT=3;return}if(t!=='tick'||G.mode!=='play'||
 
 /* ---------- Krystaltinderne: afsatser og stier langs klippen, broer over skyerne og en syngende grotte (niveau 25 til 27, syd for Hvidvidden) ---------- */
 nySlags('klippeulv','rimulv',{n:'Klippeulv',farve:[.85,.72,.62,.75],gore:['#8a7a6a','#5a4a40']});
-nySlags('krystalkryb','imp',{n:'Krystalkryb',farve:[1.3,.6,2.1,.88],hp:26,dmg:9,xp:19,gore:['#b08aff','#4a2a7a']});
+nySlags('krystalkryb','imp',{fig:'krystalkryb',glod:[.8,.5,1],n:'Krystalkryb',farve:[1.3,.6,2.1,.88],hp:26,dmg:9,xp:19,gore:['#b08aff','#4a2a7a']});
 nySlags('toneprast','praest',{n:'Tonepræst',farve:[1.2,.7,1.7,.7],gore:['#5a3a8a','#e8c8ff']});
-nySlags('krystalgolem','isgolem',{n:'Krystalgolem',farve:[1.1,.55,1.9,.85],gore:['#b08aff','#4a3a6a']});
+nySlags('krystalgolem','isgolem',{fig:'krystalgolem',glod:[.65,.3,1],glodL:0x9a50ff,n:'Krystalgolem',farve:[1.1,.55,1.9,.85],gore:['#b08aff','#4a3a6a']});
 nytLand('tinder',{n:'Krystaltinderne',akt:3,fra:'vidde',vej:[[31,50],[34,61]],lv:[25,27],d:'Så højt oppe hører man sig selv.',mix:['klippeulv','klippeulv','krystalkryb','toneprast','archer','krystalgolem'],
   tema:{sprk:[.75,.35,1.5],fog:[.12,.16,.25],warm:[1,.66,.36],amb:[.3,.34,.44],floor:[1,1,1.08],wall:[.95,.95,1.05],fall:[.7,.6,1.2],mote:[[.8,.6,1],[.9,.95,1]],taage:.45,sne:.42,udenRaek:.7,bund:{k:'skyer',y:-7.5,ting:[['tinde',26,-9.5,-6.5,2.2,4.4],['sten2',30,-6,-2,1.4,3]]}},
   flader:{g:'sten',j:'sne',m:'mur',mos:0,mosC:[0,0,0]},
@@ -140,11 +140,11 @@ nyeOpgaver({id:'v7',who:'edda',open:'tinder',n:'Tre rene toner',t:'Klokkerne i l
   {id:'v8',who:'brok',open:'tinder',n:'Den hårdeste sten',t:'Jeg har slået på alt, der kan slås på. Nu siger de, at der går en golem rundt deroppe af noget, ingen hammer bider på. Jeg vil have et stykke. Et stort.',type:'bounty',a:'tinder',f:0,k:'krystalgolem',name:'Den ubrudte',mods:['sej','skjold'],sc:1.35,hp:2.3,r:{up:1,gold:400},d:'Hammeren sprang. Endelig noget, der gider kæmpe imod.'});
 
 /* ---------- Vindeby: gader, huse og et torv ved havet, og ingen, der lukker op (niveau 20 til 22, syd for Den druknede kyst). Husene er de samme som i lejren (lejrting.js) ---------- */
-nySlags('byboer','skel',{n:'Bortløben byboer',farve:[.75,.85,1.05,.7],hp:34,dmg:10,xp:20,gore:['#9ab0c0','#3a4a5a']});
-nySlags('byvagt','vaern',{n:'Nattevægter',farve:[.55,.7,1.05,.7]});
+nySlags('byboer','skel',{fig:'byboer',n:'Bortløben byboer',farve:[.75,.85,1.05,.7],hp:34,dmg:10,xp:20,gore:['#9ab0c0','#3a4a5a']});
+nySlags('byvagt','vaern',{fig:'byvagt',n:'Nattevægter',farve:[.55,.7,1.05,.7]});
 nySlags('sodkryb','imp',{n:'Sodkryb',farve:[.35,.35,.45,.9],hp:26,dmg:8,xp:16,gore:['#2a2a34','#6a7a9a']});
-nySlags('byskygge','wraith',{n:'Husånd',farve:[.7,1,1.5,.7]});
-nySlags('klokkesvend','brute',{n:'Klokkesvend',farve:[.6,.75,1.05,.7]});
+nySlags('byskygge','wraith',{n:'Husånd',glod:[.4,.7,1],farve:[.7,1,1.5,.7]});
+nySlags('klokkesvend','brute',{fig:'klokkesvend',n:'Klokkesvend',farve:[.6,.75,1.05,.7]});
 /* byplanen: gaderne er vejene i LAND, og husene står i rækker langs dem med forsiden ud mod gaden. Det, der er tilbage bag husene, er haver */
 const VINDE={gader:{vandret:[[15,8,56],[33,14,50],[50,8,56]],lodret:[[14,15,50],[50,15,50],[32,33,50]]},bred:1.1,hus:{hus_a:[4.2,3.2],hus_b:[3.2,2.8]}};
 function byplan({g,P,lamp,take,clear}){if(!P.length)return;const E=G.earth,K=VINDE,gade=(x,y)=>K.gader.vandret.some(([s,a,b])=>Math.abs(y-s-.5)<2.1&&x>a-2&&x<b+2)||K.gader.lodret.some(([s,a,b])=>Math.abs(x-s-.5)<2.1&&y>a-2&&y<b+2)||Math.hypot(x-32.5,y-33.5)<8.2||Math.abs(x-32.5)<2.2&&y<34;

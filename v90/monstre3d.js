@@ -31,11 +31,15 @@ const KILDE=[['Sjæleløs','Skeleton Warrior','skeleton-warrior-4f0bcf2feb834553
   ['Gravindgange','Weathered Stone Crypt Entrance','weathered-stone-crypt-entrance-9595297ceeb8487c847e6dba9f875d95','Pigcraft'],
   ['Kister','Runic Treasure Chest - Iron Bound','runic-treasure-chest-iron-bound-d57648971877449ea0d74ffff95b98ae','Pigcraft']];
 // hvilken figur hver slags bruger
-const TIL={skel:'skel',archer:'skel',vaern:'skel',jager:'loeber',brute:'brute',imp:'imp',cult:'cult',sanger:'cult',stjerne:'cult',aander:'maner',wraith:'wraith',golem:'golem',byld:'golem',isgolem:'golem',druknet:'hag',anker:'anker',krabbe:'krabbe',ulv:'ulv',boss:'abbed',demon:'kharn',stemme:'stemme',lytter:'lytter',ysra:'ysra',sirene:'ysra',hald:'hald',solkonge:'hald',rodkonge:'hald',krofatter:'rorik',stenklang:'kharn',borgmester:'abbed',skipper:'rorik',p_brok:'brok',p_mads:'mads',p_odd:'odd',p_sigrid:'sigrid',p_liv:'liv',p_tove:'tove',p_vigga:'vigga',sv_asger:'asger',sv_thyra:'skel',sv_mads:'mads',p_halvdan:'odd',p_signe:'signe',falk:'odd',knight:'ridder',weaver:'skygge'};
+const TIL={skel:'skel',archer:'skel',vaern:'skel',jager:'loeber',brute:'brute',imp:'imp',cult:'cult',sanger:'cult',stjerne:'cult',aander:'maner',wraith:'wraith',golem:'golem',byld:'golem',isgolem:'golem',druknet:'hag',anker:'anker',krabbe:'krabbe',ulv:'ulv',boss:'abbed',demon:'kharn',stemme:'stemme',lytter:'lytter',ysra:'ysra',sirene:'ysra',hald:'hald',solkonge:'hald',rodkonge:'hald',krofatter:'rorik',stenklang:'kharn',borgmester:'abbed',skipper:'rorik',p_brok:'brok',p_mads:'mads',p_odd:'odd',p_sigrid:'sigrid',p_liv:'liv',p_tove:'tove',p_vigga:'vigga',sv_asger:'asger',sv_thyra:'skel',sv_mads:'mads',p_halvdan:'odd',p_signe:'signe',falk:'odd',knight:'ridder',weaver:'skygge',
+  // sidelandenes egne (tools/look/land3d.py). Fjenderne peger selv herhen med fig i sidelande.js
+  barktrold:'barktrold',loevkryb:'loevkryb',skovaand:'skovaand',rodkonge:'rodkonge',mosefolk:'mosefolk',mosekrabbe:'mosekrabbe',krofatter:'krofatter',mumie:'mumie',skarab:'skarab',sandgolem:'sandgolem',solkonge:'solkonge',
+  byboer:'byboer',byvagt:'byvagt',klokkesvend:'klokkesvend',borgmester:'borgmester',krystalkryb:'krystalkryb',krystalgolem:'krystalgolem',stenklang:'stenklang'};
 // disse har deres egen figur, selv om de ellers låner en andens udseende
-const EGNE={hald:1,solkonge:1,rodkonge:1,krofatter:1,stenklang:1,borgmester:1,skipper:1,stemme:1};
+const EGNE={rodkonge:1,krofatter:1,solkonge:1,borgmester:1,stenklang:1,hald:1,solkonge:1,rodkonge:1,krofatter:1,stenklang:1,borgmester:1,skipper:1,stemme:1};
 // folk i lejren og ude i verden: efter hvem de er, ellers efter deres gamle udseende
 const PERS={brok:'p_brok',ulv:'cult',liv:'p_liv',tove:'p_tove',vigga:'p_vigga',asger:'sv_asger',halvdan:'p_halvdan',signe:'p_signe',traelle:'p_mads'},PLOOK={cult:'p_mads',knight:'p_odd',witch:'p_sigrid',weaver:'p_mads'},person=(id,l)=>PERS[id]??PLOOK[l]??0;
+const KONGE={hvile:0,greb:0,idle:'h_idle',run:'h_walk',walk:'h_walk',hit:['s_hit2'],die:['s_die2'],slag:[['k_a1',.35],['s_a1',.62]],takt:1,boss:1},KAP={...KONGE,slag:[['k_a1',.35],['h_a1',.3]],takt:1.15};
 // lys: hvor lyst figurens billede tegnes. ben: hvor langt ud benene skubber stoffet. hjelm: må bære hovedtøj. hoved: midten af hovedet på portrættet, og hvor stort et udsnit
 const FIG={skel:{lys:.95,ben:.7,hjelm:1,hoved:[0,1.66,0],span:.62},brute:{lys:.8,ben:1,hoved:[0,1.45,0],span:1.05},imp:{lys:1.05,hoved:[0,.62,0],span:1.1,drej:-.6},
   // vaab: null betyder, at figuren selv holder sit våben (eller slår med næverne). gloed: farvede sprækker lyser. F: andre bevægelser end den fjende, den afløser
@@ -46,7 +50,15 @@ const FIG={skel:{lys:.95,ben:.7,hjelm:1,hoved:[0,1.66,0],span:.62},brute:{lys:.8
   brok:{lys:1.1,ben:1,vaab:null,hoved:[0,1.28,0],span:.85,s:1.08,ret:.9},mads:{lys:1.5,ben:.7,hoved:[0,1.62,0],span:.8,s:1.06},odd:{lys:1.4,ben:.8,hoved:[0,1.66,0],span:.8,s:1.06},sigrid:{lys:1.2,ben:.8,hoved:[0,1.5,.35],span:.95,s:1.04,ret:.95,bag:.42},
   // helt: lavet over en af heltenes figurer, i egne farver (FOLK3 i helt3d.js)
   liv:{helt:1,hoved:[0,1.68,0],span:.85,s:1},tove:{helt:1,hoved:[0,1.62,0],span:.72,s:1},vigga:{helt:1,hoved:[0,1.6,0],span:.75,s:.95},
-  asger:{helt:1,hoved:[0,1.66,0],span:.8,s:1.1},ridder:{helt:1,hoved:[0,1.66,0],span:.8},skygge:{helt:1,hoved:[0,1.62,0],span:.72},signe:{helt:1,hoved:[0,1.62,0],span:.72,s:1}};
+  asger:{helt:1,hoved:[0,1.66,0],span:.8,s:1.1},ridder:{helt:1,hoved:[0,1.66,0],span:.8},skygge:{helt:1,hoved:[0,1.62,0],span:.72},signe:{helt:1,hoved:[0,1.62,0],span:.72,s:1},
+  // land: sidelandenes egne. orig er den figur, der vises, til den nye er hentet
+  barktrold:{land:1,orig:'golem',lys:1.35,ben:1,vaab:null,hoved:[0,1.4,.2],span:1.3},loevkryb:{land:1,orig:'imp',lys:1.4,hoved:[0,.62,0],span:1.1,drej:-.6,rim:[.12,.3,.06]},skovaand:{land:1,orig:'wraith',lys:1.5,ben:.8,vaab:null,hoved:[0,1.6,.3],span:.95},
+  rodkonge:{land:1,orig:'hald',lys:1.4,ben:.8,vaab:null,gloed:.6,hoved:[0,1.75,0],span:1.2,F:{rim:[.12,.3,.06]}},
+  mosefolk:{land:1,orig:'hag',lys:1.3,ben:.7,vaab:null,hoved:[0,1.35,.35],span:.8},mosekrabbe:{land:1,orig:'krabbe',lys:1.2,hoved:[0,.6,0],span:1.4,drej:-.5,rim:[.14,.16,.05]},krofatter:{land:1,orig:'rorik',lys:1.35,ben:1,vaab:null,hoved:[0,1.35,0],span:.95,F:{...KAP,s:1.45}},
+  mumie:{land:1,orig:'hag',lys:1.2,ben:.7,vaab:null,hoved:[0,1.55,.2],span:.8},skarab:{land:1,orig:'krabbe',lys:1.4,hoved:[0,.62,0],span:1.4,drej:-.5,rim:[.3,.2,.06]},sandgolem:{land:1,orig:'golem',lys:1.1,ben:1,vaab:null,gloed:.3,hoved:[0,1.5,0],span:1.3},solkonge:{land:1,orig:'hald',lys:1.5,ben:.9,vaab:null,gloed:.25,hoved:[0,1.75,0],span:1.2,F:KONGE},
+  byboer:{land:1,orig:'skel',lys:1.3,ben:.8,vaab:null,hoved:[0,1.62,0],span:.75},byvagt:{land:1,orig:'skel',lys:1.5,ben:.7,vaab:null,hoved:[0,1.6,0],span:.8,F:{vaern:0,idle:'h_idle',run:'h_walk',walk:'h_walk',slag:[['k_a1',.35]]}},klokkesvend:{land:1,orig:'brute',lys:1.1,ben:1,vaab:null,gloed:.4,hoved:[0,1.6,0],span:1.2},
+  borgmester:{land:1,orig:'abbed',lys:1.4,ben:.8,vaab:null,gloed:.3,hoved:[0,1.75,0],span:1,F:{stav:0,...KONGE}},
+  krystalkryb:{land:1,orig:'imp',lys:1.3,gloed:.35,hoved:[0,.62,0],span:1.2,drej:-.6,rim:[.2,.12,.4]},krystalgolem:{land:1,orig:'golem',lys:1.2,ben:1,vaab:null,gloed:.45,hoved:[0,1.5,.1],span:1.4},stenklang:{land:1,orig:'kharn',vaab:null,lys:1.4,ben:.9,gloed:.5,hoved:[0,1.75,0],span:1.2}};
 /* færdige våben til dem, der kæmper ved ens side (vaaben3d.js): formen i højre og venstre hånd. En følgesvend bruger det våben, den har fået på */
 const VB={sv_asger:{R:'sword',L:'skjold'},sv_thyra:{L:'F_w0',fast:1},sv_mads:{R:'staffh'},knight:{R:'sword',L:'skjold'},weaver:{R:'sabre',L:'sabre'},falk:{L:'F_w0'}},STD={};
 const vaaben=e=>{const v=VB[slags(e)];if(!v||!window.VAABEN)return null;const w=e.sid&&typeof svUd==='function'?svUd(e.sid).w:null,q=w?w.q:1,ny=ic=>STD[ic+q]||(STD[ic+q]={ic,q});return{R:v.R&&(w&&VAABEN.TIL[w.ic]&&!v.fast?w:ny(v.R)),L:v.L&&ny(v.L)}};
@@ -56,7 +68,7 @@ function geo(d,navn){const g=new T.BufferGeometry(),A=(k,s,z,N)=>g.setAttribute(
   g.setAttribute('position',new T.BufferAttribute(p,3));A('normal','no',4,true);A('uv','uv',2,true);A('skinIndex','si',4,false);A('skinWeight','sw',4,true);LET.paa(g,d.ix,LET.til(navn,d.ix));g.computeBoundingSphere();for(const k of['p','no','uv','si','sw','ix'])delete d[k];return g}
 /* Figurerne hentes først, når et område har brug for dem. Til den er her, og hvis den mangler, vises den gamle. HOLD er dem, der er brug for nu; resten slippes ud af grafikkortet og lægges selv op igen, hvis de kommer tilbage */
 let hold=new Set(),naar=null;const vent={};
-const enkelt=n=>vent[n]||(vent[n]=(FIG[n].helt?HELT3D.folk(n,FIG[n]).then(()=>{klar[n]=1;if(naar)naar(n)}):Promise.all([Promise.resolve(window.M3D&&M3D[n]||script(`m3_${n}.js`)).then(()=>PAKUD.pust(M3D[n])),I.loadT(`m3_${n}.webp`,1),I.loadT(`m3_${n}_n.webp`),I.loadT(`m3_${n}_rm.webp`),LET.hent('m3')]).then(([p,a,b,c])=>{const d=D[n]=M3D[n],F=FIG[n];HELT3D.lag(d,p,0,['p','no','uv','si','sw','ix']);F.tex=[a,b,c];F.geo=geo(d,n);if(d.led)F.h3=folk(n,d,F);klar[n]=1;if(naar)naar(n)})).catch(()=>{delete window.M3D?.[n];setTimeout(()=>{delete vent[n]},15000)}));
+const enkelt=n=>vent[n]||(vent[n]=(FIG[n].helt?HELT3D.folk(n,FIG[n]).then(()=>{klar[n]=1;if(naar)naar(n)}):Promise.all([Promise.resolve(window.M3D&&M3D[n]||script(`m3_${n}.js`)).then(()=>PAKUD.pust(M3D[n])),I.loadT(`m3_${n}.webp`,1),I.loadT(`m3_${n}_n.webp`),I.loadT(`m3_${n}_rm.webp`),LET.hent(FIG[n].land?'land':'m3')]).then(([p,a,b,c])=>{const d=D[n]=M3D[n],F=FIG[n];HELT3D.lag(d,p,0,['p','no','uv','si','sw','ix']);F.tex=[a,b,c];F.geo=geo(d,n);if(d.led)F.h3=folk(n,d,F);klar[n]=1;if(naar)naar(n)})).catch(()=>{delete window.M3D?.[n];setTimeout(()=>{delete vent[n]},15000)}));
 /* områdets fjender: hent det, der mangler, og slip det, der ikke bruges */
 function omraade(L){if(!I||!valgt())return;const h=new Set;for(const k of L)if(TIL[k])h.add(TIL[k]);for(const n of h)if(!klar[n])enkelt(n);
   for(const n in klar)if(hold.has(n)&&!h.has(n)){const F=FIG[n];if(F.c&&typeof H!=='undefined'&&H&&H.cls===F.c)continue;if(F.grej){F.grej.dispose();F.grej=null}for(const x of F.tex)x.dispose();F.geo.dispose()}hold=h}
@@ -70,9 +82,9 @@ function folk(n,d,F){return{navn:n,tag(){},led:d.led,CH:d.CH,geo:F.geo,TAL:{ben:
   // kappe og vinger; et eget våben får et usynligt mærke, så lys og klingespor kan finde spidsen; isgolemen er golemen med blå sprækker
   klar(f,e){f.kappe=!!d.CH.cM;f.vinger=F.vinger;if(F.vaab===null&&!f.w.R){const m=new T.Object3D();m.position.set(-.065,-.012,.01);f.bn.handR.add(m);f.w.R={n:'egen',m}}if(slags(e)==='isgolem')f.mat.userData.u.uGl.value.y=1},flade:rim=>mflade(F,rim),
   binding:navne=>navne.map(k=>{const M=new T.Matrix4(),N=d.CH[k.slice(0,-1)];if(d.p0[k]){M.makeRotationFromQuaternion(new T.Quaternion(...d.A[k]));M.multiply(new T.Matrix4().makeTranslation(...d.p0[k].map(x=>-x)))}else if(N)M.makeTranslation(...N[+k.slice(-1)].map(x=>-x));return M})}}
-const valgt=()=>!window.DB_opt||window.DB_opt().monstre!=='gl',har=k=>{const n=TIL[k];return n&&klar[n]&&valgt()?n:null},til=k=>{const n=TIL[k];if(!n||!valgt())return null;if(klar[n])return n;if(hold.size)enkelt(n);return null};
+const valgt=()=>!window.DB_opt||window.DB_opt().monstre!=='gl',har=k=>{const n=TIL[k];return n&&klar[n]&&valgt()?n:null},til=k=>{const n=TIL[k];if(!n||!valgt())return null;if(klar[n])return n;if(hold.size)enkelt(n);const o=FIG[n].orig;return o&&klar[o]?o:null};
 // samme regel som look.js: den figur, fjenden vises med
-const navn=(k,l)=>EGNE[k]?k:typeof PPL!=='undefined'&&PPL[k]&&person(k,l)||l,slags=e=>e.sid&&TIL['sv_'+e.sid]?'sv_'+e.sid:e.k==='npc'?person(e.id,e.look)||e.look:EGNE[e.k]?e.k:!e.lk&&e.T&&e.T.ny||e.look||e.k;
+const navn=(k,l)=>EGNE[k]?k:typeof PPL!=='undefined'&&PPL[k]&&person(k,l)||l,slags=e=>e.T&&TIL[e.T.fig]?e.T.fig:e.sid&&TIL['sv_'+e.sid]?'sv_'+e.sid:e.k==='npc'?person(e.id,e.look)||e.look:EGNE[e.k]?e.k:!e.lk&&e.T&&e.T.ny||e.look||e.k;
 const billede=n=>{const F=FIG[n];return F.ik||(F.ik=new T.MeshStandardMaterial({map:F.tex[0],normalMap:F.tex[1],roughnessMap:F.tex[2],metalnessMap:F.tex[2],roughness:1,metalness:.5,color:new T.Color(2,2,2.1)}))};
 
 /* ---------- Edderkoppen ---------- */
@@ -80,7 +92,7 @@ const billede=n=>{const F=FIG[n];return F.ik||(F.ik=new T.MeshStandardMaterial({
 const GANG={skridt:.17,tid:.1,loeft:.13,duk:.06};
 const a1=V3(),a2=V3(),a3=V3(),a4=V3(),op=V3(),q=new T.Quaternion(),eu=new T.Euler(),NUL=new T.Matrix4();
 class Edderkop{
-  constructor(e,n='imp'){const d=D[n],F=FIG[n];this.klo=d.klo;this.ny=1;this.K={s:1};this.w={};this.mat=mflade(F,[.4,.14,.05]);this.g=new T.Group();this.rod=new T.Group();this.g.add(this.rod);this.mesh=LET.net(new T.SkinnedMesh(F.geo,this.mat));this.rod.add(this.mesh);this.mesh.castShadow=this.mesh.receiveShadow=true;this.mesh.frustumCulled=false;
+  constructor(e,n='imp'){const d=D[n],F=FIG[n];this.navn=n;this.klo=d.klo;this.ny=1;this.K={s:1};this.w={};this.mat=mflade(F,F.rim||[.4,.14,.05]);this.g=new T.Group();this.rod=new T.Group();this.g.add(this.rod);this.mesh=LET.net(new T.SkinnedMesh(F.geo,this.mat));this.rod.add(this.mesh);this.mesh.castShadow=this.mesh.receiveShadow=true;this.mesh.frustumCulled=false;
     this.kn=Object.values(d.kn).map(p=>V3(...p));const led=[...this.kn];this.ben=d.ben.map(b=>{const[h,k,a,f]=b.map(p=>V3(...p));led.push(h,k,a);return{h,k,a,f,r1:k.clone().sub(h).normalize(),r2:f.clone().sub(k).normalize(),l1:k.distanceTo(h),l2:f.distanceTo(k),ka:a.clone().sub(k),v:V3(),fra:V3(),til:V3(),t:0,foer:f.z>.3?1:0}});
     [...this.ben].sort((a,b)=>Math.atan2(a.f.x,a.f.z)-Math.atan2(b.f.x,b.f.z)).forEach((b,i)=>b.hold=i%2);
     this.b=led.map(p=>{const b=new T.Bone();b.position.copy(p);this.mesh.add(b);return b});this.mesh.bind(new T.Skeleton(this.b,led.map(p=>new T.Matrix4().makeTranslation(-p.x,-p.y,-p.z))),NUL);LET.skelet(this.mesh.skeleton,this);this.mesh.children=[];this.g.matrixWorldAutoUpdate=false;this.gi=new T.Matrix4();
@@ -110,5 +122,5 @@ class Edderkop{
     this.rod.rotation.z=Math.PI*this.d;this.rod.position.y=.42*this.d;this.rod.updateMatrixWorld(true);LET.led(b,0,b.length);this.nyt=1}
 }
 const q2=new T.Quaternion(),op2=V3();
-return{KILDE,TIL,FIG,GANG,vaaben,person:e=>{const n=til(slags(e));return n?{h3:FIG[n].h3,s:FIG[n].s,stav:0,wr:null,ret:FIG[n].ret||.75,bag:FIG[n].bag}:null},omraade,slags,navn,har,ulv:rim=>({geo:FIG.ulv.geo,mat:mflade(FIG.ulv,rim),rig:D.ulv.rig}),til,valgt,billede,Edderkop,h3:k=>{const n=til(k);return n&&FIG[n].h3||null},klar,get venter(){return[...hold].some(n=>!klar[n])},set naar(f){naar=f},bind(i){I=i}}
+return{KILDE,TIL,ben8:n=>!!(n&&D[n]&&D[n].kn),egen:e=>{const n=til(slags(e));return!!(n&&FIG[n].land)},FIG,GANG,vaaben,person:e=>{const n=til(slags(e));return n?{h3:FIG[n].h3,s:FIG[n].s,stav:0,wr:null,ret:FIG[n].ret||.75,bag:FIG[n].bag}:null},omraade,slags,navn,har,ulv:rim=>({geo:FIG.ulv.geo,mat:mflade(FIG.ulv,rim),rig:D.ulv.rig}),til,valgt,billede,Edderkop,h3:k=>{const n=til(k);return n&&FIG[n].h3||null},klar,get venter(){return[...hold].some(n=>!klar[n])},set naar(f){naar=f},bind(i){I=i}}
 })();

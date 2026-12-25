@@ -19,7 +19,8 @@ const LEJRBY={
 /* det, der står på sokkelen for hver stor fjende, man har slået: ting, størrelse, navn, linje */
 const TROFAE={boss:['klokke',.34,'Abbed Morvar','Et skår af klokken, han døde ved.'],demon:['hammer',.9,'Kharn','Hammeren er stadig varm.'],stemme:['hvisk',.42,'Stemmen','Stenen er tavs. Man lytter alligevel.'],kolos:['klokke',.42,'Klokkekolossen','Den mindste af klokkerne fra dens kæde.'],
   rod:['stub',.36,'Den gamle rod','Den er skåret over. Den spirer.'],slagge:['gejser',.42,'Slaggekongen','Et stykke af kronen. Det drypper ikke mere.'],hald:['kors',.5,'Kong Hald','Lad ham ligge denne gang.'],skipper:['baad',.24,'Kaptajn Rorik','Skibet, som han huskede det.'],
-  ysra:['frost',.85,'Dronning Ysra','Havet lukkede sig om den.'],urulv:['torn',.62,'Fenrisungen','En mælketand.'],lytter:['lyn',.8,'Lytteren','Tal frit.']};
+  ysra:['frost',.85,'Dronning Ysra','Havet lukkede sig om den.'],urulv:['torn',.62,'Fenrisungen','En mælketand.'],lytter:['lyn',.8,'Lytteren','Tal frit.'],
+  solkonge:['solsoejle',.2,'Solkongen Amrek','Solen står op uden ham nu.'],rodkonge:['roedder',.4,'Rodkongen','Fuglene synger over ham.'],krofatter:['toende',.55,'Krofatter Muld','Der er lukket.'],borgmester:['book',1.1,'Borgmester Tavs','Mødet er hævet.'],stenklang:['krystal_l',.35,'Stenklangen','Bank på den. Den synger.']};
 const LEJRFOLK=[{n:'Bodil',look:'witch',x:11.3,y:16.3,a:1.2,tint:[.52,.4,.22,.8],sub:'Bager',ord:['Brødet er fra i går. Jeg er fra i forgårs.','Tag et. Du ser tynd ud under alt det jern.','Mel, salt og aske. Mest mel.']},
   {n:'Frej',look:'knight',x:34.5,y:33.1,a:-1.57,tint:[.34,.3,.42,.75],sub:'Øver sig',oev:1,ord:['Hundrede slag om dagen. Jeg er nået til elleve.','Dukken fører. Men kun lidt.','Vil du prøve banen? Jeg skal nok kigge væk.']}];
 const BOERN=[{n:'Vips',x:19.6,y:27.4,tint:[.5,.26,.16,.8],look:'cult'},{n:'Lærke',x:21.2,y:28.2,tint:[.24,.36,.5,.8],look:'witch'}];
@@ -63,8 +64,9 @@ function camp(){
   P('bench',24.6,40.4,{r:-2.4});P('bench',20.6,40.2,{r:2.6});P('braende',27.4,38.2,{r:PI2});B(27,38);lygte(23.9,33.6);lys(19.8,36.6);lys(27.4,41.4);P('saek',19.4,34.2);P('toende',27.4,36.4,{s:.9});P('graes',16.8,37);P('graes',28,41);P('graes',24.4,42.5);
 
   /* Mindelunden: gamle træer, Odds støtter og soklerne til de store sejre */
-  jord(3,31,13,41);P('trae',3.8,32,{s:1.2});B(3,31);P('trae2',12.4,34.2,{s:1.05,r:2});P('trae',12.6,40.3,{s:1,r:4});B(12,34);B(12,40);for(const[x,y]of[[4.6,33.4],[10.4,31.5],[3.5,34.8],[3.6,40],[12.4,37.7],[8.2,41.4],[10.4,40.9],[6.4,41.2]])P('graes',x,y,{r:x*3,s:1.1});
-  Object.keys(TROFAE).forEach((k,i)=>{const x=i<6?8.2:10.9,y=(i<6?32.4:33.1)+(i%6)*1.45+(i>10?0:0);const t=TROFAE[k],har=(H.boss||{})[k];P('sokkel',x,y,{r:PI2,s:har?1:.74});B(x|0,y|0);if(har){P(t[0],x,y,{h:.84,s:t[1],r:.7});lys(x+.6,y+.35,{lr:2.4,li:.65})}plet('trofae',x+.7,y,har?t[2]:'En tom sokkel',har?'Slået af dig':'Den venter på nogen',()=>tale('','',har?t[3]:'Navnet er ikke hugget endnu.',1),1.15)});
+  jord(3,31,13,41);P('trae',3.8,32,{s:1.2});B(3,31);for(const[x,y]of[[4.6,33.4],[10.4,31.5],[3.5,34.8],[3.6,40],[12.4,37.7],[8.2,41.4],[10.4,40.9],[6.4,41.2]])P('graes',x,y,{r:x*3,s:1.1});
+  Object.keys(TROFAE).forEach((k,i)=>{const oest=i>10,x=oest?13.4:i<6?8.2:10.9,y=oest?[32.6,33.9,35.2,38.5,39.8][i-11]:(i<6?32.4:33.1)+(i%6)*1.45,ud=oest?-1:1;   // den sidste række vender ind mod stien og lader broen mod øst være fri
+    const t=TROFAE[k],har=(H.boss||{})[k];P('sokkel',x,y,{r:PI2*ud,s:har?1:.74});B(x|0,y|0);if(har){P(t[0],x,y,{h:.84,s:t[1],r:.7});lys(x+.6*ud,y+.35,{lr:2.4,li:.65})}plet('trofae',x+.7*ud,y,har?t[2]:'En tom sokkel',har?'Slået af dig':'Den venter på nogen',()=>tale('','',har?t[3]:'Navnet er ikke hugget endnu.',1),1.15)});
   P('sten2',3.7,40.9,{s:.8});P('grav',5.6,33,{r:PI2,s:.9});P('grav',6.6,31.7,{s:.85,r:.1});lamp(4.4,37,{s:.3,h:.36,lr:4,li:.7,cold:1});P('candles',4.4,37);lys(6.8,40.4);P('brazier',5.4,31.9,{s:.8});B(5,31);lamp(5.4,31.9,{s:1,h:.9,lr:8,li:1.15});lygte(9.6,41,PI2);lygte(12.6,32.4,Math.PI);
 
   /* Øvepladsen: dukker, skive og udsigten mod klostret */
@@ -122,7 +124,7 @@ function lejrMaal(){const L=[],h=G.npcs.find(n=>n.hoved&&n.mark);if(h)L.push([h,
 {const f0=window.tegnOrd;window.tegnOrd=(X,f,W,HT)=>{if(G.area==='camp'&&G.pletter&&G.mode==='play'){const p=G.p;X.textAlign='center';
     const skriv=(s,x,y,z,c,a,w=600)=>{X.globalAlpha=a;X.font=`${w} ${z*f}px Grenze,Georgia,serif`;X.lineWidth=3.5*f;X.strokeStyle='#07080cdd';s=tr(s);X.strokeText(s,x,y);X.fillStyle=c;X.fillText(s,x,y)};
     if(!G.udsigt){for(const o of LEJRBY.omr){if(!o.skilt)continue;const d=Math.hypot(o.skilt[0]-p.x,o.skilt[1]-p.y);if(d>6.5||p.x>=o.x0&&p.x<=o.x1+1&&p.y>=o.y0&&p.y<=o.y1+1)continue;const[x,y]=GFX.project(o.skilt[0],o.skilt[1],.5),a=clamp((6.5-d)*.7,0,1);skriv(o.n,x,y,19,'#efe3c4',a,700);skriv(o.s,x,y+15*f,13,'#c9c0ae',a)}
-    for(const o of G.pletter){const d=dist(o,p);if(d>4.2||o.r<1.3&&d>1.8)continue;const[x,y]=GFX.project(o.x,o.y,1.1);skriv(o.n,x,y,14,'#dfe6f2',clamp((4.2-d)*.9,0,.95))}
+    for(const o of G.pletter){const d=dist(o,p);if(d>4.2||o.r<1.3&&o!==G.use)continue;const[x,y]=GFX.project(o.x,o.y,1.1);skriv(o.n,x,y,14,'#dfe6f2',clamp((4.2-d)*.9,0,.95))}
     for(const[m,F]of lejrMaal()){const[x,y]=GFX.project(m.x,m.y,1.2);if(x>40*f&&x<W-40*f&&y>24*f&&y<HT-14*f&&!(x>W-200*f&&y>HT-190*f)&&!(x<205*f&&y<100*f))continue;const dx=x-W/2,dy=y-HT/2,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,k=1/Math.max(Math.abs(ux)/(W/2-(ux>0?205:235)*f),Math.abs(uy)/(HT/2-(uy>0?26:30)*f)),px=W/2+ux*k,py=HT/2+uy*k,v=Math.atan2(uy,ux);
       X.globalAlpha=.92;if(F)maerke(X,px,py,12*f,F);else skriv('!',px,py+10*f,30,MRK.hoved,.95,700);X.save();X.translate(px+ux*20*f,py+uy*20*f);X.rotate(v);X.fillStyle=F?F[1]:MRK.hoved;X.beginPath();X.moveTo(6*f,0);X.lineTo(-3*f,5*f);X.lineTo(-3*f,-5*f);X.fill();X.restore()}}
     X.globalAlpha=1}
