@@ -3228,6 +3228,36 @@ Alle, der er gået vild i mosen, fulgte et lys. Det er det samme lys hver gang. 
 Det gamle lygteskær|The Old Lantern Glow
 Så er det mørkt derude. Det er bedre end den slags lys.|So it is dark out there. Better that than that kind of light.
 Et kryds på Tågemosen|A cross in the Mistmire
+Krystaltinderne|The Crystal Peaks
+Så højt oppe hører man sig selv.|This high up, you hear yourself.
+Klippeulv|Crag Wolf
+Krystalkryb|Crystal Crawler
+Tonepræst|Tone Priest
+Krystalgolem|Crystal Golem
+Ørnens sprække|The Eagle's Cleft
+Den blå åre|The Blue Vein
+Minearbejdernes hvil|The Miners' Rest
+Krystalstøv|Crystal Dust
+Den syngende grotte|The Singing Cave
+Hver krystal holder på en tone.|Every crystal holds a note.
+Drypstenshallen|The Dripstone Hall
+Den dybe tone|The Deep Note
+Stenklangen|The Stone Chime
+Hør, hvor smukt I går i stykker.|Hear how beautifully you break.
+Én tone til. Den sidste.|One more note. The last.
+Stille. Den er næsten ren.|Quiet. It is almost pure.
+Han slog krystallerne i stykker for at finde den ene tone, der kunne overdøve Stemmen.|He broke the crystals to find the one note that could drown out the Voice.
+Han slår skiftevis tæt på sig og langt fra sig. Lyt efter takten.|He strikes close, then far, in turn. Listen for the beat.
+Tre rene toner|Three Pure Notes
+Klokkerne i lejren lyder forkert efter alt det her. Der gror krystaller på tinderne, og hver af dem holder på en tone. Hent mig tre, der er rene. Du kan høre det. Alle kan høre det.|The bells in camp sound wrong after all this. Crystals grow on the peaks, and each one holds a note. Bring me three that are pure. You can hear it. Anyone can.
+En ren krystal|A pure crystal
+Find tre rene krystaller|Find three pure crystals
+Hør. Sådan lød morgenen, da jeg var barn.|Listen. That is how morning sounded when I was a child.
+Den hårdeste sten|The Hardest Stone
+Jeg har slået på alt, der kan slås på. Nu siger de, at der går en golem rundt deroppe af noget, ingen hammer bider på. Jeg vil have et stykke. Et stort.|I have hit everything that can be hit. Now they say a golem walks up there, made of something no hammer bites. I want a piece. A big one.
+Den ubrudte|The Unbroken
+Hammeren sprang. Endelig noget, der gider kæmpe imod.|The hammer cracked. At last, something that fights back.
+Et kryds på Krystaltinderne|A cross in the Crystal Peaks
 Ildpladsen|The Hearth
 Torvet|The Market
 Smedjen|The Smithy
@@ -3249,6 +3279,11 @@ Skibet, som han huskede det.|The ship, as he remembered it.
 Havet lukkede sig om den.|The sea closed around it.
 En mælketand.|A milk tooth.
 Tal frit.|Speak freely.
+Solen står op uden ham nu.|The sun rises without him now.
+Fuglene synger over ham.|The birds sing above him.
+Der er lukket.|We are closed.
+Mødet er hævet.|The meeting is adjourned.
+Bank på den. Den synger.|Knock on it. It sings.
 Bager|Baker
 Brødet er fra i går. Jeg er fra i forgårs.|The bread is from yesterday. I'm from the day before.
 Tag et. Du ser tynd ud under alt det jern.|Take one. You look thin under all that iron.
@@ -3305,4 +3340,49 @@ Den kiste har jeg ledt efter i to år. Behold det, der var i.|I've been looking 
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|The Ashen Abbey. There is light in a single window. Someone has moved back in.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|The Ashen Abbey. The tower is empty, and still you listen for the bell.
 +{0} % held med fund i fem minutter|+{0} % luck with finds for five minutes
-Kast {0} guld i vandet|Throw {0} gold in the water`;
+Kast {0} guld i vandet|Throw {0} gold in the water
+Vindeby|Windham
+Alle døre er låst indefra.|Every door is locked from the inside.
+Bortløben byboer|Stray Townsman
+Nattevægter|Night Watchman
+Sodkryb|Soot Crawler
+Husånd|House Ghost
+Klokkesvend|Bell Hand
+Bagerens kælder|The Baker's Cellar
+Den tomme smedje|The Empty Smithy
+Under apoteket|Beneath the Apothecary
+Vindeby rådhus|Windham Town Hall
+Borgmesteren holder stadig møde.|The mayor is still in session.
+Arkivet|The Archive
+Mødesalen|The Council Chamber
+Borgmester Tavs|Mayor Hush
+Punkt to: Den fremmede er vedtaget væk.|Item two: the stranger is hereby voted away.
+Eventuelt! Er der nogen, der har noget til eventuelt?|Any other business! Does anyone have any other business?
+Mødet er sat. Første punkt er dig.|The meeting is in session. The first item is you.
+Han lod byen stemme om, hvorvidt den skulle høre Stemmen. Der var ingen stemmer imod.|He let the town vote on whether to hear the Voice. No one voted against.
+Han følger dagsordenen. Når han banker i bordet, skal du ud til siden.|He follows the agenda. When he raps the table, step aside.
+Post til Vindeby|Post for Windham
+Jeg har båret breve til Vindeby i tyve år. De tre sidste nåede jeg ikke at hente. Kasserne står der sikkert endnu. Nogen skal læse dem, selv om det er for sent.|I carried letters to Windham for twenty years. The last three I never got to collect. The boxes are surely still there. Someone should read them, even if it is too late.
+En postkasse|A post box
+Tøm tre postkasser|Empty three post boxes
+"Kom hjem, når du kan." Alle tre. Så læser jeg dem højt i aften.|"Come home when you can." All three. Then I will read them aloud tonight.
+Den sidste vagt|The Last Watch
+Vindeby havde en vægter, der råbte timerne. Han råber dem stadig. Men han går i ring, og hver gang han råber, forsvinder der et lys i et vindue. Lad ham få fri.|Windham had a watchman who called the hours. He still calls them. But he walks in circles, and each time he calls, a light goes out in a window. Let him rest.
+Vægteren, der aldrig fik fri|The Watchman Who Never Got Off
+Klokken er mange, og alt er vel. Sådan sagde han det, da jeg var dreng.|The hour is late, and all is well. That is how he said it when I was a boy.
+Et kryds på Vindeby|A cross in Windham
+Du er solskoldet. Midt om natten.|You are sunburnt. In the middle of the night.
+Så solen er fri igen? Den må gerne vente til i morgen.|So the sun is free again? It may wait until tomorrow.
+Der er sand i din rygsæk. Og i min suppe.|There is sand in your pack. And in my soup.
+Fuglene kom forbi i morges. De sang noget nyt.|The birds came by this morning. They sang something new.
+Du har blade i håret. Lad dem sidde.|You have leaves in your hair. Leave them.
+En eg med krone på. Jeg har set dummere konger.|An oak with a crown. I have seen dumber kings.
+Du lugter af mose og gammelt øl.|You smell of bog and old ale.
+Så er regningen endelig betalt.|So the bill is finally paid.
+Lukketid. Det var også på tide.|Closing time. And about time too.
+Det var det møde. Endelig.|So much for that meeting. Finally.
+Der er lys i et vindue i Vindeby. Et rigtigt et.|There is a light in a window in Windham. A real one.
+Ingen stemte imod dig, vel?|No one voted against you, did they?
+Det ringer for mine ører. Men det er en god tone.|My ears are ringing. But it is a good note.
+Bjerget er holdt op med at lytte. Det synger bare.|The mountain has stopped listening. It just sings.
+Han ledte efter én tone. Du gav ham den.|He was looking for one note. You gave it to him.`;

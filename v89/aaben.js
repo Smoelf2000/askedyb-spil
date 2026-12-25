@@ -29,10 +29,10 @@ function landAaben(L,{g,room,E,pl,Z,ns}){const A=L.aaben;if(!A)return;
   // en plet, der har fået mere jord, skal også have sine ting spredt ud over den
   for(const z of Z)z.v=1.3}
 /* bakkerne: 96x96 højder, der også dækker det uden om banen. Spillet er stadig fladt; det er kun billedet, der løfter sig (hoj() i gfx.js).
-   LAND[a].bakke: {h: hvor høje, l: hvor lange i felter, skarp: om de er spidse som klitter, fod: [x, y, radius] steder, der er flade}. Omkring søer er der altid fladt */
+   LAND[a].bakke: {h: hvor høje, l: hvor lange i felter, skarp: om de er spidse som klitter, trin: hvor mange afsatser bjerget har, fod: [x, y, radius] steder, der er flade}. Omkring søer er der altid fladt */
 function landBakke(L){const B=L.bakke;if(!B)return null;const A=new Float32Array(96*96),q=L.fro%97,s=(x,y,l)=>Math.sin(x/l+q)*Math.cos(y/l*.83-q*1.7)+.5*Math.sin((x*.6+y*.9)/l*1.7+q*2.3)+.35*Math.sin((x*.9-y*.5)/l*2.6-q),
     F=[...(B.fod||[]),...((L.aaben||{}).soe||[]).map(([x,y,r])=>[x,y,r+2.5]),...L.porte.map(p=>[p.x,p.y,2])];
-  for(let j=0;j<96;j++)for(let i=0;i<96;i++){const x=i-16,y=j-16;let v=s(x,y,B.l/6.283)/1.85;v=B.skarp?1-Math.abs(v)*1.5:v*.5+.5;v=Math.max(0,Math.min(1,v));v=v*v*(3-2*v);for(const[a,b,r]of F){const d=Math.hypot(x-a,y-b);v*=Math.max(0,Math.min(1,(d-r)/7))}A[j*96+i]=v*B.h}return A}
+  for(let j=0;j<96;j++)for(let i=0;i<96;i++){const x=i-16,y=j-16;let v=s(x,y,B.l/6.283)/1.85;v=B.skarp?1-Math.abs(v)*1.5:v*.5+.5;v=Math.max(0,Math.min(1,v));v=v*v*(3-2*v);if(B.trin){const q=v*B.trin,f=q%1,u=Math.max(0,Math.min(1,(f-.3)/.4));v=(q-f+u*u*(3-2*u))/B.trin}for(const[a,b,r]of F){const d=Math.hypot(x-a,y-b);v*=Math.max(0,Math.min(1,(d-r)/7))}A[j*96+i]=v*B.h}return A}
 const iVand=(x,y)=>!!G.vand&&G.vand[(y|0)*N+(x|0)]===1&&!(G.bro&&G.bro[(y|0)*N+(x|0)]);   // på en gangbro (G.bro) går man tørt over vandet
 /* et større land har flere flokke, men ikke tættere sammen */
 const flokAntal=()=>VERDEN.flok.antal+(((LAND[G.area]||{}).aaben||{}).flok||0);
