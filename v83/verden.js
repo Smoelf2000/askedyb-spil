@@ -41,7 +41,7 @@ const landAf=a=>VEJ.includes(a)?a:AREAS[a]&&AREAS[a].hjem||'camp';
 /* ---------- Terrænet ---------- */
 let ankom=null;const senest={},kort={};   // hvor man kommer fra, sidste indgang pr. område, og det kort, man har set i dag
 function land(a){
-  const L=LAND[a],r0=R;base(a,0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),E=G.earth=new Float32Array(N*N),T=G.hgt=new Float32Array(N*N),res=new Uint8Array(N*N),pl=new Uint8Array(N*N);G.land=1;G.ruiner=G.uruin=0;G.gates=[];G.rooms=[];R=rng(L.fro);
+  const L=LAND[a],r0=R;base(a,0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),E=G.earth=new Float32Array(N*N),T=G.hgt=new Float32Array(N*N),res=new Uint8Array(N*N),pl=new Uint8Array(N*N);G.land=1;G.vand=null;G.bakke=landBakke(L);G.ruiner=G.uruin=0;G.gates=[];G.rooms=[];R=rng(L.fro);
   const Z=L.pletter.map(([x,y,r,e],i)=>({x,y,r,e,i}));
   try{
     const h=(i,j,s)=>{let v=Math.imul(i*374761393^j*668265263^s*69069^L.fro,1274126177);v^=v>>>15;return((Math.imul(v,1103515245)>>>8)&65535)/65535},ns=(x,y,s)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,p=u*u*(3-2*u),q=v*v*(3-2*v);return(h(i,j,s)*(1-p)+h(i+1,j,s)*p)*(1-q)+(h(i,j+1,s)*(1-p)+h(i+1,j+1,s)*p)*q};
@@ -49,17 +49,18 @@ function land(a){
     // veje er brolagte, og hvor der ingen jord er, bliver de til broer
     const way=(x,y,b=1)=>{for(let j=-1;j<=b;j++)for(let i=-1;i<=b;i++){const p=Math.floor(x)+i,q=Math.floor(y)+j,k=q*N+p;if(p<1||q<1||p>N-2||q>N-2)continue;if(!g[k])g[k]=1;E[k]=room[k]?.26:0;res[k]=1}};
     for(const v of L.veje)for(let i=1;i<v.length;i++){const[ax,ay]=v[i-1],[bx,by]=v[i],n=Math.ceil(Math.hypot(bx-ax,by-ay)*2.5),mx=(ax+bx)/2+rnd(-2.5,2.5),my=(ay+by)/2+rnd(-2.5,2.5),kort=n<26;for(let s=0;s<=n;s++){const t=s/n,u=1-t;way(kort?ax+(bx-ax)*t:u*u*ax+2*u*t*mx+t*t*bx,kort?ay+(by-ay)*t:u*u*ay+2*u*t*my+t*t*by)}}
+    landAaben(L,{g,room,E,pl,Z,ns});
     for(let n=0;n<2;n++)for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){const k=y*N+x;if(g[k]===1&&!res[k]&&(g[k+1]?1:0)+(g[k-1]?1:0)+(g[k+N]?1:0)+(g[k-N]?1:0)<2)g[k]=pl[k]=0}
     const flood=()=>{const[sx,sy]=L.veje[0][0],s=sy*N+sx,q=[s],ok=new Uint8Array(N*N);ok[s]=1;for(let i=0;i<q.length;i++)for(const d of[1,-1,N,-N])if(g[q[i]+d]===1&&!ok[q[i]+d]){ok[q[i]+d]=1;q.push(q[i]+d)}return ok};
     {const ok=flood();for(let k=0;k<N*N;k++)if(g[k]===1&&!ok[k])g[k]=pl[k]=room[k]=0}
     const P=(m,x,y,o={})=>G.props.push({m,x,y,r:R()*6,...o}),lamp=(x,y,o={})=>{G.lamps.push({x,y,...o});G.lights.push({x,y,r:o.lr||6.8,i:o.li||1,c:o.cold?'cold':'warm'})};
-    const clear=(x,y,r,v=1)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const k=(y+j)*N+x+i;if(g[k]!==1||v&&res[k])return false}return true},take=(x,y,r)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)res[(y+j)*N+x+i]=1};
-    const cell=(z,r,t=60)=>{while(t--){const p=R()*TAU,d=Math.sqrt(R())*z.r*1.15,x=z.x+Math.cos(p)*d|0,y=z.y+Math.sin(p)*d|0;if(pl[y*N+x]&&clear(x,y,r))return[x,y]}return null};
+    const clear=(x,y,r,v=1)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const k=(y+j)*N+x+i;if(g[k]!==1||G.vand&&G.vand[k]||v&&res[k])return false}return true},take=(x,y,r)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)res[(y+j)*N+x+i]=1};
+    const cell=(z,r,t=60)=>{while(t--){const p=R()*TAU,d=Math.sqrt(R())*z.r*(z.v||1.15),x=z.x+Math.cos(p)*d|0,y=z.y+Math.sin(p)*d|0;if(pl[y*N+x]&&clear(x,y,r))return[x,y]}return null};
     const put=(z,m,n,o={})=>{for(let i=0;i<n;i++){const c=cell(z,o.gap??1);if(!c)continue;const[x,y]=c;if(!o.soft)g[y*N+x]=2;take(x,y,o.soft?0:o.gap??1);P(Array.isArray(m)?pick(m):m,x+.5+(o.soft?rnd(-.3,.3):0),y+.5+(o.soft?rnd(-.3,.3):0),{s:rnd(...(o.s||[.9,1.15])),...(o.r!==undefined?{r:o.r+rnd(-.12,.12)}:{})});if(o.lamp)lamp(x+.5,y+.5,o.lamp)}};
     const HOME=['krukke','krukke','kasse','toende','saek'],jars=(z,n,k,kinds)=>{for(let i=0;i<n;i++){const c=cell(z,0);if(c)heap(c[0]+.5,c[1]+.5,ri(...k),kinds||JUNK[a])}};
     /* en ruin: to mure med rester af de to andre */
     const steder=z=>{const l=[];for(let j=-z.r|0;j<z.r;j++)for(let i=-z.r|0;i<z.r;i++)l.push([(z.x|0)+i,(z.y|0)+j]);for(let i=l.length;i--;){const k=ri(0,i);[l[i],l[k]]=[l[k],l[i]]}return l};
-    const house=(z,w,d,o={})=>{for(;w>2||d>2;w>=d?w--:d--)for(const[x,y]of steder(z)){let ok=1;for(let j=-1;j<=d&&ok;j++)for(let i=-1;i<=w;i++){const k=(y+j)*N+x+i,kant=i<0||j<0;if(res[k]===2||!kant&&(g[k]!==1||!room[k]||res[k]&&(!i||!j||i===w&&j===d))){ok=0;break}}if(!ok)continue; // vejen må gerne gå gennem ruinen, bare ikke gennem murene, og ryggen må stå ud til kanten
+    const house=(z,w,d,o={})=>{for(;w>2||d>2;w>=d?w--:d--)for(const[x,y]of steder(z)){let ok=1;for(let j=-1;j<=d&&ok;j++)for(let i=-1;i<=w;i++){const k=(y+j)*N+x+i,kant=i<0||j<0;if(res[k]===2||!kant&&(g[k]!==1||!room[k]||G.vand&&G.vand[k]||res[k]&&(!i||!j||i===w&&j===d))){ok=0;break}}if(!ok)continue; // vejen må gerne gå gennem ruinen, bare ikke gennem murene, og ryggen må stå ud til kanten
      
       for(let j=-1;j<=d+1;j++)for(let i=-1;i<=w+1;i++){const k=(y+j)*N+x+i;if(g[k])res[k]=2;if(i>=0&&j>=0&&i<=w&&j<=d)E[k]*=.25}const W=(p,q,i)=>{const k=q*N+p;if(i>1&&R()<.17){P('rubble',p+.5,q+.5,{s:rnd(.9,1.2)});return}g[k]=3;T[k]=(o.hi||1.05)+R()*(o.hi?.7:1)};for(let i=0;i<=w;i++)W(x+i,y,i);for(let j=1;j<=d;j++)W(x,y+j,j);
       if(R()<.8){g[(y+d)*N+x+w]=2;P('stub',x+w+.5,y+d+.5,{r:0,s:.9})}if(R()<.75)P('bjaelke',x+w/2+.5,y+d/2+.5);if(R()<.7){lamp(x+2.5,y+1.25,{h:1.5,s:.62,lr:5.5,li:.95});P('torch',x+2.5,y+1,{r:0,h:1.35})}
@@ -77,7 +78,7 @@ function land(a){
     G.naas=flood();
     G.plads=(L.plads||[]).map(([x,y])=>{let b=null,m=99;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const k=(y+j)*N+x+i,d=Math.hypot(i,j);if(d<m&&G.naas[k]&&[1,-1,N,-N].every(q=>g[k+q]===1)){m=d;b={x:x+i+.5,y:y+j+.5}}}return b}).filter(Boolean);
   }finally{R=r0}
-  G.pots=G.pots.filter(o=>G.naas[(o.y|0)*N+(o.x|0)]&&!G.plads.some(q=>dist(q,o)<1.2)&&!G.gates.some(q=>dist(q,o)<1.6)&&dist(G.way,o)>1.3);
+  G.pots=G.pots.filter(o=>G.naas[(o.y|0)*N+(o.x|0)]&&!iVand(o.x,o.y)&&!G.plads.some(q=>dist(q,o)<1.2)&&!G.gates.some(q=>dist(q,o)<1.6)&&dist(G.way,o)>1.3);
   G.rooms=Z.map(z=>({x:Math.max(3,z.x-z.r*.75|0),y:Math.max(3,z.y-z.r*.75|0),w:z.r*1.5|0,h:z.r*1.5|0,cx:z.x,cy:z.y,z}));
   // hvor helten kommer ind
   const fra=ankom||senest[a]||L.start;ankom=null;senest[a]=fra;const q=G.gates.find(q=>q.til===fra);let s;if(fra==='sten'||!q)s={x:G.way.x+.9,y:G.way.y+1.1};else s=q.ud?{x:q.x+(q.x<6?2.2:q.x>N-7?-2.2:0),y:q.y+(q.y<6?2.2:q.y>N-7?-2.2:0)}:{x:q.x,y:q.y+1.5};
@@ -95,7 +96,7 @@ function kryptMur(q){if(!window.TING||!TING.paa())return;const x=q.x|0,y=q.y|0,g
 /* ---------- Fjender, kister og hændelser: nye, hver gang man kommer ---------- */
 const naa=(x,y)=>G.naas[(y|0)*N+(x|0)]===1&&open(x,y);
 const niveau=(z,s)=>{const F=G.F,t=clamp((dist(z,s)-8)/38,0,1);return F.lv+Math.round((F.til+(F.lv-AREAS[G.area].floors[0].lv)-F.lv)*t)};
-function sted(min,o={}){for(let t=0;t<120;t++){const z=o.z||pick(G.rooms).z,a=R()*TAU,d=Math.sqrt(R())*z.r,x=(z.x+Math.cos(a)*d|0)+.5,y=(z.y+Math.sin(a)*d|0)+.5;if(!naa(x,y)||[1,-1,N,-N].some(k=>G.g[(y|0)*N+(x|0)+k]!==1))continue;const s={x,y};if([...G.gates,G.way,...G.plads,...(o.fra||[]),...G.chests,...G.things,...G.npcs,...G.hs].some(q=>dist(q,s)<min)||dist(G.start,s)<(o.start||VERDEN.flok.start))continue;s.z=z;return s}return null}
+function sted(min,o={}){for(let t=0;t<120;t++){const z=o.z||pick(G.rooms).z,a=R()*TAU,d=Math.sqrt(R())*z.r*(z.v||1),x=(z.x+Math.cos(a)*d|0)+.5,y=(z.y+Math.sin(a)*d|0)+.5;if(!naa(x,y)||[1,-1,N,-N].some(k=>G.g[(y|0)*N+(x|0)+k]!==1)||!o.vand&&iVand(x,y))continue;const s={x,y};if([...G.gates,G.way,...G.plads,...(o.fra||[]),...G.chests,...G.things,...G.npcs,...G.hs].some(q=>dist(q,s)<min)||dist(G.start,s)<(o.start||VERDEN.flok.start))continue;s.z=z;return s}return null}
 const taet=(c,m)=>{for(let i=0;i<24;i++){const x=c.x+rnd(-m,m),y=c.y+rnd(-m,m);if(naa(x,y)&&walkable(c,{x,y}))return{x,y}}return{x:c.x,y:c.y}};
 function flokHer(c,o={}){const lv=G.lv;G.lv=c.lv=c.lv||niveau(c,LANDPORT());try{const n=G.foes.length;flok(c,o.mix||G.F.mix,m=>taet(c,3-m));c.foes=G.foes.slice(n);for(const e of c.foes)e.lv=G.lv}finally{G.lv=lv}}
 const LANDPORT=()=>{const L=LAND[G.area],q=L.ud[0];return{x:q.x,y:q.y}};
@@ -103,12 +104,12 @@ function liv(a,Z,s){
   G.hs=[];G.flokke=[];G.genT=0;const L=LAND[a];
   // den første flok står, så man møder den med det samme
   if(a==='mark'&&s.y>50){const c={x:20.5,y:49.5,lv:G.F.lv};for(const[k,x,y]of[['skel',19,49.5],['skel',21,48.5],['imp',18,47.5],['imp',20.5,47],['skel',17,49]])if(naa(x,y))foe(k,x,y);c.foes=G.foes.slice();G.flokke.push(c);heap(16.4,54.4,3,['krukke','krukke','kasse']);heap(20.6,53.2,3,['krukke','toende'])}
-  for(let i=0;i<4;i++){const c=sted(7);if(c)G.chests.push({x:c.x,y:c.y,open:0,r:pick([0,Math.PI/2,Math.PI/4])})}
+  for(let i=0,n=4+((L.aaben||{}).kister||0);i<n;i++){const c=sted(7);if(c)G.chests.push({x:c.x,y:c.y,open:0,r:pick([0,Math.PI/2,Math.PI/4])})}
   for(let i=0;i<2;i++){const c=sted(7);if(c){G.shrines.push({x:c.x,y:c.y,k:pick(Object.keys(SHRINES))});G.props.push({m:'waystone',x:c.x,y:c.y,s:.62,r:0});G.lights.push({x:c.x,y:c.y,r:3,i:.8,c:'cold'});G.hs.push({x:c.x,y:c.y})}}
   // den skjulte hule: den kan først ses, når man er tæt på
   {const c=sted(6,{start:14});if(c){const q={x:c.x,y:c.y,til:'hule',n:pick(HULER[a]),c:[.35,.8,.7],skjult:1,lv:niveau(c,LANDPORT())};G.gates.push(q);G.hs.push(c);for(let i=0;i<5;i++){const b=i/5*TAU+R();G.props.push({m:i%2?'rubble':'sten2',x:c.x+Math.cos(b)*.95,y:c.y+Math.sin(b)*.95,r:R()*6,s:rnd(.8,1.1)})}}}
   const v=Object.keys(HAEND).sort(()=>R()-.5);if((H.ch||{}).m9==='knus')v.unshift(...v.splice(v.indexOf('stjerne'),1));for(let i=0,n=0;i<v.length&&n<VERDEN.haendelser;i++){const c=sted(9,{start:13});if(!c)break;c.lv=niveau(c,LANDPORT());G.hs.push(c);HAEND[v[i]](c);n++}
-  for(let i=0;i<VERDEN.flok.antal*3&&G.flokke.length<VERDEN.flok.antal;i++){const c=sted(3.2,{fra:G.flokke.map(q=>q)});if(c&&!G.flokke.some(q=>dist(q,c)<VERDEN.flok.afstand)){G.flokke.push(c);flokHer(c)}}
+  for(let i=0,n=flokAntal();i<n*3&&G.flokke.length<n;i++){const c=sted(3.2,{fra:G.flokke.map(q=>q),vand:1});if(c&&!G.flokke.some(q=>dist(q,c)<VERDEN.flok.afstand)){G.flokke.push(c);flokHer(c)}}
   G.nFoes=G.foes.length;G.pots=G.pots.filter(o=>![...G.chests,...G.shrines,...G.gates,...G.hs].some(q=>dist(q,o)<1.2))}
 const NAVNE=['Den sultne Asger','Rane Knoglekæbe','Søster Sod','Bue-Birthe','Den tredje bror','Halvard Uden Hoved','Mor Mørke','Ligtoget'];
 const HAEND={
@@ -161,4 +162,6 @@ HOOK.push((t,e)=>{if(t==='kill'&&G.area!=='bane'&&e.k==='tyv'){spill(e,'tyv',e.l
 /* sidste rum i en hule er altid et skattekammer */
 function skat(){const r=G.rooms[G.rooms.length-1];if(G.exit){G.exit.hjem=1}for(const[x,y]of[[1.5,1.5],[r.w-1.5,1.5]]){const s={x:r.x+x,y:r.y+y};if(open(s.x,s.y))G.chests.push({...s,open:0,r:0})}heap(r.x+1.6,r.y+r.h-1.6,6,JUNK.hule,r);heap(r.x+r.w-1.6,r.y+r.h-1.6,6,JUNK.hule,r);const e=foe(pick(['brute','golem','vaern']),r.cx+.5,r.cy-.8,{el:1});e.navn=1;e.name='Vogteren af '+G.F.n}
 /* vejen til et sted: porten dertil, eller den vej, der fører til det næste område */
-function retning(til){if(!G.gates||til===G.area)return null;const nu=landAf(G.area),ma=landAf(til);if(!G.land&&!G.safe)return null;if(nu===ma)return G.gates.find(q=>q.til===til)||null;const i=VEJ.indexOf(nu),j=VEJ.indexOf(ma);return G.gates.find(q=>q.til===VEJ[i+(j>i?1:-1)])||null}
+function retning(til){if(!G.gates||til===G.area)return null;const nu=landAf(G.area),ma=landAf(til);if(!G.land&&!G.safe)return null;if(nu===ma)return G.gates.find(q=>q.til===til)||null;return G.gates.find(q=>q.til===vejNaeste(nu,ma))||null}
+/* det næste land på den korteste vej. Landene hænger sammen, som LAND[a].ud siger */
+function vejNaeste(fra,til){const F={[fra]:fra},Q_=[fra];for(let i=0;i<Q_.length;i++){const a=Q_[i];if(a===til){let b=a;while(F[b]!==fra)b=F[b];return b}for(const b of a==='camp'?['mark']:((LAND[a]||{}).ud||[]).map(q=>q.til))if(!F[b]){F[b]=a;Q_.push(b)}}return null}

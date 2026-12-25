@@ -237,6 +237,8 @@ h3{font-weight:700}.det h3{font-size:22px}
 @media(prefers-reduced-motion:reduce){.ind,.ind p span{transition:none}#talk .samV .sv{animation:none}}
 /* sandskyen, der lukker sig om helten i starten, og åbner sig igen, når man vågner */
 #sandsky{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity 1.6s;background:radial-gradient(circle at 50% 50%,#7a5836,#4a3420 70%,#2c1e12)}#sandsky.paa{opacity:1;transition:opacity 1.35s}
+/* farven, der fylder skærmen, når man går gennem en af de tre portaler (grad.js) */
+#skift{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .9s ease-out;background:radial-gradient(circle at 50% 42%,#cfe4ff,#2f6fe0 32%,#06122e 78%)}#skift.blood{background:radial-gradient(circle at 50% 42%,#ff6a4e,#a00d10 32%,#1c0204 78%)}#skift.bone{background:radial-gradient(circle at 50% 42%,#efffe0,#3f9d62 32%,#04170e 78%)}#skift.paa{opacity:1;transition:opacity .55s ease-in}
 
 /* point: guldtal på portrættet, i menuen og over evnerne */
 #nyt:has(b){width:calc(31px*var(--s));height:calc(31px*var(--s))}#nyt b{font:700 calc(20px*var(--s))/1 Grenze,serif;color:#1c1204}.tal{font-style:normal;font-weight:700;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#e0a93c;color:#1c1204;text-align:center;line-height:22px;font-size:16px}

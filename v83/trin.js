@@ -45,8 +45,8 @@ const livTr=liv;liv=function(a,Z,s){trinStart(a);if(!trinRo())return livTr(a,Z,s
   G.hs=[];G.flokke=[];G.genT=0;
   for(let i=0;i<4;i++){const c=sted(7);if(c)G.chests.push({x:c.x,y:c.y,open:0,r:pick([0,Math.PI/2,Math.PI/4])})}
   {const c=sted(7);if(c){G.shrines.push({x:c.x,y:c.y,k:pick(Object.keys(SHRINES))});G.props.push({m:'waystone',x:c.x,y:c.y,s:.62,r:0});G.lights.push({x:c.x,y:c.y,r:3,i:.8,c:'cold'});G.hs.push({x:c.x,y:c.y})}}
-  roFlokke(TRIN.flokke[landTrin()]||VERDEN.flok.antal);G.nFoes=G.foes.length;G.pots=G.pots.filter(o=>![...G.chests,...G.shrines,...G.gates,...G.hs].some(q=>dist(q,o)<1.2))};
-function trinVoks(){const fra=TRIN.syn;for(const c of G.flokke)if(dist(c,G.p)>fra&&!c.foes.some(e=>e.hp>0))flokHer(c);roFlokke(TRIN.flokke[landTrin()]||VERDEN.flok.antal,fra);G.nFoes=Math.max(G.nFoes,G.foes.length)}
+  roFlokke(TRIN.flokke[landTrin()]||flokAntal());G.nFoes=G.foes.length;G.pots=G.pots.filter(o=>![...G.chests,...G.shrines,...G.gates,...G.hs].some(q=>dist(q,o)<1.2))};
+function trinVoks(){const fra=TRIN.syn;for(const c of G.flokke)if(dist(c,G.p)>fra&&!c.foes.some(e=>e.hp>0))flokHer(c);roFlokke(TRIN.flokke[landTrin()]||flokAntal(),fra);G.nFoes=Math.max(G.nFoes,G.foes.length)}
 /* alt det, der har ventet, kommer nu, men aldrig dér, hvor man kan se det */
 function trinAaben(){const a=G.area;H.trin[a]=-1;trinVoks();const s=G.start;G.start={x:G.p.x,y:G.p.y};
   try{fangeSted();for(const id in VALG)if(VALG[id].a===a&&VALG[id].f===G.f&&!(H.valg||{})[id]&&!G.valgsted)valgStil(id);

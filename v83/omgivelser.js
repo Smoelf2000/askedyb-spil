@@ -65,15 +65,15 @@ kantLig=function(c){if(G.theme.sand||G.theme.klit&&G.area!=='kaempe')return;cons
 /* ---------- Hvor tingene står ---------- */
 function stil(){const O=G.omg=omgTom(),a=G.area,F=G.F||{};if(G.safe||a==='bane'||a==='kaempe'||a==='start')return a==='bane'?baneTing():0;
   const g=G.g,A={...OMGIV.antal,...(G.theme.trae?{vaelt:0}:{}),faelder:OMGIV.tidlig.reduce((n,[l,m])=>(F.lv||1)>=l?m:n,2)},optaget=[...G.chests,...(G.kampe?G.kampe.altre:G.shrines),...G.rooms.map(r=>({x:r.cx+.5,y:r.cy+.5,midt:1})),...G.npcs,...(G.gates||[]),...(G.things||[]),...(G.exit?[G.exit]:[]),...(G.way?[G.way]:[]),G.start||G.p,...(G.hs||[]),...(G.plads||[])];
-  const fri=(x,y,r=1)=>{x|=0;y|=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(at(x+i,y+j)!==1)return false;return true};
+  const fri=(x,y,r=1)=>{x|=0;y|=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(at(x+i,y+j)!==1||iVand(x+i,y+j))return false;return true};
   const langt=(o,m,l=optaget)=>!l.some(q=>dist(q,o)<m),ting=()=>[...O.faelder,...O.vaelt,...O.broer.map(b=>({x:b.x+b.w/2,y:b.y+b.h/2}))];
   const punkt=(c,r0,r1,ok,n=24)=>{for(let i=0;i<n;i++){const b=R()*TAU,d=rnd(r0,r1),q={x:c.x+Math.cos(b)*d,y:c.y+Math.sin(b)*d};if(ok(q))return q}return null};
   // flokkene er dér, hvor kampene bliver
   const C=(G.kampe||[]).map(c=>({x:c.x,y:c.y}));if(!G.kampe)for(const e of G.foes)if(!e.boss&&!e.passive&&!C.some(c=>dist(c,e)<6))C.push({x:e.x,y:e.y});C.sort(()=>R()-.5);const slags=OMGIV.tema[a]||OMGIV.tema.kloster;
   // broerne først, for de skal ligge på bare gange
   if(!G.theme.klit)broSteder(O,A.broer,optaget);
-  const fyr=q=>{const x=q.x,y=q.y,k=pick(slags);if(![[.4,.4],[-.4,.4],[.4,-.4],[-.4,-.4]].every(([i,j])=>open(x+i,y+j))||O.broer.some(b=>paaBro(b,q,.8)))return 0;G.pots=G.pots.filter(o=>dist(o,q)>.6);G.pots.push({x,y,k,s:rnd(.95,1.1),r:R()*6});return 1};
-  function soejle(c,r0,r1,kunSoejle){const mur=!kunSoejle&&R()<.35,q=punkt(c,r0,r1,q=>{q.x=(q.x|0)+.5;q.y=(q.y|0)+.5;if(!langt(q,2)||!langt(q,3.4,ting())||!langt(q,3.5,G.start?[G.start]:[]))return false;if(!mur)return fri(q.x,q.y);q.op=R()<.5;for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++)if(!open(q.x+(q.op?j:i),q.y+(q.op?i:j)))return false;return true},40);if(!q)return;
+  const fyr=q=>{const x=q.x,y=q.y,k=pick(slags);if(iVand(x,y)||![[.4,.4],[-.4,.4],[.4,-.4],[-.4,-.4]].every(([i,j])=>open(x+i,y+j))||O.broer.some(b=>paaBro(b,q,.8)))return 0;G.pots=G.pots.filter(o=>dist(o,q)>.6);G.pots.push({x,y,k,s:rnd(.95,1.1),r:R()*6});return 1};
+  function soejle(c,r0,r1,kunSoejle){const mur=!kunSoejle&&R()<.35,q=punkt(c,r0,r1,q=>{q.x=(q.x|0)+.5;q.y=(q.y|0)+.5;if(!langt(q,2)||!langt(q,3.4,ting())||!langt(q,3.5,G.start?[G.start]:[]))return false;if(!mur)return fri(q.x,q.y);q.op=R()<.5;for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++)if(!open(q.x+(q.op?j:i),q.y+(q.op?i:j))||iVand(q.x+(q.op?j:i),q.y+(q.op?i:j)))return false;return true},40);if(!q)return;
     const X=q.x|0,Y=q.y|0,celler=mur?[-1,0,1].map(i=>q.op?[X,Y+i]:[X+i,Y]):[[X,Y]];for(const[i,j]of celler)g[j*N+i]=2;G.pots=G.pots.filter(o=>!celler.some(([i,j])=>Math.abs(o.x-i-.5)<.95&&Math.abs(o.y-j-.5)<.95));
     O.vaelt.push({k:mur?'mur':'soejle',mur,x:q.x,y:q.y,a:mur?q.op?0:Math.PI/2:0,celler,liv:OMGIV[mur?'mur':'soejle'].liv,f:0,t:0,r:R()*6})}
   if(G.boss&&!G.theme.trae)for(let i=0;i<2;i++)soejle(G.boss,3.2,4.8,1);
@@ -83,7 +83,7 @@ function stil(){const O=G.omg=omgTom(),a=G.area,F=G.F||{};if(G.safe||a==='bane'|
   if(G.boss){const b=G.boss;for(let i=0;i<A.boss;i++){const q=punkt(b,3,5,q=>fri(q.x,q.y)&&langt(q,1.5)&&!G.pots.some(o=>ladet(o)&&dist(o,q)<3));if(q)fyr(q)}}
   // fælder mellem flokkene, ikke lige der hvor man begynder
   const varm=/glod|hjerte|slagge/.test(a)||G.theme===THEMES.glod,groen=/skov|rede/.test(a);let v=0;
-  for(const c of C){if(O.faelder.length>=A.faelder)break;if(R()<.45)continue;const k=varm&&R()<.6?'gejser':groen&&R()<.65?'roedder':'pigge',q=punkt(c,2,5,q=>{q.x=Math.round(q.x);q.y=Math.round(q.y);return open(q.x-.5,q.y-.5)&&open(q.x+.5,q.y-.5)&&open(q.x-.5,q.y+.5)&&open(q.x+.5,q.y+.5)&&langt(q,2)&&langt(q,2.8,ting())&&langt(q,5,G.start?[G.start]:[])});if(q){O.faelder.push({k,x:q.x,y:q.y,st:0,t:rnd(0,2)});G.pots=G.pots.filter(o=>dist(o,q)>1.3)}}
+  for(const c of C){if(O.faelder.length>=A.faelder)break;if(R()<.45)continue;const k=varm&&R()<.6?'gejser':groen&&R()<.65?'roedder':'pigge',q=punkt(c,2,5,q=>{q.x=Math.round(q.x);q.y=Math.round(q.y);return![-.5,.5].some(i=>[-.5,.5].some(j=>iVand(q.x+i,q.y+j)))&&open(q.x-.5,q.y-.5)&&open(q.x+.5,q.y-.5)&&open(q.x-.5,q.y+.5)&&open(q.x+.5,q.y+.5)&&langt(q,2)&&langt(q,2.8,ting())&&langt(q,5,G.start?[G.start]:[])});if(q){O.faelder.push({k,x:q.x,y:q.y,st:0,t:rnd(0,2)});G.pots=G.pots.filter(o=>dist(o,q)>1.3)}}
   // flammer ud af væggen
   const V=[];for(let y=2;y<N-7;y++)for(let x=2;x<N-7;x++){if(g[y*N+x]!==1)continue;for(const[dx,dy]of[[1,0],[0,1]])if(at(x-dx,y-dy)===3&&[1,2,3,4].every(i=>at(x+dx*i,y+dy*i)===1)&&!G.props.some(q=>/torch|arch/.test(q.m)&&Math.hypot(q.x-x-.5,q.y-y-.5)<1.1))V.push({x:x+.5-dx*.45,y:y+.5-dy*.45,a:dx?0:Math.PI/2})}
   V.sort(()=>R()-.5);for(const q of V){if(v>=2||O.faelder.length>=A.faelder+2)break;if(!langt(q,2.5)||!langt(q,3.5,ting())||!langt(q,6,G.start?[G.start]:[])||!C.some(c=>dist(c,q)<8))continue;O.faelder.push({k:'flamme',x:q.x,y:q.y,a:q.a,st:0,t:rnd(0,3)});v++}

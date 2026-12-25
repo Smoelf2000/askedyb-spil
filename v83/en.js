@@ -3133,4 +3133,41 @@ Skibet sank for længe siden. Kaptajnen har ikke opdaget det.|The ship sank long
 Byen lå på havets bund. Dronning Ysra har løftet den op for at lede efter Stemmen.|The city lay on the sea floor. Queen Ysra has raised it to search for the Voice.
 Her er nat hele døgnet. Det, der lytter, tager dem, der går alene.|Here it is night all day long. The thing that listens takes those who walk alone.
 Flokken kommer herfra. Den største er stadig kun en unge.|The pack comes from here. The biggest is still only a cub.
-Øverst bor Lytteren. Den hører alt, hvad du siger.|At the top lives the Listener. It hears everything you say.`;
+Øverst bor Lytteren. Den hører alt, hvad du siger.|At the top lives the Listener. It hears everything you say.
+Her synger fuglene stadig. Ingen har fortalt dem om Stemmen.|The birds still sing here. No one has told them about the Voice.
+Under den ældste eg gror der noget, som ikke er et træ.|Under the oldest oak grows something that is not a tree.
+Mosen giver aldrig noget tilbage. Men den husker det hele.|The bog never gives anything back. But it remembers it all.
+Kroen sank en vinternat. Gæsterne sidder her endnu og venter på maden.|The inn sank one winter night. The guests still sit here, waiting for their supper.
+Sandet dækkede en by, et folk og en sol. Solen brænder stadig dernede.|The sand buried a city, a people and a sun. The sun still burns down there.
+Trappen går ned, og varmen kommer nedefra.|The stairs go down, and the heat comes from below.
+Alle døre er låst indefra. Ingen svarer, når du banker.|Every door is locked from the inside. No one answers when you knock.
+Borgmesteren holder stadig møde. Første punkt er dig.|The mayor is still holding his meeting. The first item is you.
+Stien er smal, og bjerget lytter. Træd varsomt.|The path is narrow, and the mountain listens. Tread softly.
+Hver krystal holder på en tone. Nogen er begyndt at slå dem i stykker.|Every crystal holds a note. Someone has begun to break them.
+Det store sand|The Great Sand
+Et hav uden vand.|A sea without water.
+Det begravede soltempel|The Buried Sun Temple
+De svøbtes sal|Hall of the Wrapped
+Solens grav|Tomb of the Sun
+Sandsvøbt|Sandwrapped
+Skarabæ|Scarab
+Solpræst|Sun Priest
+Sandgolem|Sand Golem
+Solkongen Amrek|Amrek the Sun King
+Skorpionens hul|The Scorpion's Hole
+Den tørre brønd|The Dry Well
+Karavanens sidste nat|The Caravan's Last Night
+I har glemt mit navn. Solen har ikke.|You have forgotten my name. The sun has not.
+Hvem lukker nat ind i min grav?|Who lets night into my tomb?
+Amrek lod sig begrave med solen, så ingen andre kunne få den.|Amrek had himself buried with the sun, so no one else could have it.
+Strålerne går i lige linjer. Stil dig mellem dem.|The beams run in straight lines. Stand between them.
+Karavanen|The Caravan
+Min bror førte en karavane ind i sandet med tre vandsække og alt for godt humør. Find det, der er tilbage. Jeg vil helst vide det.|My brother led a caravan into the sand with three waterskins and far too much good cheer. Find what is left. I would rather know.
+En vandsæk|A waterskin
+Find karavanens vandsække|Find the caravan's waterskins
+De var tomme. Så nåede de da at drikke. Tak.|They were empty. So at least they got to drink. Thank you.
+Solens guld|Gold of the Sun
+En konge dernede gik i graven med solen på hovedet. Det er ikke guld. Det er noget, der er varmere. Jeg vil se, om han kan undvære den.|A king down there went to his grave with the sun on his head. It is not gold. It is something warmer. I want to see if he can spare it.
+Gravens vogter|Keeper of the Tomb
+Se, den gløder stadig. Den må du have med i essen.|Look, it still glows. You can have that in the forge.
+Et kryds på Det store sand|A cross on the Great Sand`;
