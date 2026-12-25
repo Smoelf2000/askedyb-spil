@@ -1,12 +1,11 @@
-/* DREADFALL: lydkanalerne og effekterne. Effekterne er optagede lyde, og musikken laves i koden. Musik, omgivelser og stemmer ligger i musik.js. */
+/* DREADFALL: lydkanalerne og effekterne. Alt er optagede lyde. Musik, omgivelser og stemmer ligger i musik.js. */
 'use strict';
-let AC=null,busS,busM,busA,noiseB,verb,verbG;
+let AC=null,busS,busM,busA,verb,verbG;
 /* kanalerne: effekter, musik og omgivelser går hver for sig ind i samme kompressor */
 function lydnet(){
   const cmp=AC.createDynamicsCompressor();cmp.threshold.value=-16;cmp.ratio.value=5;cmp.connect(AC.destination);
   busS=AC.createGain();busM=AC.createGain();busA=AC.createGain();for(const b of[busS,busM,busA])b.connect(cmp);
   verb=AC.createConvolver();const n=AC.sampleRate*2.4,ir=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.8)}verb.buffer=ir;verbG=AC.createGain();verbG.gain.value=.55;verb.connect(verbG);verbG.connect(cmp);
-  noiseB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   varme=AC.createWaveShaper();const kv=new Float32Array(1025);for(let i=0;i<1025;i++){const x=i/512-1;kv[i]=Math.tanh(x*2.4)/2.4*1.25}varme.curve=kv;varme.oversample='2x';varme.connect(busS);kanaler={};
   lysere=AC.createBiquadFilter();lysere.type='lowshelf';lysere.frequency.value=230;lysere.gain.value=-9;lysere.connect(varme); // dybden dæmpes lidt, så slaget ligger højere oppe
   volume();
@@ -16,25 +15,23 @@ function audio(){
   try{AC=new(window.AudioContext||window.webkitAudioContext)();lydnet();setInterval(()=>MUSIK.tik(),90)}catch(e){AC=null}
 }
 function volume(){if(!AC)return;const o=DB.opt;busS.gain.value=o.mute?0:o.vol;busM.gain.value=o.mute?0:o.music*.8;busA.gain.value=o.mute?0:o.omg}
-function osc(type,f,f2,t,d,v,bus=busS,wet=0,det=0){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2!==f)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);o.detune.value=det;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bus);if(wet){const w=AC.createGain();w.gain.value=wet;g.connect(w);w.connect(verb)}o.start(t);o.stop(t+d+.02)}
-function nz(f,q,t,d,v,bus=busS,wet=0,f2=f,type='bandpass'){const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseB;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b);b.connect(g);g.connect(bus);if(wet){const w=AC.createGain();w.gain.value=wet;g.connect(w);w.connect(verb)}s.start(t,Math.random()*.4,d+.02)}
 /* Optagede lyde. lyd_1.js (LYDE: effekter, stemmer og enkeltlyde) og lyd_2.js (LYDRING: omgivelser i ring) er bygget af tools/lyd/byg.py.
    De korte pakkes ud, når siden er hentet, resten første gang de skal bruges. En lyd, der ikke er klar, bliver bare ikke hørt */
 const LYDBANK=(()=>{
-  const klar={},gang={},sidst={},HZ=32000;let ud=null;
+  const klar={},gang={},sidst={},HZ=32000;
   const kilde=(n,i)=>i==='ring'?window.LYDRING&&LYDRING[n]:window.LYDE&&LYDE[n]&&LYDE[n][i];
-  function pakUd(b64){if(!ud){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;try{ud=new O(1,1,HZ)}catch(e){ud=AC||new O(1,1,44100)}}
-    const s=atob(b64),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
-    return new Promise((ok,nej)=>{const p=ud.decodeAudioData(b.buffer,ok,nej);if(p&&p.catch)p.catch(nej)})}
+  const rum={},tekst=b64=>{const s=atob(b64),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b.buffer};
+  function pakUd(b,hz=HZ){if(!rum[hz]){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;try{rum[hz]=new O(1,1,hz)}catch(e){rum[hz]=AC||new O(1,1,44100)}}
+    return new Promise((ok,nej)=>{const p=rum[hz].decodeAudioData(b,ok,nej);if(p&&p.catch)p.catch(nej)})}
   // mp3 lægger lidt stilhed forrest. Et slag skal kunne høres med det samme, så den springes over
   function start(B){const d=B.getChannelData(0),m=Math.min(d.length,B.sampleRate*.12|0);for(let i=0;i<m;i++)if(Math.abs(d[i])>.004)return Math.max(0,i/B.sampleRate-.001);return 0}
   // en ring klippes i begge ender, og enden blandes ind i starten, så samlingen ikke kan høres
-  function ring(B){const r=B.sampleRate,k=r*.06|0,x=r*.4|0,a=B.getChannelData(0).subarray(k,B.length-k),n=a.length-x,R=ud.createBuffer(1,n,r),d=R.getChannelData(0);
+  function ring(B){const r=B.sampleRate,k=r*.06|0,x=r*.4|0,a=B.getChannelData(0).subarray(k,B.length-k),n=a.length-x,R=rum[HZ].createBuffer(1,n,r),d=R.getChannelData(0);
     d.set(a.subarray(0,n));for(let i=0;i<x;i++){const q=i/x*Math.PI/2;d[i]=a[i]*Math.sin(q)+a[n+i]*Math.cos(q)}return R}
   function hent(n,i){const id=n+i;if(klar[id]||gang[id])return gang[id]||Promise.resolve(klar[id]);const q=kilde(n,i);if(!q||!q[0])return Promise.resolve(null);
-    return gang[id]=pakUd(q[0]).then(B=>{const L=i==='ring'?{B:ring(B),fra:0}:{B,fra:start(B)};q[0]=null;delete gang[id];return klar[id]=L},()=>{delete gang[id];return null})}
+    return gang[id]=pakUd(tekst(q[0])).then(B=>{const L=i==='ring'?{B:ring(B),fra:0}:{B,fra:start(B)};q[0]=null;delete gang[id];return klar[id]=L},()=>{delete gang[id];return null})}
   function afspil(L,o){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=L.B;s.playbackRate.value=o.r||1;g.gain.value=o.v??1;s.connect(g);g.connect(o.bus||busS);if(o.rum){const w=AC.createGain();w.gain.value=o.rum;g.connect(w);w.connect(verb)}s.start(o.t||AC.currentTime,L.fra)}
-  return{hent,
+  return{hent,pakUd,
     /* n navn, o: {v styrke, r hastighed, t hvornår, bus, rum, i bestemt udgave, sen: må gerne komme lidt senere} */
     spil(n,o={}){const U=window.LYDE&&LYDE[n];if(!U)return false;let i=o.i??(Math.random()*U.length|0);if(o.i==null&&i===sidst[n]&&U.length>1)i=(i+1)%U.length;sidst[n]=i=Math.min(i,U.length-1);
       const L=klar[n+i],ctx=AC,t=AC.currentTime;if(L){afspil(L,o);return true}

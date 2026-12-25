@@ -7,13 +7,20 @@ const ARK={1:['sabre0','sabre1','sabre2','sword0', 'axe0','great0','staffh0','st
   2:['N_w00','N_w10','N_w20','staffh2', 'F_w00','F_w10','F_w20','boot0', 'boot1','amulet0','ring0','rubin', 'safir','topas','smaragd','ametyst'],
   /* kampknapperne: hele små malerier, lavet af tools/evneikoner.py ud fra kilder/ikoner/evner.json */
   e1:['ev_multi','ev_gennem','ev_regn','ev_faelde','ev_spring','ev_falk','ev_jagt','ult_falk','vaern_falk','ev_spyd','ev_ribben','ev_draen','ev_forband','ev_haand','ev_haer','ev_lig'],e2:['ev_spin','ev_knives','ev_storm','ev_leap','ev_nova','ev_twin','ult_weaver','vaern_weaver','ev_bash','ev_charge','ev_quake','ev_holy','ev_cry','ev_pillar','ult_knight','vaern_knight'],e3:['ev_ball','ev_meteor','ev_ashes','ev_ice','ev_chain','ev_prison','ev_raise','ult_witch','vaern_witch','ult_binder','vaern_binder','rul','klo','snak','tom','laas'],
-  3:['ild','is','jern','vind', 'torden','blod','nat','sol', 'sjael','potion','manadrik','coins', 'stoev','kort','bog','knebel']};
+  3:['ild','is','jern','vind', 'torden','blod','nat','sol', 'sjael','potion','manadrik','coins', 'stoev','kort','bog','knebel'],
+  /* de legendariske ting, i samme rækkefølge som teksterne i kilder/ikoner/legendariske.py */
+  4:['Tusind nåle','Danserens fangarme','Den tredje hånd','Ligbålets glød','Tre brændte fingre','Vinterskridt','Ti nøgne fingre','Hjerteblod','Fire fjedre','Krybskyttens nøgle','Gravrøverens støvler','Stormens hove','Fanget torden','Den, der aldrig lander','Den ellevte klang','Tyvens sidste greb'],
+  5:['Askefjed','Den, der falder','Knoglekongens scepter','Hærførerens le','Pilens øje','Jægerens hjørnetand','Den hule krone','Nattens hud','Sjælebryder','Faldet stjernesten','Kirkegårdens ring','Den stilles krone','Fakkelbærerens dragt','Det stoppede ur','Morvars sidste bøn','Klokkeknuser'],
+  6:['Den tavse abbeds stav','Klokkerens høst','Klokkestrengen','Dybets øje','Sugende mørke','Råbets maske','Den forbandedes maske','Falkonerens hætte','Den sidste mands greb','Druknet ansigt','Skillingen fra det hinsides','Blodpagten','Utålmodighed','Bødlens håndtryk','Vandfaldets skridt','Kolossens greb'],
+  7:['Hamskifterens tand','Klokkerens hammer','Ribbenskåben','Vægterens blik','Glødekappen','Lænken fra smedjen','Den andens ansigt','Kappen fra stormens øje','Søjlebærerens kåbe','Kåben af aske','Isdronningens krone','Stjernekappen','Såler uden skygge','Smeltedigelens le','Glødestreng','Kharns hjørnetænder'],
+  8:['Smeltefyrstens dom','Essens hjerte','Tom ham','Rodens trin','Tordenens hæle','Ekko af i går','Slaggekongens krone','Askekongens kåbe','Natten før verden','Den sidste klokke','Stemmens strube','Den sidste høst','Himlens ryg','Den niende ed','Dykkerens hjelm','Rebslagerens greb'],
+  9:['Ysras tidevand','Havnefogedens anker','Trefork af koral','Den, der høster havet','Harpens sidste streng','Rimulvens poter','Ringen, der svarer','Stjernetyderens øje','To skår af natten','Det sidste klokkeslag','Stjernetyderens stav','Den tavse måne','Buen, der lytter','brev','sortlys','noegle']};
 const S=160,N=4,PLADS={},B={},url={},geo={},tex={};
 for(const a in ARK)ARK[a].forEach((n,i)=>{if(n)PLADS[n]=[a,i%N,i/N|0]});
 /* trinnet inden for samme form: tingens slags, hvis den kendes. Unikke ting er af bedste slags, sæt af den midterste, og gamle ting følger deres niveau */
 function trin(it){const t=(Object.values(BASES).find(t=>t.some(b=>b[1]===it.ic))||[]).filter(b=>b[1]===it.ic),n=t.findIndex(b=>b[0]===it.b);if(n>=0)return n;
   return clamp(it.q===4?2:it.q===3?1:Math.floor(((it.lv||1)+1)/3),0,Math.max(0,t.length-1))}
-const navn=it=>!it?null:it.k==='gem'?it.g:PLADS[it.n]?it.n:PLADS[it.ic+trin(it)]?it.ic+trin(it):null;
+const navn=it=>!it?null:it.k==='gem'?it.g:PLADS[it.n]&&(B[PLADS[it.n][0]]||!PLADS[it.ic+trin(it)])?it.n:PLADS[it.ic+trin(it)]?it.ic+trin(it):null;
 const her=n=>n&&PLADS[n]&&B[PLADS[n][0]]?n:null;
 /* billedet til en ting, eller med et navn fra arkene. null, til arket er hentet */
 const til=it=>bil(navn(it));
