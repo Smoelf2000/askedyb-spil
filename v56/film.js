@@ -94,7 +94,7 @@ function filmEpilog(){if(FILM||G.area!=='camp')return;const p0={x:G.p.x,y:G.p.y,
       fra:()=>S.ud2?{x:22,y:21.6,h:1.2,hv:7,el:20,az:14}:S.hos==='helt'?{x:22.2,y:21.8,h:1.1,hv:7.6,el:22,az:34}:S.hos?{x:m.x,y:m.y,h:1.1,hv:7.5,el:20,az:i%2?-24:24}:{x:m.x+.5,y:m.y+3.4,h:1.6,hv:11.5,el:24,az:i%2?-26:26},
       til:()=>S.ud2?{x:22,y:21.6,h:1.2,hv:10,el:30,az:4}:S.hos==='helt'?{x:22.2,y:21.8,h:1.2,hv:6.4,el:16,az:20}:S.hos?{x:m.x,y:m.y,h:1.2,hv:6,el:17,az:i%2?-8:8}:{x:m.x+.2,y:m.y+1.6,h:1.8,hv:8.6,el:16,az:i%2?-6:6}})}
   const min=Math.round((H.time||0)/60),tal=tr('Niveau {0}, {1} fældet, {2} minutter i dybet').replace('{0}',H.lvl).replace('{1}',fmt(H.kills||0)).replace('{2}',min);
-  klip.push({l:6.5,stor:1,start(){sted({a:'camp',ur:'nat'})},haard:1,fra:()=>({x:22,y:21.6,h:1.2,hv:10,el:30,az:4}),til:()=>({x:22,y:22.4,h:1,hv:25,el:47,az:0}),navn:['Askedyb',tal],ord:esc(tr('Historien er slut, men dybet er ikke.'))});
+  klip.push({l:6.5,stor:1,start(){sted({a:'camp',ur:'nat'})},haard:1,fra:()=>({x:22,y:21.6,h:1.2,hv:10,el:30,az:4}),til:()=>({x:22,y:22.4,h:1,hv:25,el:47,az:0}),navn:['DREADFALL',tal],ord:esc(tr('Historien er slut, men dybet er ikke.'))});
   H.film.slut=1;persist();
   filmStart({klip,slut:1,sort:1,efter(){H.ur=ur0;go('camp',0);Object.assign(G.p,p0);persist();const s=G.slutTale;G.slutTale=null;if(s)tale(...s)}})}
 const chooseFilm=choose;choose=function(q,c){chooseFilm(q,c);if(q.id!==STORY[STORY.length-1].id||!filmTil()||H.film.slut)return;const s=['',q.valg.who,c[2]+'\nHistorien er slut, men dybet er ikke.',1];later(.5,()=>{if(G.area!=='camp')return;tales=[];telling();filmEpilog();G.slutTale=s},1)};

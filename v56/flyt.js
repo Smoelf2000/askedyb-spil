@@ -1,5 +1,5 @@
 /* Flyt heltene til en anden adresse eller telefon med en kode, der kopieres og sættes ind.
-   Koden er ASKEDYB1.<pakket tekst>. (ASKEDYB0 er uden pakning, til gamle browsere). Punktummet til sidst viser, at det hele kom med.
+   Koden er DREADFALL1.<pakket tekst>. (DREADFALL0 er uden pakning, til gamle browsere. Koder fra før v56 begynder med ASKEDYB og virker stadig). Punktummet til sidst viser, at det hele kom med.
    flytUd og flytInd er reglerne, og resten er skærmen. Prøves med tools/t-flyt.js og node tools/flyt.js */
 const flytUd=()=>({v:2,last:DB.last,heroes:DB.heroes,kiste:DB.kiste,skab:DB.skab,opt:DB.opt,tips:DB.tips});
 /* Læser en pakke og giver heltene ført op til denne udgave. Kaster en besked, hvis noget er galt. Der ændres intet i spillet */
@@ -23,8 +23,8 @@ function flytInd(d,valgte){
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const gennem=async(u,s)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer());
-async function flytKode(){const u=new TextEncoder().encode(JSON.stringify(flytUd()));return window.CompressionStream?`ASKEDYB1.${b64(await gennem(u,new CompressionStream('gzip')))}.`:`ASKEDYB0.${b64(u)}.`}
-async function flytAabn(t){const m=/ASKEDYB([01])\.([\w-]+)\./.exec(t.replace(/\s+/g,''));if(!m)throw Error(/ASKEDYB/.test(t)?'Slutningen af koden mangler. Kopiér den igen, og tag det hele med':'Det ligner ikke en kode fra Askedyb');
+async function flytKode(){const u=new TextEncoder().encode(JSON.stringify(flytUd()));return window.CompressionStream?`DREADFALL1.${b64(await gennem(u,new CompressionStream('gzip')))}.`:`DREADFALL0.${b64(u)}.`}
+async function flytAabn(t){const m=/(?:DREADFALL|ASKEDYB)([01])\.([\w-]+)\./.exec(t.replace(/\s+/g,''));if(!m)throw Error(/DREADFALL|ASKEDYB/.test(t)?'Slutningen af koden mangler. Kopiér den igen, og tag det hele med':'Det ligner ikke en kode fra DREADFALL');
   let s='';try{const u=unb64(m[2]);s=new TextDecoder().decode(m[1]==='1'?await gennem(u,new DecompressionStream('gzip')):u)}catch(e){}return flytLaes(s)}
 
 /* ---------- Skærmen ---------- */

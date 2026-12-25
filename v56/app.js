@@ -12,7 +12,7 @@
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
   if(!app&&touch){const t=drawTitle;drawTitle=()=>{t();$('title').querySelector('.seg').insertAdjacentHTML('beforeend','<button id="appB">Gør til app</button>')};
     $('title').addEventListener('click',e=>{if(!e.target.closest('#appB'))return;SFX.ui();
-      dialog({title:'Gør til app',ask:1,text:ios?'1. Tryk på Del i Safari. Den kan ligge under de tre prikker.\n2. Vælg Føj til hjemmeskærm, og tryk Tilføj.\n3. Åbn Askedyb fra det nye ikon.\nAppen har sine egne helte. Flyt dem med Flyt helte.':'Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så Askedyb fra det nye ikon.',opts:[['Luk',()=>title()]]})})}
+      dialog({title:'Gør til app',ask:1,text:ios?'1. Tryk på Del i Safari. Den kan ligge under de tre prikker.\n2. Vælg Føj til hjemmeskærm, og tryk Tilføj.\n3. Åbn DREADFALL fra det nye ikon.\nAppen har sine egne helte. Flyt dem med Flyt helte.':'Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADFALL fra det nye ikon.',opts:[['Luk',()=>title()]]})})}
   // spillet gemmes på telefonen, når forsiden er klar, så det starter hurtigt og kan spilles uden net
   if('serviceWorker'in navigator){const rod=new URL('../',document.baseURI);
     navigator.serviceWorker.register(new URL('sw.js',rod),{scope:rod.pathname,updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(r=>{const v=setInterval(()=>{if($('load').hidden){clearInterval(v);setTimeout(()=>r.active&&r.active.postMessage('hent'),4000)}},500)}).catch(e=>console.warn('uden net',e&&e.message))}

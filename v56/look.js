@@ -135,8 +135,8 @@ const KLASSE={
   falk:{b:'F',pak:'weaver',s:1.07,rim:[.13,.22,.28],idle:'h_calm',run:'h_run',walk:'h_walk',bue:1,arms:armsBue,a:[]}};
 /* de to nye klassers figurer kommer i deres egen pakke. Til den er hentet, låner de en af de andres */
 const KL=look=>{const k=KLASSE[look];return k&&k.pak&&!PAKUD.har(k.b+'_krop')?KLASSE[k.pak]:k};
-/* Skyggevæveren kan have en færdig 3D-figur (helt3d.js). Den har sit eget skelet og sin egen frakke, men de samme bevægelser */
-const h3=p=>p.look==='weaver'&&window.HELT3D&&HELT3D.paa?{h3:HELT3D,stof:Object.keys(CH)}:null;
+/* Helten kan have en færdig 3D-figur (helt3d.js). Den har sit eget skelet og sit eget stof, men de samme bevægelser */
+const h3=p=>{const X=window.HELT3D&&HELT3D.til(p.look);return X?{h3:X,stof:Object.keys(CH)}:null};
 const OPRET=['sp1','sp2','sp3','neck','head'].map(n=>JI[n]);
 class Helt extends Figur{
   constructor(p){const k=KL(p.look)||KL(H.cls)||KLASSE.weaver;super({...k,dele:dele(p,k),...h3(p)});this.k=k;this.pn=p.n;this.pc=0;this.pd=0;this.spinA=0;this.st=0;this.spor={};this.vaaben(p);const c=p.fxc||[.5,.2,1];if(!k.stav&&!k.bue)for(const s of k.to?['R','L']:['R'])this.spor[s]=new Spor(c)}
@@ -238,8 +238,10 @@ class Fjende extends Figur{
 const BOSSKLIP={ring:['h_raise',.55],fan:['h_cast',.4],rain:['h_raise',.55],call:['c_a1',.6],raab:['d_raab',.5],spin:['d_a2',.45]};
 /* folk i lejren: står og taler, uden våben */
 class Folk extends Figur{
-  constructor(n,F){const r=i=>{const x=Math.sin((n.seed||0)*13.7+i*7.3)*971.1;return x-Math.floor(x)};super({...F,arms:null,idle:n.act?'n_tale':'h_calm',dele:F.dele(r),wr:F.stav?F.wr(r):null,wl:null});this.F=F;this.st=1;this.t=r(1)*3}
-  styr(e,t,dt){this.pose({mv:e.mv||0,takt:1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0)}},dt);this.cloth(dt,true)}
+  constructor(n,F){const r=i=>{const x=Math.sin((n.seed||0)*13.7+i*7.3)*971.1;return x-Math.floor(x)};super({...F,arms:null,idle:n.act?'n_tale':'h_calm',dele:F.dele(r),wr:F.stav?F.wr(r):n.hammer?'V_hammer':null,wl:null});this.F=F;this.st=1;if(n.hammer&&this.w.R)this.w.R.m.scale.setScalar(.62);this.t=r(1)*3}
+  // gest: [klip, sekunder, hele kroppen]. En ny gest er en ny liste (folkeliv.js)
+  styr(e,t,dt){if(e.gest!==this.ge){this.ge=e.gest;if(e.gest)this.play(e.gest[0],e.gest[1],{fuld:e.gest[2]?1:0,ind:.12})}
+    this.pose({mv:e.mv||0,takt:e.mv?TAL.takt*.8:1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0)}},dt);this.cloth(dt,true)}
 }
 function lav(e){const k=!e.lk&&e.T&&e.T.ny||e.look||e.k;if(e.pl)return new Helt(e);if(k==='imp'&&window.M3&&M3.til('imp'))return new M3.Edderkop(e);const F=FJ(k);if(!F)return null;return e.k==='npc'?new Folk(e,F):new Fjende(e,F)}
 /* dele til portrætter og menubilleder */

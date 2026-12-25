@@ -3,7 +3,7 @@ const ENRNA=['Sorrow','Ash','Blood','Night','Bone','Shadow','Death','Winter','Gr
 const ENAFF=[['Cruel','of Wrath'],['Sharp','of Harm'],["Bear's",'of Life'],["Moon's",'of Souls'],['Hardened','of Stone'],["Falcon's",'of Precision'],["Hangman's",'of Murder'],["Vampire's",'of Blood'],["Wind's",'of Haste'],["Stag's",'of Flight'],["Giant's",'of Strength'],["Cat's",'of Cunning'],["Ox's",'of Endurance'],["Scholar's",'of Wisdom'],["Troll's",'of Healing'],['Lucky','of Fortune'],['Timeless','of Calm'],['Flaming','of Fire'],["Ghost's",'of Mist'],['Thorned','of Thorns'],["Master's",'of Mastery']];
 const ENSET={vogter:["Ash Warden's",{h:'Helm',a:'Mail',g:'Gauntlets',b:'Boots'}],hvisken:['Deep Whisperer\'s',{h:'Mask',g:'Grip',m:'Token',r:'Seal'}],
   danser:["Night Dancer's",{h:'Veil',a:'Garb',g:'Fingers',b:'Shoes',r:'Ring'}],portvagt:["Last Gatekeeper's",{h:'Visor',a:'Plate',g:'Fists',b:'Tread',m:'Key'}],doetre:["Ash Daughters'",{h:'Diadem',a:'Robe',b:'Sandals',m:'Tear',r:'Vow'}],gravkor:["Grave Choir's",{h:'Skull',a:'Robe',g:'Fingers',b:'Feet',r:'Ring'}],vindjaeger:["Wind Hunter's",{h:'Hood',a:'Jerkin',g:'Grip',b:'Boots',m:'Feather'}],arv:["Smith's Heirloom",{a:'Apron',g:'Gloves',m:'Chain',r:'Signet'}]};
-const ENTXT=`Askedyb|Askedyb
+const ENTXT=`DREADFALL|DREADFALL
 Askeporten|Ashgate
 Den sidste lejr før dybet.|The last camp before the deep.
 Askeklostret|Ashen Abbey
@@ -521,6 +521,102 @@ Sikke mange kræfter. Dem tager jeg.|So much power. I will take it.
 Stormens hjerte|The heart of the storm
 Fæld dem alle|Cut them all down
 Dér står han. Kan du huske klangen fra sandet?|There he stands. Do you remember the sound from the sand?
+Klokken har stået stille siden i går. Tak for det.|The bell has been still since yesterday. Thank you for that.
+Morvar døbte min søn. Jeg er glad for, at det blev dig.|Morvar christened my son. I am glad it was you.
+Så abbeden er borte. Hvem holder nu døren?|So the abbot is gone. Who holds the door now?
+Kharn var min bror. Du gjorde det, jeg ikke kunne.|Kharn was my brother. You did what I could not.
+Der er ingen røg over Glødkløften i dag.|There is no smoke over the Ember Rift today.
+De siger, at du slog en dæmon. Du ser mindre ud, end jeg troede.|They say you slew a demon. You look smaller than I thought.
+Jeg sov hele natten. Det har jeg ikke gjort i syv år.|I slept all night. I have not done that in seven years.
+Hør. Der er ingen, der hvisker.|Listen. No one is whispering.
+Du er kommet op igen. Det gør folk ellers ikke.|You came back up. People do not usually do that.
+Jorden rystede, og så blev der stille. Var det ham med klokken?|The ground shook, and then it went quiet. Was it the one with the bell?
+Så stor som en bakke, siger de. Og du slog den ned.|Big as a hill, they say. And you brought it down.
+Jeg så den gå forbi som barn. Nu går den ikke mere.|I saw it walk by as a child. It walks no more.
+Skoven lugter af regn igen.|The forest smells of rain again.
+De gamle træer knirker anderledes i dag.|The old trees creak differently today.
+Så den kunne altså dø. Godt at vide.|So it could die after all. Good to know.
+Noget stort væltede ude ved karrene. Vi kunne høre det her.|Something big fell over out by the vats. We could hear it here.
+Slaggekongen? Ham skræmte min mor os med.|The Slag King? My mother used to scare us with him.
+Du har aske i håret. Det klæder dig.|You have ash in your hair. It suits you.
+En konge mindre. Det er sjældent en dårlig dag.|One king less. That is rarely a bad day.
+Hald lå i sin grav, til nogen kaldte. Nu ligger han der igen.|Hald lay in his grave until someone called. Now he lies there again.
+Færgen ligger stille. Endelig.|The ferry lies still. At last.
+Rorik skyldte mig for tre tønder sild. Det er glemt nu.|Rorik owed me for three barrels of herring. That is forgotten now.
+Man siger, at havet gik ud i nat.|They say the sea went out last night.
+En dronning. Du har slået en dronning ihjel.|A queen. You have killed a queen.
+Ulvene hyler ikke mere om natten.|The wolves no longer howl at night.
+Er det dens tand, du går med?|Is that its tooth you are wearing?
+Man kan tænke højt igen.|One can think out loud again.
+Den hørte alt. Jeg håber, den ikke nåede at sige det videre.|It heard everything. I hope it had no time to pass it on.
+Du ser ud, som om du har været død.|You look as if you have been dead.
+Rejs dig, børst støvet af, og gå derned igen.|Get up, brush off the dust and go back down.
+Vi hørte dig falde helt herop.|We heard you fall all the way up here.
+Dit bælte er tomt. Gå ikke ud sådan.|Your belt is empty. Do not go out like that.
+Ingen eliksirer? Du er modig. Eller glemsom.|No potions? You are brave. Or forgetful.
+Regn igen. Bålet hader det.|Rain again. The fire hates it.
+Søg ly, før du ruster.|Find shelter before you rust.
+Kom hen til bålet. Du fryser jo.|Come to the fire. You are freezing.
+Du burde sove.|You should be asleep.
+Om natten går de tættere på muren.|At night they come closer to the wall.
+Hold dig i lyset.|Stay in the light.
+Dér går den, der gik hele vejen ned.|There goes the one who went all the way down.
+Flyt jer. Lad vores helt komme til ilden.|Move over. Let our hero get to the fire.
+Min datter vil være som dig. Jeg har sagt nej.|My daughter wants to be like you. I said no.
+Et nyt ansigt. De plejer ikke at komme gående.|A new face. They do not usually come walking.
+Du har sand i støvlerne. Kom du den vej?|You have sand in your boots. Did you come that way?
+Sæt dig ved ilden, hvis du vil.|Sit by the fire if you like.
+Se dig om. Det koster kun noget, hvis du tager det med.|Look around. It only costs something if you take it with you.
+Har du tasken fuld igen?|Is your bag full again?
+Vis mig klingen. Nej, den anden side.|Show me the blade. No, the other side.
+Jernet er varmt. Sig til, hvis du skal bruge noget.|The iron is hot. Say so if you need anything.
+Jeg kendte dine skridt.|I knew your steps.
+Klokken er stille. Det er værre, end når den ringer.|The bell is quiet. That is worse than when it rings.
+Du går for højt. De kan høre dig.|You walk too loudly. They can hear you.
+Der er spor ude ved porten. Friske.|There are tracks out by the gate. Fresh ones.
+Må asken falde let på dig.|May the ash fall lightly on you.
+Jeg bad for dig. Det hjalp vist.|I prayed for you. It seems to have helped.
+Godt at se dig på benene.|Good to see you on your feet.
+Hej igen.|Hello again.
+Er der mange af dem derude?|Are there many of them out there?
+Pas på dig selv derude.|Take care of yourself out there.
+Du tager for meget for de pile.|You charge too much for those arrows.
+Du tager for lidt for dine sværd.|You charge too little for your swords.
+Mine sværd knækker ikke.|My swords do not break.
+Nej. Derfor kommer ingen igen.|No. That is why no one comes back.
+Hører du klokken?|Do you hear the bell?
+Den ringer ikke.|It is not ringing.
+Nej. Det er det, jeg mener.|No. That is what I mean.
+Du larmer, Brok. De kan høre dig helt ude i skoven.|You are noisy, Brok. They can hear you all the way out in the forest.
+Godt. Så ved de, at vi har våben.|Good. Then they know we have weapons.
+En lille gave til klostret?|A small gift for the monastery?
+Klostret er fuldt af døde.|The monastery is full of the dead.
+Så en lille gave til mig.|Then a small gift for me.
+Der var tre ved porten i nat.|There were three at the gate last night.
+Fire. Den ene trak ikke vejret.|Four. One of them was not breathing.
+Er suppen færdig?|Is the soup ready?
+Den har været færdig siden i går.|It has been ready since yesterday.
+Hvem har taget min kande?|Who took my jug?
+Den står, hvor du stillede den.|It is where you put it.
+Det var dér, den ikke var.|That is where it was not.
+Tror du, vi kommer hjem igen?|Do you think we will ever get home?
+Jeg tror, vi får spist i aften. Længere er jeg ikke nået.|I think we will eat tonight. I have not got further than that.
+Den nye helt spiser for tre.|The new hero eats for three.
+Og slår for ti. Lad være med at tælle.|And fights for ten. Stop counting.
+Jeg drømte om havet.|I dreamed of the sea.
+Så vågn op. Det kommer her aldrig.|Then wake up. It never comes here.
+Du snorker.|You snore.
+Jeg holder dem væk.|I am keeping them away.
+Portvagt|Gatekeeper
+Holder ilden|Keeps the fire
+Stig|Stig
+Gerda|Gerda
+Porten er åben. Det er dem derude, der er lukkede.|The gate is open. It is those out there who are shut.
+Jeg tæller dem, der går ud. Jeg tæller igen, når de kommer hjem.|I count those who go out. I count again when they come home.
+Stille nat. Det kan jeg ikke lide.|A quiet night. I do not like it.
+Et stykke brænde til, så holder den til i morgen.|One more log and it will last until morning.
+Rør ikke gryden.|Do not touch the pot.
+Sæt dig. Ilden er for alle.|Sit down. The fire is for everyone.
 Eliksir for {0} guld ({1} af {2})|Potion for {0} gold ({1} of {2})
 Tag en chance for {0} guld|Take a chance for {0} gold
 Køb for {0} guld|Buy for {0} gold
@@ -2741,22 +2837,29 @@ Hold fingeren på feltet, og vælg Sæt ind|Hold your finger on the field and ch
 Heltene kunne ikke gemmes på telefonen|The heroes could not be saved on this phone
 Koden kunne ikke læses. Kopiér den igen, og tag det hele med|The code could not be read. Copy it again and take all of it
 Slutningen af koden mangler. Kopiér den igen, og tag det hele med|The end of the code is missing. Copy it again and take all of it
-Det ligner ikke en kode fra Askedyb|That does not look like a code from Askedyb
+Det ligner ikke en kode fra DREADFALL|That does not look like a code from DREADFALL
 Der er ingen helte i koden|There are no heroes in the code
 Helten er fra en nyere udgave af spillet. Luk spillet helt, og åbn det igen|The hero is from a newer version of the game. Close the game completely and open it again
 Gør til app|Make it an app
 1. Tryk på Del i Safari. Den kan ligge under de tre prikker.|1. Tap Share in Safari. It may be under the three dots.
 2. Vælg Føj til hjemmeskærm, og tryk Tilføj.|2. Choose Add to Home Screen, then tap Add.
-3. Åbn Askedyb fra det nye ikon.|3. Open Askedyb from the new icon.
+3. Åbn DREADFALL fra det nye ikon.|3. Open DREADFALL from the new icon.
 Appen har sine egne helte. Flyt dem med Flyt helte.|The app has its own heroes. Move them with Move heroes.
-Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så Askedyb fra det nye ikon.|Open the browser menu and choose Add to Home screen or Install app. Then open Askedyb from the new icon.
-Skyggevævers figur|Shadeweaver's figure
+Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADFALL fra det nye ikon.|Open the browser menu and choose Add to Home screen or Install app. Then open DREADFALL from the new icon.
+Heltens figur|The hero's figure
+Ny|New
 af Pigcraft,|by Pigcraft,
 Ny figur|New figure
 Den gamle|The old one
 Figuren kunne ikke hentes. Prøv igen om lidt.|The figure could not be loaded. Try again in a moment.
-Skyggevævers nye figur er bygget over|The new figure is built from
-Den er gjort lettere og har fået skelet.|It was made lighter and given a skeleton.
+Heltenes og falkens figurer er bygget over|The heroes' and the falcon's figures are built from
+af Pigcraft. Alle har licensen|by Pigcraft. All are licensed
+. De er gjort lettere og har fået skelet.|. They were made lighter and given skeletons.
+Fallen Paladin in Corrupted Black Plate Armor|Fallen Paladin in Corrupted Black Plate Armor
+Dark Fantasy Sorceress, Crystal Staff|Dark Fantasy Sorceress, Crystal Staff
+Dark Fantasy Gravekeeper with Lantern|Dark Fantasy Gravekeeper with Lantern
+High Elf Archer with Recurve Longbow|High Elf Archer with Recurve Longbow
+Night Falcon, Dark Fantasy Amber-Eyed Bird|Night Falcon, Dark Fantasy Amber-Eyed Bird
 Night Hunter Assassin - Dark Fantasy|Night Hunter Assassin - Dark Fantasy
 Monstre|Monsters
 Nye figurer|New figures
