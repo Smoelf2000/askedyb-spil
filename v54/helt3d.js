@@ -19,14 +19,14 @@ function bygGeo(){D=window.HELT_NH;const g=new T.BufferGeometry(),n=D.n,A=(k,s,z
 /* henter figur og billeder én gang. Går det galt, bliver den gamle figur stående, og der kan prøves igen */
 function hent(){return venter||(venter=Promise.all([Promise.all([window.HELT_NH||script('helt_nh.js'),window.HELT_RU||script('helt_ru.js')]).then(()=>Promise.all([pakUd(window.HELT_NH,[window.HELT_NH]),pakUd(window.HELT_RU,Object.values(window.HELT_RU.l))])),I.loadT('helt_nh.webp',1),I.loadT('helt_nh_n.webp'),I.loadT('helt_nh_rm.webp')]).then(([,a,b,c])=>{geo=geo||bygGeo();tex=[a,b,c];klar=1},e=>{venter=null;throw e}))}
 /* overfladen: figurens egne billeder i spillets lys. aMat (ruhed, metal, glød) læses fra et billede i stedet for fra punkterne */
-function flade(rim){const m=new T.MeshStandardMaterial({map:tex[0],normalMap:tex[1]});m.color.multiplyScalar(LYS);
-  m.userData.u={uRim:{value:new T.Color(...rim).multiplyScalar(.6)},uTint:{value:new T.Vector4(0,0,0,0)},uFlash:{value:0},uRM:{value:tex[2]},uReg:{value:regStd()}};I.patch(m,{model:1,ny:1});const f=m.onBeforeCompile,byt=(s,a,b)=>{if(!s.includes(a))console.error('helt3d mangler',a);return s.replace(a,b)};
-  m.onBeforeCompile=s=>{f(s);s.vertexShader=byt(byt(s.vertexShader,'attribute vec4 aMat;varying vec4 vM;','attribute vec4 aReg;varying vec4 vReg;'),'vM=aMat;','vReg=aReg;');let q=s.fragmentShader;
-    q=byt(q,'varying vec4 vM;','vec4 vM=vec4(.7,0.,0.,0.);uniform sampler2D uRM;'+REGH);q=byt(q,'float hS=0.;',REGF+'float hS=0.;');
+function flade(rim,te=tex,lys=LYS){const egen=te===tex,m=new T.MeshStandardMaterial({map:te[0],normalMap:te[1]});m.color.multiplyScalar(lys);
+  m.userData.u={uRim:{value:new T.Color(...rim).multiplyScalar(.6)},uTint:{value:new T.Vector4(0,0,0,0)},uFlash:{value:0},uRM:{value:te[2]},...(egen?{uReg:{value:regStd()}}:{})};I.patch(m,{model:1,ny:1});const f=m.onBeforeCompile,byt=(s,a,b)=>{if(!s.includes(a))console.error('helt3d mangler',a);return s.replace(a,b)};
+  m.onBeforeCompile=s=>{f(s);s.vertexShader=byt(byt(s.vertexShader,'attribute vec4 aMat;varying vec4 vM;',egen?'attribute vec4 aReg;varying vec4 vReg;':''),'vM=aMat;',egen?'vReg=aReg;':'');let q=s.fragmentShader;
+    q=byt(q,'varying vec4 vM;','vec4 vM=vec4(.7,0.,0.,0.);uniform sampler2D uRM;'+(egen?REGH:''));if(egen)q=byt(q,'float hS=0.;',REGF+'float hS=0.;');
     q=byt(q,'float hS=0.;','{vec4 rm=texture2D(uRM,vMapUv);vM=vec4(clamp(rm.g,.05,1.),rm.b,0.,0.);}float hS=0.;');
     q=byt(q,'float k=(1.-vM.y)*(1.-min(vM.z*2.,1.))*.55;','float k=0.;');
     s.fragmentShader=byt(q,'{vec3 sx=dFdx(-vViewPosition)','{vec3 mN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;normal=normalize(tbn*mN);}\n{vec3 sx=dFdx(-vViewPosition)')};
-  m.customProgramCacheKey=()=>'helt3d';return m}
+  m.customProgramCacheKey=()=>egen?'helt3d':'monster3d';return m}
 const REGH='varying vec4 vReg;uniform vec4 uReg[4];',REGF='{vec4 t=uReg[0]*vReg.x+uReg[1]*vReg.y+uReg[2]*vReg.z+uReg[3]*vReg.w;float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,t.rgb*clamp(l*14.,.12,2.),t.a);}',regStd=()=>[0,0,0,0].map(()=>new T.Vector4(0,0,0,0));
 /* ---------- Rustning ---------- */
 // materialer i helt_ru.js: metal, kant, læder, stof, glød, mørk, foer. [rød, grøn, blå, ruhed, metal, glød]
@@ -71,8 +71,8 @@ const slip=f=>{if(f.gm)f.gm.geometry.dispose();if(f.gmat)f.gmat.dispose()};
 /* skelettets bindinger: figuren er lavet med armene nede, spillets led med armene ud. A drejer hvert led på plads */
 function binding(navne,rest){const v=new T.Vector3(),q=new T.Quaternion();return navne.map(n=>{const M=new T.Matrix4();if(D.p0[n]){M.makeRotationFromQuaternion(q.set(...D.A[n]));M.multiply(new T.Matrix4().makeTranslation(...D.p0[n].map(x=>-x)))}else{const k=n.slice(0,-1),i=+n.slice(-1),C=CH[k]||LOOK.CH[k]&&LOOK.CH[k].n,N=C&&C[i];if(N)M.makeTranslation(...N.map(x=>-x))}return M})}
 /* portræt og det store billede i tasken: figuren står, som den er lavet */
-let ikU=null;const billede=()=>{if(ikM){toner(ikU,valg(H));return ikM}ikU=regStd();ikM=new T.MeshStandardMaterial({map:tex[0],normalMap:tex[1],roughnessMap:tex[2],metalnessMap:tex[2],roughness:1,metalness:.6,color:new T.Color(2.6,2.6,2.9)});ikM.onBeforeCompile=s=>{s.uniforms.uReg={value:ikU};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aReg;varying vec4 vReg;').replace('#include <begin_vertex>','#include <begin_vertex>\nvReg=aReg;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+REGH).replace('#include <roughnessmap_fragment>',REGF+'\n#include <roughnessmap_fragment>')};toner(ikU,valg(H));return ikM};
+let ikU=null;const billede=()=>{if(ikM){if(H)toner(ikU,valg(H));return ikM}ikU=regStd();ikM=new T.MeshStandardMaterial({map:tex[0],normalMap:tex[1],roughnessMap:tex[2],metalnessMap:tex[2],roughness:1,metalness:.6,color:new T.Color(2.6,2.6,2.9)});ikM.onBeforeCompile=s=>{s.uniforms.uReg={value:ikU};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aReg;varying vec4 vReg;').replace('#include <begin_vertex>','#include <begin_vertex>\nvReg=aReg;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+REGH).replace('#include <roughnessmap_fragment>',REGF+'\n#include <roughnessmap_fragment>')};toner(ikU,valg(H));return ikM};
 const noegle=()=>H?valg(H).key:'';
 const valgt=()=>!window.DB_opt||window.DB_opt().helt!=='gl';
-return{NAVN,TAL,CH,hent,flade,binding,billede,valgt,get klar(){return klar},get paa(){return!!klar&&valgt()},tag,slip,noegle,ikon:()=>{const v=H?valg(H):null;return v?{krop:v.kappe?udenK:geo,grej:grej(v)}:{krop:geo}},get geo(){return geo},get led(){return D.led},bind(i){I=i}}
+return{NAVN,TAL,CH,lag,hent,flade,binding,billede,valgt,get klar(){return klar},get paa(){return!!klar&&valgt()},tag,slip,noegle,ikon:()=>{const v=H?valg(H):null;return v?{krop:v.kappe?udenK:geo,grej:grej(v)}:{krop:geo}},get geo(){return geo},get led(){return D.led},bind(i){I=i}}
 })();

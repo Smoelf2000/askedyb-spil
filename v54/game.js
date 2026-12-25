@@ -7,7 +7,7 @@ let G={mode:'title',t:0},H=null,S=null,C=null,shake=0,stop=0;
 const DB={v:2,heroes:{},last:null,opt:{mute:false,vol:.7,music:.5,numbers:true,shake:true,guide:true,lys:.5,omg:.5,film:true,laes:false}};
 
 /* ---------- Helt ---------- */
-function newHero(cls){const c=CLS[cls],h={cls,v:HV,lvl:1,xp:0,gold:0,pots:BAL.potion.start,at:{...c.base},ap:0,sp:0,sk:{[c.sk.find(s=>s.use).id]:1},slots:[c.sk.find(s=>s.use).id,null,null],ult:0,mod:{},gear:{},bag:[],kills:0,time:0,deaths:0,rev:{trin:0,bedst:0,antal:0,tid:0},anf:0,tael:{},folk:{},minde:{},dus:[],svend:null,svende:{},look:{},form:null,former:{},formNy:{},valg:{},gaveK:0,film:{},ur:DOGN.start,bog:{},bedr:{},hrang:0,titel:'',mest:{n:0,g:{}},hemm:{rum:0,gaader:0,skatte:0,kort:[],sjael:{},sten:{}},stoev:0,kraft:[],sted:{},open:{kloster:0,glod:0,dyb:0},best:0,boss:{},met:{},q:{}};
+function newHero(cls){const c=CLS[cls],h={cls,v:HV,lvl:1,xp:0,gold:0,pots:BAL.potion.start,at:{...c.base},ap:0,sp:0,sk:{[c.sk.find(s=>s.use).id]:1},slots:[c.sk.find(s=>s.use).id,null,null],ult:0,mod:{},gear:{},bag:[],kills:0,time:0,deaths:0,rev:{trin:0,bedst:0,antal:0,tid:0},anf:0,tael:{},folk:{},minde:{},dus:[],svend:null,svende:{},look:{},form:null,former:{},formNy:{},valg:{},gaveK:0,film:{},rival:{ro:2},rivaler:0,ryddet:{},falsk:0,ur:DOGN.start,bog:{},bedr:{},hrang:0,titel:'',mest:{n:0,g:{}},hemm:{rum:0,gaader:0,skatte:0,kort:[],sjael:{},sten:{}},stoev:0,kraft:[],sted:{},open:{kloster:0,glod:0,dyb:0},best:0,boss:{},met:{},q:{}};
   h.gear.w={k:'w',ic:BASES[c.wp][0][1],q:0,n:BASES[c.wp][0][0],lv:1,s:{dmg:BASES[c.wp][0][2]},so:[],up:0};return h}
 const isRune=g=>!!g&&!!RUNER[g.g],stenC=g=>(isRune(g)?RUNER:GEMS)[g.g][1];
 /* hvad en sten giver i en ting: [egenskab, tal] */
@@ -205,9 +205,9 @@ function hitFoe(e,mul,fx=0,fy=0,o={}){
 function chain(from,n,mul,c,o={}){let a=from,done=new Set([from]);for(let i=0;i<n;i++){let b=null,bd=4.2;for(const q of G.foes)if(q.hp>0&&!done.has(q)&&q.born<=0){const d=dist(q,a);if(d<bd&&los(a,q)){bd=d;b=q}}if(!b)break;done.add(b);G.fx.push({bolt:1,x:a.x,y:a.y,x2:b.x,y2:b.y,l:.22,sd:R()*99,c3:c,lc:0x4aa8ff});hitFoe(b,mul,0,0,{chain:1,...o});a=b}}
 function heal(v){const p=G.p;if(!p.dead)p.hp=Math.min(S.hp,p.hp+v)}
 function drop(o,it){let x=o.x+rnd(-.7,.7),y=o.y+rnd(-.7,.7);if(!open(x,y)||at(o.x,o.y)===1&&!walkable(o,{x,y})){x=o.x;y=o.y}if(!open(x,y)){let b=G.p,bd=1e9;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++)if(open(o.x+i,o.y+j)&&i*i+j*j<bd){bd=i*i+j*j;b={x:(o.x+i|0)+.5,y:(o.y+j|0)+.5}}x=b.x;y=b.y}
-  const l={x,y,z:30,vz:130,t:0,...it};if(l.item){l.q=l.item.k==='gem'?isRune(l.item)?2:1:l.item.q;l.c=l.item.k==='gem'?stenC(l.item):QC[l.item.q];if(l.q>=2)SFX.rare(l.q)}G.loot.push(l)}
+  const l={x,y,z:30,vz:130,t:0,...it};if(l.item){l.q=l.item.k==='gem'?isRune(l.item)?2:1:l.item.q;l.c=l.item.k==='gem'?stenC(l.item):QC[l.item.q];if(l.q===4)SFX.legende();else if(l.q>=2)SFX.rare(l.q)}G.loot.push(l)}
 function slay(e){
-  if(e.gone)return;e.gone=1;const lv=e.lv||G.lv,T=e.T,test=G.area==='bane';if(!test)H.kills++;e.dead=.001;e.wind=0;G.corpses.push(e);if(G.corpses.length>16)G.corpses.shift();
+  if(e.gone)return;e.gone=1;const lv=e.lv||G.lv,T=e.T,test=G.area==='bane'||!!H.laan;if(!test)H.kills++;e.dead=.001;e.wind=0;G.corpses.push(e);if(G.corpses.length>16)G.corpses.shift();
   SFX.kill(T.heavy||e.boss);burst(e,18,T.gore,3.4,50);shake=Math.max(shake,T.heavy?9:4);if(T.heavy||e.el)bite(.05);charge(e.el&&e.el!==2?BAL.ult.el:BAL.ult.drab);
   if(!/skel|archer|wraith/.test(e.k)){G.marks.push({x:e.x,y:e.y,r:rnd(.35,.6)*(e.boss?1.9:T.heavy?1.4:1),a:R()*TAU});if(G.marks.length>60)G.marks.shift()}
   const intet=e.genrejst||e.spejl||e.hjaelp||e.selv;if(!intet)gain(T.xp*(e.el?BAL.champ.xp:T.heavy||e.boss?1:BAL.flok.xp)*XPM(lv)*(e.el===2?.5:e.el===3?1.7:1)*clamp(1-(H.lvl-lv+(G.F.op||0)-1)*BAL.xpDrop.per,BAL.xpDrop.min,BAL.xpDrop.max)*(1+Math.min(BAL.combo.xpMax,G.combo.n*BAL.combo.xp)));if(S.kill){heal(S.kill);G.p.mp=Math.min(S.mp,G.p.mp+S.kill)}
@@ -222,7 +222,7 @@ function slay(e){
     toast(T.n+' er faldet','','#ffd75e');music('win');ev('boss',e);persist();return}
   if(!intet)spill(e,e.sjael?'sjaelden':e.el===3?'anfoerer':e.el===2?'flokudv':e.el?'udvalgt':T.heavy?'tung':'fjende',lv);
 }
-function gain(n){if(G.area==='bane')return;if(window.xpBonus)n*=xpBonus();if(G.buffs)for(const b of G.buffs)if(b.k==='guld')n*=1.3;H.xp+=n;let up=0;while(H.lvl<MEST.top&&H.xp>=NEED(H.lvl)){H.xp-=NEED(H.lvl);H.lvl++;H.sp++;H.ap+=3;up=1}if(up){calc();G.p.hp=S.hp;G.p.mp=S.mp;SFX.lvl();burst(G.p,30,['#b58aff','#fff'],3.5);ring(G.p.x,G.p.y,3,[.6,.4,1],0x8a4dff,1,.6);toast('Niveau '+H.lvl,'Et nyt evnepoint','#c79bff');ev('level')}if(H.lvl>=MEST.top)mestOp()}
+function gain(n){if(G.area==='bane'||H.laan)return;if(window.xpBonus)n*=xpBonus();if(G.buffs)for(const b of G.buffs)if(b.k==='guld')n*=1.3;H.xp+=n;let up=0;while(H.lvl<MEST.top&&H.xp>=NEED(H.lvl)){H.xp-=NEED(H.lvl);H.lvl++;H.sp++;H.ap+=3;up=1}if(up){calc();G.p.hp=S.hp;G.p.mp=S.mp;SFX.lvl();burst(G.p,30,['#b58aff','#fff'],3.5);ring(G.p.x,G.p.y,3,[.6,.4,1],0x8a4dff,1,.6);toast('Niveau '+H.lvl,'Et nyt evnepoint','#c79bff');ev('level')}if(H.lvl>=MEST.top)mestOp()}
 function hurt(d,from,src='slag'){
   const p=G.p;if(p.dead||p.dash>0||p.ulT>0||G.mode!=='play')return;if(p.guard>0&&src!=='gulv'){d=parry(d,from);if(!d)return}if(G.god){say(p,'0','#8f98a8',15);return}if(from&&R()*100<S.dodge){say(p,'Undveg','#bfe6ff',15);return}
   d=Math.max(1,Math.round(d*rnd(...BAL.spread)*(1-S.red)*(C.tough||1)));p.hp-=d;p.hurt=.18;charge(BAL.ult.ramt);ev('hurt');shake=Math.max(shake,d>S.hp*.15?9:5);say(p,fmt(d),'#ff6b6b',19,1.9);burst(p,5,'#b0202c');SFX.hurt();G.combo.t=Math.min(G.combo.t,2);

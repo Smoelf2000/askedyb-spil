@@ -100,7 +100,7 @@ const STYKKER={camp:'camp',mark:'mark',skov:'skov',slagge:'slagge',kloster:'klos
   BOSSANG={stemme:'slut',ysra:'dronning',lytter:'slut'};
 /* hvad man hører rundt om helten. l: det der bliver ved, e: det der kommer en gang imellem [lyd, sekunder imellem, 'dag' eller 'nat'], r: rumklang */
 const KLANG={
-  camp:{r:.4,l:{ild:.55,vind:.16,vand:.2},e:[['hammer',11],['knirk',17],['krage',24,'dag'],['ugle',19,'nat']]},
+  camp:{r:.4,l:{ild:.55,vind:.16,vand:.2},e:[['knirk',17],['krage',24,'dag'],['ugle',19,'nat']]},
   mark:{r:.35,l:{vind:.5,vand:.2},e:[['krage',10,'dag'],['klokke',27],['ugle',13,'nat'],['ulv',26,'nat'],['kaede',22]]},
   skov:{r:.35,l:{vind:.32,blade:.4},e:[['knirk',9],['ugle',12,'nat'],['krage',18,'dag'],['ulv',24],['hvisk',19]]},
   slagge:{r:.4,l:{lava:.6,vind:.3,ild:.2},e:[['boble',4],['sten',10]]},

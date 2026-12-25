@@ -11,7 +11,7 @@ const lookNy=()=>{calc();if(G.p){G.p.fxc=C.fxc;G.p.lc=C.lc;G.p.spor=valgtUd('spo
 function tagPaa(r,k){H.look=H.look||{};H.look[r]=H.look[r]===k?null:k;if(H.look[r]&&!harUd(r,k))H.look[r]=null;lookNy()}
 /* en farvekrukke: en tilfældig farve, man ikke har endnu */
 function farvefund(p){if(R()>=p)return false;const L=Object.keys(UDS.farve.l).filter(k=>UDS.farve.l[k].fund&&!harUd('farve',k));return L.length?findUd('farve',pick(L)):false}
-HOOK.push((t,d)=>{if(!H||G.area==='bane')return;
+HOOK.push((t,d)=>{if(!H||H.laan||G.area==='bane')return;
   if(t==='enter')lookNy();
   else if(t==='kill'){if(G.land)tael('l_'+G.area);const v=vejret();if(v!=='klar')tael('v_'+v);if(d.el===3)farvefund(UDFUND.anfører)}
   else if(t==='chest')farvefund(d.skjult?UDFUND.hemmelig:UDFUND.kiste);

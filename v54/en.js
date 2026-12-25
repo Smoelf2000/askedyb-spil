@@ -513,6 +513,110 @@ Lejren|The camp
 Niveau {0} til {1}|Level {0} to {1}
 Vejstenen er ikke fundet|Waystone not found yet
 Ylvas varer|Ylva's Wares
+Stadig i live. Kræfterne beholder jeg, men vejret må du gerne trække lidt endnu.|Still alive. I am keeping your power, but you may go on breathing a little longer.
+Kan du mærke jorden? Han bærer klokken for mig nu.|Do you feel the ground? He carries the bell for me now.
+Et lille stykke af dine kræfter slap ud. Det sker ikke igen.|A small piece of your power got loose. It will not happen again.
+Syv nætter ledte du efter mig. Nu står du her, uden en skramme.|Seven nights you searched for me. Now you stand here without a scratch.
+Sikke mange kræfter. Dem tager jeg.|So much power. I will take it.
+Stormens hjerte|The heart of the storm
+Fæld dem alle|Cut them all down
+Dér står han. Kan du huske klangen fra sandet?|There he stands. Do you remember the sound from the sand?
+Klokken har stået stille siden i går. Tak for det.|The bell has been still since yesterday. Thank you for that.
+Morvar døbte min søn. Jeg er glad for, at det blev dig.|Morvar christened my son. I am glad it was you.
+Så abbeden er borte. Hvem holder nu døren?|So the abbot is gone. Who holds the door now?
+Kharn var min bror. Du gjorde det, jeg ikke kunne.|Kharn was my brother. You did what I could not.
+Der er ingen røg over Glødkløften i dag.|There is no smoke over the Ember Rift today.
+De siger, at du slog en dæmon. Du ser mindre ud, end jeg troede.|They say you slew a demon. You look smaller than I thought.
+Jeg sov hele natten. Det har jeg ikke gjort i syv år.|I slept all night. I have not done that in seven years.
+Hør. Der er ingen, der hvisker.|Listen. No one is whispering.
+Du er kommet op igen. Det gør folk ellers ikke.|You came back up. People do not usually do that.
+Jorden rystede, og så blev der stille. Var det ham med klokken?|The ground shook, and then it went quiet. Was it the one with the bell?
+Så stor som en bakke, siger de. Og du slog den ned.|Big as a hill, they say. And you brought it down.
+Jeg så den gå forbi som barn. Nu går den ikke mere.|I saw it walk by as a child. It walks no more.
+Skoven lugter af regn igen.|The forest smells of rain again.
+De gamle træer knirker anderledes i dag.|The old trees creak differently today.
+Så den kunne altså dø. Godt at vide.|So it could die after all. Good to know.
+Noget stort væltede ude ved karrene. Vi kunne høre det her.|Something big fell over out by the vats. We could hear it here.
+Slaggekongen? Ham skræmte min mor os med.|The Slag King? My mother used to scare us with him.
+Du har aske i håret. Det klæder dig.|You have ash in your hair. It suits you.
+En konge mindre. Det er sjældent en dårlig dag.|One king less. That is rarely a bad day.
+Hald lå i sin grav, til nogen kaldte. Nu ligger han der igen.|Hald lay in his grave until someone called. Now he lies there again.
+Færgen ligger stille. Endelig.|The ferry lies still. At last.
+Rorik skyldte mig for tre tønder sild. Det er glemt nu.|Rorik owed me for three barrels of herring. That is forgotten now.
+Man siger, at havet gik ud i nat.|They say the sea went out last night.
+En dronning. Du har slået en dronning ihjel.|A queen. You have killed a queen.
+Ulvene hyler ikke mere om natten.|The wolves no longer howl at night.
+Er det dens tand, du går med?|Is that its tooth you are wearing?
+Man kan tænke højt igen.|One can think out loud again.
+Den hørte alt. Jeg håber, den ikke nåede at sige det videre.|It heard everything. I hope it had no time to pass it on.
+Du ser ud, som om du har været død.|You look as if you have been dead.
+Rejs dig, børst støvet af, og gå derned igen.|Get up, brush off the dust and go back down.
+Vi hørte dig falde helt herop.|We heard you fall all the way up here.
+Dit bælte er tomt. Gå ikke ud sådan.|Your belt is empty. Do not go out like that.
+Ingen eliksirer? Du er modig. Eller glemsom.|No potions? You are brave. Or forgetful.
+Regn igen. Bålet hader det.|Rain again. The fire hates it.
+Søg ly, før du ruster.|Find shelter before you rust.
+Kom hen til bålet. Du fryser jo.|Come to the fire. You are freezing.
+Du burde sove.|You should be asleep.
+Om natten går de tættere på muren.|At night they come closer to the wall.
+Hold dig i lyset.|Stay in the light.
+Dér går den, der gik hele vejen ned.|There goes the one who went all the way down.
+Flyt jer. Lad vores helt komme til ilden.|Move over. Let our hero get to the fire.
+Min datter vil være som dig. Jeg har sagt nej.|My daughter wants to be like you. I said no.
+Et nyt ansigt. De plejer ikke at komme gående.|A new face. They do not usually come walking.
+Du har sand i støvlerne. Kom du den vej?|You have sand in your boots. Did you come that way?
+Sæt dig ved ilden, hvis du vil.|Sit by the fire if you like.
+Se dig om. Det koster kun noget, hvis du tager det med.|Look around. It only costs something if you take it with you.
+Har du tasken fuld igen?|Is your bag full again?
+Vis mig klingen. Nej, den anden side.|Show me the blade. No, the other side.
+Jernet er varmt. Sig til, hvis du skal bruge noget.|The iron is hot. Say so if you need anything.
+Jeg kendte dine skridt.|I knew your steps.
+Klokken er stille. Det er værre, end når den ringer.|The bell is quiet. That is worse than when it rings.
+Du går for højt. De kan høre dig.|You walk too loudly. They can hear you.
+Der er spor ude ved porten. Friske.|There are tracks out by the gate. Fresh ones.
+Må asken falde let på dig.|May the ash fall lightly on you.
+Jeg bad for dig. Det hjalp vist.|I prayed for you. It seems to have helped.
+Godt at se dig på benene.|Good to see you on your feet.
+Hej igen.|Hello again.
+Er der mange af dem derude?|Are there many of them out there?
+Pas på dig selv derude.|Take care of yourself out there.
+Du tager for meget for de pile.|You charge too much for those arrows.
+Du tager for lidt for dine sværd.|You charge too little for your swords.
+Mine sværd knækker ikke.|My swords do not break.
+Nej. Derfor kommer ingen igen.|No. That is why no one comes back.
+Hører du klokken?|Do you hear the bell?
+Den ringer ikke.|It is not ringing.
+Nej. Det er det, jeg mener.|No. That is what I mean.
+Du larmer, Brok. De kan høre dig helt ude i skoven.|You are noisy, Brok. They can hear you all the way out in the forest.
+Godt. Så ved de, at vi har våben.|Good. Then they know we have weapons.
+En lille gave til klostret?|A small gift for the monastery?
+Klostret er fuldt af døde.|The monastery is full of the dead.
+Så en lille gave til mig.|Then a small gift for me.
+Der var tre ved porten i nat.|There were three at the gate last night.
+Fire. Den ene trak ikke vejret.|Four. One of them was not breathing.
+Er suppen færdig?|Is the soup ready?
+Den har været færdig siden i går.|It has been ready since yesterday.
+Hvem har taget min kande?|Who took my jug?
+Den står, hvor du stillede den.|It is where you put it.
+Det var dér, den ikke var.|That is where it was not.
+Tror du, vi kommer hjem igen?|Do you think we will ever get home?
+Jeg tror, vi får spist i aften. Længere er jeg ikke nået.|I think we will eat tonight. I have not got further than that.
+Den nye helt spiser for tre.|The new hero eats for three.
+Og slår for ti. Lad være med at tælle.|And fights for ten. Stop counting.
+Jeg drømte om havet.|I dreamed of the sea.
+Så vågn op. Det kommer her aldrig.|Then wake up. It never comes here.
+Du snorker.|You snore.
+Jeg holder dem væk.|I am keeping them away.
+Portvagt|Gatekeeper
+Holder ilden|Keeps the fire
+Stig|Stig
+Gerda|Gerda
+Porten er åben. Det er dem derude, der er lukkede.|The gate is open. It is those out there who are shut.
+Jeg tæller dem, der går ud. Jeg tæller igen, når de kommer hjem.|I count those who go out. I count again when they come home.
+Stille nat. Det kan jeg ikke lide.|A quiet night. I do not like it.
+Et stykke brænde til, så holder den til i morgen.|One more log and it will last until morning.
+Rør ikke gryden.|Do not touch the pot.
+Sæt dig. Ilden er for alle.|Sit down. The fire is for everyone.
 Eliksir for {0} guld ({1} af {2})|Potion for {0} gold ({1} of {2})
 Tag en chance for {0} guld|Take a chance for {0} gold
 Køb for {0} guld|Buy for {0} gold
@@ -790,9 +894,6 @@ De faldnes lejr|Camp of the fallen
 Den gamle port|The old gate
 Gå selv ud ad porten. Vejsten og steder, du finder, kommer frem her.|Walk out through the gate. Waystones and places you find appear here.
 De døde holder på dig|The dead are holding on to you
-Der er du. Sandet lukkede sig over dig, men du trækker stadig vejret.|There you are. The sand closed over you, but you are still breathing.
-Ham dér lå også stille. Så spurgte jeg pænt.|That one lay still too. Then I asked nicely.
-Gå bare videre. Vi ses dernede.|Keep walking. I will see you down below.
 Fyrre brødre. Jeg lærte dem at kende på deres fodtrin. Nu kender jeg dine.|Forty brothers. I learned to know them by their footsteps. Now I know yours.
 Her går alle, der ledte efter hinanden. De er meget tæt på.|Everyone who went looking for each other walks here. They are very close.
 Mærk varmen. Sådan føles det, når nogen er lavet til noget.|Feel the heat. That is what it is like to be made for something.
@@ -2753,4 +2854,92 @@ Figuren kunne ikke hentes. Prøv igen om lidt.|The figure could not be loaded. T
 Skyggevævers nye figur er bygget over|The new figure is built from
 Den er gjort lettere og har fået skelet.|It was made lighter and given a skeleton.
 Night Hunter Assassin - Dark Fantasy|Night Hunter Assassin - Dark Fantasy
-CC BY 4.0|CC BY 4.0`;
+Monstre|Monsters
+Nye figurer|New figures
+Monstrenes figurer|The monsters' figures
+De gamle|The old ones
+Monstrenes figurer er bygget over|The monsters' figures are built from
+af Pigcraft|by Pigcraft
+af M ANIMATION,|by M ANIMATION,
+af M ANIMATION|by M ANIMATION
+af Pigcraft. Alle har licensen CC BY 4.0. De er gjort lettere og har fået skelet.|by Pigcraft. All are licensed CC BY 4.0. They were made lighter and given skeletons.
+Skeleton Warrior|Skeleton Warrior
+Less Poly Boney Dark Spider Demon Evil Faceless|Less Poly Boney Dark Spider Demon Evil Faceless
+Gravestone Golem - Cemetery Guardian|Gravestone Golem - Cemetery Guardian
+CC BY 4.0|CC BY 4.0
+Legendarisk|Legendary
+Blodsmag|Taste of blood
+Rasende|Raging
+Ustoppelig|Unstoppable
+Dødens høst|Death's harvest
+{0} drab|{0} kills
+Så det er dig, de hvisker om dernede. Jeg tager dit hoved med hjem.|So you are the one they whisper about down there. I am taking your head home.
+Stå stille. Så går det hurtigt.|Stand still. It will be quick.
+De andre er bange for dig. Jeg ville se hvorfor.|The others fear you. I wanted to see why.
+Du slog {0} ihjel. Vi lå i samme grav.|You killed {0}. We lay in the same grave.
+Kan du huske mig? Jeg kan huske dig.|Do you remember me? I remember you.
+Det, du skar i mig, er groet skævt sammen. Se selv.|What you cut has grown back crooked. See for yourself.
+Jeg har øvet mig, siden vi sås.|I have practised since we met.
+Du lå så stille sidst. Læg dig igen.|You lay so still last time. Lie down again.
+Jeg har slået dig ihjel én gang. Det er nemmere anden gang.|I have killed you once. It is easier the second time.
+Du gik midt i det hele. Det gør man ikke.|You left in the middle of it. That is not done.
+Løb du fra mig? Jeg fandt dig igen.|Did you run from me? I found you again.
+Jeg er færdig med at løbe. En af os bliver her.|I am done running. One of us stays here.
+Ikke i dag. Men nu ved jeg, hvordan du slår.|Not today. But now I know how you strike.
+Vi er ikke færdige.|We are not finished.
+Godt. Jeg kommer igen, når det er mørkt.|Good. I will be back when it is dark.
+Læg dig ned. Sådan.|Lie down. There.
+Jeg troede, du var større.|I thought you would be bigger.
+Husk mit navn. Det er alt.|Remember my name. That is all.
+Så blev det dig. Godt.|So it was you. Good.
+{0} er tilbage|{0} is back
+Stærkere end sidst|Stronger than last time
+Stærkere end nogensinde|Stronger than ever
+{0} slap væk|{0} got away
+Den har lært dig at kende|It has got to know you
+{0} er besejret|{0} is defeated
+Den kommer ikke igen|It will not return
+Hjemvendt|Returned
+Kommet hjem|Home again
+Bygger op igen|Rebuilding
+Omrejsende købmand|Travelling merchant
+Se varerne|See the goods
+Varer fra vejen|Goods from the road
+Der er du!|There you are!
+Godt at se dig.|Good to see you.
+Kom og få varmen.|Come and get warm.
+Pas på dig selv.|Take care of yourself.
+Det er den, der ryddede her!|That is the one who cleared this place!
+Vi gik herfra med det, vi kunne bære. Nu bærer vi det hjem igen.|We left with what we could carry. Now we are carrying it home.
+I går var her kun knogler. I dag er her suppe.|Yesterday there were only bones here. Today there is soup.
+Børnene tør sove igen. Det gør jeg også næsten.|The children dare to sleep again. So do I, almost.
+Vi har tændt ild. Kan den ses langt væk? Godt. Så ved de, at vi er her.|We have lit a fire. Can it be seen from afar? Good. Then they know we are here.
+Min far er begravet lige derovre. Han blev liggende denne gang.|My father is buried right over there. He stayed down this time.
+Man glemmer, hvordan stilhed lyder. Den er god.|You forget what silence sounds like. It is good.
+Der kommer stadig nogle af dem om natten. Men de er færre.|Some of them still come at night. But there are fewer.
+Jeg så dig slås. Jeg stod bag en sten. Jeg kommer til at fortælle det bedre, end det var.|I saw you fight. I stood behind a rock. I will tell it better than it was.
+Vi samler brædder og sten. Det kan blive til et tag inden vinteren.|We are gathering boards and stones. It may be a roof before winter.
+Her stinker stadig af ham. Men døren er åben.|It still stinks of him here. But the door is open.
+Vi troede, stedet var tabt. Det var det også.|We thought this place was lost. It was, too.
+{0} gik forbi i nat. Den spurgte efter dig.|{0} walked past last night. It asked for you.
+Her. Det er ikke meget. Det er dit alligevel.|Here. It is not much. It is yours all the same.
+{0} af {1} steder er fri|{0} of {1} places are free
+Folk er på vej hjem|People are on their way home
+Bag dig bliver der tændt en ild. Nogen har holdt øje med dig.|Behind you a fire is lit. Someone has been watching you.
+Varer! Ærlige varer!|Goods! Honest goods!
+Sandstorm|Sandstorm
+Ingen kan se langt. Heller ikke dem|No one can see far. Neither can they
+Noget kommer ud af stormen|Something comes out of the storm
+Stormen lægger sig|The storm settles
+Den har gravet noget frem|It has dug something up
+Baghold|Ambush
+De lå og ventede på dig|They lay waiting for you
+Du brød bagholdet|You broke the ambush
+Ikke nu. Du har selskab.|Not now. You have company.
+Kom nærmere. Jeg har kun én vare. Det er dig.|Come closer. I have only one item for sale. It is you.
+Alt er til salg. Også dig.|Everything is for sale. You too.
+Du spurgte ikke, hvad det koster.|You did not ask what it costs.
+Den falske købmand|The false merchant
+Den falske købmand er faldet|The false merchant has fallen
+Varerne var ægte nok|The goods were real enough
+Vibration ved store slag|Vibration on heavy hits`;

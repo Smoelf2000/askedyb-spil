@@ -41,7 +41,9 @@ const STEPS=[
   // valg ude i verden og deres følger
   h=>{h.valg={};h.gaveK=0},
   // filmscener, helten har set. De bosser, der allerede er faldet, får ingen
-  h=>{h.film={};for(const k in h.boss||{})h.film[k]=1}];
+  h=>{h.film={};for(const k in h.boss||{})h.film[k]=1},
+  // rivalen, de steder i landet, der er ryddet, og hvor mange falske købmænd man har mødt
+  h=>{h.rival={ro:1};h.rivaler=0;h.ryddet={};h.falsk=0}];
 const HV=STEPS.length;
 const okItem=i=>i&&typeof i==='object'&&(i.k==='gem'?!!(GEMS[i.g]||RUNER[i.g]):!!i.s&&!!(BASES[i.k]||i.k==='w'));
 function mend(h){
@@ -54,7 +56,8 @@ function mend(h){
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},put(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
 const readSave=s=>{try{const d=JSON.parse(s);return d&&d.v===2&&d.heroes&&typeof d.heroes==='object'?d:null}catch(e){return null}};
 let cloud=null;
-function persist(){if(!H)return;DB.heroes[H.cls]=H;DB.last=H.cls;H.sv=Date.now();store.put(SAVED,JSON.stringify(DB));if(cloud)cloud()}
+function persist(){if(!H||H.laan)return;   // en lånt helt (magt.js) gemmes aldrig
+  DB.heroes[H.cls]=H;DB.last=H.cls;H.sv=Date.now();store.put(SAVED,JSON.stringify(DB));if(cloud)cloud()}
 function load(){
   const raw=store.get(SAVED);let d=readSave(raw);if(raw&&!d){store.put(SAVED+'-gemt',raw);d=readSave(store.get(SAVED+'-kopi'))}else if(d)store.put(SAVED+'-kopi',raw);if(!d)return;
   const heroes={};for(const c in d.heroes){const s=JSON.stringify(d.heroes[c]);try{if(!CLS[c])throw 0;heroes[c]=mend(d.heroes[c])}catch(e){store.put(SAVED+'-gemt-'+c,s)}}
