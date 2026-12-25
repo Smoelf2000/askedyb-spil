@@ -332,6 +332,7 @@ const BAL={
   // sværhed gennem historien: ganger på fjendernes skade og liv efter stedets niveau. Der er en jævn overgang mellem tallene, og de første niveauer er uændrede
   kurve:{lv:[2,6,12,18,28],skade:[1,1.2,1.5,1.75,1.9],liv:[1,1,1.08,1.18,1.25],el:[1,1.15,1.35,1.55,1.7],boss:[1,1.15,1.55,1.95,2.2],kaempe:[1,1,1.1,1.2,1.2],kaempeSkade:[1,1,1.1,1.2,1.25]},
   traet:{efter:50,pr:.02,max:2},                     // en boss, man har kæmpet med så længe (sekunder), tager så meget mere skade for hvert sekund, højst så meget. Så varer en kamp aldrig evigt
+  slagloft:.7,                                       // så stor en del af heltens fulde liv kan ét slag højst tage, så ingen dør fra fuldt liv uden at nå at reagere. 1 er uden loft
   caps:{crit:75,dodge:45,cdr:50,ms:50}};            // lofter over egenskaber
 
 /* ---------- Bytte ----------

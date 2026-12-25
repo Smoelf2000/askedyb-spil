@@ -287,3 +287,21 @@ Lydeffekter, monstrenes stemmer og omgivelser (alle CC0 fra OpenGameArt, frit at
   "wind1" af Luke.RUSTLTD, https://opengameart.org/content/wind1
   "Wolf Monster Sound" af CaveboyTup, https://opengameart.org/content/wolf-monster-sound
   "Zombie / Skeleton / Monster Voice Effects" af ArcadeParty, https://opengameart.org/content/zombie-skeleton-monster-voice-effects
+
+Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
+  "Ancient caverns (horror ambient loop)" af congusbongus, https://opengameart.org/content/ancient-caverns-horror-ambient-loop
+  "Call to War" af Umplix, https://opengameart.org/content/call-to-war
+  "Catacombs Chanting Loop" af beardalaxy, https://opengameart.org/content/catacombs-chanting-loop
+  "Cathedral" af Umplix, https://opengameart.org/content/cathedral-0
+  "Cathedral in the forest (ambient loop)" af congusbongus, https://opengameart.org/content/cathedral-in-the-forest-ambient-loop
+  "Dark Forest Theme" af cynicmusic, https://opengameart.org/content/dark-forest-theme
+  "Dark Shrine Loop" af qubodup, https://opengameart.org/content/dark-shrine-loop
+  "Fall of Nightmares [Epic, Orchestral]" af nene, https://opengameart.org/content/fall-of-nightmares-epic-orchestral
+  "Fantasy: Lament for a Warrior's Soul" af RandomMind, https://opengameart.org/content/fantasy-lament-for-a-warriors-soul
+  "frozen orchard" af Bobjt, https://opengameart.org/content/frozen-orchard
+  "JRPG Pack 3 Evil" af SubspaceAudio, https://opengameart.org/content/jrpg-pack-3-evil
+  "Medieval: The Bard's Tale" af RandomMind, https://opengameart.org/content/medieval-the-bards-tale
+  "Medieval: Victory Theme" af RandomMind, https://opengameart.org/content/medieval-victory-theme
+  "Orchestra Loop" af HaelDB, https://opengameart.org/content/orchestra-loop
+  "The Devil" af Tarush Singhal, https://opengameart.org/content/the-devil
+  "The Final Battle" af skrjablin, https://opengameart.org/content/the-final-battle

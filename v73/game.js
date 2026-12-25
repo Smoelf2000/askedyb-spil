@@ -225,7 +225,7 @@ function slay(e){
 function gain(n){if(G.area==='bane'||H.laan)return;if(window.xpBonus)n*=xpBonus();if(G.buffs)for(const b of G.buffs)if(b.k==='guld')n*=1.3;H.xp+=n;let up=0;while(H.lvl<MEST.top&&H.xp>=NEED(H.lvl)){H.xp-=NEED(H.lvl);H.lvl++;H.sp++;H.ap+=3;up=1}if(up){const d0=S.dmg,h0=S.hp;autoFordel();calc();G.p.hp=S.hp;G.p.mp=S.mp;SFX.lvl();burst(G.p,30,['#b58aff','#fff'],3.5);ring(G.p.x,G.p.y,3,[.6,.4,1],0x8a4dff,1,.6);toast('Niveau '+H.lvl,H.selv?'+1 evnepoint, +3 egenskabspoint':`+1 evnepoint, +${Math.max(1,Math.round(S.dmg-d0))} skade, +${Math.max(1,Math.round(S.hp-h0))} liv`,'#c79bff');ev('level')}if(H.lvl>=MEST.top)mestOp()}
 function hurt(d,from,src='slag'){
   const p=G.p;if(p.dead||p.dash>0||p.ulT>0||G.mode!=='play')return;if(p.guard>0&&src!=='gulv'){d=parry(d,from);if(!d)return}if(G.god){say(p,'0','#8f98a8',15);return}if(from&&R()*100<S.dodge){say(p,'Undveg','#bfe6ff',15);return}
-  d=Math.max(1,Math.round(d*rnd(...BAL.spread)*(1-S.red)*(C.tough||1)));p.hp-=d;p.hurt=.18;charge(BAL.ult.ramt);ev('hurt');shake=Math.max(shake,d>S.hp*.15?9:5);say(p,fmt(d),'#ff6b6b',19,1.9);burst(p,5,'#b0202c');SFX.hurt();G.combo.t=Math.min(G.combo.t,2);
+  d=Math.max(1,Math.round(d*rnd(...BAL.spread)*(1-S.red)*(C.tough||1)));d=Math.min(d,Math.ceil(S.hp*BAL.slagloft));p.hp-=d;p.hurt=.18;charge(BAL.ult.ramt);ev('hurt');shake=Math.max(shake,d>S.hp*.15?9:5);say(p,fmt(d),'#ff6b6b',19,1.9);burst(p,5,'#b0202c');SFX.hurt();G.combo.t=Math.min(G.combo.t,2);
   if(from&&S.thorn&&from.hp>0&&dist(from,p)<2.5)hitFoe(from,S.thorn/100,0,0,{ally:1});
   if(p.hp<=0&&p.form){formFald(p);return}
   if(p.hp<=0){if(S.pw.has('phoenix')&&!G.phoenix){G.phoenix=1;p.hp=S.hp*.5;ring(p.x,p.y,4,[.2,.9,1],0x4aa8ff,1,.6);for(const e of G.foes)if(dist(e,p)<4)hitFoe(e,2,0,0,{ally:1,stun:1.5});toast('','Druknet ansigt giver dig livet tilbage','#7fe0ff');return}p.hp=0;p.dead=.01;SFX.die();toast('');H.deaths++;ev('die')}
@@ -364,7 +364,7 @@ function strike(e,g,d){
   if(e.sang>0&&!e.sterk){e.sterk=1;const b=e.dmg;e.dmg*=ROLLE.sang.skade;strike(e,g,d);e.dmg=b;e.sterk=0;return}
   const T=e.T,p=G.p,a=Math.atan2(g.y-e.y,g.x-e.x),fr=e.mods&&e.mods.includes('frost'),vio='#b07bff';e.sw=.2;
   const land=v=>{if(g===p){hurt(v,e);if(fr||T.greb)p.slow=Math.max(p.slow||0,fr?1.6:T.greb);if(e.mods&&e.mods.includes('vamp'))e.hp=Math.min(e.max,e.hp+v*1.5)}else{g.hp-=v;g.hurt=.12}};
-  if(T.range){shoot(e,a,e.k==='archer'?10.5:6.6,e.dmg,{c:e.k==='archer'?'#ffd9a0':vio,s:e.k==='archer'?.55:1,slow:fr});SFX.swing(1);return}
+  if(T.range){shoot(e,a,e.k==='archer'?10.5:6.6,e.dmg,{c:e.k==='archer'?'#ffd9a0':vio,s:e.k==='archer'?.55:1,slow:fr});SFX.swing(e.k==='archer'?1:2);return}
   if(T.slam){const r=T.slam*(e.sc||1),ild=e.k==='golem';SFX.boom();shake=Math.max(shake,10);crush(e.x,e.y,r);ring(e.x,e.y,r,ild?[1,.35,.08]:[.3,.5,1],ild?0xff5a1a:0x4a8aff);burst(e,14,'#8a7265',4,4);if(dist(e,p)<r+.1)hurt(e.dmg,e);for(const q of G.allies)if(dist(q,e)<r)q.hp-=e.dmg;return}
   SFX.swing();if(dist(e,g)<T.reach+.45+(e.sc?.2:0))land(e.dmg);
 }
