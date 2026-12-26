@@ -88,6 +88,8 @@ function land(a){
   G.rooms=Z.map(z=>({x:Math.max(3,z.x-z.r*.75|0),y:Math.max(3,z.y-z.r*.75|0),w:z.r*1.5|0,h:z.r*1.5|0,cx:z.x,cy:z.y,z}));
   // hvor helten kommer ind
   const fra=ankom||senest[a]||L.start;ankom=null;senest[a]=fra;const q=G.gates.find(q=>q.til===fra);let s;if(fra==='sten'||!q)s={x:G.way.x+.9,y:G.way.y+1.1};else s=q.ud?{x:q.x+(q.x<6?2.2:q.x>N-7?-2.2:0),y:q.y+(q.y<6?2.2:q.y>N-7?-2.2:0)}:{x:q.x,y:q.y+1.5};
+  // står der noget lige inden for porten, så det nærmeste frie felt, man kan gå videre fra
+  if(!open(s.x,s.y)&&q){let b=null,m=99;for(let y=(q.y|0)-5;y<=q.y+5;y++)for(let x=(q.x|0)-5;x<=q.x+5;x++){const e=dist(q,{x:x+.5,y:y+.5});if(e>1.9&&e<m&&open(x+.5,y+.5)&&G.naas[y*N+x]){m=e;b={x:x+.5,y:y+.5}}}if(b)s=b}
   if(!open(s.x,s.y))s={x:L.veje[0][0][0]+.5,y:L.veje[0][0][1]+.5};G.start=s;
   liv(a,Z,s);const seen=kort[a];if(seen)G.seen=seen;kort[a]=G.seen;
   player(s.x,s.y,Math.atan2(N/2-1-s.y,N/2-1-s.x));ev('build')}
@@ -138,7 +140,7 @@ const rolleF=rolle;rolle=function(e,dt){if(e.k!=='tyv')return rolleF(e,dt);const
 
 /* ---------- Porte og veje mellem områderne ----------
    LAAS: hvad der er lukket til at begynde med, og hvem der åbner det (game.js sætter H.open, når bossen falder) */
-const LAAS={hjerte:{k:'demon',t:['Porten er låst','Kharn Smeltefyrste bærer nøglen']},kyst:{k:'stemme',t:['Vejen er skyllet væk','Vandet trækker sig først, når Stemmen i dybet er tavs']},vidde:{k:'ysra',t:['Vejen ligger under vand','Den dukker op, når Dronning Ysra er faldet']}},laast=a=>!!LAAS[a]&&!(H.open[a]>0);
+const LAAS={hjerte:{k:'demon',t:['Porten er låst','Kharn Smeltefyrste bærer nøglen']},kyst:{k:'stemme',t:['Vejen er skyllet væk','Vandet trækker sig først, når Stemmen i dybet er tavs']},vidde:{k:'ysra',t:['Vejen ligger under vand','Den dukker op, når Dronning Ysra er faldet']}},laast=a=>!!LAAS[a]&&!(H.open[LAAS[a].som||a]>0);
 function gaa(q){if(q.lukket)return;const fra=G.area;
   if(q.laas&&laast(q.til)){if(!q.sagt||G.t-q.sagt>8){q.sagt=G.t;toast(...LAAS[q.til].t)}return}
   if(q.til==='hule'){AREAS.hule.hjem=fra;AREAS.hule.theme=THEMES[fra]?fra:'dyb';AREAS.hule.n=AREAS.hule.floors[0].n=q.n;Object.assign(AREAS.hule.floors[0],{lv:q.lv-(dif().lv||0),mix:AREAS[fra].floors[0].mix});senest.hule={x:q.x,y:q.y}}

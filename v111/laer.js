@@ -10,6 +10,10 @@ const LAER={ro:25,fri:9,stille:3,                  // sekunder mellem to gaver, 
   uheld:200,uheldTil:12,                           // sekunders kamp uden noget bedre, før det næste drab giver det, og til hvilket niveau
   rul:{liv:.8,skade:.3,slo:1.1},maal:14};          // vogteren i ørkenen, og hvor længe det samme mål bliver stående
 const kan=id=>!H||!H.aab||!!H.laan||!!H.hop||!!H.aab[id];
+/* det, der én gang er vist i menuen eller på skærmen, bliver der. H.aab husker det, så en regel, der ikke længere passer, aldrig kan tage noget væk igen */
+const bliver=(id,nu)=>{if(!H||!H.aab||H.laan||H.hop||H.aab[id])return true;if(!nu)return false;H.aab[id]=1;return true};
+/* fanerne i menuen kommer, når der er noget i dem. Evnerne er der fra det første point, og den fane, man står i, er der altid */
+const faneKan=k=>k==='tree'||k==='char'||k==='quest'?bliver('fane_'+k,k===tab||(k==='tree'?kan('evner')||H.lvl>1||H.sp>0:k==='char'?H.lvl>3||!!H.nytUd:G.area!=='start')):true;
 const udenFjender=()=>!G.foes.some(e=>e.hp>0&&e.awake&&!e.passive&&!e.friend&&dist(e,G.p)<LAER.fri);
 const harTing=f=>[...H.bag,...Object.values(H.gear)].some(i=>i&&f(i));
 /* id, navn, én sætning, billede, knappen, der lyser, niveauet det følger, og hvad der ellers åbner det */

@@ -516,6 +516,18 @@ Du har taget {0} ting på|You have equipped {0} items
 Du har allerede det bedste på|You already wear the best
 Du mangler guld|You need more gold
 Vejstenen|The Waystone
+Om spillet|About the game
+{0} af {1} lande fundet|{0} of {1} lands found
+Prøver|Trials
+Dungeons fundet|Dungeons found
+Steder fundet|Places found
+Rejs hertil|Travel here
+Luk siden|Close the panel
+Ukendt land|Unknown land
+Der går en vej hertil fra {0}.|A road leads here from {0}.
+Gå selv derhen, så letter tågen.|Walk there yourself, and the fog will lift.
+Genvejen til lejren er åben|The shortcut to camp is open
+Sværhed: {0}|Difficulty: {0}
 Porten står i {0}. Gå selv derhen første gang.|The gate is in {0}. Go there yourself the first time.
 Porten står i {0}, men den er låst, til {1} er faldet. Gå selv derhen første gang.|The gate is in {0}, but it is locked until {1} has fallen. Go there yourself the first time.
 {0} Niveau {1} til {2}.|{0} Level {1} to {2}.
@@ -3562,4 +3574,78 @@ Vinden kommer nedefra|The wind comes from below
 Den tabte slæde|The Lost Sledge
 Hundene løb hjem. Slæden blev|The dogs ran home. The sledge stayed
 De varme sten|The Warm Stones
-Her smelter sneen. Ingen ved hvorfor|The snow melts here. No one knows why`;
+Her smelter sneen. Ingen ved hvorfor|The snow melts here. No one knows why
+Krybskytternes lejr|The Poachers' Camp
+De skød efter sangen|They aimed at the song
+Den tavse eg|The Silent Oak
+Ingen fugle her. Lyt selv|No birds here. Listen for yourself
+Fuglefængerens tårn|The Fowler's Tower
+Burene står åbne. Næsten alle|The cages stand open. Almost all
+Tornekredsen|The Ring of Thorns
+Den voksede, mens nogen sov i den|It grew while someone slept in it
+Grævlingegraven|The Badger Sett
+Nogen har gravet videre|Someone kept digging
+Honningkærren|The Honey Cart
+Bierne har spist det meste|The bees have eaten most of it
+Blomsterengen|The Flower Meadow
+Sæt dig. Skoven synger for dig|Sit down. The forest sings for you
+Tørvegravernes lejr|The Peat Cutters' Camp
+De gravede for dybt og blev venlige med det, der kom op|They dug too deep and made friends with what came up
+Den gamle pil|The Old Willow
+Den græd ikke, før de hængte ham|It did not weep until they hanged him
+Det skæve vagttårn|The Crooked Watchtower
+Det synker en tomme om året|It sinks an inch a year
+Offerstenene|The Offering Stones
+Mosen skal have noget. Den fik nogen|The bog must have something. It got someone
+Mosekonens dør|The Bog Witch's Door
+Den stod på klem|It stood ajar
+Den tabte pram|The Lost Barge
+Færgemanden stod af. For tidligt|The ferryman got off. Too early
+Den tørre ø|The Dry Isle
+Her kan man stå. Det er sjældent|You can stand here. That is rare
+Ørkenrøvernes lejr|The Desert Raiders' Camp
+De har vand. De deler ikke|They have water. They do not share
+Brødrenes grave|The Brothers' Tombs
+De ligger side om side og taler ikke sammen|They lie side by side and do not speak
+Karavanernes fyr|The Caravan Beacon
+Det viste vej. Så kom sandet|It showed the way. Then came the sand
+Solens ring|The Ring of the Sun
+Bundet i middagssolen. Den går aldrig ned her|Bound in the midday sun. It never sets here
+Den plyndrede grav|The Plundered Tomb
+Tyvene gik ned. Ingen kom op med noget|The thieves went down. No one came up with anything
+Den begravede vogn|The Buried Wagon
+Kamelerne nåede hjem|The camels made it home
+Den hemmelige oase|The Secret Oasis
+Drik. Sig det ikke til nogen|Drink. Tell no one
+Plyndrernes lejr|The Looters' Camp
+De tog det hele. Så kunne de ikke komme ud|They took it all. Then they could not get out
+Skafottet|The Scaffold
+Bødlen var den eneste, der mødte op|The hangman was the only one who showed up
+Brandtårnet|The Fire Tower
+Klokken ringede. Ingen løb|The bell rang. No one ran
+Gabestokken|The Pillory
+Dømt for at lukke op|Condemned for opening the door
+Brønden uden bund|The Bottomless Well
+De smed ikke kun spande derned|They threw down more than buckets
+Flyttelæsset|The Loaded Wagon
+Pakket i hast. Aldrig kørt|Packed in haste. Never driven
+Rosenhaven|The Rose Garden
+Nogen vander den stadig|Someone still waters it
+Krystalminernes lejr|The Crystal Mine Camp
+De synger, mens de hugger. Falsk|They sing while they dig. Off key
+Ørnens rede|The Eagle's Nest
+Den, der bor her, kom aldrig ned igen|The one who lives here never came down again
+Ekkotårnet|The Echo Tower
+Råb, og det svarer før dig|Shout, and it answers before you
+Klangringen|The Ring of Tones
+Hver krystal holder på en stemme. Én lever|Each crystal holds a voice. One is alive
+Revnen, der nynner|The Humming Crack
+Tonen kommer nedefra|The tone comes from below
+Bjergbærernes last|The Mountain Porters' Load
+De satte den fra sig for at se på udsigten|They set it down to look at the view
+Herfra kan man se alt det, man har gået|From here you can see all the way you have walked
+Genvej til lejren|Shortcut to camp
+En genvej er åben|A shortcut has opened
+Den går hjem til lejren, og du kan gå tilbage igen|It leads home to camp, and you can come back again
+Vejen deler sig|The road divides
+Den døde skov er vejen i historien. Sangskoven er en stille omvej|The Dead Forest is the way of the story. The Singing Wood is a quiet detour`;

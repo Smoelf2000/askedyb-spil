@@ -146,21 +146,21 @@ nySlags('sodkryb','imp',{n:'Sodkryb',farve:[.35,.35,.45,.9],hp:26,dmg:8,xp:16,go
 nySlags('byskygge','wraith',{n:'Husånd',glod:[.4,.7,1],farve:[.7,1,1.5,.7]});
 nySlags('klokkesvend','brute',{fig:'klokkesvend',n:'Klokkesvend',farve:[.6,.75,1.05,.7]});
 /* byplanen: gaderne er vejene i LAND, og husene står i rækker langs dem med forsiden ud mod gaden. Det, der er tilbage bag husene, er haver */
-const VINDE={gader:{vandret:[[15,8,56],[33,14,50],[50,8,56]],lodret:[[14,15,50],[50,15,50],[32,33,50]]},bred:1.1,hus:{hus_a:[4.2,3.2],hus_b:[3.2,2.8]}};
-function byplan({g,P,lamp,take,clear}){if(!P.length)return;const E=G.earth,K=VINDE,gade=(x,y)=>K.gader.vandret.some(([s,a,b])=>Math.abs(y-s-.5)<2.1&&x>a-2&&x<b+2)||K.gader.lodret.some(([s,a,b])=>Math.abs(x-s-.5)<2.1&&y>a-2&&y<b+2)||Math.hypot(x-32.5,y-33.5)<8.2||Math.abs(x-32.5)<2.2&&y<34;
+const VINDE={gader:{vandret:[[23,10,86],[50,20,76],[75,10,86]],lodret:[[21,23,75],[75,23,75],[62,23,50],[48,50,75],[48,5,23]]},torv:[48.5,50.5],hus:{hus_a:[4.2,3.2],hus_b:[3.2,2.8]}};
+function byplan({g,P,lamp,take,clear}){if(!P.length)return;const E=G.earth,K=VINDE,[TX_,TY_]=K.torv,gade=(x,y)=>K.gader.vandret.some(([s,a,b])=>Math.abs(y-s-.5)<2.1&&x>a-2&&x<b+2)||K.gader.lodret.some(([s,a,b])=>Math.abs(x-s-.5)<2.1&&y>a-2&&y<b+2)||Math.hypot(x-TX_,y-TY_)<10.2||Math.abs(x-TX_)<2.2&&y>TY_-15.5&&y<TY_;
   const hus=(m,x,y,r,s)=>{let[w,d]=K.hus[m].map(v=>v*s);if(Math.abs(Math.sin(r))>.5)[w,d]=[d,w];const x0=Math.floor(x-w/2+.25),x1=Math.ceil(x+w/2-.25),y0=Math.floor(y-d/2+.25),y1=Math.ceil(y+d/2-.25);for(let j=y0-1;j<=y1;j++)for(let i=x0-1;i<=x1;i++){const ind=i>=x0&&i<x1&&j>=y0&&j<y1,k=j*N+i;if(ind&&(gade(i+.5,j+.5)||!clear(i,j,0))||!ind&&g[k]>1)return false}
     for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){g[j*N+i]=2;take(i,j,0)}P(m,x,y,{r,s});const fx=x+Math.sin(r)*(d/2+.8),fy=y+Math.cos(r)*(Math.abs(Math.sin(r))>.5?0:d/2+.8);if(R()<.45){const lx=x+Math.sin(r)*(w/2+.7)+Math.cos(r)*1.6,ly=y+Math.cos(r)*(d/2+.7)+Math.sin(r)*1.6;if(clear(lx|0,ly|0,0,0)){P('lygte',lx,ly,{r});g[(ly|0)*N+(lx|0)]=2;lamp(lx,ly,{h:1.9,s:.5,lr:7.5,li:1.1})}}return true};
-  const raekke=(f,a,b)=>{for(let q=a;q<b;){const m=R()<.55?'hus_a':'hus_b',s=rnd(1.02,1.2);q+=f(m,q+VINDE.hus[m][0]*s/2,s)?VINDE.hus[m][0]*s+(R()<.25?2:1.1):1}};
+  const raekke=(f,a,b)=>{for(let q=a;q<b;){const m=R()<.55?'hus_a':'hus_b',s=rnd(1.02,1.2);q+=f(m,q+VINDE.hus[m][0]*s/2,s)?VINDE.hus[m][0]*s+(R()<.45?rnd(3,5.5):1.2):1}};
   // rådhuset og de to store huse ved siden af vender ud mod torvet
-  for(const x of[26.2,38.8])hus('hus_a',x,22.2,0,1.45);
+  for(const x of[-6.8,6.8])hus('hus_a',TX_+x,TY_-15.3,0,1.45);
   for(const[s,a,b]of K.gader.vandret)for(const v of[-1,1])raekke((m,q,z)=>hus(m,q,s+.5+v*(2.6+VINDE.hus[m][1]*z/2),v<0?0:Math.PI,z),a,b);
   for(const[s,a,b]of K.gader.lodret)for(const v of[-1,1])raekke((m,q,z)=>hus(m,s+.5+v*(2.6+VINDE.hus[m][1]*z/2),q,v<0?Math.PI/2:-Math.PI/2,z),a,b);
   // haverne
   for(let y=5;y<N-5;y++)for(let x=5;x<N-5;x++){const k=y*N+x;if(!g[k]||gade(x+.5,y+.5))continue;E[k]=.9;if(g[k]!==1||!clear(x,y,0))continue;const q=R();if(q<.035&&clear(x,y,1)){P(pick(['loevtrae2','gran']),x+.5,y+.5,{s:rnd(.75,1)});g[k]=2;take(x,y,1)}else if(q<.12){P(pick(['busk','busk','blomst']),x+.5,y+.5,{s:rnd(.7,1.1)})}else if(q<.3)P('graes',x+rnd(.1,.9),y+rnd(.1,.9),{s:rnd(.8,1.3)})}
   // torvet
-  const T_=(m,x,y,r,s=1,b=0)=>{if(!clear(x|0,y|0,0,0))return;P(m,x,y,{r,s});for(let i=-b;i<=b;i++){const X_=(x+Math.cos(r)*i)|0,Y_=(y-Math.sin(r)*i)|0;if(g[Y_*N+X_]===1)g[Y_*N+X_]=2;take(X_,Y_,0)}};
-  T_('broend',32.5,35.5,0,1.25);take(32,35,1);T_('bod',26.5,31.5,.5,1,1);T_('bod_b',38.5,31.5,-.5,1,1);T_('bod_b',26.5,38.5,2.5,1,1);T_('bod_tom',38.5,38.5,-2.5,1,1);T_('vogn',35.5,40.5,.9,1,1);T_('klokkestol',25.5,35.2,Math.PI/2,1.1);T_('statue',39.8,35,-Math.PI/2,1);
-  for(const[x,y]of[[27.5,28.5],[37.5,28.5],[30.5,41.5],[34.5,27.5]]){T_('lygte',x,y,0);lamp(x,y,{h:1.9,s:.5,lr:8,li:1.15})}for(const x of[29.5,35.5])T_('fane',x,25.5,0,1.1)}
+  const T_=(m,x,y,r,s=1,b=0)=>{x+=TX_-32.5;y+=TY_-33.5;if(!clear(x|0,y|0,0,0))return;P(m,x,y,{r,s});for(let i=-b;i<=b;i++){const X_=(x+Math.cos(r)*i)|0,Y_=(y-Math.sin(r)*i)|0;if(g[Y_*N+X_]===1)g[Y_*N+X_]=2;take(X_,Y_,0)}};
+  T_('broend',32.5,35.5,0,1.25);take(TX_|0,TY_+1.5|0,1);T_('bod',26.5,31.5,.5,1,1);T_('bod_b',38.5,31.5,-.5,1,1);T_('bod_b',26.5,38.5,2.5,1,1);T_('bod_tom',38.5,38.5,-2.5,1,1);T_('vogn',35.5,40.5,.9,1,1);T_('klokkestol',25.5,35.2,Math.PI/2,1.1);T_('statue',39.8,35,-Math.PI/2,1);
+  for(const[x,y]of[[27.5,28.5],[37.5,28.5],[30.5,41.5],[34.5,27.5]]){T_('lygte',x,y,0);lamp(x+TX_-32.5,y+TY_-33.5,{h:1.9,s:.5,lr:8,li:1.15})}for(const x of[29.5,35.5])T_('fane',x,25.5,0,1.1)}
 nytLand('vindeby',{n:'Vindeby',akt:2,fra:'kyst',vej:[[53,49],[52,61]],lv:[20,22],d:'Alle døre er låst indefra.',mix:['byboer','byboer','sodkryb','byvagt','byskygge','archer','klokkesvend'],
   tema:{fog:[.06,.075,.12],warm:[1.05,.62,.27],amb:[.27,.29,.39],floor:[.95,.95,1.02],wall:[.95,.93,.95],fall:[.25,.45,.6],mote:[[1,.75,.4],[.5,.6,.8]],taage:.85,vaad:.35,udenRaek:.8,bund:{k:'hav',y:-1.5,ting:[['baad',9,-1.65,-1.5,1,1.3],['sten2',40,-1.9,-1.4,1,2.2],['post',24,-1.8,-1.3,1.1,1.7]]}},
   flader:{g:'klost',j:'jord',m:'mur',mos:.45,mosC:[.06,.1,.045]},
@@ -186,3 +186,8 @@ Object.assign(BOSSORD,{
   krofatter:['Du lugter af mose og gammelt øl.','Så er regningen endelig betalt.','Lukketid. Det var også på tide.'],
   borgmester:['Det var det møde. Endelig.','Der er lys i et vindue i Vindeby. Et rigtigt et.','Ingen stemte imod dig, vel?'],
   stenklang:['Det ringer for mine ører. Men det er en god tone.','Bjerget er holdt op med at lytte. Det synger bare.','Han ledte efter én tone. Du gav ham den.']});
+/* Sidevejene: sidelandene hænger også sammen indbyrdes, så man efter Gravmarken kan vælge mellem to retninger. Historien går gennem Den døde skov, og den anden vej går gennem Sangskoven, Tågemosen, sandet, Vindeby og op på tinderne.
+   Hvert led: [fra, til, vejen ud af det første land, vejen ud af det andet]. Vindeby og tinderne er lukket, til historien har åbnet deres nabo, så man ikke kan gå uden om en herre */
+const SIDEVEJE=[['lund','mose',[[38,51],[40,61]],[[50,38],[61,38]]],['mose','oerken',[[33,51],[33,61]],[[13,25],[3,25]]],['oerken','vindeby',[[49,42],[61,44]],[[14,33],[3,33]]],['vindeby','tinder',[[32,50],[32,61]],[[12,38],[3,38]]]];
+for(const[a,b,va,vb]of SIDEVEJE)for(const[fra,til,v]of[[a,b,va],[b,a,vb]]){const s=v[v.length-1];LAND[fra].veje.push(v);LAND[fra].ud.push({til,x:s[0],y:s[1]})}
+Object.assign(LAAS,{vindeby:{...LAAS.kyst,som:'kyst'},tinder:{...LAAS.vidde,som:'vidde'}});

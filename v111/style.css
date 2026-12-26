@@ -311,3 +311,28 @@ h3{font-weight:700}.det h3{font-size:22px}
 .hjs{display:flex;align-items:center;gap:10px;min-height:46px;margin:6px 0 0!important;font-size:16px;line-height:1.15}.hjs.tabt{color:var(--dim)}.hjs.vandt{padding:3px 10px;background:color-mix(in srgb,var(--q) 14%,#14110e);border:1px solid color-mix(in srgb,var(--q) 60%,#161310);color:inherit;font-family:inherit;text-align:left}.hjs img{width:38px;height:38px;object-fit:contain}.hjs span{display:flex;flex-direction:column}.hjs small{font-size:14px;color:var(--dim)}.hjs b{font-size:18px;color:var(--q)}
 .port .hj{height:auto;max-height:44vh}
 @media(max-height:345px){.hjsats button{min-height:42px;padding:0 4px}.hjs{min-height:38px;margin-top:3px!important}.hjs.vandt{padding:0 8px}.hjs small{display:none}.hjs img{width:32px;height:32px}.hjl{margin-top:3px;gap:0 12px}.hjl li{min-height:20px}#hjul .act2{padding:4px 0}#hjul .act2 .btn{min-height:42px}}
+.link.om{align-self:flex-start;flex:none;margin-top:6px;padding:0;text-align:left}
+/* ---------- Vejstenens kort (verdenskort.js) ---------- */
+#way:has(.vk){padding:0;background:#07090d}
+.vk{position:absolute;inset:0;overflow:hidden}.vkv{position:absolute;inset:0;overflow:auto;touch-action:pan-x pan-y;scrollbar-width:none;overscroll-behavior:contain}.vkv::-webkit-scrollbar{display:none}
+.vkk{position:relative;min-width:100%;height:max(100%,calc(var(--vw)*47));aspect-ratio:2000/940}.vkv.side .vkk{margin-right:290px}
+.vkk>img,.vkk>canvas,.vkk>svg,.vkm{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vkk>svg{pointer-events:none}.vkk polyline{fill:none;stroke:#f2d79a;stroke-width:5;stroke-linecap:round;stroke-dasharray:.1 15;filter:drop-shadow(0 0 3px #000)}.vkk polyline.svag{stroke:#b9c0cf;opacity:.5}
+.vkm button{position:absolute;width:110px;margin:-24px 0 0 -55px;padding:4px 0 6px;min-height:48px;display:flex;flex-direction:column;align-items:center;background:none;border:0;color:#fff;line-height:1.05;text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px #000}
+.vkm i{position:relative;width:20px;height:20px;margin:10px 0 6px;transform:rotate(45deg);border:2px solid #b9b2a6;background:#1b1815;box-shadow:0 0 0 2px #0009,0 2px 8px #000}
+.vkm .sten i{border-color:#e9dcff;background:radial-gradient(#fff,#a978ff 45%,#5a2fb4);box-shadow:0 0 0 2px #0009,0 0 16px 3px #a978ffb0}
+.vkm .nu i{border-color:#fff3d0;background:radial-gradient(#fff,#ffcf6a 45%,#b9791c);box-shadow:0 0 0 2px #0009,0 0 18px 4px #ffc85ab0}
+.vkm .valgt i{outline:2px solid #fff;outline-offset:4px}
+.vkm b{font-size:16px;font-weight:700}.vkm small{font-size:13px;color:#e2d8c6;font-weight:600}.vkm .nu small{color:#ffd98a}
+.vkm .ukendt i{width:30px;height:30px;transform:none;border-radius:50%;border:1px solid #8d95a6;background:#1a1e26d9;font:700 19px/28px Grenze,Georgia,serif;text-align:center;color:#d5dbe8;box-shadow:0 0 12px #000;margin-top:5px}
+.vkm em{position:absolute;top:1px;left:calc(50% + 13px);width:19px;height:19px;border-radius:50%;background:#2f6fb4;color:#fff;font:700 15px/19px Grenze,Georgia,serif;text-align:center;text-shadow:none;box-shadow:0 1px 4px #000}.vkm em.hoved{background:#ffd23e;color:#2a1c00}
+.vkh{position:absolute;left:calc(16px + var(--sl,0px));top:calc(8px + var(--st,0px));pointer-events:none;text-shadow:0 2px 8px #000,0 0 3px #000}.vkh h2{font-size:30px;line-height:1.1}.vkh p{font-size:15px;color:#d8cdb9}
+.vkp{position:absolute;left:calc(16px + var(--sl,0px));bottom:calc(14px + var(--sb,0px));flex:none;min-width:104px}
+.vk>.x{position:absolute;z-index:3;top:calc(6px + var(--st,0px));right:calc(8px + var(--sr,0px));width:44px;height:44px;margin:0;padding:0;border-radius:50%;background:#14110ecc}
+.vks{position:absolute;z-index:2;top:0;right:0;bottom:0;width:calc(290px + var(--sr,0px));padding:calc(10px + var(--st,0px)) calc(14px + var(--sr,0px)) calc(12px + var(--sb,0px)) 18px;display:flex;flex-direction:column;background:linear-gradient(90deg,#0d0b0ae0,#0d0b0af5 14%);box-shadow:-18px 0 30px #0009}.vks[hidden]{display:none}
+#way .vks header{flex:none;display:block;padding:0 84px 6px 0;background:none;border:0;position:static}.vkv.side~.vkp{display:none}.vks h3{font-size:23px;line-height:1.05}.vks h4{font-size:17px;margin:12px 0 4px}
+.vkr{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;font-size:16px;scrollbar-width:none}.vkr p{margin:4px 0}.vks footer{flex:none;padding-top:10px}.vks footer .btn{width:100%;min-height:50px;font-size:19px}
+.vko{display:flex;gap:9px;align-items:center;font-weight:600}.vko i{flex:none;width:20px;height:20px;border-radius:50%;background:#2f6fb4;color:#fff;font-style:normal;font-weight:700;line-height:20px;text-align:center}.vko.hoved i{background:#ffd23e;color:#2a1c00}
+.vkt{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:9px 0;color:var(--dim)}.vkt b{color:var(--ink)}.vkt i{grid-column:1/-1;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) calc(var(--d)*100%),#332c22 0)}
+.vks .fl button{min-height:44px}.vks .areas{display:block;padding:0;overflow:visible}.vks .areas article{margin-bottom:8px}.vks .dif{padding:0 0 10px}
+.vkl{position:absolute;top:calc(6px + var(--st,0px));right:calc(8px + var(--sr,0px));width:44px;height:44px;border:0;border-radius:50%;background:#2a241c;color:var(--ink);font-size:17px;z-index:4}.vks:not([hidden])~.x{display:none}

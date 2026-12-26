@@ -1,6 +1,6 @@
 /* DREADFALL: de tre sværhedsgrader Iron, Blood og Bone.
    Man vælger ved at gå gennem en af tre portaler på pladsen under lejren, sidst på den stille vej (rolig.js). Intet vindue: navnet, sværhedsgraden og hvad den betyder står ved portalen.
-   H.grad er 'iron', 'blood' eller 'bone'. En helt uden valg (alle fra før v78) spiller Blood. Valget kan ændres ved vejstenen i lejren.
+   H.grad er 'iron', 'blood' eller 'bone'. En helt uden valg (alle fra før v78) spiller Blood. Valget ligger fast for den helt (siden v107): det vises under Karakter, men kan ikke ændres. Kun testknappen i hop.js kan skifte.
    Det er noget andet end rejserne i late.js (Første rejse, Mareridt, Askens dom), som lægges oven i. Alle tal står i GRAD.
    liv, skade, fart: fjendernes, ganget på. sent: så stor en del af skaden er væk på de sidste niveauer (GRADR.sent: fra og til), hvor fjenderne ellers vokser fra en helt uden det bedste udstyr. slag: tiden mellem deres slag. loft: så stor en del af heltens liv ét slag højst tager. held, erf: bedre bytte og mere erfaring. mor: flere udvalgte
    flok: flokkenes størrelse. samle: så mange kan højst være vågne om helten på én gang. De andre venter, til der er plads, eller til man går helt hen til dem eller rammer dem. tur: flere eller færre, der må slå på samme tid
@@ -65,10 +65,6 @@ const goG=go;go=function(a,f){if(a==='camp'&&H&&!H.laan&&H.intro===3&&!H.grad){a
 window.gradTekst=(q,text,f,W)=>{const g=GRAD[q.grad],d=dist(q,G.p);if(d>12)return;const p=GFX.project(q.x,q.y,GRADP.top[q.grad]),a=clamp((12-d)*.5,0,1),naer=G.gates.every(o=>dist(o,G.p)>=d)&&d<7;let[x,y]=p;y=Math.max(y-(naer?16*g.d.length*f:0),34*f);
   text(g.n,x,y,30,g.tx,a,700);text(g.u,x,y+20*f,19,'#fff',a,700);
   if(naer)g.d.forEach((l,i)=>text(l,x,y+(39+i*16)*f,15,'#f0e6d2',clamp((7-d)*1.2,0,1),600))};
-
-/* ---------- Vejstenen: her kan man skifte ---------- */
-const topG=window.wayTop;window.wayTop=()=>`<div class="dif grad" role="group" aria-label="Sværhedsgrad">${Object.keys(GRAD).map(k=>`<button data-grad="${k}" class="${grad()===GRAD[k]?'on':''}">${GRAD[k].n}<small>${GRAD[k].u}</small></button>`).join('')}<span>${grad().d.join(' ')}</span></div>`+(topG?topG():'');
-const moreG=window.moreHook;window.moreHook=(b,d)=>{if(d.grad){saetGrad(d.grad);SFX.ui();way();return true}return moreG?moreG(b,d):false};
 
 /* ---------- Portalerne selv: en ramme af jern, en af sort sten med blod i revnerne og en af knogler ---------- */
 window.PORTAL=(()=>{

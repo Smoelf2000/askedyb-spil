@@ -46,11 +46,11 @@ const stedByg=(a,o)=>{const E=G.earth;for(const s of VIDDER[a].steder){for(let j
 /* den port, der er det næste skridt i historien. Er målet i et andet land, er det porten derhen */
 function maalPort(a){const m=typeof mainQ==='function'&&H?mainQ():null;if(!m)return null;return landAf(m.a)===a?m.a:vejNaeste(a,landAf(m.a))}
 /* ild langs hovedvejene, skiftevis på hver side. Den brænder på den vej, der fører til det næste mål. Hovedvej 0 går gennem landet, og de andre går ud fra et af dens punkter */
-function vejIld(a,{P,lamp,g,take,clear}){const L=LAND[a],V=L.hoved,til=maalPort(a),q=til&&[...L.porte.map(p=>({x:p.x,y:p.y,til:p.a})),...L.ud].find(p=>p.til===til),ende=v=>q?Math.hypot(v[v.length-1][0]-q.x,v[v.length-1][1]-q.y):99;
+function vejIld(a,{P,lamp,g,take,clear},{ild='brazier',kold=0}={}){const L=LAND[a],V=L.hoved,til=maalPort(a),q=til&&[...L.porte.map(p=>({x:p.x,y:p.y,til:p.a})),...L.ud].find(p=>p.til===til),ende=v=>q?Math.hypot(v[v.length-1][0]-q.x,v[v.length-1][1]-q.y):99;
   let mod=0;V.forEach((v,n)=>{if(ende(v)<8&&ende(v)<ende(V[mod]))mod=n});const knæk=mod?V[0].findIndex(p=>p[0]===V[mod][0][0]&&p[1]===V[mod][0][1]):99;
   V.forEach((v,n)=>{let l=0,side=1;for(let i=1;i<v.length;i++){const[ax,ay]=v[i-1],[bx,by]=v[i],d=Math.hypot(bx-ax,by-ay);for(let t=0;t<d;t+=.5){if((l+=.5)<7)continue;const X=ax+(bx-ax)*t/d,Y=ay+(by-ay)*t/d;let b=null,m=99;
       for(let j=-6;j<=6;j++)for(let k=-6;k<=6;k++){const x=(X|0)+k,y=(Y|0)+j,f=y*N+x,s=((x-X)*(by-ay)-(y-Y)*(bx-ax))*side;if(s<=0||!(G.vejAf[f]>=1&&G.vejAf[f]<=1.5)||!clear(x,y,0))continue;const e=Math.hypot(k,j);if(e<m){m=e;b=[x,y]}}
-      if(!b)continue;l=0;side=-side;const[x,y]=b;P('brazier',x+.5,y+.5,{r:0,s:1.2});g[y*N+x]=2;take(x,y,1);if(n===mod||!n&&i<=knæk)lamp(x+.5,y+.5,{h:1.2,s:1.15,lr:7.5,li:.95})}}})}
+      if(!b)continue;l=0;side=-side;const[x,y]=b;P(ild,x+.5,y+.5,{r:0,s:ild==='krystal_b'?.75:1.2});g[y*N+x]=2;take(x,y,1);if(n===mod||!n&&i<=knæk)lamp(x+.5,y+.5,ild==='brazier'?{h:1.2,s:1.15,lr:7.5,li:.95}:{h:kold?.8:1.9,s:.5,lr:7.5,li:1.1,...(kold?{cold:1,skjult:1}:{})})}}})}
 /* klipperne har store sten på toppen, så man ser dem på afstand */
 function klipSten(a,{P,g}){for(const[X,Y,q]of LAND[a].aaben.klip)for(let i=0;i<4;i++){const v=i*1.9+X,x=X+Math.cos(v)*q*.42*(i?1:0),y=Y+Math.sin(v)*q*.42*(i?1:0);if(!g[(y|0)*N+(x|0)])P(i%2?'sten2':'sten',x,y,{s:i?rnd(1.5,2.2):rnd(2.4,3),klit:1})}}
 /* n ting spredt over hele landet, så ingen flade er tom, og ingen er lukket */
