@@ -300,4 +300,4 @@ Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
   "The Devil" af Tarush Singhal, https://opengameart.org/content/the-devil
   "The Final Battle" af skrjablin, https://opengameart.org/content/the-final-battle
 
-Alle talte stemmer er lavet til spillet med ElevenLabs. Skyggevæver og Sjæleløs er lavet til spillet med Meshy.
+Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Skyggevæver og Sjæleløs er lavet til spillet med Meshy.
