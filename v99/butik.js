@@ -1,0 +1,36 @@
+/* DREADFALL: købmandens vindue. Tre dele: Køb, Sælg og Eliksirer. Reglerne og priserne står i handel.js (HANDL, HANDEL, dagensFund). */
+let stock=[],sSel=null,butFane='koeb';
+const BUTF={koeb:'Køb',saelg:'Sælg',eliksir:'Eliksirer'};
+const guld=n=>`<span class="pris">${typeof mynt==='function'&&mynt('coins')||svg('moent')}<b>${fmt(n)}</b></span>`;
+function shop(){if(!stock.length||stock.lv!==H.lvl||stock.cls!==H.cls){stock=nyeVarer();stock.lv=H.lvl;stock.cls=H.cls}butFane='koeb';sSel=null;if(G.safe){dagensFund();persist()}$('shop').innerHTML='';show('shop');drawShop()}
+/* en knap, der altid siger, hvorfor den ikke kan trykkes på */
+const koebKnap=(d,txt,p,alt='')=>H.gold<p?`<button class="btn${alt}" disabled>Du mangler ${fmt(p-H.gold)} guld</button>`:iTasken()>=BAL.bag?`<button class="btn${alt}" disabled>Tasken er fuld. Sælg noget først</button>`:`<button class="btn${alt}" data-do="${d}">${txt} for ${fmt(p)} guld</button>`;
+const koebRaekke=(i,p)=>`<div class="row act2">${better(i)&&H.gold>=p&&iTasken()<BAL.bag?koebKnap('buyon','Køb og tag på',p)+`<button class="btn alt smal" data-do="buy">Kun køb</button>`:koebKnap('buy','Køb',p)}</div>`;
+const vare=(i,n,p,x='')=>`<button class="vare${sSel===n?' sel':''}${x}" data-v="${n}" style="--q:${i.k==='gem'?stenC(i):QC[i.q]}"><span class="vb"><img src="${img(i)}" alt=""></span><span class="vt"><b>${esc(iname(i))}</b>${guld(p)}</span>${better(i)?'<u>▲</u>':svBedre(i)?'<u class="sv">▲</u>':''}</button>`;
+const BUT={
+  koeb(){const f=G.safe&&kan('fund')?dagensFund():null,i=sSel==='fund'?f&&f.i:stock[sSel];
+    const F=f?`<button class="fund${sSel==='fund'?' sel':''}${f.solgt?' solgt':''}" data-v="fund" style="--q:${QC[4]}"><span class="vb"><img src="${img(f.i)}" alt=""></span><span class="vt"><small>Dagens fund</small><b>${esc(iname(f.i))}</b>${f.solgt?'<em>Solgt. Der kommer et nyt i morgen</em>':guld(f.pris)}</span>${!f.solgt&&better(f.i)?'<u>▲</u>':''}</button>`:'';
+    return[F+`<div class="varer">${stock.map((v,n)=>vare(v,n,cost(v))).join('')}${kan('fund')?`<button class="vare chance${sSel==='chance'?' sel':''}" data-v="chance" style="--q:#8f7a55"><span class="vb">?</span><span class="vt"><b>Ukendt ting</b>${guld(gambleC())}</span></button>`:''}</div>`,
+      sSel==='chance'?`<h3>Ukendt ting</h3><p>Du ser først, hvad det er, når du har betalt. Det kan være alt fra almindeligt til legendarisk.</p><div class="row act2">${koebKnap('gamble','Tag en chance',gambleC())}</div>`
+      :i?info(i)+(sSel==='fund'?f.solgt?'<p class="hint">Den er din. Der kommer et nyt fund i morgen.</p>':(H.gold<f.pris?bar(H.gold,f.pris):'')+koebRaekke(i,f.pris):koebRaekke(i,cost(i)))
+      :`<p class="hint">Tryk på en vare for at se den. Grøn pil betyder, at den er bedre end det, du har på.</p><p class="hint">${G.safe&&kan('fund')?'Dagens fund er en legendarisk ting, som skifter hver dag. ':''}Der er nye varer, hver gang du er steget i niveau.</p>`]},
+  saelg(){const s=skrammel(),i=H.bag[sSel],L=H.bag.map((x,n)=>[x,n]);
+    return[`<button class="btn skram" data-do="skram" ${s.n?'':'disabled'}>${s.n?`Sælg alt skrammel for ${fmt(s.g)} guld`:'Du har intet skrammel'}</button><p class="hint">${s.n?(s.n===1?'Én ting.':s.n+' ting.')+' ':''}Det, der er bedre end dit eget, bliver aldrig solgt.</p>${L.length?`<div class="grid sgrid">${L.map(([x,n])=>`<div class="sv1${junk(x)?' skr':''}">${cell(x,n,sSel===n)}<small>${fmt(price(x))}</small></div>`).join('')}</div>`:'<p class="hint">Tasken er tom.</p>'}`,
+      i?info(i)+`<div class="row act2"><button class="btn" data-do="sell1">Sælg for ${fmt(price(i))} guld</button></div>`:'<p class="hint">Tryk på en ting for at se den og sælge den alene. Tallet under tingen er prisen.</p><p class="hint">Når du sælger udstyr, får du også lidt jernstøv, som Brok bruger i smedjen.</p>']},
+  eliksir(){const c=eliksirC(),mx=potMax(),mgl=mx-H.pots,raad=Math.min(mgl,Math.floor(H.gold/c));
+    return[`<div class="flaske">${typeof mynt==='function'&&mynt('potion')||svg('pot')}<h3>Eliksir</h3><p>Giver ${Math.round(BAL.potion.hp*100)} % af dit liv og ${Math.round(BAL.potion.mp*100)} % af din mana med det samme.</p></div>`,
+      `<h3>Dit bælte</h3>${bar(H.pots,mx)}${mgl<1?'<p class="hint">Bæltet er fyldt.</p>':`<div class="row lodret"><button class="btn" data-do="fyld" ${raad?'':'disabled'}>${raad?raad===1?`Køb 1 for ${fmt(c)} guld`:`${raad<mgl?'Køb '+raad:'Fyld bæltet'} for ${fmt(raad*c)} guld`:`Du mangler ${fmt(c-H.gold)} guld`}</button>${raad>1?`<button class="btn alt" data-do="bpot">Køb 1 for ${fmt(c)} guld</button>`:''}</div>`}`]}};
+function drawShop(){const rul=[...$('shop').querySelectorAll('.body>section')].map(x=>x.scrollTop),[a,b]=BUT[butFane]();
+  $('shop').innerHTML=`<div class="panel big">${head(G.safe?'Ylvas varer':'Varer fra vejen',`<nav>${Object.entries(BUTF).map(([k,n])=>`<button class="${butFane===k?'on':''}" data-fane="${k}">${n}</button>`).join('')}</nav><span class="pung">${guld(H.gold)}</span>`)}<div class="body two butik ${butFane}"><section>${a}</section><section class="det">${b}</section></div></div>`;
+  $('shop').querySelectorAll('.body>section').forEach((x,i)=>x.scrollTop=rul[i]||0)}
+/* alle tryk i købmandens vindue */
+function butikTryk(b,d){const faaet=i=>{SFX[i.q>1?'rare':'item'](i.q);toast('',iname(i),i.k==='gem'?stenC(i):QC[i.q])};
+  if(d.fane){butFane=d.fane;sSel=null;SFX.ui();$('shop').innerHTML=''}
+  else if(d.v!==undefined){const v=/^\d+$/.test(d.v)?+d.v:d.v;sSel=sSel===v?null:v;SFX.ui()}
+  else if(d.i!==undefined){const v=+d.i;sSel=sSel===v?null:v;SFX.ui()}
+  else if(d.do==='buy'||d.do==='buyon'){const i=sSel==='fund'?HANDL.fund():HANDL.koeb(stock,sSel);if(i){SFX.gold();faaet(i);if(d.do==='buyon')wear(H.bag.indexOf(i));sSel=null}}
+  else if(d.do==='gamble'){const i=HANDL.chance();if(i)faaet(i)}
+  else if(d.do==='bpot'||d.do==='fyld'){if(HANDL.eliksir(d.do==='fyld'))SFX.pot()}
+  else if(d.do==='skram'||d.do==='sell1'){const r=d.do==='skram'?saelgSkrammel():HANDL.saelg(sSel),[g,s]=Array.isArray(r)?r:r?[r.g,r.s]:[0,0];if(g){SFX.gold();toast('',s?`+${fmt(g)} guld, +${s} jernstøv`:`+${fmt(g)} guld`,'#ffd75e')}sSel=null}
+  else return false;
+  calc();persist();drawShop();return true}
