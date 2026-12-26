@@ -3,7 +3,7 @@
 const LAES={leje:1,fart:.95,ventMest:9,daemp:.45,
   folk:{stemme:[.25,.8],morvar:[.55,.82],boss:[.55,.82],kharn:[.3,.85],demon:[.3,.85],brok:[.65,.95],aske:[.9,.95],edda:[1.1,.88],ylva:[1.35,1],tove:[1.2,1.02],ulv:[.8,1.05],soldat:[.85,.9],fange:[1.25,1],
     ysra:[1.4,.75],lytter:[1.8,.7],skipper:[.45,.9],kolos:[.1,.7],rod:[.15,.65],slagge:[.1,.8],halvdan:[.85,1.05],signe:[1.25,1.05],agnes:[1.15,.95],torben:[.6,.9],passager:[1.5,.9]}};
-LAES.folk.rival=[.45,.9];LAES.folk.handler=[.7,.85];   // rivalen og købmanden på vejen (liv.js)
+LAES.folk.rival=[.45,.9];LAES.folk.sune=[.75,1.1];LAES.folk.handler=[.7,.85];   // rivalen og købmanden på vejen (liv.js)
 const sprogNu=()=>DB.opt.sprog||'da';
 const taleSyn=()=>window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
 let laesNu=null,laesFri=0;

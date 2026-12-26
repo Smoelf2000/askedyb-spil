@@ -94,15 +94,16 @@ function fjernKloster(){
   const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(w,3));const v=new T.Mesh(q,new T.MeshBasicMaterial({color:new T.Color(.25,.75,1.1),side:T.DoubleSide,fog:false}));v.frustumCulled=false;m.add(v);
   return fjernt=m}
 {const f=GFX.frame;GFX.frame=(g,dt,o)=>{const U=g.udsigt;if(U&&U.kig>0||fjernt&&fjernt.parent){const m=fjernKloster(),s=GFX.inner.scene;if(U&&U.kig>0){if(!m.parent)s.add(m);const L=U.lejr,F=L?LEJRBY.kig:UDSIGT;m.position.set(U.x+F.fra[0],L?-9:-2.9,U.y+F.fra[1]);m.scale.setScalar(L?1.15:.74);L?m.material.color.setRGB(.2,.48,.95):m.material.color.setRGB(1,1,1);m.visible=true}else m.visible=false}return f(g,dt,o)}}
+let udsigtVej=function(){G.udsigt={t:0,kig:0,x:G.p.x,y:G.p.y};SFX.vindstoed&&SFX.vindstoed();later(.5,()=>tale('','',STARTT.oppe,1),1)};   // film.js gør det til en scene
 HOOK.push((t,d)=>{if(!H||H.laan)return;
   if(t==='build')G.vej=G.udsigt=null;if(!iVej())return;
   if(t==='build'){vejStil();return}
   if(t==='enter'){later(1.2,()=>tale('Stemmen','stemme','Gå bare. Jeg ved, hvor vejen ender.'),1);return}
   if(t!=='tick'||!G.vej)return;const p=G.p,V=G.vej;
-  if(!V.set&&p.y<34.5&&p.y>27&&!p.atk&&!G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<7)){V.set=1;G.udsigt={t:0,kig:0,x:p.x,y:p.y};SFX.vindstoed&&SFX.vindstoed();later(.5,()=>tale('','',STARTT.oppe,1),1)}
+  if(!V.set&&p.y<34.5&&p.y>27&&!p.atk&&!G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<7)){V.set=1;udsigtVej()}
   // går man bare forbi, hører man det alligevel
   if(!V.set&&p.y<26){V.set=1;later(.3,()=>tale('','',STARTT.oppe))}
-  const U=G.udsigt;if(U){U.t+=d;if(p.atk>0||p.y<25.5||G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<6))U.afbrudt=1;const vil=U.t<UDSIGT.ned&&!U.afbrudt?1:0;U.kig+=clamp(vil-U.kig,-d*(U.afbrudt?2.2:.75),d*.75);if(U.t>1&&U.kig<=0)G.udsigt=null}});
+  const U=G.udsigt;if(U&&!U.film){U.t+=d;if(p.atk>0||p.y<25.5||G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<6))U.afbrudt=1;const vil=U.t<UDSIGT.ned&&!U.afbrudt?1:0;U.kig+=clamp(vil-U.kig,-d*(U.afbrudt?2.2:.75),d*.75);if(U.t>1&&U.kig<=0)G.udsigt=null}});
 const gaaR=gaa;gaa=function(q){
   if(iVej()){delete H.intro;ankom='mark';SFX.swing();go('camp',0);return}
   if(rolig()&&iMark()&&q.ro){if(!q.sagt||G.t-q.sagt>8){q.sagt=G.t;q.til==='kloster'?toast('Døren giver sig ikke','Den ser dig gennem de sorte lys. Sluk dem først'):toast('Vejen er spærret','Den åbner sig, når de sorte lys er slukket')}return}

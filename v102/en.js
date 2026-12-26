@@ -2785,7 +2785,8 @@ Det, du har valgt|What You Have Chosen
 Det er ikke glemt.|It has not been forgotten.
 Du har ikke truffet nogen store valg endnu.|You have not made any big choices yet.
 +{0} støv|+{0} dust
-Tryk for at springe over|Tap to skip
+Spring over|Skip
+Næste|Next
 Spring slutningen over|Skip the ending
 Korte filmscener|Short film scenes
 Se slutningen igen|Watch the ending again
@@ -3461,4 +3462,34 @@ Ny evne|New skill
 {0} % til niveau {1}|{0} % to level {1}
 1 drab til en ny skikkelse|1 kill to a new form
 {0} drab til en ny skikkelse|{0} kills to a new form
-Dit udstyr og dit niveau beholder du.|You keep your gear and your level.`;
+Dit udstyr og dit niveau beholder du.|You keep your gear and your level.
+Lykkehjulet|The Wheel of Fortune
+Skæve Sune|Crooked Sune
+Skæve Sune i lejren lader dig satse guld. Det er svært at vinde|Crooked Sune in camp lets you bet gold. It is hard to win
+Hjulet er ikke smurt endnu. Kom igen, når du har noget at tabe.|The wheel is not greased yet. Come back when you have something to lose.
+Én tur til. Det siger de alle sammen.|One more go. That is what they all say.
+Hjulet er ærligt. Det er mere, end man kan sige om mig.|The wheel is honest. That is more than can be said for me.
+Tomt. Hjulet er ærligt. Det er bare ikke venligt.|Empty. The wheel is honest. It just is not kind.
+Næsten. Det hedder også ingenting.|Almost. Another word for nothing.
+Tak for guldet. Det er i gode hænder.|Thanks for the gold. It is in good hands.
+Ingenting. Jeg har set det ske for bedre folk.|Nothing. I have seen it happen to better people.
+Se dér. Det kunne jeg have brugt selv.|Look at that. I could have used that myself.
+Et held. Gå nu, mens du er foran.|Lucky. Walk away while you are ahead.
+Hjulet kan lide dig. Jeg er mere i tvivl.|The wheel likes you. I am less sure.
+Den store. Jeg har ikke set den falde i årevis. Tag den, før jeg fortryder.|The big one. I have not seen it fall in years. Take it before I change my mind.
+Hjulet drejer|The wheel is turning
+Hvert felt har samme chance. De mørke felter er tomme.|Every field has the same chance. The dark fields are empty.
+Stop hjulet|Stop the wheel
+Drej for {0} guld|Spin for {0} gold
+Den store præmie|The big prize
+Du vandt|You won
+Du fik indsatsen igen|You got your bet back
+Indsats|Bet
+Lille|Small
+Stor|Large
+Ting fra et sæt|Set item
+Legendarisk ting|Legendary item
+Sjælden ting|Rare item
+Magisk ting|Magic item
+Ingenting|Nothing
+Rune|Rune`;

@@ -9,8 +9,8 @@
    boss: {liv, skade, varsel: hvor meget længere varslerne er, pause: hvor meget længere bossen venter mellem angreb} */
 const GRADR={sent:[7,24],ro:4,naade:.5,taet:2.6,naer:9};
 const GRAD={
-  iron:{n:'Iron',u:'Nem',d:['Fjender slår mildere','og falder hurtigere'],liv:.65,skade:.42,sent:.35,loft:.3,fart:1,slag:1.15,held:1,erf:1,mor:0,flok:.55,samle:6,tur:-1,ro:.05,naade:.15,boss:{liv:.6,skade:.85,varsel:1.3,pause:1.4},c:[.16,.42,1],tx:'#b9d4f2'},
-  blood:{n:'Blood',u:'Mellem',d:['Sådan er spillet tænkt'],liv:.75,skade:.52,sent:.3,loft:.38,fart:1,slag:1.05,held:1,erf:1,mor:0,flok:.65,samle:7,tur:0,ro:.035,naade:.12,boss:{liv:.75,skade:.85,varsel:1.2,pause:1.25},c:[1,.07,.05],tx:'#ff7a6a'},
+  iron:{n:'Iron',u:'Nem',d:['Fjender slår mildere','og falder hurtigere'],liv:.65,skade:.42,sent:.5,loft:.3,fart:1,slag:1.15,held:1,erf:1,mor:0,flok:.55,samle:6,tur:-1,ro:.05,naade:.15,boss:{liv:.6,skade:.85,varsel:1.3,pause:1.4},c:[.16,.42,1],tx:'#b9d4f2'},
+  blood:{n:'Blood',u:'Mellem',d:['Sådan er spillet tænkt'],liv:.75,skade:.52,sent:.4,loft:.38,fart:1,slag:1.05,held:1,erf:1,mor:0,flok:.65,samle:7,tur:0,ro:.035,naade:.12,boss:{liv:.75,skade:.85,varsel:1.2,pause:1.25},c:[1,.07,.05],tx:'#ff7a6a'},
   bone:{n:'Bone',u:'Svær',d:['Fjender er langt farligere,','men giver bedre bytte'],liv:.95,skade:.75,sent:.25,loft:.52,fart:1.05,slag:.95,held:1.35,erf:1.15,mor:.05,flok:.8,samle:10,tur:0,ro:.015,boss:{liv:.9,skade:.95,varsel:1.05,pause:1.05},c:[.3,1,.5],tx:'#e9efcf'}};
 const grad=()=>GRAD[H&&!H.laan&&H.grad]||GRAD.blood;
 /* pladsen: midten og de tre portaler på en bue, så de står side om side på skærmen, med lyset i ryggen */

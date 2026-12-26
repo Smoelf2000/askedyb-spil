@@ -4,7 +4,7 @@
 const LEJRBY={
   // id, navn, en kort linje, felt fra x,y til x,y, og hvor navnet står
   omr:[{id:'plads',n:'Ildpladsen',x0:15,y0:16,x1:28,y1:29},
-    {id:'torv',n:'Torvet',s:'Køb og sælg',x0:3,y0:13,x1:13,y1:27,skilt:[14.6,23.4]},
+    {id:'torv',n:'Torvet',s:'Køb og sælg',x0:3,y0:13,x1:13,y1:27,skilt:[14.4,21.8]},
     {id:'smedje',n:'Smedjen',s:'Våben og rustning',x0:30,y0:14,x1:40,y1:25,skilt:[29.4,20.6]},
     {id:'telte',n:'Teltene',s:'Venner og hvile',x0:16,y0:33,x1:28,y1:42,skilt:[22,31.6]},
     {id:'lund',n:'Mindelunden',s:'Støtter og sejre',x0:3,y0:31,x1:13,y1:41,skilt:[8,29.6]},
@@ -48,7 +48,7 @@ function camp(){
   P('baalsted',22,21);B(21,20,22,21);lamp(22,21,{s:2.3,h:.75,lr:10.5,li:1.5});P('bench',22,23.6,{r:Math.PI});P('bench',19.5,20.4,{r:PI2});P('bench',24.4,22.4,{r:-PI2-.5});P('braende',24.6,20.2,{r:.5});
   P('waystone',18.5,25);G.lights.push({x:18.5,y:25,r:4.5,i:1.1,c:'cold'});P('arch',23,15.6,{s:1.5});for(const x of[21,24]){P('brazier',x+.5,16.6,{s:.85});g[16*N+x]=2;lamp(x+.5,16.6,{lr:6,li:1})}P('fane',20.4,16.5);P('fane',25.7,16.5);
   P('klokkestol',27.2,17.2);B(26,17,27,17);lygte(25.2,17.4,Math.PI);fakkel(16.5,16);fakkel(18.7,16);P('tavle',17.6,16.7);B(16,16,18,16);P('vejviser',19.7,18.4);P('statue',27.6,22.2,{r:-2.2});B(27,22);
-  P('kasse',15.6,17.5,{r:.3});P('toende',15.5,18.5,{s:.9});for(const[x,y]of[[16.4,28.6],[24.6,28.9],[27.8,25.6]])lys(x,y);P('rubble',15.8,28.4);P('graes',27.9,28.4);P('graes',17.8,29.3);
+  P('kasse',15.6,17.5,{r:.3});P('toende',15.5,18.5,{s:.9});for(const[x,y]of[[15.6,28.3],[24.6,28.9],[27.8,25.6]])lys(x,y);P('graes',27.9,28.4);P('graes',17.8,29.3);
 
   /* Torvet: Ylvas bod ved indgangen, bageren, byens gamle hus og ønskebrønden */
   P('bod',12.2,18.9,{r:PI2});B(11,17,12,20);skaer(13.6,18.9,5.5,1.25);lygte(13.6,21.8,Math.PI*.75);P('kasse',12.6,21.6,{r:.4,s:.9});P('saek',11.7,21.9);
@@ -117,7 +117,7 @@ function hundTik(n,d){const p=G.p,B=LEJRBY.hund,dp=dist(n,p);if(n.glad>0){n.glad
 /* den ene løber, den anden er efter, og når hun får fat, bytter de */
 function barnTik(n,d){const o=G.npcs.find(q=>q.barn&&q!==n),p=G.p;if(!o||n.siger&&dist(n,p)<3){n.mv*=.8;return}if(n.pause>0){n.pause-=d;n.mv*=.8;return}
   if(n.jag){if(dist(n,o)<.9){n.jag=0;o.jag=1;o.pause=rnd(1.4,3);n.til=null;n.sti=null;if(!n.siger&&dist(n,p)<9)sig(n,BARNORD[0]);return}gaaMod(n,{x:o.x,y:o.y},LEJRBY.barn.fart*1.12,d);return}
-  if(!n.til||gaaMod(n,n.til,LEJRBY.barn.fart,d)){const l=[[17,23.4],[16.4,27.6],[21,27.6],[25.2,27.6],[26,21],[18.2,19.4],[21.6,34.4],[22,31],[13.6,24.6],[10.4,24]].map(([x,y])=>({x,y})).filter(q=>open(q.x,q.y)&&dist(q,o)>3.5);n.til=pick(l);n.sti=null;if(R()<.22)n.pause=rnd(.8,2)}}
+  if(!n.til||gaaMod(n,n.til,LEJRBY.barn.fart,d)){const l=[[17,23.4],[18.6,28.4],[21,27.6],[25.2,27.6],[26,21],[18.2,19.4],[21.6,34.4],[22,31],[13.6,24.6],[10.4,24]].map(([x,y])=>({x,y})).filter(q=>open(q.x,q.y)&&dist(q,o)>3.5);n.til=pick(l);n.sti=null;if(R()<.22)n.pause=rnd(.8,2)}}
 
 /* ---------- Vejen til det, man skal bruge: små mærker i kanten, når smeden, købmanden, porten eller historien er uden for billedet ---------- */
 const PORTM=['map','#8fb8ff'];

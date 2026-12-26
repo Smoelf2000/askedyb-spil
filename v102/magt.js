@@ -28,12 +28,15 @@ HOOK.push((t,d)=>{if(!H||!iStorm())return;const p=G.p;
   if((M.vent-=d)<0){const l=G.foes.filter(e=>e.hp>0).length;M.vent=l<6?.12:.5;for(let i=0;i<3&&l+i<MAGT.flest;i++){const a=R()*TAU,r=rnd(4.5,8),x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;if(!open(x,y))continue;const tung=M.n&&M.n%16===0&&M.tunge<3;if(tung)M.tunge++;const e=foe(tung?'brute':R()<.72?'skel':'imp',x,y,{born:.45,awake:true});e.dmg*=MAGT.skade;M.n++}}});
 
 /* ---------- Kæmpen i det fjerne: Klokkekolossen, som man møder på Klokkeskrænten ved Gravmarken ---------- */
-/* Den går bag klitterne, mens kameraet sænker sig lidt. Man kan gå videre imens, og et slag eller en fjende retter det op med det samme */
+/* Den går bag klitterne, mens kameraet sænker sig lidt. Her er det uden film (den er slået fra): man kan gå videre imens, og et slag eller en fjende retter det op med det samme */
 const VANDR={tid:9.5,fra:[-2,23],til:[14,-3],kam:6.6,skridt:1.25};
-function kaempeGaar(){if(!iStart()||G.vandrer)return;H.saaKolos=1;G.vandrer={t:0,x:VANDR.fra[0],y:VANDR.fra[1],a:Math.atan2(VANDR.til[0]-VANDR.fra[0],VANDR.til[1]-VANDR.fra[1]),n:0,kig:0,gang:0};later(1.1,()=>tale('Stemmen','stemme',STARTT.ord[1],1),1)}
+function vandrNy(){H.saaKolos=1;return G.vandrer={t:0,x:VANDR.fra[0],y:VANDR.fra[1],a:Math.atan2(VANDR.til[0]-VANDR.fra[0],VANDR.til[1]-VANDR.fra[1]),n:0,kig:0,gang:0}}
+let kaempeGaar=function(){if(!iStart()||G.vandrer)return;vandrNy();later(1.1,()=>tale('Stemmen','stemme',STARTT.ord[1],1),1)};   // film.js gør det til en scene
+/* et stykke af hans vej. Svarer med, hvor langt han er: 1 er forbi */
+function vandrTik(V,d){V.t+=d;const k=V.t/VANDR.tid;V.x=VANDR.fra[0]+(VANDR.til[0]-VANDR.fra[0])*k;V.y=VANDR.fra[1]+(VANDR.til[1]-VANDR.fra[1])*k;V.gang=V.t/VANDR.skridt;
+  if(Math.floor(V.gang)>V.n){V.n=Math.floor(V.gang);shake=Math.max(shake,V.n<7?8:4);SFX.boom();if(V.n%2&&SFX.klokke)SFX.klokke()}return k}
 HOOK.push((t,d)=>{if(t==='build')G.vandrer=null;const V=G.vandrer;
-  if(V&&t==='tick'){V.t+=d;const k=V.t/VANDR.tid,p=G.p;V.x=VANDR.fra[0]+(VANDR.til[0]-VANDR.fra[0])*k;V.y=VANDR.fra[1]+(VANDR.til[1]-VANDR.fra[1])*k;V.gang=V.t/VANDR.skridt;
-    if(Math.floor(V.gang)>V.n){V.n=Math.floor(V.gang);shake=Math.max(shake,V.n<7?8:4);SFX.boom();if(V.n%2&&SFX.klokke)SFX.klokke()}
+  if(V&&t==='tick'){const k=vandrTik(V,d),p=G.p;
     if(p.atk>0||G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<6))V.afbrudt=1;
     const vil=V.t>.3&&V.t<VANDR.kam&&!V.afbrudt?1:0;V.kig+=clamp(vil-V.kig,-d*(V.afbrudt?2.2:.75),d*.75);if(k>=1&&V.kig<=0)G.vandrer=null}
   // første gang man ser stedet, hvor den står

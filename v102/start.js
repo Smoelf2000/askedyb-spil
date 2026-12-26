@@ -87,7 +87,7 @@ HOOK.push((t,d)=>{if(!H||!iStart())return;const s=G.st;
   if(t==='enter'){sandsky(0);shake=12;SFX.crack();burst(G.p,20,['#8d8478','#5a544c'],2.6,30);GFX.stoev(G.p.x,G.p.y,1);later(.9,()=>tale('Stemmen','stemme',STARTT.ord[0]),1);return}
   if(!s)return;
   if(t==='vælter'&&!s.trin){s.trin=1;startMaal();return}
-  if(t==='kill'&&d===s.en){later(.7,kaempeGaar,1);return}
+  if(t==='kill'&&d===s.en){later(.7,()=>kaempeGaar(),1);return}
   // den første ligger ned igen, og så går kæmpen forbi bag klitterne (magt.js)
   // den sidste i flokken giver altid det første niveau, så man har et valg at tage med op
   if(t==='kill'&&s.flok.includes(d)&&!s.flok.some(e=>e.hp>0)){if(H.lvl<2){H.xp=Math.max(H.xp,NEED(1)-1);gain(2)}later(1,()=>tale('Stemmen','stemme',STARTT.ord[2],1),1);return}

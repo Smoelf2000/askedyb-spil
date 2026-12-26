@@ -23,6 +23,7 @@ const GAVER=[
     giv(){if(!harTing(i=>i.so&&i.so.includes(null))&&H.gear.w)(H.gear.w.so=H.gear.w.so||[]).push(null);if(!harTing(i=>i.k==='gem'))drop(G.p,{item:makeGem(H.lvl)})}},
   {id:'bog',n:'Monsterbogen',d:'Den husker alt, du fælder. Se under Opgaver',ic:'quest',at:'port',lv:6},
   {id:'fund',n:'Dagens fund',d:'Ylva har fået noget sjældent hjem i lejren',ic:'moent',at:'',lv:7},
+  {id:'hjul',n:'Lykkehjulet',d:'Skæve Sune i lejren lader dig satse guld. Det er svært at vinde',ic:'hjul',at:'',lv:8},
   {id:'runer',n:'Runer',d:'To runer i det rigtige udstyr bliver til et ord. Spørg Brok',ic:'node',at:'',lv:9,naar:()=>H.boss.boss||harTing(i=>i.k==='gem'&&isRune(i)),giv(){if(!harTing(i=>i.k==='gem'&&isRune(i)))drop(G.p,{item:makeRune()})}},
   {id:'form',n:'Skikkelser',d:'Fæld nok af en slags, så kan du blive til den. Se under Evner',ic:'skull',at:'port',lv:10,naar:()=>Object.keys(SKIKK).some(harForm)},
   {id:'kraft',n:'Broks bog',d:'Han kan flytte kraften fra en legendarisk ting til en anden',ic:'quest',at:'',lv:11,naar:()=>harTing(i=>i.q===4)&&H.lvl>5},

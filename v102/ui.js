@@ -116,7 +116,7 @@ function guide(f){const p=G.p;if(G.safe)return;if(G.t>gd.t||gd.t-G.t>1){gd.t=G.t
   if(gd.p===null)return;gd.a=gd.a===undefined?gd.p:gd.a+Math.atan2(Math.sin(gd.p-gd.a),Math.cos(gd.p-gd.a))*.12;const a=gd.a,r=1.35+.08*Math.sin(G.t*5),P=(d,s)=>GFX.project(p.x+Math.cos(a)*d-Math.sin(a)*s,p.y+Math.sin(a)*d+Math.cos(a)*s,.04);X.globalAlpha=.85;X.fillStyle=gd.c;X.strokeStyle='#07080c';X.lineWidth=2*f;X.beginPath();[P(r+.36,0),P(r,.26),P(r+.1,0),P(r,-.26)].forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q));X.closePath();X.stroke();X.fill();X.globalAlpha=1}
 
 /* ---------- Menuer ---------- */
-const SCR=['title','menu','way','shop','smith','end','talk','kiste'];
+const SCR=['title','menu','way','shop','smith','end','talk','kiste','hjul'];
 function show(id){samSlut();for(const s of SCR)if($(s))$(s).hidden=s!==id;$('hud').hidden=id==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release()}
 function closeAll(){samSlut();for(const s of SCR)if($(s))$(s).hidden=true;$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release()}
 const head=(t,x='')=>`<header><h2>${t}</h2>${x}<button class="x" data-do="close" aria-label="Luk">✕</button></header>`;

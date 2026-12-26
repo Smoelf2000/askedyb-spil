@@ -89,6 +89,7 @@ const IC={
   hourglass:'<path d="M5 2h14v3l-5 7 5 7v3H5v-3l5-7-5-7zm3.500 3l3.500 5 3.500-5z"/>',
   pot:'<path d="M9 2h6v3l-1 1v3c4 2 6 5 5 9a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4c-1-4 1-7 5-9V6L9 5z"/>',
   moent:'<path d="M9 4c4 0 7 1.300 7 3s-3 3-7 3-7-1.300-7-3 3-3 7-3zM2 9.200C3.500 10.600 6 11.300 9 11.300s5.500-.7 7-2.100V11c0 1.700-3 3-7 3s-7-1.300-7-3zM2 13.200c1.500 1.400 4 2.100 7 2.100l1 0V18l-1 0c-4 0-7-1.300-7-3zM16.500 12c3.300 0 5.500 1.100 5.500 2.500S19.800 17 16.500 17 11 15.900 11 14.500 13.200 12 16.500 12zM11 16.700c1.300 1 3.200 1.500 5.500 1.500s4.200-.5 5.500-1.500v2c0 1.400-2.200 2.500-5.500 2.500S11 20.100 11 18.700z"/>',
+  hjul:'<path fill-rule="evenodd" d="M10.500 1h3l-1.500 3.500zM12 4a9 9 0 1 1-.1 0zm-1 2.600a6.500 6.500 0 0 0-3.600 1.500l2.600 2.600 1-.5zm2 0v3.600l1 .5 2.600-2.600A6.500 6.500 0 0 0 13 6.600zm5 2.900l-2.600 2.600.4.900h3.600a6.500 6.500 0 0 0-1.400-3.500zm-12 0A6.500 6.500 0 0 0 4.600 13h3.600l.4-.9zM4.700 15a6.500 6.500 0 0 0 1.700 2.900L9 15.300 8.700 15zm10.600 0l-.3.300 2.600 2.600a6.500 6.500 0 0 0 1.700-2.900zM11 16v3.400a6.500 6.500 0 0 0 2 0V16z"/>',
   kiste:'<path d="M6 4h12a4 4 0 0 1 4 4v3h-8v-1h-4v1H2V8a4 4 0 0 1 4-4zM2 12.500h8V15h4v-2.500h8V20H2z"/>',
   node:'<path d="M9 4l11-2v14a3.200 3.200 0 1 1-2-3V7L11 8.300V18a3.200 3.200 0 1 1-2-3z"/>',
   menu:'<path d="M3 5h18v2.600H3zM3 10.700h18v2.600H3zM3 16.400h18V19H3z"/>',
@@ -158,7 +159,7 @@ const CLS={
       {n:'Lyskors',d:'Søjlerne marcherer ud fra dig i fire retninger.',m:{kors:4,mul:1.35}}]},
     {id:'brand',b:1,t:1,n:'Helligt våben',ic:'sun',p:{burn:8},d:'Dine slag brænder for 8 % af skaden pr. rang.'},
     {id:'iron',b:2,t:0,n:'Jernhud',ic:'helm',p:{arm:7},d:'+7 rustning pr. rang.'},{id:'vital',b:2,t:1,n:'Stålvilje',ic:'heart',p:{hpp:7},d:'+7 % liv pr. rang.'},{id:'thorn',b:2,t:2,n:'Tornepanser',ic:'thorn',p:{thorn:25},d:'Fjender, der rammer dig, tager 25 % af din skade pr. rang.'},{id:'regen',b:2,t:3,n:'Genopretning',ic:'drop',p:{reg:1.5},d:'+1,5 liv i sekundet pr. rang.'}]},
-  witch:{n:'Askeheks',look:'witch',d:'Kaster ild, is og lyn på afstand og kalder de døde til hjælp. Stærk, men skrøbelig.',col:'#ff8a4a',fxc:[1,.4,.1],lc:0xff7a30,main:'ene',base:{str:8,dex:11,vit:11,ene:20},hp:78,hpl:6,mp:72,mpl:5,atk:{t:.48,ranged:1,mul:.72,spd:15,l:.65},wp:'staff',
+  witch:{n:'Askeheks',look:'witch',d:'Kaster ild, is og lyn på afstand og kalder de døde til hjælp. Stærk, men skrøbelig.',col:'#ff8a4a',fxc:[1,.4,.1],lc:0xff7a30,main:'ene',base:{str:8,dex:11,vit:11,ene:20},hp:78,hpl:6,mp:72,mpl:5,atk:{t:.48,ranged:1,mul:.95,spd:15,l:.65},wp:'staff',
     br:['Ild','Is og lyn','Død'],sk:[
     {id:'ball',b:0,t:0,n:'Ildkugle',ic:'fire',cost:13,cd:.9,use:'proj',cnt:1,spread:.25,mul:1.1,spd:10,aoe:1.7,burn:.3,s:1.3,d:'En kugle af ild, der eksploderer.',valg:[
       {n:'Splintret kugle',d:'Kuglen springer i fem mindre kugler, når den rammer.',m:{klynge:5}},
