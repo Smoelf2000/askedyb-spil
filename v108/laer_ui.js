@@ -4,10 +4,8 @@ let gaveNr=0,lysKnap=null;const lysVaek=()=>{if(lysKnap){lysKnap.classList.remov
 window.gaveVis=g=>{const b=$('gave'),n=++gaveNr;b.hidden=true;b.innerHTML=`${svg(IC[g.ic]?g.ic:'sun')}<span><i>${esc(tr('Nyt'))}</i><b>${esc(tr(g.n))}</b><em>${esc(tr(g.d))}</em></span>`;void b.offsetWidth;b.hidden=false;
   lysVaek();if(g.at){lysKnap=$(g.at);lysKnap.classList.add('nyknap')}setTimeout(()=>{if(n===gaveNr){b.hidden=true;lysVaek()}},6200)};
 HOOK.push(t=>{if(t==='build'||t==='die'){$('gave').hidden=true;lysVaek()}});
-/* fanerne i menuen kommer, når der er noget i dem */
-const faneKan=k=>!H.aab||(k==='tree'?kan('evner'):k==='char'?H.lvl>3||!!H.nytUd:k==='quest'?G.area!=='start':true);
 const hudL=hud;hud=function(){hudL();const u=!!H.aab&&!H.laan&&!H.hop,f=!!G.p.form;
-  for(const[id,v]of[['s1',u&&!f&&!H.slots[1]],['s2',u&&!f&&!H.slots[2]],['s3',u&&!f&&!kan('ult')],['bDash',u&&!kan('rul')],['bGuard',u&&!kan('parade')]])set('vent'+id,v,v=>$(id).classList.toggle('vent',v));
+  for(const[id,v]of[['s1',u&&!f&&!bliver('plads1',!!H.slots[1])],['s2',u&&!f&&!bliver('plads2',!!H.slots[2])],['s3',u&&!f&&!kan('ult')],['bDash',u&&!kan('rul')],['bGuard',u&&!kan('parade')]])set('vent'+id,v,v=>$(id).classList.toggle('vent',v));
   if(every('naest',.5)||last.naest===undefined){const m=udenFjender()?naestMaal():'';set('naest',m,v=>{$('qN').textContent=v?tr(v):'';$('qN').classList.toggle('paa',!!v)})}};
 /* når vogteren løfter armen, viger det råd, der står, for det om at rulle */
 HOOK.push(t=>{if(t==='tick'&&tip&&tip.id!=='rul'&&iStart()&&G.st&&G.st.langsom&&!seenTips().rul&&G.st.vogter.hp>0){endTip(0);tipT=-9;seenTips().gaa=seenTips().slaa=1}});

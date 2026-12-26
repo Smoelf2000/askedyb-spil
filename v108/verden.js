@@ -62,7 +62,7 @@ function land(a){
     const P=(m,x,y,o={})=>G.props.push({m,x,y,r:R()*6,...o}),lamp=(x,y,o={})=>{G.lamps.push({x,y,...o});G.lights.push({x,y,r:o.lr||6.8,i:o.li||1,c:o.cold?'cold':'warm'})};
     const clear=(x,y,r,v=1)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const k=(y+j)*N+x+i;if(g[k]!==1||G.vand&&G.vand[k]||v&&res[k])return false}return true},take=(x,y,r)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)res[(y+j)*N+x+i]=1};
     const cell=(z,r,t=60)=>{while(t--){const p=R()*TAU,d=Math.sqrt(R())*z.r*(z.v||1.15),x=z.x+Math.cos(p)*d|0,y=z.y+Math.sin(p)*d|0;if(pl[y*N+x]&&clear(x,y,r))return[x,y]}return null};
-    const put=(z,m,n,o={})=>{for(let i=0;i<n;i++){const c=cell(z,o.gap??1);if(!c)continue;const[x,y]=c;if(!o.soft)g[y*N+x]=2;take(x,y,o.soft?0:o.gap??1);P(Array.isArray(m)?pick(m):m,x+.5+(o.soft?rnd(-.3,.3):0),y+.5+(o.soft?rnd(-.3,.3):0),{s:rnd(...(o.s||[.9,1.15])),...(o.r!==undefined?{r:o.r+rnd(-.12,.12)}:{})});if(o.lamp)lamp(x+.5,y+.5,o.lamp)}};
+    const M=L.tael||1,put=(z,m,n,o={})=>{n=Math.round(n*M);for(let i=0;i<n;i++){const c=cell(z,o.gap??1);if(!c)continue;const[x,y]=c;if(!o.soft)g[y*N+x]=2;take(x,y,o.soft?0:o.gap??1);P(Array.isArray(m)?pick(m):m,x+.5+(o.soft?rnd(-.3,.3):0),y+.5+(o.soft?rnd(-.3,.3):0),{s:rnd(...(o.s||[.9,1.15])),...(o.r!==undefined?{r:o.r+rnd(-.12,.12)}:{})});if(o.lamp)lamp(x+.5,y+.5,o.lamp)}};
     const HOME=['krukke','krukke','kasse','toende','saek'],jars=(z,n,k,kinds)=>{for(let i=0;i<n;i++){const c=cell(z,0);if(c)heap(c[0]+.5,c[1]+.5,ri(...k),kinds||JUNK[a])}};
     /* en ruin: to mure med rester af de to andre */
     const steder=z=>{const l=[];for(let j=-z.r|0;j<z.r;j++)for(let i=-z.r|0;i<z.r;i++)l.push([(z.x|0)+i,(z.y|0)+j]);for(let i=l.length;i--;){const k=ri(0,i);[l[i],l[k]]=[l[k],l[i]]}return l};
@@ -79,7 +79,7 @@ function land(a){
     {const[x,y]=L.sten;take(x,y,2);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const k=(y+j)*N+x+i;g[k]=1;E[k]=0}G.way={x:x+.5,y:y+.5,a,paa:(H.sted||{})[a]};P('waystone',x+.5,y+.5,{r:0});G.lights.push({x:x+.5,y:y+.5,r:5,i:1,c:'cold'})}
     // ruinerne først, for de skal bruge mest plads. Før blev de sat sidst, og 17 af dem fandt aldrig et sted at stå
     {const ting={Z,put,house,jars,cell,lamp,P,take,clear,g,HOME},nej=()=>null;PYNT[a]({...ting,put:nej,jars:nej,cell:nej,P:nej,lamp:nej});PYNT[a]({...ting,house:nej})}
-    for(const z of Z){put(z,'sten2',5,{soft:1,s:[.8,1.4]});put(z,'rubble',3,{soft:1});for(let i=0;i<z.e*42;i++){const c=cell(z,0,8);if(c&&E[c[1]*N+c[0]]>.35){const q=ri(1,3);for(let k=0;k<q;k++)P('graes',c[0]+rnd(.1,.9),c[1]+rnd(.1,.9),{s:rnd(.8,1.5)})}}jars(z,2,[2,4])}
+    for(const z of Z){put(z,'sten2',5,{soft:1,s:[.8,1.4]});put(z,'rubble',3,{soft:1});for(let i=0;i<z.e*42*M;i++){const c=cell(z,0,8);if(c&&E[c[1]*N+c[0]]>.35){const q=ri(1,3);for(let k=0;k<q;k++)P('graes',c[0]+rnd(.1,.9),c[1]+rnd(.1,.9),{s:rnd(.8,1.5)})}}jars(z,2,[2,4])}
     for(let k=0;k<N*N;k++)if(g[k]===1&&!room[k]&&R()<.03){const x=k%N+.5,y=(k/N|0)+.5;if(R()<.5)heap(x,y,ri(1,3),HOME);else{P('candles',x,y);lamp(x,y,{s:.3,h:.36,lr:3,li:.8})}}
     G.naas=flood();
     G.plads=(L.plads||[]).map(([x,y])=>{let b=null,m=99;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const k=(y+j)*N+x+i,d=Math.hypot(i,j);if(d<m&&G.naas[k]&&[1,-1,N,-N].every(q=>g[k+q]===1)){m=d;b={x:x+i+.5,y:y+j+.5}}}return b}).filter(Boolean);
