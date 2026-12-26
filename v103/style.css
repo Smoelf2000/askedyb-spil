@@ -34,7 +34,7 @@ h1,h2{font-family:"Grenze Gotisch",Grenze,serif;font-weight:800;margin:0;line-he
 #feed p{max-width:100%;padding:3px calc(18px*var(--s)) 4px 9px;border-left:2px solid var(--c,#7f74a0);background:linear-gradient(90deg,#0a0b11c4,#0a0b1100)}#feed b{font-weight:600;color:var(--c,#f0c477)}#lines p{animation:linje var(--d,3s) both}@keyframes linje{0%{opacity:0;transform:translateX(-14px)}7%,86%{opacity:1;transform:none}100%{opacity:0}}
 #feed #tip{--c:#ffd75e;font-size:calc(16.5px*var(--s));font-weight:600;color:#fff3d6}
 #title:not([hidden])~#feed,#way:not([hidden])~#feed,#talk:not([hidden])~#feed,#end:not([hidden])~#feed{visibility:hidden}
-#menu:not([hidden])~#feed,#shop:not([hidden])~#feed,#kiste:not([hidden])~#feed,#smith:not([hidden])~#feed{left:50%;top:auto;bottom:calc(16px*var(--s));transform:translateX(-50%);align-items:center;width:max-content;max-width:calc(80*var(--vw))}#menu:not([hidden])~#feed #tip,#shop:not([hidden])~#feed #tip,#smith:not([hidden])~#feed #tip,#kiste:not([hidden])~#feed #tip{display:none}#menu:not([hidden])~#feed p,#shop:not([hidden])~#feed p,#smith:not([hidden])~#feed p{padding:6px 16px;background:#0b0c12f2;border:1px solid var(--c,#7f74a0)}
+#menu:not([hidden])~#feed,#shop:not([hidden])~#feed,#kiste:not([hidden])~#feed,#hjul:not([hidden])~#feed,#smith:not([hidden])~#feed{left:50%;top:auto;bottom:calc(16px*var(--s));transform:translateX(-50%);align-items:center;width:max-content;max-width:calc(80*var(--vw))}#menu:not([hidden])~#feed #tip,#shop:not([hidden])~#feed #tip,#hjul:not([hidden])~#feed #tip,#smith:not([hidden])~#feed #tip,#kiste:not([hidden])~#feed #tip{display:none}#menu:not([hidden])~#feed p,#shop:not([hidden])~#feed p,#hjul:not([hidden])~#feed p,#smith:not([hidden])~#feed p{padding:6px 16px;background:#0b0c12f2;border:1px solid var(--c,#7f74a0)}
 #use{position:absolute;right:calc(222px*var(--s));bottom:calc(20px*var(--s));padding:6px 14px;background:#0f1017d9;border:1px solid #7f9a8c;text-align:right}#use b,#use span{display:block;line-height:1.15}#use span{color:#bfe9d2;font-size:15px}
 .pad{position:absolute;right:0;bottom:0;width:calc(230px*var(--s));height:calc(222px*var(--s));pointer-events:none}
 /* kampknapperne: maleriet nederst, så ventetiden, så rammen af sten og metal, og tallet øverst */
@@ -157,7 +157,7 @@ header nav{padding:0;background:none;border:0;gap:0}#smith header h2{flex:none;p
 .pad .act.iform{background:radial-gradient(circle,#ffd75e 48%,#0000 72%)}
 .vskala{position:relative;height:8px;margin:14px 2px 4px;border-radius:4px;background:linear-gradient(90deg,#6a4ad0,#2a2636 50%,#d9a24a)}.vskala i{position:absolute;top:-6px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:#fff3d8;box-shadow:0 0 8px #ffd98a}.vende{display:flex;justify-content:space-between;margin:0 2px 12px}.ql .vs{color:#ffe0a0;margin-top:3px}
 
-/* filmscener: to sorte bjælker, en linje forneden og et navn. Spillets egne knapper ligger under og er usynlige, så et tryk stadig når dem */
+/* filmscener: to sorte bjælker, en linje forneden og et navn. Spillets egne knapper ligger under og er usynlige, så styrepinden og slagknappen stadig kan holdes */
 #film{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
 #film .fsort{position:absolute;inset:0;background:#040507;opacity:0}
 #film .fbar{position:absolute;left:0;right:0;height:max(calc(11*var(--vh)),46px);background:#040507;display:flex;align-items:center;justify-content:center;animation:fbar .4s ease-out}
@@ -173,7 +173,8 @@ header nav{padding:0;background:none;border:0;gap:0}#smith header h2{flex:none;p
 #film .fnavn b{display:block;font:800 clamp(34px,calc(13*var(--vh)),68px)/1 "Grenze Gotisch",Grenze,serif;color:#f3ead6}
 #film .fnavn span{display:block;margin-top:.3em;font:500 clamp(15px,calc(4.6*var(--vh)),21px)/1.25 Grenze,Georgia,serif;color:#cdbf9e;text-wrap:balance}
 #film .fnavn.stor{left:50%;bottom:auto;top:calc(30*var(--vh));width:max-content;max-width:calc(86*var(--vw));margin-left:0;translate:-50% 0;text-align:center}#film .fnavn.stor b{font-size:clamp(52px,calc(24*var(--vh)),120px)}
-#filmX{pointer-events:auto;min-height:44px;padding:0 max(16px,env(safe-area-inset-right));background:none;border:0;color:#a59f92;font:500 15px/1 Grenze,Georgia,serif}
+#film .fbar button{pointer-events:auto;min-height:46px;padding:0 8px;background:none;border:0}#film .fbar button[hidden]{display:none}#filmX{margin-right:max(8px,env(safe-area-inset-right))}
+#film .fbar button span{display:block;padding:8px 16px;border:1px solid #6b6252;border-radius:18px;background:#15130f;color:#e9e2d2;font:600 16px/1 Grenze,Georgia,serif}
 body.film #hud{opacity:0}body.film #hud .me,body.film #hud #maal,body.film #tale,body.film #feed,body.film #quick{pointer-events:none;visibility:hidden}
 @media(prefers-reduced-motion:reduce){#film .fbar,#film .fnavn.ind,#film .u p.ind{animation-duration:.01s}}
 /* flyt helte */
@@ -183,7 +184,7 @@ body.film #hud{opacity:0}body.film #hud .me,body.film #hud #maal,body.film #tale
 /* ---------- Menuernes form ----------
    En menu er én rolig mørk flade over hele skærmen uden rammer. Fanerne står til venstre, så hele højden er til indholdet. Guld er det, man kan trykke på eller har valgt; lilla er kun magi. Der er én fyldt knap ad gangen */
 .screen{background:#070605b8}.panel{background:#14110ef5;border:1px solid #3d3427;outline:0;border-radius:8px;box-shadow:0 16px 50px #000c}
-#menu,#way,#shop,#smith,#kiste{background:radial-gradient(120% 90% at 50% 0,#17130f,#0b0908)}.panel.big,.h4 .panel.big{width:min(1080px,100%);height:min(660px,100%);background:none;border:0;border-radius:0;box-shadow:none}
+#menu,#way,#shop,#smith,#kiste,#hjul{background:radial-gradient(120% 90% at 50% 0,#17130f,#0b0908)}.panel.big,.h4 .panel.big{width:min(1080px,100%);height:min(660px,100%);background:none;border:0;border-radius:0;box-shadow:none}
 .btn{color:#1b1206;background:linear-gradient(#dfb468,#b98a40);border:0;border-radius:6px;text-shadow:none}.btn.alt{color:var(--ink);background:#2b251d;font-weight:600}.btn:disabled{opacity:1;color:#7d7363;background:#1e1a15}
 .it,.valg button,.ordb,.seg button,.dif button,.udv button,.svk,.bogg button,.gren>div,.rejs button,.areas article,.fl button,.ql li{border-radius:6px}
 /* fanerne */
@@ -221,7 +222,7 @@ h3{font-weight:700}.det h3{font-size:22px}
 /* forsiden */
 #title{background:linear-gradient(90deg,#070504f5 22%,#07050400 72%)}.pick button{border:0;background:none;color:#cfc4b2;border-radius:6px}.pick button.on{background:none;box-shadow:none;color:var(--ink)}.pick img{border:2px solid #4a4133}.pick .on img{border-color:#e6bb6c;box-shadow:0 0 16px #e6bb6c66}.pick b{text-shadow:0 1px 4px #000}.pick span{text-shadow:0 1px 3px #000}
 #title>.seg button{background:#0d0b0acc}#title>.seg button.on{background:#3a2d17}#load i{background:var(--gold)}
-#menu:not([hidden])~#feed p,#shop:not([hidden])~#feed p,#smith:not([hidden])~#feed p{border:0;border-radius:6px;background:#2b251df5}
+#menu:not([hidden])~#feed p,#shop:not([hidden])~#feed p,#hjul:not([hidden])~#feed p,#smith:not([hidden])~#feed p{border:0;border-radius:6px;background:#2b251df5}
 .vejh{grid-column:1/-1;margin:0}#way .panel.big{overflow-y:auto;touch-action:pan-y}#way .areas{flex:none;overflow:visible}#way header{position:sticky;top:0;z-index:2;background:#14110e}
 #shop .det{display:flex;flex-direction:column;padding-bottom:0}#shop .det>.row{position:sticky;bottom:0;margin-top:auto;padding:8px 0;background:linear-gradient(#0d0b0a00,#0d0b0a 9px)}#kiste .grid+.btn{width:100%;margin-top:8px}
 
@@ -302,3 +303,11 @@ h3{font-weight:700}.det h3{font-size:22px}
 #qN{display:none;font:500 calc(14px*var(--s))/1.2 Grenze,Georgia,serif;color:#9fd8c4}#qN.paa{display:block}.hvor #qN.paa{display:none}
 #quick .qe{position:relative;flex:none;width:36px;height:36px}#quick .qe>*{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .raad{margin:0 0 calc(10px*var(--s));padding:calc(7px*var(--s)) calc(12px*var(--s));border-left:3px solid #d8543c;background:#0003;text-align:left}.raad b,.raad span{display:block}.raad b{color:#ff9a7a}.raad span{font-size:calc(16px*var(--s))}
+/* Lykkehjulet (hjul_ui.js) */
+#hjul header h2{flex:none;padding-right:10px}#hjul .x{margin-left:4px}#hjul .pung .pris b{font-size:19px!important}
+.body.hjul{grid-template-columns:minmax(0,.92fr) minmax(0,1fr)}.body.hjul>section:first-child{display:grid;place-items:center;overflow:hidden;padding:6px}.hj{display:block;width:100%;height:100%;max-height:560px;min-height:0;filter:drop-shadow(0 6px 18px #000a)}
+.hjsats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.hjsats button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:3px 4px;background:#1a1713;border:1px solid #332c22;color:var(--dim);font:inherit}.hjsats b{font-size:16px;line-height:1.1}.hjsats button.on{background:#3a2712;border-color:#e0b34c;color:#ffe3a0}
+.hjl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}.hjl li{display:flex;align-items:center;gap:7px;min-height:23px;padding:0 4px;font-size:15px;line-height:1.1}.hjl i{flex:none;width:12px;height:12px;border:1px solid #fff3}.hjl b{flex:1;min-width:0;font-weight:600}.hjl span{color:var(--dim);white-space:nowrap}.hjl li.ramt{background:#e0b34c2e}.hjl li:first-child b{color:#ff9d4d}
+.hjs{display:flex;align-items:center;gap:10px;min-height:46px;margin:6px 0 0!important;font-size:16px;line-height:1.15}.hjs.tabt{color:var(--dim)}.hjs.vandt{padding:3px 10px;background:color-mix(in srgb,var(--q) 14%,#14110e);border:1px solid color-mix(in srgb,var(--q) 60%,#161310);color:inherit;font-family:inherit;text-align:left}.hjs img{width:38px;height:38px;object-fit:contain}.hjs span{display:flex;flex-direction:column}.hjs small{font-size:14px;color:var(--dim)}.hjs b{font-size:18px;color:var(--q)}
+.port .hj{height:auto;max-height:44vh}
+@media(max-height:345px){.hjsats button{min-height:42px;padding:0 4px}.hjs{min-height:38px;margin-top:3px!important}.hjs.vandt{padding:0 8px}.hjs small{display:none}.hjs img{width:32px;height:32px}.hjl{margin-top:3px;gap:0 12px}.hjl li{min-height:20px}#hjul .act2{padding:4px 0}#hjul .act2 .btn{min-height:42px}}

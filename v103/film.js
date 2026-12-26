@@ -1,6 +1,6 @@
-/* Askedyb: korte filmscener. De spiller kun første gang en helt møder en af de store bosser, og når historien er slut.
-   Mens en scene kører, står spillet stille, så ingen kan slå. Et tryk hvor som helst springer over, og trykket virker også i spillet,
-   så man aldrig mister et slag. Scenerne kan slås fra under Spil. Tegningen flytter kun kameraet (o.film i gfx.js).
+/* DREADFALL: korte filmscener. De spiller kun første gang: kæmpen bag klitterne, klostret i det fjerne, mødet med de store bosser, og når historien er slut.
+   Mens en scene kører, står spillet stille, så ingen kan slå. Kun knappen "Spring over" (eller Escape) springer over. Styrepinden og slagknappen kan
+   holdes eller gribes imens uden at røre scenen, og de virker, så snart den er slut. Åbner menuen, venter scenen. Scenerne kan slås fra under Spil. Tegningen flytter kun kameraet (o.film i gfx.js).
    En scene er en række klip: {l: sekunder, fra, til, start(), ord, navn, sig: linjer på dansk, som fortælleren læser (fortael.js)}. Et kamera er {x,y,h,hv,el,az}: hvor det kigger hen, hvor højt,
    hvor mange felter der er i billedet fra top til bund, og vinklerne ned og rundt i grader (rundt regnes fra spillets eget kamera). */
 const FILMREG={ro:.3,ind:1.55,naer:2.75,ud:.85,pause:1.1,luft:.45,laes:.04,laesMin:3.4};
@@ -20,12 +20,13 @@ const FILMBOSS={
   slagge:{under:'Alt det, Kharn smed væk',kz:1}};
 
 /* ---------- Filmen kører ---------- */
-const filmEl=()=>{let n=$('film');if(!n){n=document.createElement('div');n.id='film';n.hidden=true;n.innerHTML='<div class="fsort"></div><div class="fbar o"><button id="filmX"></button></div><div class="fnavn"><b></b><span></span></div><div class="fbar u"><p></p></div>';document.body.insertBefore(n,$('fps'));
-  n.querySelector('#filmX').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();filmSlut(1)})}return n};
+const filmEl=()=>{let n=$('film');if(!n){n=document.createElement('div');n.id='film';n.hidden=true;n.innerHTML='<div class="fsort"></div><div class="fbar o"><button id="filmN"><span></span></button><button id="filmX"><span></span></button></div><div class="fnavn"><b></b><span></span></div><div class="fbar u"><p></p></div>';document.body.insertBefore(n,$('fps'));
+  const paa=(id,f)=>n.querySelector(id).addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(FILM&&FILM.t>=FILMREG.ro)f()});
+  paa('#filmX',()=>filmSlut(1));paa('#filmN',()=>{if(FILM.kt>.35)filmKlip(FILM.i+1)})}return n};
 const kamMix=(a,b,k)=>{const o={};for(const n in a)o[n]=a[n]+(b[n]-a[n])*k;return o};
 // til: skub figuren så mange felter til højre i billedet, så navnet har plads til venstre
 const kamAf=q=>{const az=(45+(q.az||0))*GR,t=q.til||0;return{x:q.x-Math.sin(az)*t,y:q.y+Math.cos(az)*t,h:q.h??1,hv:q.hv,el:(q.el??47)*GR,az}};
-function filmStart(o){if(FILM||!G.p)return;const n=filmEl();FILM={t:0,i:-1,kt:0,mv:G.p.mv,...o,hjem:GFX.kamNu()};n.hidden=false;n.querySelector('.fsort').style.opacity=o.sort?1:0;$('filmX').textContent=tr(o.slut?'Spring slutningen over':'Tryk for at springe over');document.body.classList.add('film');filmKlip(0)}
+function filmStart(o){if(FILM||!G.p)return;const n=filmEl();FILM={t:0,i:-1,kt:0,mv:G.p.mv,...o,hjem:GFX.kamNu()};n.hidden=false;n.querySelector('.fsort').style.opacity=o.sort?1:0;$('filmX').firstChild.textContent=tr(o.slut?'Spring slutningen over':'Spring over');$('filmN').hidden=!o.slut;$('filmN').firstChild.textContent=tr('Næste');document.body.classList.add('film');filmKlip(0)}
 function filmKlip(i){const F=FILM,K=F.klip[i];if(!K)return filmSlut(0);F.i=i;F.kt=0;if(K.start)K.start(F);const kam=q=>q==='hjem'?F.hjem:kamAf(q);const g=q=>typeof q==='function'?q():q;F.fra=kam(g(K.fra));F.til=kam(g(K.til));const n=filmEl(),p=n.querySelector('.u p'),b=n.querySelector('.fnavn');
   if(K.ord!==undefined){p.classList.remove('ind');void p.offsetWidth;p.innerHTML=K.ord;p.classList.add('ind')}
   b.classList.toggle('ind',!!K.navn);if(K.navn){b.firstChild.textContent=K.navn[0];b.lastChild.textContent=K.navn[1]}b.classList.toggle('stor',!!K.stor)}
@@ -39,11 +40,28 @@ function filmTik(dt,dry){const F=FILM,K=F.klip[F.i];F.t+=dt;F.kt+=dt;G.t+=dt;if(
   if(F.sort){const s=FILMREG.luft,v=Math.max(0,1-F.kt/s,K.haard?0:1-(K.l-F.kt)/s);filmEl().firstChild.style.opacity=clamp(v,0,1).toFixed(2)}
   GFX.frame(G,dt,{shake:calm||!DB.opt.shake?0:shake,dry,film:q});X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,cv.width,cv.height);
   if(F.kt>=K.l)filmKlip(F.i+1)}
-const tickFilm=tick;tick=function(dt,dry){if(!FILM)return tickFilm(dt,dry);if(G.mode!=='play'){filmSlut(1);return tickFilm(dt,dry)}shake=Math.max(0,shake-dt*34);filmTik(dt,dry)};
-/* et nyt tryk springer over. Den finger, der allerede holder styrepinden, tæller ikke. I slutningen går et tryk videre til næste billede */
-const filmTryk=()=>{if(!FILM||FILM.t<FILMREG.ro)return;if(FILM.slut){if(FILM.kt>.35)filmKlip(FILM.i+1)}else filmSlut(1)};
-document.addEventListener('pointerdown',filmTryk,true);
-document.addEventListener('keydown',e=>{if(!FILM||e.repeat)return;if(e.key==='Escape'){filmSlut(1);e.stopPropagation();e.preventDefault()}else filmTryk()},true);
+const filmVis=v=>{filmEl().hidden=!v;document.body.classList.toggle('film',!!v)};
+const tickFilm=tick;tick=function(dt,dry){if(!FILM)return tickFilm(dt,dry);const F=FILM,her=G.area+'/'+G.f;
+  // en menu (eller et opkald, der åbner den) sætter scenen på pause. Er man rejst væk imens, er den slut
+  if(G.mode==='pause'){if(!F.pause){F.pause=her;filmVis(0)}return tickFilm(dt,dry)}
+  if(G.mode!=='play'||F.pause&&F.pause!==her){filmSlut(1);return tickFilm(dt,dry)}
+  if(F.pause){F.pause='';filmVis(1)}shake=Math.max(0,shake-dt*34);filmTik(dt,dry)};
+/* fingre på skærmen, mens en scene kører: styrepinden må gribes, slagknappen må holdes, og resten gør ingenting. Intet af det springer over */
+document.addEventListener('pointerdown',e=>{if(!FILM||FILM.pause||e.target.closest&&e.target.closest('#filmX,#filmN'))return;if(e.target===cv&&e.pointerType!=='mouse')return;
+  e.stopPropagation();const b=e.target.closest&&e.target.closest('#bHit');if(b){b.classList.add('on');held.hit=1}},true);
+document.addEventListener('keydown',e=>{if(!FILM||FILM.pause||e.metaKey||e.ctrlKey||e.altKey||/^(arrow|[wasd]$)/i.test(e.key))return;e.stopPropagation();e.preventDefault();if(e.repeat)return;if(e.key==='Escape')filmSlut(1);else if(e.key===' ')held.hit=1},true);
+
+/* ---------- Det, man ser langt væk i begyndelsen ---------- */
+/* kameraet sænker sig, så man ser hen over klitterne. Slås scenerne fra, sker det stille, mens man går (magt.js og rolig.js) */
+const filmFjern=(hv=17)=>({x:G.p.x-1.5,y:G.p.y-1.5,h:hv*.33,hv,el:11,az:0});
+const gaarF=kaempeGaar;kaempeGaar=function(){if(FILM||!filmTil()||!iStart()||G.vandrer)return gaarF();const V=vandrNy();V.afbrudt=1;
+  filmStart({hvem:'stemme',hver:d=>vandrTik(V,d),klip:[{l:1.3,fra:'hjem',til:()=>filmFjern(),ord:''},
+    {l:4.2,fra:()=>filmFjern(),til:()=>filmFjern(16),sig:[[STARTT.ord[1],'stemme']],ord:`<b class="fj">${esc(tr('Stemmen'))}</b> ${esc(tr(STARTT.ord[1]))}`},
+    {l:.9,fra:()=>filmFjern(16),til:'hjem',ord:''}]})};
+/* fortælleren siger sin linje bagefter, mens man går videre, så den går ikke tabt, når man springer over */
+const vejF=udsigtVej;udsigtVej=function(){if(FILM||!filmTil())return vejF();const U=G.udsigt={t:0,kig:1,x:G.p.x,y:G.p.y,film:1};SFX.vindstoed&&SFX.vindstoed();
+  filmStart({klip:[{l:1.4,fra:'hjem',til:()=>filmFjern(20.5),ord:''},{l:2.6,fra:()=>filmFjern(20.5),til:()=>filmFjern(19),navn:[tr('Askeklostret'),'']},{l:.9,fra:()=>filmFjern(19),til:'hjem'}],
+    efter(){if(G.udsigt===U)G.udsigt=null;tale('','',STARTT.oppe,1)}})};
 
 /* ---------- Bosserne ---------- */
 const filmFarve=e=>[farve(e),lys(e)];

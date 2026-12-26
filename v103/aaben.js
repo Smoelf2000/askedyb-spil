@@ -11,7 +11,7 @@ Object.assign(LAND.slagge,{aaben:{r:3.6,sti:.4,flok:3,kister:2}});
 Object.assign(LAND.kyst,{aaben:{r:4.8,sti:.86,vand:1,flok:3,kister:2}});
 Object.assign(LAND.vidde,{aaben:{r:4.8,sti:.66,flok:3,kister:2}});
 /* kaldes af land(), når pletter og stier er lagt, og før noget bliver stillet op */
-function landAaben(L,{g,room,E,pl,Z,ns}){const A=L.aaben;if(!A)return;
+function landAaben(L,{g,room,E,pl,Z,ns,res}){const A=L.aaben;if(!A)return;
   const D=new Float32Array(N*N).fill(99),W=Math.SQRT2;for(let k=0;k<N*N;k++)if(g[k])D[k]=0;
   const til=(k,q,v)=>{if(D[q]+v<D[k])D[k]=D[q]+v};
   for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const k=y*N+x;til(k,k-1,1);til(k,k-N,1);til(k,k-N-1,W);til(k,k-N+1,W)}
@@ -23,6 +23,8 @@ function landAaben(L,{g,room,E,pl,Z,ns}){const A=L.aaben;if(!A)return;
   const K=AABEN.kant;for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(!g[k]&&D[k]<A.r*(.2+1.5*ns(x*.1,y*.1,7)))ny(x,y)}
   // søer midt i landet: [x, y, radius]
   for(const[X,Y,q]of A.soe||[])for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(Math.hypot(x+.5-X,y+.5-Y)+(ns(x*.22,y*.22,9)-.5)*3.2>q||toer.some(([a,b])=>Math.hypot(a-x,b-y)<3.4))continue;if(!g[k])ny(x,y);G.vand=G.vand||new Uint8Array(N*N);G.vand[k]=1}
+  // klipper: [x, y, radius]. De rejser sig af jorden, og vejene går altid fri af dem
+  for(const[X,Y,q]of A.klip||[])for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(Math.hypot(x+.5-X,y+.5-Y)+(ns(x*.3,y*.3,11)-.5)*2.6>q||toer.some(([a,b])=>Math.hypot(a-x,b-y)<4))continue;let vej=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)vej|=res[k+j*N+i];if(!vej){g[k]=0;if(G.vand)G.vand[k]=0}}
   // små huller er bare i vejen
   const set=new Uint8Array(N*N);for(let s=0;s<N*N;s++){if(g[s]||set[s])continue;const q=[s];set[s]=1;for(let i=0;i<q.length;i++){const x=q[i]%N;for(const d of[1,-1,N,-N]){const k=q[i]+d;if(k<0||k>=N*N||d===1&&x===N-1||d===-1&&!x||g[k]||set[k])continue;set[k]=1;q.push(k)}}if(q.length<AABEN.hul)for(const k of q)ny(k%N,k/N|0)}
   if(THEMES[G.area].sand)for(let k=0;k<N*N;k++)if(!g[k])E[k]=1;   // der er også sand uden om banen

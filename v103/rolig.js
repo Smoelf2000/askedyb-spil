@@ -94,15 +94,16 @@ function fjernKloster(){
   const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(w,3));const v=new T.Mesh(q,new T.MeshBasicMaterial({color:new T.Color(.25,.75,1.1),side:T.DoubleSide,fog:false}));v.frustumCulled=false;m.add(v);
   return fjernt=m}
 {const f=GFX.frame;GFX.frame=(g,dt,o)=>{const U=g.udsigt;if(U&&U.kig>0||fjernt&&fjernt.parent){const m=fjernKloster(),s=GFX.inner.scene;if(U&&U.kig>0){if(!m.parent)s.add(m);const L=U.lejr,F=L?LEJRBY.kig:UDSIGT;m.position.set(U.x+F.fra[0],L?-9:-2.9,U.y+F.fra[1]);m.scale.setScalar(L?1.15:.74);L?m.material.color.setRGB(.2,.48,.95):m.material.color.setRGB(1,1,1);m.visible=true}else m.visible=false}return f(g,dt,o)}}
+let udsigtVej=function(){G.udsigt={t:0,kig:0,x:G.p.x,y:G.p.y};SFX.vindstoed&&SFX.vindstoed();later(.5,()=>tale('','',STARTT.oppe,1),1)};   // film.js gør det til en scene
 HOOK.push((t,d)=>{if(!H||H.laan)return;
   if(t==='build')G.vej=G.udsigt=null;if(!iVej())return;
   if(t==='build'){vejStil();return}
   if(t==='enter'){later(1.2,()=>tale('Stemmen','stemme','Gå bare. Jeg ved, hvor vejen ender.'),1);return}
   if(t!=='tick'||!G.vej)return;const p=G.p,V=G.vej;
-  if(!V.set&&p.y<34.5&&p.y>27&&!p.atk&&!G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<7)){V.set=1;G.udsigt={t:0,kig:0,x:p.x,y:p.y};SFX.vindstoed&&SFX.vindstoed();later(.5,()=>tale('','',STARTT.oppe,1),1)}
+  if(!V.set&&p.y<34.5&&p.y>27&&!p.atk&&!G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<7)){V.set=1;udsigtVej()}
   // går man bare forbi, hører man det alligevel
   if(!V.set&&p.y<26){V.set=1;later(.3,()=>tale('','',STARTT.oppe))}
-  const U=G.udsigt;if(U){U.t+=d;if(p.atk>0||p.y<25.5||G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<6))U.afbrudt=1;const vil=U.t<UDSIGT.ned&&!U.afbrudt?1:0;U.kig+=clamp(vil-U.kig,-d*(U.afbrudt?2.2:.75),d*.75);if(U.t>1&&U.kig<=0)G.udsigt=null}});
+  const U=G.udsigt;if(U&&!U.film){U.t+=d;if(p.atk>0||p.y<25.5||G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<6))U.afbrudt=1;const vil=U.t<UDSIGT.ned&&!U.afbrudt?1:0;U.kig+=clamp(vil-U.kig,-d*(U.afbrudt?2.2:.75),d*.75);if(U.t>1&&U.kig<=0)G.udsigt=null}});
 const gaaR=gaa;gaa=function(q){
   if(iVej()){delete H.intro;ankom='mark';SFX.swing();go('camp',0);return}
   if(rolig()&&iMark()&&q.ro){if(!q.sagt||G.t-q.sagt>8){q.sagt=G.t;q.til==='kloster'?toast('Døren giver sig ikke','Den ser dig gennem de sorte lys. Sluk dem først'):toast('Vejen er spærret','Den åbner sig, når de sorte lys er slukket')}return}
@@ -130,7 +131,7 @@ const livRo=liv;liv=function(a,Z,s){if(!rolig()||a!=='mark')return livRo(a,Z,s);
   {const c=sted(7);if(c){G.shrines.push({x:c.x,y:c.y,k:pick(Object.keys(SHRINES))});G.props.push({m:'waystone',x:c.x,y:c.y,s:.62,r:0});G.lights.push({x:c.x,y:c.y,r:3,i:.8,c:'cold'});G.hs.push({x:c.x,y:c.y})}}
   roFlokke(ROLIG.flokke[roTrin()]);G.nFoes=G.foes.length;G.pots=G.pots.filter(o=>![...G.chests,...G.shrines,...G.gates,...G.hs].some(q=>dist(q,o)<1.2))};
 /* flere flokke, hvor der er plads. fra: aldrig nærmere helten end det */
-function roFlokke(antal,fra){for(let i=0;i<antal*4&&G.flokke.length<antal;i++){const c=sted(3.2,{fra:G.flokke,vand:1});if(c&&!(fra&&dist(c,G.p)<fra)&&!G.flokke.some(q=>dist(q,c)<VERDEN.flok.afstand)){G.flokke.push(c);flokHer(c)}}}
+function roFlokke(antal,fra){for(let i=0;i<antal*4&&G.flokke.length<antal;i++){const c=sted(3.2,{fra:G.flokke,vand:1});if(c&&!(fra&&dist(c,G.p)<fra)&&!G.flokke.some(q=>dist(q,c)<flokLuft())){G.flokke.push(c);flokHer(c)}}}
 /* et nyt trin: der kommer flere til alle de steder, man ikke kan se */
 function roVoks(){for(const c of G.flokke)if(dist(c,G.p)>ROLIG.syn)flokHer(c);roFlokke(ROLIG.flokke[2]-(roTrin()<2?4:0),ROLIG.syn);G.nFoes=Math.max(G.nFoes,G.foes.length)}
 /* ét lys ad gangen */

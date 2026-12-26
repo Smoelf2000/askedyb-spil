@@ -20,14 +20,15 @@ const FORTAEL=(()=>{
   /* uden om effekternes knap for dybde, men gennem den samme kompressor som resten */
   let F=null,Fc=null;const busF=()=>{if(Fc!==AC){Fc=AC;F=AC.createGain();F.connect(lydUd)}return F};
   const linje=(t,hvis)=>window.FORT&&FORT[fortKey(t,hvis)]||null;
+  const ord=t=>Array.isArray(t)?linje(...t):linje(t);   // [linje,'stemme'] er Stemmens egen
   const start=(hvem,L)=>{stop();koe=L.map(l=>Object.assign([...l],{hvem}));naeste();return L.reduce((a,l)=>a+l[2]+.1,0)};
   return{hent,stop,linje,
     /* siger linjerne efter hinanden og svarer med, hvor mange sekunder de varer. hvem er 'tale', 'kort' eller 'film'. 0: der er intet at sige */
-    sig(hvem,...T){if(!fortTil()||!AC)return 0;const L=T.map(linje).filter(Boolean);if(!L.length)return 0;return start(hvem,L)},
+    sig(hvem,...T){if(!fortTil()||!AC)return 0;const L=T.map(ord).filter(Boolean);if(!L.length)return 0;return start(hvem,L)},
     /* Stemmen i dybet. Er fortælleren midt i et stedkort, venter den, til han er færdig */
     stemme(t){const l=fortTil()&&AC&&linje(t,'stemme');if(!l)return 0;if(!nu||ejer!=='kort')return start('tale',[l]);
       const rest=nu.s?Math.max(0,nu.til-AC.currentTime):nu.L[2];koe=[...koe.filter(k=>k.hvem==='kort'),Object.assign([...l],{hvem:'tale'})];return rest+koe.reduce((a,k)=>a+k[2]+.1,0)},
-    tid(...T){return fortTil()?T.map(linje).filter(Boolean).reduce((a,l)=>a+l[2]+.1,0):0},
+    tid(...T){return fortTil()?T.map(ord).filter(Boolean).reduce((a,l)=>a+l[2]+.1,0):0},
     get taler(){return nu?ejer:''},get klar(){return[...klar.keys()]}}
 })();
 /* linjerne nederst på skærmen: linjen bliver stående, til den er sagt. Springer man videre, tier fortælleren */
