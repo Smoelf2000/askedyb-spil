@@ -187,12 +187,14 @@ HOOK.push((t,d)=>{if(!H)return;
   if(t==='enter'){for(const q of active())if(q.ev==='gear'&&q.ok())progress(q)}});
 
 /* ---------- Små møder undervejs ---------- */
+/* en bundet fange med n vogtere omkring sig */
+function fangeHer(p,vagt){const n=npcAt('fange',p.x,p.y,'enc','Bind op');ambushQuiet(p,vagt);n.enc=()=>{if(G.foes.some(e=>dist(e,n)<6))return tale(n.n,'fange','Ikke endnu! De er her stadig!',1);
+    G.npcs=G.npcs.filter(x=>x!==n);H.saved=(H.saved||0)+1;burst(n,14,'#7dffb0',2);spill(n,'fange');gain(NEED(H.lvl)*.06);toast('','Du har reddet '+H.saved+(H.saved===1?' fange':' fanger'),'#7dffb0');
+    tale(n.n,'fange',pick(['De ville give mig til dybet. Jeg har kun det her at give dig.','Jeg hørte klokken svare nede fra. Sig til Edda, at hun har ret.','Tak. Jeg finder selv vejen op.']))};return n}
 function encounter(tving){
   if(G.F.boss||G.area==='start'||G.land&&!tving)return;const r=tving?R()*.66:R();
   if(r<.3){const[p]=spots(1);if(!p)return;const o={x:p.x,y:p.y,m:'chest',s:1.25,lab:'Forbandet kiste',curse:1,on(){if(o.used)return;o.used=1;G.hold={q:{n:'Forbandet kiste',done(){SFX.chest();burst(o,30,'#f2d35c',3);spill(o,'forbandet');toast('Forbandelsen er brudt','')}},o,t:14,w:0};toast('Kisten var forbandet','Overlev, så er den din')}};G.things.push(o)}
-  else if(r<.52){const[p]=spots(1);if(!p)return;const n=npcAt('fange',p.x,p.y,'enc','Bind op');ambushQuiet(p,4);n.enc=()=>{if(G.foes.some(e=>dist(e,n)<6))return tale(n.n,'fange','Ikke endnu! De er her stadig!',1);
-    G.npcs=G.npcs.filter(x=>x!==n);H.saved=(H.saved||0)+1;burst(n,14,'#7dffb0',2);spill(n,'fange');gain(NEED(H.lvl)*.06);toast('','Du har reddet '+H.saved+(H.saved===1?' fange':' fanger'),'#7dffb0');
-    tale(n.n,'fange',pick(['De ville give mig til dybet. Jeg har kun det her at give dig.','Jeg hørte klokken svare nede fra. Sig til Edda, at hun har ret.','Tak. Jeg finder selv vejen op.']))}}
+  else if(r<.52){const[p]=spots(1);if(p)fangeHer(p,4)}
   else if(r<.66&&!H.soldat){const[p]=spots(1);if(!p)return;const n=npcAt('soldat',p.x,p.y,'enc','Giv ham en eliksir');n.enc=()=>{if(!H.pots)return tale(n.n,'soldat','Den tog min arm og min kammerat. Har du en eliksir? Jeg kan ikke betale. Ikke i dag.',1);
     H.pots--;H.soldat=1;G.npcs=G.npcs.filter(x=>x!==n);SFX.pot();toast('','-1 eliksir','#ff9a9a');tale(n.n,'soldat','Det glemmer jeg ikke. Måske ses vi igen.');persist()}}
 }

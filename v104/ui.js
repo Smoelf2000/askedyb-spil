@@ -59,8 +59,16 @@ function hud(){
   set('bane',G.area==='bane'?1:0,v=>{$('bane').hidden=!v;if(v)drawBane()});if(G.area==='bane')baneTal();
   if((G.mapT=(G.mapT||0)+1)%10===1)minimap();
 }
+/* kortets jord ligger færdigtegnet, og kun de felter, der er nye eller lavet om, bliver tegnet til. I de vide lande (marken.js) ses resten af landet svagt */
+let kortC=null,kortX=null,kortG=null,kortN=null;const KFARVE=['','#4a453e','#a89d8c','#5fa3aa','#d8c08a'];
+function kortLag(){const z=6.2,g=G.g;if(!kortC||kortC.width!==(N*2*z|0)){kortG=null;kortC=document.createElement('canvas');kortC.width=N*2*z;kortC.height=N*2*z*.62;kortX=kortC.getContext('2d')}
+  const kode=k=>!g[k]||g[k]===3?0:!G.seen[k]?G.vejAf?1:0:G.vand&&G.vand[k]?3:G.vejAf&&G.vejAf[k]===0?4:2;
+  if(kortG===g)for(let k=0;k<N*N;k++)if(kortN[k]&&!kode(k)){kortG=null;break}
+  if(kortG!==g){kortG=g;kortN=new Uint8Array(N*N);kortX.clearRect(0,0,kortC.width,kortC.height)}
+  for(let k=0;k<N*N;k++){const c=kode(k);if(c===kortN[k])continue;kortN[k]=c;const i=k%N,j=k/N|0,x=(i-j+N)*z,y=(i+j)*z*.62;kortX.fillStyle=KFARVE[c];kortX.beginPath();kortX.moveTo(x,y-.5);kortX.lineTo(x+z+.6,y+z*.62);kortX.lineTo(x,y+z*1.24+.5);kortX.lineTo(x-z-.6,y+z*.62);kortX.fill()}
+  return kortC}
 function minimap(){const p=G.p,w=300,h=200;MX.setTransform(1,0,0,1,0,0);MX.clearRect(0,0,w,h);MX.translate(w/2,h/2);const z=6.2,o=(x,y)=>[((x-y)-(p.x-p.y))*z,((x+y)-(p.x+p.y))*z*.62];
-  MX.fillStyle='#8d8478cc';const i0=Math.max(0,(p.x|0)-26),i1=Math.min(N,(p.x|0)+27),j0=Math.max(0,(p.y|0)-26),j1=Math.min(N,(p.y|0)+27);for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){const k=j*N+i;if(!G.seen[k]||G.g[k]===3||!G.g[k])continue;const[x,y]=o(i,j);MX.fillStyle=G.vand&&G.vand[k]?'#4f8f95cc':'#8d8478cc';if(Math.abs(x)<w/2+9&&Math.abs(y)<h/2+9){MX.beginPath();MX.moveTo(x,y-.5);MX.lineTo(x+z+.6,y+z*.62);MX.lineTo(x,y+z*1.240+.5);MX.lineTo(x-z-.6,y+z*.62);MX.fill()}}
+  const L=kortLag();MX.globalAlpha=.8;MX.drawImage(L,-(p.x-p.y+N)*z,-(p.x+p.y)*z*.62);MX.globalAlpha=1;for(const s of window.stederPaaKort?stederPaaKort():[]){const[x,y]=o(s.x,s.y);if(s.f){MX.fillStyle='#ffe2a0';MX.strokeStyle='#000';MX.lineWidth=2;MX.beginPath();MX.moveTo(x,y-8);MX.lineTo(x+7,y);MX.lineTo(x,y+8);MX.lineTo(x-7,y);MX.closePath();MX.stroke();MX.fill()}else{const X=clamp(x,-w/2+12,w/2-12),Y=clamp(y,-h/2+16,h/2-6);MX.font='700 26px Grenze,Georgia,serif';MX.textAlign='center';MX.lineWidth=4;MX.strokeStyle='#0008';MX.strokeText('?',X,Y+8);MX.fillStyle='#fff2cc99';MX.fillText('?',X,Y+8)}}
   const vis=e=>G.seen[(e.y|0)*N+(e.x|0)],dot=(e,c,r)=>{const[x,y]=o(e.x,e.y);MX.fillStyle=c;MX.beginPath();MX.arc(x,y,r,0,TAU);MX.fill()};
   for(const c of G.chests)if(!c.open&&vis(c))dot(c,'#f4d04e',5);for(const s of G.shrines)if(!s.used&&vis(s))dot(s,'#6fb4ff',5);for(const n of G.npcs){const F=fag(n),[x,y]=o(n.x,n.y);if(n.mark&&!F){MX.font='700 30px Grenze,Georgia,serif';MX.textAlign='center';MX.lineWidth=5;MX.strokeStyle='#000';MX.strokeText('!',x,y+10);MX.fillStyle=n.hoved||!G.safe?MRK.hoved:MRK.side;MX.fillText('!',x,y+10)}else if(F)maerke(MX,x,y,12,F);else dot(n,'#efe8dc',3.5)}if(G.way&&(G.safe||vis(G.way)))dot(G.way,'#b58aff',7);for(const q of G.gates||[])if(!q.skjult&&vis(q))dot(q,q.ud?'#8fb8ff':'#ff9a5a',q.ud?6:7);if(G.exit&&(vis(G.exit)||G.reveal))dot(G.exit,'#c79bff',8);for(const m of G.markers||[])dot(m,'#ffd75e',6);for(const e of G.foes)if(vis(e)&&e.awake)dot(e,e.el||e.boss?MRK.fjende:'#ff4a4a',e.boss?8:e.el?5.500:3.500);
   const[x,y]=o(p.x,p.y);MX.save();MX.translate(x,y);const a=p.a;MX.rotate(Math.atan2((Math.cos(a)+Math.sin(a))*.62,Math.cos(a)-Math.sin(a)));MX.fillStyle='#fff';MX.strokeStyle='#5a2fae';MX.lineWidth=3;MX.beginPath();MX.moveTo(11,0);MX.lineTo(-7,7);MX.lineTo(-3,0);MX.lineTo(-7,-7);MX.closePath();MX.stroke();MX.fill();MX.restore();window.vejrIkon&&vejrIkon(MX,w)}
@@ -116,7 +124,7 @@ function guide(f){const p=G.p;if(G.safe)return;if(G.t>gd.t||gd.t-G.t>1){gd.t=G.t
   if(gd.p===null)return;gd.a=gd.a===undefined?gd.p:gd.a+Math.atan2(Math.sin(gd.p-gd.a),Math.cos(gd.p-gd.a))*.12;const a=gd.a,r=1.35+.08*Math.sin(G.t*5),P=(d,s)=>GFX.project(p.x+Math.cos(a)*d-Math.sin(a)*s,p.y+Math.sin(a)*d+Math.cos(a)*s,.04);X.globalAlpha=.85;X.fillStyle=gd.c;X.strokeStyle='#07080c';X.lineWidth=2*f;X.beginPath();[P(r+.36,0),P(r,.26),P(r+.1,0),P(r,-.26)].forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q));X.closePath();X.stroke();X.fill();X.globalAlpha=1}
 
 /* ---------- Menuer ---------- */
-const SCR=['title','menu','way','shop','smith','end','talk','kiste'];
+const SCR=['title','menu','way','shop','smith','end','talk','kiste','hjul'];
 function show(id){samSlut();for(const s of SCR)if($(s))$(s).hidden=s!==id;$('hud').hidden=id==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release()}
 function closeAll(){samSlut();for(const s of SCR)if($(s))$(s).hidden=true;$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release()}
 const head=(t,x='')=>`<header><h2>${t}</h2>${x}<button class="x" data-do="close" aria-label="Luk">✕</button></header>`;

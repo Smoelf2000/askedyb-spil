@@ -1,6 +1,7 @@
 /* Askedyb: spillets regler. Tegning ligger i gfx.js, skærm og menuer i ui.js, indhold i data.js. */
 'use strict';
-const $=id=>document.getElementById(id),TAU=Math.PI*2,N=64;let R=Math.random;
+const $=id=>document.getElementById(id),TAU=Math.PI*2;let N=64,R=Math.random;   // N er kortets side i felter. Et vidt land kan have sin egen (LAND[a].n)
+const kortStr=a=>{N=typeof LAND!=='undefined'&&LAND[a]&&LAND[a].n||64};
 const rnd=(a,b)=>a+R()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[ri(0,a.length-1)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const fmt=n=>Math.round(n).toLocaleString('da-DK'),HOOK=[],ev=(t,d)=>{for(const f of HOOK)f(t,d)};
 let G={mode:'title',t:0},H=null,S=null,C=null,shake=0,stop=0;
@@ -67,7 +68,7 @@ const iname=i=>i.k==='gem'?isRune(i)?'Runen '+RUNER[i.g][0]:GQ[i.t]+' '+GEMS[i.g
 
 /* ---------- Banen ---------- */
 const at=(x,y)=>x<0||y<0||x>=N||y>=N?0:G.g[(y|0)*N+(x|0)],open=(x,y)=>at(x,y)===1;
-function base(a,f){const F=floorOf(a,f);Object.assign(G,{area:a,f,F,lv:F.lv,vand:null,dyb:null,bakke:null,bro:null,theme:THEMES[AREAS[a].theme],seed:ri(1,1e9),fresh:1,safe:!!AREAS[a].safe,foes:[],pots:[],acts:[],focus:null,way:null,shots:[],loot:[],fx:[],txt:[],marks:[],lamps:[],lights:[],props:[],chests:[],shrines:[],npcs:[],allies:[],zones:[],corpses:[],use:null,things:[],markers:[],goal:null,seen:new Uint8Array(N*N),flow:new Int16Array(N*N).fill(-1),flowT:0,exit:null,boss:null,won:false,phoenix:0,combo:{n:0,t:0,best:0},rain:[],mor:0,mob:0,rules:null,land:0,gates:[],earth:null,hgt:null,ritual:null,stjerne:null,hs:[],plads:null,herre:null},window.floorMods?floorMods(a,f):{})}
+function base(a,f){kortStr(a);const F=floorOf(a,f);Object.assign(G,{area:a,f,F,lv:F.lv,vand:null,vejAf:null,pejl:null,dyb:null,bakke:null,bro:null,theme:THEMES[AREAS[a].theme],seed:ri(1,1e9),fresh:1,safe:!!AREAS[a].safe,foes:[],pots:[],acts:[],focus:null,way:null,shots:[],loot:[],fx:[],txt:[],marks:[],lamps:[],lights:[],props:[],chests:[],shrines:[],npcs:[],allies:[],zones:[],corpses:[],use:null,things:[],markers:[],goal:null,seen:new Uint8Array(N*N),flow:new Int16Array(N*N).fill(-1),flowT:0,exit:null,boss:null,won:false,phoenix:0,combo:{n:0,t:0,best:0},rain:[],mor:0,mob:0,rules:null,land:0,gates:[],earth:null,hgt:null,ritual:null,stjerne:null,hs:[],plads:null,herre:null},window.floorMods?floorMods(a,f):{})}
 function player(x,y,a=.8){const c=CLS[H.cls];G.p={look:c.look,lk:{},x,y,a,hp:S.hp,mp:S.mp,walk:0,mv:0,atk:0,cdm:.4,hitDone:1,cd:0,spin:0,dash:0,dashCd:0,cds:{},potCd:0,hurt:0,dead:0,n:0,cast:0,guard:0,guardCd:0,ulT:0,ch:0,chT:-9,fxc:c.fxc,lc:c.lc,reach:(c.atk.reach||1.6)+.35,T:{r:.3},push:null};wield()}
 function wield(){const w=H.gear.w,p=G.p;if(!p)return;const ic=w?w.ic:null;if(H.cls==='falk'){p.lk={wl:ic};GFX.arm(p,'L',ic);return}p.lk=H.cls==='weaver'?{wr:ic,wl:ic}:{wr:ic};GFX.arm(p,'R',ic);if(H.cls==='weaver')GFX.arm(p,'L',ic)}
 /* en flok fjender om et punkt. plads giver et tilfældigt frit sted i nærheden */
@@ -358,7 +359,7 @@ function think(e,dt){
   if(e.frz>0){e.frz-=dt;return}if(e.stag>0){e.stag-=dt;e.wind=0;return}if(e.stun>0){e.stun-=dt;e.wind=0;return}if(p.dead||e.passive)return;if(e.awake&&rolle(e,dt))return;
   let g=p,d=dist(e,p);for(const a of G.allies){const q=dist(e,a);if(q<d-.4){d=q;g=a}}
   const see=d<10&&los(e,g);
-  if(!e.awake){const w=T.boss?9:8.4*(G.syn||1);if(d<w&&see&&(T.range||T.fly||walkable(e,g)||(G.flow[(e.y|0)*N+(e.x|0)]>=0&&G.flow[(e.y|0)*N+(e.x|0)]<13))&&(T.boss||!window.traengsel||!traengsel(e,d))){e.awake=true;if(T.boss){music('boss');SFX.roar()}for(const o of G.foes)if(!o.T.boss&&dist(o,e)<3.2&&!(window.traengsel&&traengsel(o,dist(o,p))))o.awake=true}return}
+  if(!e.awake){const w=T.boss?9:8.4*(G.syn||1)*(G.vejAf?VERDEN.fri.syn:1);if(d<w&&see&&(T.range||T.fly||walkable(e,g)||(G.flow[(e.y|0)*N+(e.x|0)]>=0&&G.flow[(e.y|0)*N+(e.x|0)]<13))&&(T.boss||!window.traengsel||!traengsel(e,d))){e.awake=true;if(T.boss){music('boss');SFX.roar()}for(const o of G.foes)if(!o.T.boss&&dist(o,e)<3.2&&!(window.traengsel&&traengsel(o,dist(o,p))))o.awake=true}return}
   if(e.wind>0){e.wind-=dt*sl;if(e.wind<=0){strike(e,g,d);e.tele=0;e.cd=T.cd*(e.cdm||1)*(T.boss&&e.hp<e.max/2?.6:1)}return}
   if(e.cd<=0&&see&&(d<T.reach+g.T.r-.1||T.boss)&&!T.boss&&!myTurn(e)){e.cd=.12+R()*.2}
   if(e.cd<=0&&see&&(d<T.reach+g.T.r-.1||T.boss)){e.a=Math.atan2(g.y-e.y,g.x-e.x);e.wm=e.wind=T.wind;if(T.slam&&!T.boss)e.tele=T.slam*(e.sc||1);if(T.boss)bossPick(e,d);return}
@@ -381,4 +382,4 @@ function ally(a,dt){a.l-=dt;a.hurt=Math.max(0,a.hurt-dt);a.cd-=dt;a.mv=0;if(a.sw
   if(a.wind>0){a.wind-=dt;if(a.wind<=0){a.sw=.2;a.cd=.55;if(a.stort){for(const q of omkring(a,2.1))hitFoe(q,a.mul,0,0,{ally:1,w:2.4});ring(a.x,a.y,2.1,[.2,.9,.5],0x2aff9a,1,.35);SFX.boom()}else if(a.skyd&&e)shoot(a,Math.atan2(e.y-a.y,e.x-a.x),13,0,{mine:1,mul:a.mul,l:.8,s:.6,cc:a.cc||[.2,.9,.5],lc:a.lc||0x2aff9a,st:{ally:1}});else if(e&&b<1.4+e.T.r){hitFoe(e,a.mul,0,0,{ally:1});if(a.id==='twin'&&S.pw.has('evig'))heal(S.hp*.012)}}return}
   if(e&&b<(a.skyd?6:a.stort?1.6:1.1)+e.T.r){a.a=Math.atan2(e.y-a.y,e.x-a.x);if(a.cd<=0)a.wm=a.wind=.22;return}
   const g=e&&walkable(a,e)?e:p,d=dist(g,a);if(dist(p,a)>9){a.x=p.x;a.y=p.y;return}if(g===p&&d<1.6)return;const dx=(g.x-a.x)/d,dy=(g.y-a.y)/d;step(a,dx*BAL.loeb.v*.95*dt,dy*BAL.loeb.v*.95*dt,.25);a.a=Math.atan2(dy,dx);a.mv=1;a.walk+=dt*11}
-function go(a,f){G.god=G.free=0;const keep=G.p&&G.mode==='play'&&!G.p.dead?[G.p.hp/S.hp,G.p.mp/S.mp,G.buffs]:null;const allies=G.allies;G.buffs=keep?keep[2]:[];calc();build(a,f);if(keep){G.p.hp=S.hp*Math.min(1,keep[0]+.35);G.p.mp=S.mp*Math.min(1,keep[1]+.35)}G.mode='play';persist();music(a);closeAll();if(a!=='bane')toast(G.F.n);ev('enter',a)}
+function go(a,f){G.god=G.free=0;const keep=G.p&&G.mode==='play'&&!G.p.dead?[G.p.hp/S.hp,G.p.mp/S.mp,G.buffs]:null;const allies=G.allies;G.buffs=keep?keep[2]:[];calc();kortStr(a);build(a,f);if(keep){G.p.hp=S.hp*Math.min(1,keep[0]+.35);G.p.mp=S.mp*Math.min(1,keep[1]+.35)}G.mode='play';persist();music(a);closeAll();if(a!=='bane')toast(G.F.n);ev('enter',a)}
