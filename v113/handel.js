@@ -17,11 +17,11 @@ function saelgSkrammel(){let g=0,s=0,n=0;H.bag=H.bag.filter(i=>{if(!junk(i))retu
 
 /* ---------- Købmanden ---------- */
 const HANDEL={varer:6,bedre:3,proev:40,pris:5,eliksir:l=>25+l*3,chance:l=>60+l*35,fund:{lv:2,up:2,pris:l=>Math.round((200+150*l+45*l*l)/50)*50}};
-const cost=i=>price(i)*HANDEL.pris,eliksirC=()=>HANDEL.eliksir(H.lvl),gambleC=()=>HANDEL.chance(H.lvl);
+const cost=i=>Math.round(price(i)*HANDEL.pris*(bygT('torv')>2?.85:1)),eliksirC=()=>HANDEL.eliksir(H.lvl),gambleC=()=>HANDEL.chance(H.lvl);
 /* en vare skal ikke kun have en grøn pil. Den skal også kunne mærkes i skade eller overlevelse */
 const rigtigGod=i=>{if(!better(i))return false;const[a,b]=compare(i);return a+b>.01};
 /* seks ting og en ædelsten. De tre første er bedre end det, helten har på, hvis det kan lade sig gøre */
-function nyeVarer(){const L=[];for(let n=0;n<HANDEL.varer;n++){let i;for(let k=0;k<HANDEL.proev;k++){i=makeItem(H.lvl+1,{q:pick([1,1,2,2,2])});if(n>=HANDEL.bedre||rigtigGod(i)&&!L.some(x=>x.k===i.k))break}L.push(i)}return[...L.sort((a,b)=>better(b)-better(a)),makeGem(H.lvl)]}
+function nyeVarer(){const L=[];for(let n=0;n<HANDEL.varer+Math.min(2,bygT('torv'))*2;n++){let i;for(let k=0;k<HANDEL.proev;k++){i=makeItem(H.lvl+1,{q:pick([1,1,2,2,2])});if(n>=HANDEL.bedre||rigtigGod(i)&&!L.some(x=>x.k===i.k))break}L.push(i)}if(bygT('torv')>1)L[L.length-1]=makeItem(H.lvl+1,{q:3});return[...L.sort((a,b)=>better(b)-better(a)),makeGem(H.lvl)]}
 /* Dagens fund: én legendarisk ting til heltens egen klasse. Den gemmes ved navn og følger heltens niveau, så den ikke bliver gammel, mens man sparer op */
 const fundLv=()=>H.lvl+HANDEL.fund.lv,fundTing=n=>{const i=makeItem(fundLv(),{q:4,uni:n});i.up=HANDEL.fund.up;return i};
 function dagensFund(){const f=H.fund;if(!f||f.d!==today()){const ejer=n=>[...H.bag,...Object.values(H.gear)].some(i=>i&&i.n===n),L=UNI.filter(u=>!u.from&&u.lv<=fundLv()+1&&fits(u)&&!(f&&f.n===u.n)),ny=L.filter(u=>!ejer(u.n)&&!(H.kraft||[]).includes(u.pw)),god=ny.filter(u=>rigtigGod(fundTing(u.n))),V=god.length?god:ny.length?ny:L;H.fund={d:today(),n:pick(V).n,k:0}}

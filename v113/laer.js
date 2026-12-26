@@ -25,6 +25,7 @@ const GAVER=[
   {id:'parade',n:'Parade',d:'Tryk lige før et slag, så vakler fjenden',ic:'bash',at:'bGuard',lv:4},
   {id:'sten',n:'Ædelsten',d:'Sæt dem i huller i dit udstyr. Her er den første',ic:'orb',at:'port',lv:5,naar:()=>harTing(i=>i.k==='gem'&&!isRune(i)),
     giv(){if(!harTing(i=>i.so&&i.so.includes(null))&&H.gear.w)(H.gear.w.so=H.gear.w.so||[]).push(null);if(!harTing(i=>i.k==='gem'))drop(G.p,{item:makeGem(H.lvl)})}},
+  {id:'byg',n:'Bygmesteren',d:'Grethe i lejren kan bygge smedjen, torvet og kroen større for guld',ic:'byg',at:'',lv:5},
   {id:'bog',n:'Monsterbogen',d:'Den husker alt, du fælder. Se under Opgaver',ic:'quest',at:'port',lv:6},
   {id:'fund',n:'Dagens fund',d:'Ylva har fået noget sjældent hjem i lejren',ic:'moent',at:'',lv:7},
   {id:'hjul',n:'Lykkehjulet',d:'Skæve Sune i lejren lader dig satse guld. Det er svært at vinde',ic:'hjul',at:'',lv:8},

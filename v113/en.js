@@ -517,6 +517,16 @@ Du har allerede det bedste på|You already wear the best
 Du mangler guld|You need more gold
 Vejstenen|The Waystone
 Om spillet|About the game
+{0} af {1} lande fundet|{0} of {1} lands found
+Prøver|Trials
+Dungeons fundet|Dungeons found
+Steder fundet|Places found
+Rejs hertil|Travel here
+Luk siden|Close the panel
+Ukendt land|Unknown land
+Der går en vej hertil fra {0}.|A road leads here from {0}.
+Gå selv derhen, så letter tågen.|Walk there yourself, and the fog will lift.
+Genvejen til lejren er åben|The shortcut to camp is open
 Sværhed: {0}|Difficulty: {0}
 Porten står i {0}. Gå selv derhen første gang.|The gate is in {0}. Go there yourself the first time.
 Porten står i {0}, men den er låst, til {1} er faldet. Gå selv derhen første gang.|The gate is in {0}, but it is locked until {1} has fallen. Go there yourself the first time.
@@ -2837,6 +2847,7 @@ Der er en plads til dig ved ilden. Den har været der hele tiden.|There is a pla
 Niveau {0}, {1} fældet, {2} minutter i dybet|Level {0}, {1} slain, {2} minutes in the deep
 Læs historien højt|Read the story aloud
 Fortællerstemme|Narrator voice
+Fortæller|Narrator
 Fortælleren og Stemmen i dybet taler engelsk. Teksten på skærmen følger spillets sprog.|The narrator and the Voice in the Deep speak English. The text on screen follows the game's language.
 Telefonens egen stemme læser, mens du spiller.|Your phone's own voice reads while you play.
 Telefonen har ingen engelsk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no English voice. You can get one in the phone's settings.
@@ -3564,4 +3575,299 @@ Vinden kommer nedefra|The wind comes from below
 Den tabte slæde|The Lost Sledge
 Hundene løb hjem. Slæden blev|The dogs ran home. The sledge stayed
 De varme sten|The Warm Stones
-Her smelter sneen. Ingen ved hvorfor|The snow melts here. No one knows why`;
+Her smelter sneen. Ingen ved hvorfor|The snow melts here. No one knows why
+Et bål i ruinerne|A fire in the ruins
+Lejren rejser sig|The camp rises
+Muren står igen, og Øvepladsen er åben|The wall stands again, and the Training Yard is open
+Lejren bliver en landsby|The camp becomes a village
+Broen til Den gamle by er repareret|The bridge to the Old Town is repaired
+Landsbyen får en port|The village gets a gate
+Vejen til Den øvre by er åben|The way to the Upper Town is open
+Landsbyen bliver til en by|The village becomes a town
+Nye huse bag muren, og lys i alle vinduer|New houses behind the wall, and light in every window
+Askeporten står igen|Ashgate stands again
+Byen er hel. Statuen på pladsen ligner nogen|The town is whole. The statue in the square looks like someone
+Broen er faldet i dybet. Når Abbed Morvar er væk, tør vi hente tømmer til en ny.|The bridge fell into the deep. Once Abbot Morvar is gone, we dare fetch timber for a new one.
+Derovre ligger Mindelunden. Vi bygger broen, når der er en sejr at mindes.|Over there lies the Memorial Grove. We will build the bridge when there is a victory to remember.
+Den gamle by. Halvdelen af broen ligger i dybet. Så længe Kharn lever, går ingen derover.|The Old Town. Half the bridge lies in the deep. As long as Kharn lives, nobody crosses.
+Låst indefra. Edda siger, at den åbner sig, når Stemmen tier.|Locked from the inside. Edda says it opens when the Voice falls silent.
+Den gamle by|The Old Town
+Folk fra landene|People from the lands
+Den øvre by|The Upper Town
+Hvor man kan se langt|Where you can see far
+Broen er væk|The bridge is gone
+Lukket endnu|Still closed
+Kroen|The Inn
+Tårnet|The Tower
+Færdig|Finished
+Trin {0} af 3|Step {0} of 3
+{0}, trin {1} af 3|{0}, step {1} of 3
+{0} trin {1}: {2} guld og {3} jernstøv|{0} step {1}: {2} gold and {3} iron dust
+{0} trin {1}: {2} guld|{0} step {1}: {2} gold
+{0}: færdig|{0}: finished
+{0}: når Stemmen er faldet|{0}: once the Voice has fallen
+{0}: når Abbed Morvar er faldet|{0}: once Abbot Morvar has fallen
+Byg for {0} guld og {1} jernstøv|Build for {0} gold and {1} iron dust
+Byg for {0} guld|Build for {0} gold
+Alt hos Brok koster 10 % mindre.|Everything at Brok's costs 10% less.
+Alt hos Brok koster 20 % mindre, og nyt udstyr fra ham er +1 fra starten.|Everything at Brok's costs 20% less, and new gear from him starts at +1.
+Alt hos Brok koster 30 % mindre, nyt udstyr er +2, og han kan forstærke én gang mere.|Everything at Brok's costs 30% less, new gear starts at +2, and he can strengthen one more time.
+Ylva har to varer mere.|Ylva has two more wares.
+Ylva har fire varer mere, og én af dem hører altid til et sæt.|Ylva has four more wares, and one of them always belongs to a set.
+Alt hos Ylva koster 15 % mindre.|Everything at Ylva's costs 15% less.
+Du går mæt ud ad porten: 6 % mere liv i 10 minutter.|You leave the gate well fed: 6% more life for 10 minutes.
+Du går mæt ud ad porten: 9 % mere liv i 15 minutter.|You leave the gate well fed: 9% more life for 15 minutes.
+Du går mæt ud ad porten: 12 % mere liv i 20 minutter.|You leave the gate well fed: 12% more life for 20 minutes.
+Når du går ud, står den nærmeste kiste på dit kort.|When you go out, the nearest chest is on your map.
+Når du går ud, står de to nærmeste kister på dit kort.|When you go out, the two nearest chests are on your map.
+Når du går ud, står de tre nærmeste kister på dit kort.|When you go out, the three nearest chests are on your map.
+Bygmester|Builder
+Bygmesteren|The builder
+Grethe, bygmester|Grethe, builder
+Grethe i lejren kan bygge smedjen, torvet og kroen større for guld|Grethe in camp can build the smithy, the market and the inn bigger for gold
+Kom igen, når du har prøvet lidt mere. Så taler vi om tømmer.|Come back when you have seen a bit more. Then we will talk timber.
+Jeg har ikke mere at bygge. Det har jeg aldrig sagt før.|I have nothing left to build. I have never said that before.
+Du bestemmer, hvad der kommer først. Jeg bestemmer, om det er i vater.|You decide what comes first. I decide if it is level.
+Den er færdig. Klap den på muren, når du går forbi.|It is finished. Pat the wall when you walk by.
+Mere kan jeg ikke bygge, så længe Stemmen hvisker i stenene.|I cannot build more while the Voice whispers in the stones.
+Ikke før Abbed Morvar er væk. Jeg bygger ikke noget, han kan brænde af.|Not until Abbot Morvar is gone. I will not build something he can burn down.
+Den mur holder. Den næste holder længere.|That wall holds. The next one will hold longer.
+Giv mig tømmer, så giver jeg dig et tag.|Give me timber, and I will give you a roof.
+Rør ikke ved snoren. Den er lige.|Do not touch the string. It is straight.
+Graver fra Gravmarken|Digger from the Grave Fields
+Klokkekolossen gik hen over min have i elleve år. Her. Den lå i dens fodspor.|The Bell Colossus walked across my garden for eleven years. Here. This lay in its footprint.
+Jeg har gravet for alle andre. Nu graver jeg en kælder.|I have dug for everyone else. Now I am digging a cellar.
+Der er stille i Gravmarken. Rigtig stille.|It is quiet in the Grave Fields. Truly quiet.
+God jord, det her. Lidt aske, men god.|Good soil, this. A little ash, but good.
+Skovkone fra Den døde skov|Woodswoman from the Dead Forest
+Skoven slap os, da roden døde. Den lagde den her i min hånd.|The forest let us go when the root died. It laid this in my hand.
+Jeg har plantet noget bag støtterne. Sig det ikke til Odd.|I have planted something behind the pillars. Do not tell Odd.
+Træerne derude har fået blade. Tre, sidst jeg talte.|The trees out there have leaves. Three, last I counted.
+Lyt. Fugle.|Listen. Birds.
+Kulsvier fra Slaggemarken|Charcoal burner from the Slag Fields
+Slaggekongen er kold nu. Vi skrabede ham af. Det er godt jern.|The Slag King is cold now. We scraped him off. It is good iron.
+Broks kul er for vådt. Jeg har sagt det til ham.|Brok's coal is too wet. I told him so.
+Mine hænder bliver aldrig rene. Det er fint nok.|My hands never get clean. That is fine.
+Røgen herfra er hvid. Det er god røg.|The smoke from here is white. That is good smoke.
+Krydderihandler fra Det store sand|Spice trader from the Great Sand
+Amrek tog told af hvert et frø. Her er din del af det, han ikke fik.|Amrek taxed every single seed. Here is your share of what he never got.
+Smag. Nej, kun lidt. Nu skal du have vand.|Taste. No, just a little. Now you need water.
+I skal have noget i den gryde. Alt andet end det, Gerda kommer i.|You need something in that pot. Anything but what Gerda puts in.
+Her er koldt. Men her er ingen konger.|It is cold here. But there are no kings.
+Fuglefanger fra Sangskoven|Bird catcher from the Singing Wood
+Rodkongen havde stjålet sangen. De bar det her med hjem i næbbet.|The Root King had stolen the song. They carried this home in their beaks.
+Jeg fanger dem ikke mere. Jeg fodrer dem.|I do not catch them anymore. I feed them.
+Den lille grå dér. Den synger falsk, men den synger.|That little grey one. It sings off key, but it sings.
+Vips har lovet at lade rederne være.|Vips has promised to leave the nests alone.
+Ølbrygger fra Tågemosen|Brewer from the Mistmire
+Muld blandede mosevand i øllet. I tyve år. Drik det her i stedet.|Muld mixed bog water in the ale. For twenty years. Drink this instead.
+Det skal stå en uge. Kom igen om en uge.|It has to stand for a week. Come back in a week.
+Ingen frøer i den her. Det lover jeg.|No frogs in this one. I promise.
+En kro uden mand bag disken er bare et rum.|An inn with nobody behind the counter is just a room.
+Fisker fra Den druknede kyst|Fisher from the Drowned Coast
+Rorik sejlede hen over mit net hver nat. Han smed det her over bord.|Rorik sailed across my net every night. He threw this overboard.
+Der er ikke meget at fiske her. Men man vænner sig til det.|There is not much to fish here. But you get used to it.
+Jeg binder net. Børnene bruger dem som gynge.|I tie nets. The children use them as swings.
+Vinden er i vest. Det er den altid.|The wind is in the west. It always is.
+Skriver fra Vindeby|Scribe from Windham
+Borgmesterens regnskab gik ikke op. Det her er dit. Skriv under her. Nej, vent, det behøver du ikke.|The mayor's books did not balance. This is yours. Sign here. No, wait, you do not have to.
+Jeg skriver alles navne ned. Så glemmer vi ingen igen.|I write down everyone's names. Then we forget nobody again.
+Vindeby har holdt sit første møde uden Tavs. Det varede ti minutter.|Windham has held its first meeting without Tavs. It lasted ten minutes.
+Du står på side ét, to og fire.|You are on pages one, two and four.
+Dykker fra Den sunkne by|Diver from the Sunken City
+Da Ysra faldt, kunne vi se bunden. Den her lå foran tronen.|When Ysra fell, we could see the bottom. This lay before the throne.
+Jeg holder stadig vejret, når jeg sover.|I still hold my breath when I sleep.
+Der er gader dernede. Jeg kunne vise dig vej.|There are streets down there. I could show you the way.
+Tørre sko. Jeg havde glemt, hvordan det føles.|Dry shoes. I had forgotten how that feels.
+Stensliber fra Krystaltinderne|Gem cutter from the Crystal Peaks
+Stenklangen sprang i tusind stykker. Jeg har slebet det største.|The Stone Chime burst into a thousand pieces. I have cut the largest.
+Slå let på den. Hører du? Et a.|Tap it lightly. Do you hear? An A.
+En god sten vil gerne ses. En dårlig vil gerne sælges.|A good stone wants to be seen. A bad one wants to be sold.
+Luften er tyk hernede. Som suppe.|The air is thick down here. Like soup.
+Slædefører fra Hvidvidden|Sled driver from the White Waste
+Fenrisungen tog mine hunde. Du tog den. Så er du også min flok.|The Fenris cub took my dogs. You took it. So you are my pack too.
+Vaks er en god hund. For varm, men god.|Vaks is a good dog. Too warm, but good.
+Kalder I det her kulde?|You call this cold?
+Jeg har hængt slæden op. Det er første gang.|I have hung up the sled. That is a first.
+Stjernekigger fra Stjernetårnet|Stargazer from the Star Tower
+Lytteren samlede på alt, der var værd at høre om. Det her er værd at eje.|The Listener collected everything worth hearing about. This is worth owning.
+Der er en ny stjerne over porten. Jeg har ikke givet den navn endnu.|There is a new star above the gate. I have not named it yet.
+Man kan tænke højt heroppe nu.|You can think out loud up here now.
+Kikkerten er din, når du vil. Tør linsen af bagefter.|The telescope is yours whenever you like. Wipe the lens afterwards.
+Hvor har du fundet den? Nej, sig det ikke.|Where did you find that? No, do not tell me.
+Den dér ting lyser. Er det meningen, at den lyser?|That thing is glowing. Is it supposed to glow?
+Min mor fortalte om sådan en. Jeg troede, hun løj.|My mother told me about one of those. I thought she lied.
+Hører du? Hammerslag. Det er en god lyd.|Do you hear? Hammering. That is a good sound.
+Det ligner næsten en by. Næsten.|It almost looks like a town. Almost.
+Grethe har smilet. Én gang. Jeg så det.|Grethe smiled. Once. I saw it.
+Du kom ud af en revne. Folk plejer kun at gå ind i dem.|You came out of a rift. People usually only go into them.
+Der er noget lilla på din støvle. Rør det ikke.|There is something purple on your boot. Do not touch it.
+I går var her et bål. Se nu.|Yesterday there was a fire here. Look now.
+Jeg har fået en dør. Jeg har lukket den tolv gange i dag.|I have a door now. I have closed it twelve times today.
+Flere kommer hver dag. De spørger alle efter dig.|More come every day. They all ask for you.
+Solen stod op i sandet i dag. Helt af sig selv.|The sun rose over the sand today. All by itself.
+Amrek? Ham med solen? Du er altså ikke bange for noget.|Amrek? The one with the sun? You really are not afraid of anything.
+Der synges i skoven igen. Falsk, men højt.|There is singing in the forest again. Off key, but loud.
+En konge af rødder. Hvad er det næste, en dronning af sten?|A king of roots. What is next, a queen of stone?
+Så er der lukket på Den sunkne kro. Det var på tide.|So the Sunken Inn is closed. About time.
+Du drak vel ikke noget dernede?|You did not drink anything down there, did you?
+Vindeby har åbnet skodderne. Alle på én gang.|Windham has opened its shutters. All at once.
+En borgmester? Ja, ja. Nogen skulle jo gøre det.|A mayor? Well, well. Somebody had to do it.
+Vi kunne høre tinderne synge helt herned i nat.|We could hear the peaks sing all the way down here last night.
+Du har krystal i skægget. Eller i håret. Overalt.|You have crystal in your beard. Or your hair. Everywhere.
+Det gamle alter|The old altar
+En velsignelse venter|A blessing awaits
+Stenen er kold|The stone is cold
+Stenen er kold. Den varmes op igen, mens du er ude.|The stone is cold. It warms up again while you are out.
+Navnene er slidt væk, men stenen er varm. Du kan bede om én ting.|The names are worn away, but the stone is warm. You may ask for one thing.
+Rigdom|Riches
+Styrke: 8 % mere skade i 15 minutter|Strength: 8% more damage for 15 minutes
+Liv: 8 % mere liv i 15 minutter|Life: 8% more life for 15 minutes
+Rigdom: 15 % mere guld og fund i 15 minutter|Riches: 15% more gold and finds for 15 minutes
+8 % mere skade i 15 minutter|8% more damage for 15 minutes
+8 % mere liv i 15 minutter|8% more life for 15 minutes
+15 % mere guld og fund i 15 minutter|15% more gold and finds for 15 minutes
+Stjernekikkerten|The telescope
+Se efter noget sjældent|Look for something rare
+Skyerne er i vejen|Clouds are in the way
+Skyerne er i vejen. Prøv igen, når du har været ude.|Clouds are in the way. Try again after you have been out.
+Et kryds, ridset i en klippe langt ude. Du tegner det af.|A cross, carved in a rock far out. You copy it down.
+Du har allerede nok at lede efter.|You already have enough to look for.
+Vogterens kiste|The keeper's chest
+Den har ventet på dig|It has been waiting for you
+I låget er der ridset et tal for hver vinter. Der er plads til én til.|A number for every winter is carved in the lid. There is room for one more.
+Statuen|The statue
+Læs på soklen|Read the plinth
+Ansigtet er slidt væk. Nogen har gjort soklen ren, som om de venter på et nyt navn.|The face is worn away. Someone has cleaned the plinth, as if waiting for a new name.
+I soklen er der hugget nye ord: Gik ned. Kom op igen.|New words are carved in the plinth: Went down. Came back up.
+Den rejsende|The traveller
+Dér er du. Jeg har ventet på dig.|There you are. I have been waiting for you.
+Et øjeblik. Det er dig, jeg skal tale med.|One moment. You are the one I need to talk to.
+Omrejsende|Travelling trader
+Rasmus, omrejsende|Rasmus, travelling trader
+En omrejsende har noget sjældent med til dig|A travelling trader has brought you something rare
+Jeg har kun én ting, og den er god. I morgen er jeg et andet sted.|I have only one thing, and it is good. Tomorrow I am somewhere else.
+Se den i tasken|See it in your bag
+Nej tak, gå bare|No thanks, off you go
+Lad mig tænke|Let me think
+Bud|Messenger
+Et bud har noget til dig|A messenger has something for you
+Jeg fandt det her på en, der ikke skulle bruge det mere. Der er et kryds på.|I found this on someone who no longer needed it. There is a cross on it.
+Har brug for hjælp|Needs help
+En fremmed har brug for hjælp|A stranger needs help
+De tog alt på vejen herhen. Min datter er syg, og jeg har intet at betale med.|They took everything on the way here. My daughter is ill, and I have nothing to pay with.
+Giv ham {0} guld|Give him {0} gold
+Giv ham to eliksirer|Give him two potions
+Jeg kan ikke hjælpe|I cannot help
+Du har ikke to eliksirer|You do not have two potions
+Tak. Jeg glemmer det ikke. Næste gang du kommer hjem, ligger der noget til dig.|Thank you. I will not forget it. Next time you come home, something will be waiting for you.
+En pakke til dig|A parcel for you
+Der ligger en pakke ved bålet|There is a parcel by the fire
+På sedlen står der: "Fra os alle sammen."|The note says: "From all of us."
+Et hul i jorden|A hole in the ground
+Vaks har gravet noget op|Vaks has dug something up
+Der er tandmærker på. Vaks ser meget stolt ud.|There are tooth marks on it. Vaks looks very proud.
+Brændet er tørt|The firewood is dry
+Broks esse er rødglødende|Brok's forge is red hot
+Essen har aldrig været varmere. Næste forstærkning får du for ingenting. Skynd dig.|The forge has never been hotter. Your next strengthening is free. Hurry.
+En gave fra Ejnar|A gift from Ejnar
+Ejnar har betalt sin gæld|Ejnar has paid his debt
+På låget står der: "Hun er rask. Tak."|The lid says: "She is well. Thank you."
+Nyt i lejren|New in camp
+{0} nye folk i lejren|{0} new people in camp
+De har alle noget med til dig|They all have something for you
+Bæltet er fyldt|Your belt is full
+Vagten i tårnet|The tower guard
+Har set {0} kister. De står på dit kort|Has spotted {0} chests. They are on your map
+Har set en kiste. Den står på dit kort|Has spotted a chest. It is on your map
+Grethe|Grethe
+Ejnar|Ejnar
+Rasmus|Rasmus
+Asta|Asta
+Esben|Esben
+Ravna|Ravna
+Torkil|Torkil
+Samira|Samira
+Alvilde|Alvilde
+Bertel|Bertel
+Karla|Karla
+Poul|Poul
+Maren|Maren
+Yrsa|Yrsa
+Iver|Iver
+Runa|Runa
+Du fandt {0}|You found {0}
+Krybskytternes lejr|The Poachers' Camp
+De skød efter sangen|They aimed at the song
+Den tavse eg|The Silent Oak
+Ingen fugle her. Lyt selv|No birds here. Listen for yourself
+Fuglefængerens tårn|The Fowler's Tower
+Burene står åbne. Næsten alle|The cages stand open. Almost all
+Tornekredsen|The Ring of Thorns
+Den voksede, mens nogen sov i den|It grew while someone slept in it
+Grævlingegraven|The Badger Sett
+Nogen har gravet videre|Someone kept digging
+Honningkærren|The Honey Cart
+Bierne har spist det meste|The bees have eaten most of it
+Blomsterengen|The Flower Meadow
+Sæt dig. Skoven synger for dig|Sit down. The forest sings for you
+Tørvegravernes lejr|The Peat Cutters' Camp
+De gravede for dybt og blev venlige med det, der kom op|They dug too deep and made friends with what came up
+Den gamle pil|The Old Willow
+Den græd ikke, før de hængte ham|It did not weep until they hanged him
+Det skæve vagttårn|The Crooked Watchtower
+Det synker en tomme om året|It sinks an inch a year
+Offerstenene|The Offering Stones
+Mosen skal have noget. Den fik nogen|The bog must have something. It got someone
+Mosekonens dør|The Bog Witch's Door
+Den stod på klem|It stood ajar
+Den tabte pram|The Lost Barge
+Færgemanden stod af. For tidligt|The ferryman got off. Too early
+Den tørre ø|The Dry Isle
+Her kan man stå. Det er sjældent|You can stand here. That is rare
+Ørkenrøvernes lejr|The Desert Raiders' Camp
+De har vand. De deler ikke|They have water. They do not share
+Brødrenes grave|The Brothers' Tombs
+De ligger side om side og taler ikke sammen|They lie side by side and do not speak
+Karavanernes fyr|The Caravan Beacon
+Det viste vej. Så kom sandet|It showed the way. Then came the sand
+Solens ring|The Ring of the Sun
+Bundet i middagssolen. Den går aldrig ned her|Bound in the midday sun. It never sets here
+Den plyndrede grav|The Plundered Tomb
+Tyvene gik ned. Ingen kom op med noget|The thieves went down. No one came up with anything
+Den begravede vogn|The Buried Wagon
+Kamelerne nåede hjem|The camels made it home
+Den hemmelige oase|The Secret Oasis
+Drik. Sig det ikke til nogen|Drink. Tell no one
+Plyndrernes lejr|The Looters' Camp
+De tog det hele. Så kunne de ikke komme ud|They took it all. Then they could not get out
+Skafottet|The Scaffold
+Bødlen var den eneste, der mødte op|The hangman was the only one who showed up
+Brandtårnet|The Fire Tower
+Klokken ringede. Ingen løb|The bell rang. No one ran
+Gabestokken|The Pillory
+Dømt for at lukke op|Condemned for opening the door
+Brønden uden bund|The Bottomless Well
+De smed ikke kun spande derned|They threw down more than buckets
+Flyttelæsset|The Loaded Wagon
+Pakket i hast. Aldrig kørt|Packed in haste. Never driven
+Rosenhaven|The Rose Garden
+Nogen vander den stadig|Someone still waters it
+Krystalminernes lejr|The Crystal Mine Camp
+De synger, mens de hugger. Falsk|They sing while they dig. Off key
+Ørnens rede|The Eagle's Nest
+Den, der bor her, kom aldrig ned igen|The one who lives here never came down again
+Ekkotårnet|The Echo Tower
+Råb, og det svarer før dig|Shout, and it answers before you
+Klangringen|The Ring of Tones
+Hver krystal holder på en stemme. Én lever|Each crystal holds a voice. One is alive
+Revnen, der nynner|The Humming Crack
+Tonen kommer nedefra|The tone comes from below
+Bjergbærernes last|The Mountain Porters' Load
+De satte den fra sig for at se på udsigten|They set it down to look at the view
+Herfra kan man se alt det, man har gået|From here you can see all the way you have walked
+Genvej til lejren|Shortcut to camp
+En genvej er åben|A shortcut has opened
+Den går hjem til lejren, og du kan gå tilbage igen|It leads home to camp, and you can come back again
+Vejen deler sig|The road divides
+Den døde skov er vejen i historien. Sangskoven er en stille omvej|The Dead Forest is the way of the story. The Singing Wood is a quiet detour`;

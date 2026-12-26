@@ -43,7 +43,9 @@ const STEPS=[
   // filmscener, helten har set. De bosser, der allerede er faldet, får ingen
   h=>{h.film={};for(const k in h.boss||{})h.film[k]=1},
   // rivalen, de steder i landet, der er ryddet, og hvor mange falske købmænd man har mødt
-  h=>{h.rival={ro:1};h.rivaler=0;h.ryddet={};h.falsk=0}];
+  h=>{h.rival={ro:1};h.rivaler=0;h.ryddet={};h.falsk=0},
+  // lejren vokser (byen.js). En helt fra før beholder alle de boder og folk, der var, og har smedjen og torvet på andet trin
+  h=>{h.byGl=1;h.byg={smedje:2,torv:2,kro:(h.boss||{}).stemme?1:0};h.byF={};h.byS=0}];
 const HV=STEPS.length;
 const okItem=i=>i&&typeof i==='object'&&(i.k==='gem'?!!(GEMS[i.g]||RUNER[i.g]):!!i.s&&!!(BASES[i.k]||i.k==='w'));
 function mend(h){

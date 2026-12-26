@@ -169,13 +169,13 @@ async function init(cv){
       else{if(d>1.||d<vD.z)discard;f=step(d,mix(vD.z,1.,k));e=max(smoothstep(.95,.98,d),smoothstep(vD.z+.03,vD.z+.008,d));}
       a=.1+.2*f*(.5+.9*n)+e*.95;}
     else if(t<.5){a=.07+.13*step(d,k)*(.5+.9*n)+smoothstep(.93,.97,d)*.9*(1.-smoothstep(.985,1.,d));}
-    else if(t<1.5){float w=.16*(1.-k)+.02;a=smoothstep(w,0.,abs(d-k*.95))*(1.-k)*2.+smoothstep(k,0.,d)*(1.-k)*.45*n;}
+    else if(t<1.5){float w=.16*(1.-k)+.02;a=smoothstep(w,0.,abs(d-k*.95))*(1.-k)*2.+smoothstep(max(k,.04),0.,d)*(1.-k)*.45*n;}
     else if(t<2.5){float g=(an+1.55)/3.1;float h=k*1.35;float tr=pow(smoothstep(h-.85,h,g),1.5)*smoothstep(h+.05,h,g)*smoothstep(0.,.12,g)*smoothstep(1.,.88,g);float r=smoothstep(.58-.2*tr,.95,d+n2*.2-.08)*smoothstep(1.,.93,d);float ed=smoothstep(.8,.93,d)*smoothstep(1.,.95,d);a=tr*(r*(.45+n2)+ed*1.6)*(1.-smoothstep(.72,1.,k));c=mix(vC,vec3(1.,.95,1.),ed*tr*.75);}
     else if(t<3.5){float s=an+d*5.-uT*15.;float q=ns(vec2(s/6.2832*2.,d*.5+uT*.1));float r=smoothstep(.3,.85,d)*smoothstep(1.,.88,d);float b=smoothstep(.62,.98,.5+.5*sin(s*2.)*.85+q*.35-.17);a=r*(b*1.2+q*q*.5)*vD.y;c=mix(vC,vec3(1.,.9,1.),b*b*smoothstep(.72,.95,d)*.6);}
     else if(t<4.5){float s=an-d*6.+uT*2.;float q=ns(vec2(s*.3183,d*.6-uT*.12));a=smoothstep(1.,.8,d)*(.35+q*1.1)*smoothstep(-.2,.75,d)+smoothstep(.05,0.,abs(d-.93))*1.2;}
     else if(t<5.5){a=smoothstep(.09,0.,abs(d-.88))*(.7+.6*n2)+smoothstep(.4,.9,d)*.12;}
     else if(t>6.5){float s=an+d*2.4-uT*3.2+vD.z*6.;float q=ns(vec2(s*.3183,d*.8-uT*.1));float r=smoothstep(.05,0.,abs(d-.86+(q-.5)*.26));float g=smoothstep(.3,.95,.5+.5*sin(s*2.));a=r*g*(.25+q*1.2);}
-    else {float w=.3*(1.-k)+.05;a=(smoothstep(w,0.,abs(d-k*.9))*(1.2*n2+.4)+smoothstep(k,0.,d)*.25)*(1.-k)*2.;}
+    else {float w=.3*(1.-k)+.05;a=(smoothstep(w,0.,abs(d-k*.9))*(1.2*n2+.4)+smoothstep(max(k,.04),0.,d)*.25)*(1.-k)*2.;}
     if(t>7.5||t<.5)a*=smoothstep(.35,.65,texture2D(uD,vF/(float(textureSize(uD,0).x)/6.)).z);
     gl_FragColor=vec4(c*c*mix(1.,.62,uNy)*a*vD.y+c*mix(0.,.18,uNy)*a*vD.y,1.);if(uNy<.5)gl_FragColor=vec4(c*a*vD.y,1.);
     #include <tonemapping_fragment>
@@ -329,6 +329,8 @@ function nyeZoner(z,t,light){const q=Math.min(1,z.l*4),ind=Math.min(1,(z.m-z.l)*
   else if(z.haender){const n=Math.round(z.r*z.r*3.2);for(let i=0;i<n;i++){const a=i*2.4+1,s=Math.sqrt((i+.5)/n)*z.r,u=(.25+.75*Math.max(0,Math.sin(t*3.4+i*1.7)))*ind*q;torn(z.x+Math.cos(a)*s,-.15,z.y+Math.sin(a)*s,.45+u*1.15,a+Math.sin(t*2+i),.3+.35*Math.sin(t*3+i*2.2),[.55,.9,.68],1.5)}bb.add(z.x,.4,z.y,z.r*1.7,1.3,z.c,1,.4*q);light(z.x,1,z.y,0x3aff90,6*q)}
   else if(z.fk){const is=z.fk.frost,m=z.fk.miner,n=m?5:8,R0=m?.24:.42,on=z.klar<G.t;for(let i=0;i<n;i++){const a=i/n*TAU;torn(z.x+Math.cos(a)*R0,.02,z.y+Math.sin(a)*R0,m?.24:.36,a,.75,is?JERNIS:STAAL,.85)}bb.add(z.x,.15,z.y,.3,.3,z.c,1,on?.7+.3*Math.sin(t*(m?22:5)):.2);if(m)bb.add(z.x,.2,z.y,.16,.16,ORG,1,1)}
   else if(z.pilfald){const h=Math.max(0,z.l-.02)*26,c=z.c;bb.add(z.x+h*.12,.35+h,z.y,.75,.045,[1,.95,.85],4,1.7,0,0,Math.PI/2-.12);bb.add(z.x+h*.12,.5+h,z.y,1.1,.12,c,4,.9,0,0,Math.PI/2-.12)}}
+/* stumper af en fjende, der er slået i stykker: de flyver mest den vej, slaget gik */
+function stump(x,y,a,n,cols,s,k){for(let i=0;i<n;i++){if(shards.length>89)shards.shift();const q=a+(Math.random()-.5)*2.6,v=(1.4+Math.random()*3.4)*k,c=col(cols[i%4===3?1:0]).map(q=>Math.max(.03,q)*(.6+Math.random()*.5));shards.push({x:x+Math.random()*.4-.2,y:.3+Math.random()*1.1,z:y+Math.random()*.4-.2,vx:Math.cos(q)*v,vz:Math.sin(q)*v,vy:2+Math.random()*3.4,r:[Math.random()*6,Math.random()*6,0],w:(Math.random()-.5)*22,s:(.7+Math.random())*s,l:i%3?.45:1,k:i%3?2.3:1.2,c,t:3.2+Math.random()})}}
 function drawShards(dt){if(!shM){shM=new T.InstancedMesh(geo.skaar,mProp,90);shM.setColorAt(0,shD.c);shM.frustumCulled=false;shM.castShadow=true;scene.add(shM)}let n=0;for(const s of shards){s.t-=dt;if(s.y>.05||s.vy>0){s.vy-=11*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.z+=s.vz*dt;s.r[0]+=s.w*dt;s.r[1]+=s.w*.7*dt;if(s.y<.05){s.y=.05;if(s.vy<-1.6){s.vy*=-.32;s.vx*=.55;s.vz*=.55;s.w*=.5}else{s.vy=0;s.w=0}}}
     const D=shD;D.p.set(s.x,s.y-Math.max(0,.8-s.t)*.2,s.z);D.q.setFromEuler(D.e.set(s.r[0],s.r[1],0));D.s.set(s.s*s.l,s.s,s.s*s.k);shM.setMatrixAt(n,D.m.compose(D.p,D.q,D.s));shM.setColorAt(n,D.c.setRGB(...s.c));n++}shards=shards.filter(s=>s.t>0);shM.count=n;shM.visible=n>0;if(n){shM.instanceMatrix.needsUpdate=true;shM.instanceColor.needsUpdate=true}}
 /* ---------- Kæmper ----------
@@ -586,8 +588,10 @@ function sync(e,t,dt){
   c.seen=t;const far=Math.hypot(e.x-hx,e.y-hz),near=far<vr;c.g.visible=near;if(c.mesh)c.mesh.castShadow=far<12.5;if(!near)return c;
   c.g.position.set(e.x,e.fald?e.fh||0:e.dead>5?-(e.dead-5)*.3:0,e.y);const dyb=G.vand&&G.dyb&&!e.fald&&!(G.bro&&G.bro[(e.y|0)*N+(e.x|0)])?G.dyb(e.x,e.y):0;if(dyb<0){c.g.position.y+=dyb;if(dyb<-.2&&!e.dead&&!e.T?.fly)vandring(e,t,dt)}if(e.born>0)c.g.position.y=-e.born*3;if(e.hojt>0)c.g.position.y=e.hojt;if(e.usyn>0)c.g.visible=false;const r0=c.g.rotation.y;turn(c,e.a,1-Math.exp(-dt*(e.pl?34:14)));
   if(e.pl&&dt>0){let d=c.g.rotation.y-r0;c.roll=lerp(c.roll||0,clamp(-d/dt*.022,-.3,.3)*e.mv,1-Math.exp(-dt*16))}
-  e.windK=e.wind>0?Math.min(1,(1-e.wind/(e.wm||.5))*2.2):0;pose(c,e,t,e.frz>0&&!e.dead?dt*.15:dt);c.mat.userData.u.uFlash.value=e.hurt>0&&!e.pl?clamp(e.hurt*4-.2,0,.42):0;return c;
+  e.windK=e.wind>0?Math.min(1,(1-e.wind/(e.wm||.5))*2.2):0;if(e.vip||c.vippet)vipper(c,e,dt);if(e.flyv)c.g.position.y+=e.flyv.h*4*Math.max(0,1-e.flyv.t/TYNGDE.flyv.t)*e.flyv.t/TYNGDE.flyv.t;pose(c,e,t,(e.frz>0||e.holdt>t)&&!e.dead?dt*.15:dt);c.mat.userData.u.uFlash.value=e.hurt>0&&!e.pl?clamp(e.hurt*4-.2,0,.42):0;return c;
 }
+/* den, der bliver ramt, vipper hele kroppen væk fra slaget og retter sig op igen */
+function vipper(c,e,dt){const V=e.vip,r=c.g.rotation;if(!V||V.l<.004){r.x=r.z=0;c.vippet=0;e.vip=null;return}if(!c.vippet){r.order='YXZ';c.vippet=1}const s=Math.sin(r.y),k=Math.cos(r.y);r.x=V.x*s+V.y*k;r.z=-(V.x*k-V.y*s);const f=Math.exp(-dt*TYNGDE.vipRo);V.x*=f;V.y*=f;V.l*=f}
 /* ringe og sprøjt om benene på den, der vader */
 function vandring(e,t,dt){const r=(e.T&&e.T.r||.35)+.18,k=(t*.9+(e.seed||e.x))%1;dd.add(e.x,-.09,e.y,r*(1+k*.9),0,[.32,.46,.46],5,.55*(1-k),e.x);if(e.mv>.3){dd.add(e.x,-.08,e.y,r*1.05,0,[.5,.66,.66],5,.5,e.y);if(Math.random()<dt*14)part.add(e.x+Math.random()*.5-.25,.02+Math.random()*.25,e.y+Math.random()*.5-.25,[.4,.55,.6],.09)}}
 const HL={},hexL=c=>{const k=c.join();return HL[k]||(HL[k]=new T.Color(...c.map(v=>Math.min(1,v))).getHex())};
@@ -616,13 +620,16 @@ const FKAM=V3(0,0,0),kamNu=()=>({x:hx,y:hz,h:.5,hv:H/(ppu*zoom),el:Math.asin(TOC
 function filmKam(F,sh){hx=F.x;hz=F.y;const d=F.hv/(2*Math.tan(FOV*Math.PI/360)),r=()=>(Math.random()-.5)*sh*.006;U.uCam.value=FKAM.set(Math.cos(F.el)*Math.cos(F.az),Math.sin(F.el),Math.cos(F.el)*Math.sin(F.az));
   cam.position.copy(FKAM).multiplyScalar(d).add(v.set(hx+r(),F.h+hoj(hx,hz)+r(),hz+r()));cam.lookAt(hx,F.h+hoj(hx,hz),hz);cam.far=d+75;cam.near=Math.max(.4,d-14);cam.updateProjectionMatrix();cam.updateMatrixWorld();if(vr!==FILMVR){vr=FILMVR;cullX=1e9}}
 const FILMVR=23;
+let rystT=0;
 function frame(G,dt,o={}){
   const t=U.uT.value=G.t,p=G.p;if(level!==G||G.fresh){buildLevel(G);G.fresh=0;friNu=1}nyeNu=0;if(o.film)friNu=1;
   U.uFl.value=.92+.08*Math.sin(t*11)*Math.sin(t*7.3);vejrLys(dt);
   const fx=o.fx??p.x,fz=o.fz??p.y,far=Math.hypot(fx-hx,fz-hz),k=1-Math.exp(-dt*(far>1.6?11:24));hx+=(fx-hx)*k;hz+=(fz-hz)*k;zoom=o.zoom||1;
   const d=H/(2*Math.tan(FOV*Math.PI/360)*ppu*zoom),sh=o.shake||0,oy=(o.lift??.5)+hoj(hx,hz);
   U.uCam.value=TOCAM;if(o.film)filmKam(o.film,sh);else{
-  cam.position.copy(TOCAM).multiplyScalar(d).add(v.set(hx+(Math.random()-.5)*sh*.012,oy+(Math.random()-.5)*sh*.012,hz+(Math.random()-.5)*sh*.012));const kk=!o.film&&window.livKam?livKam(dt):0;if(kk){cam.position.x+=kk.x;cam.position.z+=kk.y}cam.lookAt(hx+(kk?kk.x:0),oy,hz+(kk?kk.y:0));cam.far=d+75;cam.near=Math.max(1,d-14);cam.updateProjectionMatrix();cam.updateMatrixWorld();reach()}
+  // rystelsen er en hurtig svingning, der dør ud, og ikke spring fra billede til billede
+  rystT+=dt;const rk=sh*.0062,ry=(f,g,h)=>(Math.sin(rystT*f+h)*.62+Math.sin(rystT*g+h*2)*.38)*rk;
+  cam.position.copy(TOCAM).multiplyScalar(d).add(v.set(hx+ry(71,43,0),oy+ry(83,51,2),hz+ry(64,47,4)));const kk=!o.film&&window.livKam?livKam(dt):0;if(kk){cam.position.x+=kk.x;cam.position.z+=kk.y}cam.lookAt(hx+(kk?kk.x:0),oy,hz+(kk?kk.y:0));cam.far=d+75;cam.near=Math.max(1,d-14);cam.updateProjectionMatrix();cam.updateMatrixWorld();reach()}
   const lp=o.film||p;U.uHero.value.set(lp.x,.7,lp.y);spot.position.set(lp.x-3.4,13.5,lp.y+1.8);spot.target.position.set(lp.x+.2,0,lp.y-.1);
   const rush=clamp((G.combo.n-8)/25,0,1)*clamp(G.combo.t*2,0,1);if(rush>0&&!p.dead){const c=p.fxc||PUR;db.add(p.x,.05,p.y,1.75,.0,[.05,.02,.1],2,rush*.95,0);db.add(p.x,.75,p.y,1.45,.22,[.05,.02,.1],2,rush*.8,.4);dd.add(p.x,.06,p.y,1.8,0,c,7,rush*.42,0);dd.add(p.x,.76,p.y,1.5,.22,c,7,rush*.26,.4)}
   const L=[];const light=(x,y,z,c,i)=>L.push([x,y,z,c,i]);
@@ -733,5 +740,5 @@ let iS,iC,iR,iM;function icon(name,o={}){
   const m=new T.Mesh(gm,mt);if(Y&&Y.grej)m.add(new T.Mesh(Y.grej,iM));if(o.rot)m.rotation.set(...o.rot);iS.add(m);m.updateMatrixWorld();const b=new T.Box3().setFromObject(m),c=b.getCenter(V3(0,0,0)),s=b.getSize(V3(0,0,0));if(o.at){c.set(...o.at);s.set(o.span,o.span,0)}
   iC.position.set(c.x,c.y,c.z+Math.max(s.x,s.y)*.56/Math.tan(12*Math.PI/180)+s.z/2);iC.lookAt(c);iR.render(iS,iC);const u=iR.domElement.toDataURL('image/png');iS.remove(m);if(Y&&Y.grej)Y.grej.dispose();return u;
 }
-return{hoj,kamNu,kzGeo,lys(v){R.toneMappingExposure=1.12*v},inner:{decode,charMat,patch,loadT,U,geo,get scene(){return scene},get R(){return R},get cam(){return cam},get time(){return U.uT.value},get hero(){return{x:hx,y:hz}},get W(){return W},get H(){return H},get dpr(){return dpr}},gammelt,gammelFlade,nyeKlasser,aktPak,igen(){if(level&&!level.fresh)level.fresh=2},nulstil(){for(const[e,c]of chars){if(c.mesh)kill(c);else scene.remove(c.g)}chars.clear();level=null;if(!ny()){spot.intensity=3.7}},smash,skjul,gelaender,stoev,brag,quality,camera,get view(){return vr},get q(){return Ql},init,frame,size,project,pick,icon,arm:(e,s,n)=>{const c=chars.get(e);if(c)arm(c,s,n)},drop:e=>{const c=chars.get(e);if(c){friNu=1;if(c.mesh)kill(c);else scene.remove(c.g);chars.delete(e)}},KIND,get info(){return R.info},get dpr(){return dpr}};
+return{hoj,stump,kamNu,kzGeo,lys(v){R.toneMappingExposure=1.12*v},inner:{decode,charMat,patch,loadT,U,geo,get scene(){return scene},get R(){return R},get cam(){return cam},get time(){return U.uT.value},get hero(){return{x:hx,y:hz}},get W(){return W},get H(){return H},get dpr(){return dpr}},gammelt,gammelFlade,nyeKlasser,aktPak,igen(){if(level&&!level.fresh)level.fresh=2},nulstil(){for(const[e,c]of chars){if(c.mesh)kill(c);else scene.remove(c.g)}chars.clear();level=null;if(!ny()){spot.intensity=3.7}},smash,skjul,gelaender,stoev,brag,quality,camera,get view(){return vr},get q(){return Ql},init,frame,size,project,pick,icon,arm:(e,s,n)=>{const c=chars.get(e);if(c)arm(c,s,n)},drop:e=>{const c=chars.get(e);if(c){friNu=1;if(c.mesh)kill(c);else scene.remove(c.g);chars.delete(e)}},KIND,get info(){return R.info},get dpr(){return dpr}};
 })();

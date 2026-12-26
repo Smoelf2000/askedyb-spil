@@ -3,22 +3,22 @@
    Lydfilerne er fort_*.mp3, og FORT i fort_liste.js siger, hvor hver linje ligger. Begge laves af tools/lyd/fortael.py. En ny eller ændret linje: se LAES-MIG.md.
    Slås fra under Lyd. Mangler en linje sin lyd, vises kun teksten. */
 'use strict';
-const FORTR={v:1.7,daemp:.4,daempOmg:.6,luft:.45,ud:.06,gem:3};   // styrke, musik og omgivelser imens, pause efter en linje, hvor hurtigt den toner ud, antal filer i hukommelsen
+const FORTR={v:1.7,luft:.45,ud:.06,gem:3};   // styrke, pause efter en linje, hvor hurtigt den toner ud, antal filer i hukommelsen
 /* ---------- Afspilningen ---------- */
-const fortTil=()=>DB.opt.fort!==false&&!DB.opt.mute&&DB.opt.vol>.01;
+const fortTil=()=>DB.opt.fort!==false&&!DB.opt.mute&&(DB.opt.tale??1)>.01;
 const FORTAEL=(()=>{
   const klar=new Map(),vej={};let nu=null,koe=[],ejer='';
   /* en fil fylder omkring 5 MB, når den er pakket ud, så kun de sidste bliver liggende */
   function hent(n){if(klar.has(n)){const B=klar.get(n);klar.delete(n);klar.set(n,B);return Promise.resolve(B)}
     return vej[n]=vej[n]||fetch('fort_'+n+'.mp3').then(s=>s.ok?s.arrayBuffer():Promise.reject(Error(s.status))).then(b=>LYDBANK.pakUd(b,24000)).then(B=>{delete vej[n];klar.set(n,B);while(klar.size>FORTR.gem)klar.delete(klar.keys().next().value);return B},()=>{setTimeout(()=>delete vej[n],8000);return null})}
-  function daemp(til){if(!AC||DB.opt.mute)return;const t=AC.currentTime;busM.gain.setTargetAtTime(DB.opt.music*.8*(til?FORTR.daemp:1),t,til?.12:.5);busA.gain.setTargetAtTime(DB.opt.omg*(til?FORTR.daempOmg:1),t,til?.12:.5)}
+  const daemp=til=>lydDaemp('fort',til);
+  /* var filen længe om at komme, bliver linjen stående så meget længere */
+  function vent(s){if(s<.25)return;if(ejer==='tale')taleT+=s;else if(ejer==='kort')kortT+=s;else if(FILM&&FILM.klip[FILM.i])FILM.klip[FILM.i].l+=s}
   function stop(){koe=[];const q=nu;if(!q)return;nu=null;if(q.s){q.s.onended=null;const t=AC.currentTime;q.g.gain.setTargetAtTime(0,t,FORTR.ud);q.s.stop(t+FORTR.ud*6)}daemp(0)}
   function naeste(){const L=koe.shift();if(!L){nu=null;daemp(0);return}
     ejer=L.hvem;const[n,fra,dur]=L,q=nu={n,L},ctx=AC,t0=performance.now();daemp(1);
-    hent(n).then(B=>{if(nu!==q)return;if(!B||AC!==ctx||performance.now()-t0>4000){nu=null;koe=[];daemp(0);return}   // kommer filen først længe efter, er linjen væk fra skærmen
-      const s=AC.createBufferSource(),g=AC.createGain();s.buffer=B;g.gain.value=FORTR.v*DB.opt.vol;s.connect(g);g.connect(busF());s.onended=()=>{if(nu===q)naeste()};q.s=s;q.g=g;q.til=AC.currentTime+dur;s.start(0,fra,dur+.06)})}
-  /* uden om effekternes knap for dybde, men gennem den samme kompressor som resten */
-  let F=null,Fc=null;const busF=()=>{if(Fc!==AC){Fc=AC;F=AC.createGain();F.connect(lydUd)}return F};
+    hent(n).then(B=>{if(nu!==q)return;if(!B||AC!==ctx||performance.now()-t0>9000){nu=null;koe=[];daemp(0);return}   // kommer filen først længe efter, er linjen væk fra skærmen
+      vent((performance.now()-t0)/1000);const s=AC.createBufferSource(),g=AC.createGain();s.buffer=B;g.gain.value=FORTR.v;s.connect(g);g.connect(busV);s.onended=()=>{if(nu===q)naeste()};q.s=s;q.g=g;q.til=AC.currentTime+dur;s.start(0,fra,dur+.06)})}
   const linje=(t,hvis)=>window.FORT&&FORT[fortKey(t,hvis)]||null;
   const ord=t=>Array.isArray(t)?linje(...t):linje(t);   // [linje,'stemme'] er Stemmens egen
   const start=(hvem,L)=>{stop();koe=L.map(l=>Object.assign([...l],{hvem}));naeste();return L.reduce((a,l)=>a+l[2]+.1,0)};

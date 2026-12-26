@@ -1,6 +1,6 @@
 /* DREADFALL: de tre sværhedsgrader Iron, Blood og Bone.
    Man vælger ved at gå gennem en af tre portaler på pladsen under lejren, sidst på den stille vej (rolig.js). Intet vindue: navnet, sværhedsgraden og hvad den betyder står ved portalen.
-   H.grad er 'iron', 'blood' eller 'bone'. En helt uden valg (alle fra før v78) spiller Blood. Valget ligger fast for den helt (siden v107): det vises under Karakter, men kan ikke ændres. Kun testknappen i hop.js kan skifte.
+   H.grad er 'iron', 'blood' eller 'bone'. En helt uden valg (alle fra før v78) spiller Blood. Valget ligger fast for den helt: det vises under Karakter, men kan ikke ændres. Kun testknappen i hop.js kan skifte.
    Det er noget andet end rejserne i late.js (Første rejse, Mareridt, Askens dom), som lægges oven i. Alle tal står i GRAD.
    liv, skade, fart: fjendernes, ganget på. sent: så stor en del af skaden er væk på de sidste niveauer (GRADR.sent: fra og til), hvor fjenderne ellers vokser fra en helt uden det bedste udstyr. slag: tiden mellem deres slag. loft: så stor en del af heltens liv ét slag højst tager. held, erf: bedre bytte og mere erfaring. mor: flere udvalgte
    flok: flokkenes størrelse. samle: så mange kan højst være vågne om helten på én gang. De andre venter, til der er plads, eller til man går helt hen til dem eller rammer dem. tur: flere eller færre, der må slå på samme tid

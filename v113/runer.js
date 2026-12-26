@@ -27,14 +27,14 @@ HOOK.push((t,d)=>{const p=G.p;if(!p||!H||!S||G.safe)return;const w=S.pw;
 function stoev(n){H.stoev=(H.stoev||0)+n;if(G.p&&!G.safe)toast('','+'+n+' jernstøv','#b9c2d0')}
 /* smadrer en ting: guld til pungen og støv til smedjen */
 function smadr(i){const g=price(i),s=i.k==='gem'?0:SMEDJE.stoev[i.q]*(i.anc?2:1);H.gold+=g;H.stoev=(H.stoev||0)+s;return[g,s]}
-const smedR=()=>(H.ch&&H.ch.m8==='brok'?.5:1)*(((H.valg||{}).fanger||[])[0]===2?.85:1),gc=n=>Math.round(n*smedR()*H.lvl);
+const smedR=()=>(H.ch&&H.ch.m8==='brok'?.5:1)*(((H.valg||{}).fanger||[])[0]===2?.85:1)*(1-.1*bygT('smedje')),gc=n=>Math.round(n*smedR()*H.lvl);
 const upC=i=>{const u=i.up||0;return Math.round(smedR()*(30+i.lv*18)*Math.pow(1.75,Math.min(u,6))*Math.pow(1.35,Math.max(0,u-6))*(1+i.q*.35))},upS=i=>(i.up||0)>=SMEDJE.max?SMEDJE.op2.stoev*((i.up||0)-SMEDJE.max+1):0,soC=i=>150+i.lv*60;
-const upMax=()=>H.lvl>=SMEDJE.op2.lv?SMEDJE.max2:SMEDJE.max;
-const PRIS={ny:()=>[gc(SMEDJE.ny.guld),SMEDJE.ny.stoev],del:()=>[gc(SMEDJE.del.guld),SMEDJE.del.stoev],udtraek:()=>[gc(SMEDJE.udtraek.guld),0],indgraver:()=>[gc(SMEDJE.indgraver.guld),SMEDJE.indgraver.stoev],rune:()=>[gc(SMEDJE.rune.guld),0],tom:()=>[gc(SMEDJE.tom.guld),0],op:i=>[upC(i),upS(i)],hul:i=>[soC(i),0]};
+const upMax=()=>(H.lvl>=SMEDJE.op2.lv?SMEDJE.max2:SMEDJE.max)+(bygT('smedje')>2?1:0);
+const PRIS={ny:()=>[gc(SMEDJE.ny.guld),SMEDJE.ny.stoev],del:()=>[gc(SMEDJE.del.guld),SMEDJE.del.stoev],udtraek:()=>[gc(SMEDJE.udtraek.guld),0],indgraver:()=>[gc(SMEDJE.indgraver.guld),SMEDJE.indgraver.stoev],rune:()=>[gc(SMEDJE.rune.guld),0],tom:()=>[gc(SMEDJE.tom.guld),0],op:i=>H.byG?[0,0]:[upC(i),upS(i)],hul:i=>[soC(i),0]};
 const raad=(p,g=0)=>H.gold>=p[0]&&(H.stoev||0)>=p[1],betal=p=>{H.gold-=p[0];H.stoev=(H.stoev||0)-p[1]};
 /* hver handling giver tingen eller navnet tilbage, og null, hvis det ikke kan lade sig gøre */
 const SMED={
-  op(i){const p=PRIS.op(i);if(!i||(i.up||0)>=upMax()||!raad(p))return null;betal(p);i.up=(i.up||0)+1;ev('forge');return i},
+  op(i){const p=PRIS.op(i);if(!i||(i.up||0)>=upMax()||!raad(p))return null;betal(p);H.byG=0;i.up=(i.up||0)+1;ev('forge');return i},
   hul(i){const p=PRIS.hul(i);if(!'wah'.includes(i.k)||(i.so||[]).length>1||!raad(p))return null;betal(p);(i.so=i.so||[]).push(null);return i},
   /* tager stenene ud igen, så de kan bruges et andet sted */
   tom(i){const p=PRIS.tom(),L=(i.so||[]).filter(Boolean);if(!L.length||!raad(p))return null;betal(p);for(const g of L)H.bag.push(isRune(g)?{k:'gem',ic:'tomb',g:g.g,t:0,q:2,lv:1}:{k:'gem',ic:'gem',g:g.g,t:g.t,q:1,lv:H.lvl});i.so=i.so.map(()=>null);return i},
@@ -42,7 +42,7 @@ const SMED={
   udtraek(n){const i=H.bag[n],p=PRIS.udtraek();if(!i||!i.pw||(H.kraft||[]).includes(i.pw)||!raad(p))return null;betal(p);(H.kraft=H.kraft||[]).push(i.pw);H.stoev+=SMEDJE.stoev[i.q]/2;H.bag.splice(n,1);return i.pw},
   /* en kraft fra bogen sættes i en sjælden ting eller bedre. Har tingen selv en kraft, beholder den også den */
   indgraver(i,pw){const p=PRIS.indgraver();if(!i||i.q<2||!(H.kraft||[]).includes(pw)||!powOk(pw)||i.pw===pw||i.pw2===pw||!raad(p))return null;betal(p);i.pw2=pw;return i},
-  ny(k){const p=PRIS.ny();if(!raad(p)||iTasken()>=BAL.bag)return null;betal(p);const x=R(),i=makeItem(H.lvl+1,{k,q:x<SMEDJE.ny.uni?4:x<SMEDJE.ny.uni+SMEDJE.ny.saet&&k!=='w'?3:2});H.bag.push(i);return i},
+  ny(k){const p=PRIS.ny();if(!raad(p)||iTasken()>=BAL.bag)return null;betal(p);const x=R(),i=makeItem(H.lvl+1,{k,q:x<SMEDJE.ny.uni?4:x<SMEDJE.ny.uni+SMEDJE.ny.saet&&k!=='w'?3:2});if(bygT('smedje')>1)i.up=bygT('smedje')-1;H.bag.push(i);return i},
   del(id){const p=PRIS.del(),z=SETS[id];if(!z||z.cl&&z.cl!==H.cls||z.lv>H.lvl+2||!raad(p)||iTasken()>=BAL.bag)return null;const har=[...H.bag,...Object.values(H.gear)].filter(i=>i&&i.set===id).map(i=>i.k),m=Object.keys(z.p).filter(k=>!har.includes(k));betal(p);const i=makeItem(H.lvl+1,{q:3,set:id,k:pick(m.length?m:Object.keys(z.p))});H.bag.push(i);return i},
   /* tre ens runer smeltes om til én af de sjældnere */
   rune(g){const p=PRIS.rune(),n=H.bag.filter(i=>i.k==='gem'&&i.g===g).length,w=RUNER[g][6],op=Object.keys(RUNER).filter(k=>RUNER[k][6]<w);if(n<3||!op.length||!raad(p))return null;betal(p);let c=3;H.bag=H.bag.filter(i=>!(c&&i.k==='gem'&&i.g===g&&c--));const naeste=Math.max(...op.map(k=>RUNER[k][6])),i={k:'gem',ic:'tomb',g:pick(op.filter(k=>RUNER[k][6]===naeste)),t:0,q:2,lv:1};H.bag.push(i);return i},
