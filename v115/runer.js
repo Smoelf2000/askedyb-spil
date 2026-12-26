@@ -1,0 +1,51 @@
+/* Askedyb: runer, sætkræfter, de almene legendariske kræfter og det arbejde, Brok kan gøre i smedjen. Tallene står i data.js (RUNER, RUNEORD, SMEDJE). */
+
+/* ---------- Kræfter, der gælder alle klasser ---------- */
+const kraftT={skyts:0,ro:0,ny:0,faa:0,faaT:-9,evne:0};
+const faa=()=>{if(G.t-kraftT.faaT>.25||G.t<kraftT.faaT){kraftT.faaT=G.t;let n=0;for(const e of G.foes)if(e.hp>0&&!e.friend&&e.born<=0&&dist(e,G.p)<8)n++;kraftT.faa=[0,.4,.3,.2,.1][n]||0}return kraftT.faa};
+const hitR=hitFoe;hitFoe=(e,mul,fx,fy,o={})=>{const w=S.pw;
+  if(w.has('blodpagt')&&!o.ally)mul*=1.2;if(w.has('jagt')&&(e.el||e.boss))mul*=1.3;if(w.has('sidstemand')&&!o.ally)mul*=1+faa();
+  return hitR(e,mul,fx,fy,o)};
+const hurtR=hurt;hurt=(d,from,src)=>{if(kraftT.skyts&&S.pw.has('skytsaand')&&src!=='gulv'){kraftT.skyts=0;kraftT.ro=-1.5;const p=G.p;say(p,'Skærmet','#9ad0ff',19,2.4);ring(p.x,p.y,1.6,[.5,.8,1],0x9ad0ff,6,.4);SFX.guard&&SFX.guard();return}return hurtR(d,from,src)};
+const skillR=useSkill;useSkill=(id,sigt)=>{const p=G.p,k=id&&SK(id);if(!k||!k.use||G.free)return skillR(id,sigt);
+  const blod=S.pw.has('blodpagt'),femte=S.pw.has('doetre')&&(p.femte||0)>=4;if(!blod&&!femte)
+    {const c0=p.cds[id]||0,ok=skillR(id,sigt);if(S.pw.has('doetre')&&(p.cds[id]||0)>c0)p.femte=(p.femte||0)+1;return ok}
+  const mp=p.mp,c0=p.cds[id]||0;p.mp=1e6;if(femte)p.stor=2;const ok=skillR(id,sigt);p.stor=0;p.mp=mp;
+  if((p.cds[id]||0)>c0){if(femte){p.femte=0;say(p,'Gratis','#ffb24a',17,2.4)}else{p.hp=Math.max(1,p.hp-S.hp*.035);p.femte=(p.femte||0)+1}}return ok};
+HOOK.push((t,d)=>{const p=G.p;if(!p||!H||!S||G.safe)return;const w=S.pw;
+  if(t==='tick'&&G.mode==='play'&&!p.dead){
+    if(w.has('skytsaand')&&!kraftT.skyts){if(p.mv>.05||p.dash>0)kraftT.ro=Math.min(0,kraftT.ro);else if((kraftT.ro+=d)>1){kraftT.skyts=1;ring(p.x,p.y,1.4,[.5,.8,1],0x9ad0ff,6,.5)}}
+    if(w.has('lygte')&&(kraftT.ny-=d)<=0){kraftT.ny=.5;for(const e of omkring(p,2.7)){hitFoe(e,.16,0,0,{ally:1,dot:1});e.burn=Math.max(e.burn,1);e.burnD=Math.max(e.burnD||0,S.dmg*.1)}}}
+  if(t==='comboHit'&&w.has('genlyd')&&d%10===0)om(.01,()=>{ring(p.x,p.y,2.9,[.8,.7,1],0xc79bff,6,.4);for(const e of omkring(p,2.9))hitFoe(e,1.2,0,0,{ally:1,w:2})});
+  if(t==='smash'&&w.has('gravroever')&&d&&every('gravr',.05))om(.02,()=>{ring(d.x,d.y,1.9,[1,.5,.2],0xff8a3a,1,.35);SFX.boom();for(const e of omkring(d,1.9))hitFoe(e,1.3,0,0,{ally:1,burn:.2,w:1.6})});
+  if(t==='kill'&&w.has('vaegter')&&p.hp<S.hp*.5)heal(S.hp*.04);
+  if(t==='parry'){if(w.has('tidslomme'))for(const e of omkring(p,8))if(!e.boss)e.stun=Math.max(e.stun,1.1);
+    if(w.has('portvagt')){const e=target(5);if(e)G.rain.push({t:0,x:e.x,y:e.y,r:1.7,m:2.2,delay:.2,c:LYS,lc:hexOf(LYS),st:{stun:.8,w:2.4}})}}
+  if(t==='dash'&&w.has('natdans'))for(const e of omkring(p,8).sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3))shoot(p,Math.atan2(e.y-p.y,e.x-p.x),14,0,{mine:1,mul:.9,pierce:1,l:.7,s:.7,cc:C.fxc,lc:C.lc,st:{w:.6}});
+  if((t==='chest'||t==='boss')&&w.has('arvegods'))stoev(4+Math.ceil(H.lvl/4))});
+/* ---------- Smedjen ---------- */
+function stoev(n){H.stoev=(H.stoev||0)+n;if(G.p&&!G.safe)toast('','+'+n+' jernstøv','#b9c2d0')}
+/* smadrer en ting: guld til pungen og støv til smedjen */
+function smadr(i){const g=price(i),s=i.k==='gem'?0:SMEDJE.stoev[i.q]*(i.anc?2:1);H.gold+=g;H.stoev=(H.stoev||0)+s;return[g,s]}
+const smedR=()=>(H.ch&&H.ch.m8==='brok'?.5:1)*(((H.valg||{}).fanger||[])[0]===2?.85:1)*(1-.1*bygT('smedje')),gc=n=>Math.round(n*smedR()*H.lvl);
+const upC=i=>{const u=i.up||0;return Math.round(smedR()*(30+i.lv*18)*Math.pow(1.75,Math.min(u,6))*Math.pow(1.35,Math.max(0,u-6))*(1+i.q*.35))},upS=i=>(i.up||0)>=SMEDJE.max?SMEDJE.op2.stoev*((i.up||0)-SMEDJE.max+1):0,soC=i=>150+i.lv*60;
+const upMax=()=>(H.lvl>=SMEDJE.op2.lv?SMEDJE.max2:SMEDJE.max)+(bygT('smedje')>2?1:0);
+const PRIS={ny:()=>[gc(SMEDJE.ny.guld),SMEDJE.ny.stoev],del:()=>[gc(SMEDJE.del.guld),SMEDJE.del.stoev],udtraek:()=>[gc(SMEDJE.udtraek.guld),0],indgraver:()=>[gc(SMEDJE.indgraver.guld),SMEDJE.indgraver.stoev],rune:()=>[gc(SMEDJE.rune.guld),0],tom:()=>[gc(SMEDJE.tom.guld),0],op:i=>H.byG?[0,0]:[upC(i),upS(i)],hul:i=>[soC(i),0]};
+const raad=(p,g=0)=>H.gold>=p[0]&&(H.stoev||0)>=p[1],betal=p=>{H.gold-=p[0];H.stoev=(H.stoev||0)-p[1]};
+/* hver handling giver tingen eller navnet tilbage, og null, hvis det ikke kan lade sig gøre */
+const SMED={
+  op(i){const p=PRIS.op(i);if(!i||(i.up||0)>=upMax()||!raad(p))return null;betal(p);H.byG=0;i.up=(i.up||0)+1;ev('forge');return i},
+  hul(i){const p=PRIS.hul(i);if(!'wah'.includes(i.k)||(i.so||[]).length>1||!raad(p))return null;betal(p);(i.so=i.so||[]).push(null);return i},
+  /* tager stenene ud igen, så de kan bruges et andet sted */
+  tom(i){const p=PRIS.tom(),L=(i.so||[]).filter(Boolean);if(!L.length||!raad(p))return null;betal(p);for(const g of L)H.bag.push(isRune(g)?{k:'gem',ic:'tomb',g:g.g,t:0,q:2,lv:1}:{k:'gem',ic:'gem',g:g.g,t:g.t,q:1,lv:H.lvl});i.so=i.so.map(()=>null);return i},
+  /* en legendarisk ting ofres, og dens kraft skrives i bogen for altid */
+  udtraek(n){const i=H.bag[n],p=PRIS.udtraek();if(!i||!i.pw||(H.kraft||[]).includes(i.pw)||!raad(p))return null;betal(p);(H.kraft=H.kraft||[]).push(i.pw);H.stoev+=SMEDJE.stoev[i.q]/2;H.bag.splice(n,1);return i.pw},
+  /* en kraft fra bogen sættes i en sjælden ting eller bedre. Har tingen selv en kraft, beholder den også den */
+  indgraver(i,pw){const p=PRIS.indgraver();if(!i||i.q<2||!(H.kraft||[]).includes(pw)||!powOk(pw)||i.pw===pw||i.pw2===pw||!raad(p))return null;betal(p);i.pw2=pw;return i},
+  ny(k){const p=PRIS.ny();if(!raad(p)||iTasken()>=BAL.bag)return null;betal(p);const x=R(),i=makeItem(H.lvl+1,{k,q:x<SMEDJE.ny.uni?4:x<SMEDJE.ny.uni+SMEDJE.ny.saet&&k!=='w'?3:2});if(bygT('smedje')>1)i.up=bygT('smedje')-1;H.bag.push(i);return i},
+  del(id){const p=PRIS.del(),z=SETS[id];if(!z||z.cl&&z.cl!==H.cls||z.lv>H.lvl+2||!raad(p)||iTasken()>=BAL.bag)return null;const har=[...H.bag,...Object.values(H.gear)].filter(i=>i&&i.set===id).map(i=>i.k),m=Object.keys(z.p).filter(k=>!har.includes(k));betal(p);const i=makeItem(H.lvl+1,{q:3,set:id,k:pick(m.length?m:Object.keys(z.p))});H.bag.push(i);return i},
+  /* tre ens runer smeltes om til én af de sjældnere */
+  rune(g){const p=PRIS.rune(),n=H.bag.filter(i=>i.k==='gem'&&i.g===g).length,w=RUNER[g][6],op=Object.keys(RUNER).filter(k=>RUNER[k][6]<w);if(n<3||!op.length||!raad(p))return null;betal(p);let c=3;H.bag=H.bag.filter(i=>!(c&&i.k==='gem'&&i.g===g&&c--));const naeste=Math.max(...op.map(k=>RUNER[k][6])),i={k:'gem',ic:'tomb',g:pick(op.filter(k=>RUNER[k][6]===naeste)),t:0,q:2,lv:1};H.bag.push(i);return i},
+  /* sætter begge runer til et runeord i på én gang */
+  ord(i,o){if(!i||i.k!==o.k||(i.so||[]).length<2||ordI(i)===o||i.so.some(Boolean))return null;const L=o.r.map(g=>H.bag.findIndex(x=>x.k==='gem'&&x.g===g));if(L.some(x=>x<0))return null;for(const x of L.slice().sort((a,b)=>b-a))H.bag.splice(x,1);i.so=o.r.map(g=>({g,t:0}));return i}};
+const harRuner=o=>o.r.map(g=>H.bag.some(x=>x.k==='gem'&&x.g===g));

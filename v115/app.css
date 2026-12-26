@@ -1,0 +1,13 @@
+/* Kun app-udgaven: spillet går helt ud til kanten, og knapperne holder sig fri af kameraet, de runde hjørner og stregen nederst */
+body{--sl:max(0px,calc(env(safe-area-inset-left) - 10px));--sr:max(0px,calc(env(safe-area-inset-right) - 10px));--st:env(safe-area-inset-top);--sb:calc(env(safe-area-inset-bottom)*.5)}
+/* holdes telefonen lodret, er spillet drejet: spillets venstre side er telefonens top */
+body.rot{--sl:max(0px,calc(env(safe-area-inset-top) - 10px));--sr:max(0px,calc(env(safe-area-inset-bottom) - 10px));--st:env(safe-area-inset-right);--sb:env(safe-area-inset-left)}
+#hud{inset:var(--st) var(--sr) var(--sb) var(--sl)}
+#ringTip{translate:calc(-1*var(--sl)) calc(-1*var(--st))}
+#xp{left:calc(-1*var(--sl));right:calc(-1*var(--sr));bottom:calc(-1*var(--sb))}
+#feed{margin-left:var(--sl);margin-top:var(--st)}#menu:not([hidden])~#feed,#shop:not([hidden])~#feed,#kiste:not([hidden])~#feed,#smith:not([hidden])~#feed{margin:0}
+.screen,.h4 .screen{padding:calc(4px + var(--st)) calc(6px + var(--sr)) calc(4px + var(--sb)) calc(6px + var(--sl))}
+#title,.h4 #title{padding:0;--px:calc(18px + max(var(--sl),var(--sr)));--py:calc(12px + max(var(--st),var(--sb)))}
+#filmX{padding:0 calc(16px + var(--sr)) 0 16px}
+/* her er pladsen smallere, og knappen Gør til app skal være ved siden af navnet */
+.logo{font-size:min(calc(21*var(--vh)),calc(8.8*var(--vw)),128px)}

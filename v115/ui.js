@@ -1,0 +1,344 @@
+/* Askedyb: skærm, menuer og styring. */
+'use strict';
+const cv=$('view'),X=cv.getContext('2d');let W=1,HT=1,DPR=1,UI=1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),svg=(n,c='')=>`<svg viewBox="0 0 24 24" fill="currentColor" class="${c}" aria-hidden="true">${IC[n]||''}</svg>`;
+const touch=matchMedia('(pointer:coarse)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Billeder af udstyr ---------- */
+const ICN={},ROT={sabre:[.5,1.57,0],sword:[.75,1.57,0],axe:[.75,1.57,0],great:[.75,1.57,0],staffh:[.75,1.57,0],N_w0:[.75,1.57,0],N_w1:[.75,1.57,0],N_w2:[.75,1.57,0],F_w0:[.3,1.2,-.5],F_w1:[.3,1.2,-.5],F_w2:[.3,1.2,-.5],mail:[.9,0,0],gem:[.35,.5,0],amulet:[0,0,0],ring:[.3,.5,0],helm:[.15,-.45,0],glove:[0,-.4,.15],boot:[.1,-1,0]};
+function img(it){const ny=IKON.til(it);if(ny)return ny;const t=it.k==='gem'?stenC(it):it.q===4?'#ffd9b0':it.q===3?'#c9ffd8':'',k=it.ic+t;if(!ICN[k])ICN[k]=GFX.icon(it.ic,{rot:ROT[it.ic]||[.4,.5,0],tint:t||undefined});return ICN[k]}
+IKON.nyt=()=>{for(const k of['face','ulti','use','slag','sl0','sl1','sl2'])delete last[k];if(!$('menu').hidden&&tab==='gear')draw()};
+const mynt=n=>{const u=IKON.bil(n);return u?`<img class="mynt" src="${u}" alt="">`:''};
+/* et uhyre til monsterbogen: samme figur som ude i verden */
+const uhyre=(k,ny)=>{const F=FOES[k];return{look:ny&&F.ny||F.look||k,tint:F.tint,uhyre:1}};
+const face={},nyt=()=>window.LOOK&&LOOK.on;
+const aktFigur=l=>/^(druknet|anker|sirene|ysra|isgolem|stjerne|lytter|krabbe|ulv)$/.test(l);
+const mangler=c=>nyt()&&CLS[c]&&LOOK.laant(CLS[c].look)||!CLS[c]&&!PAKUD.har('Q_tang')&&aktFigur((PPL[c]||uhyre(c,nyt())).look);   // de to sidste klassers figurer hentes i baggrunden
+const glM=l=>(GFX.KIND[l]||{m:l}).m;
+const h3d=c=>nyt()&&HELT3D.til(c);window.DB_opt=()=>DB.opt;
+// billedet af 3D-helten følger det, han har på. Kun det nyeste gemmes
+const h3bil=(o,c,f)=>{const egen=H,h=H&&H.cls===c?H:DB.heroes[c]||null;H=h;try{const k=c+HELT3D.noegle();if(o.h3&&o.h3k===k)return o.h3;o.h3k=k;return o.h3=f()}finally{H=egen}};
+const portrait=c=>{if(h3d(c))return h3bil(face,c,()=>GFX.icon('',{size:192,rot:[.04,-.35,0],at:[0,1.62,0],span:.72,h3:h3d(c)}));if(nyt()&&HELT3D.har(c)&&HELT3D.valgt())return`helt_${HELT3D.FIG[c].id}_a.webp`;const ny=nyt(),key=c+(ny?'+':'')+(ny&&window.M3&&(FOES[c]||PPL[c])&&M3.har(M3.navn(c,(PPL[c]||uhyre(c,1)).look))?'3':'')+(mangler(c)?'?':'');const Kz=typeof KAEMPER!=='undefined'&&KAEMPER[c]&&KAEMPER[c].land&&window.KAEMPE3D&&KAEMPE3D.klar(c);if(face[key]&&!Kz)return face[key];if(KAEMPER[c]&&KAEMPER[c].land){const X=window.KAEMPE3D&&KAEMPE3D.klar(c)&&KAEMPE3D.til(c);if(X)return face[c+'+k3']||(face[c+'+k3']=GFX.icon('',{size:192,rot:[.1,-.45,0],h3:{ikon:()=>({krop:X.geo.hoved}),billede:()=>X.ikon}}));GFX.kzGeo(c);return face[key]=GFX.icon('kz_'+c+'hoved',{size:192,rot:[.1,-.45,0]})}const P=CLS[c]||PPL[c]||uhyre(c,ny),m=glM(P.look),big=(ny?{demon:[1.76,.86],boss:[1.74,.72]}:{boss:[2.3,.9],demon:[2.25,1.2]})[m]||(ny?[1.63,.64]:[1.62,.62]);
+  if(m[0]==='Q'&&PAKUD.har(m)){const u=m==='Q_ulv';return face[key]=GFX.icon(m,{size:192,rot:u?[.12,-.75,0]:[.6,-.5,0],at:u?[-.2,.86,.3]:[-.05,.34,.1],span:u?1.2:1.6,tintv:P.tint})}
+  const m3=ny&&window.M3&&M3.har(M3.navn(c,P.look));if(m3){const F=M3.FIG[m3];return face[key]=GFX.icon('',{size:192,rot:[.08,F.drej||-.35,0],at:F.hoved,span:F.span,m3})}
+  if(m==='imp'||m[0]==='Q')return face[key]=GFX.icon(m,{size:192,rot:[.7,-.5,0],at:[0,.3,0],span:1.25,tintv:P.tint||[.5,.4,.36]});
+  return face[key]=GFX.icon(m,{size:192,rot:[.08,-.35,0],at:[0,big[0],0],span:big[1],tintv:P.tint,dele:ny?LOOK.dele4(P.look,CLS[c]?2:1):null})};
+const full={};const figure=c=>{if(h3d(c))return h3bil(full,c,()=>GFX.icon('',{size:320,rot:[.04,-.4,0],h3:h3d(c)}));const ny=nyt(),d=ny?LOOK.udstyr(CLS[c].look):null,key=ny?d.join():c;return full[key]||(full[key]=GFX.icon(glM(CLS[c].look),{size:320,rot:[.06,-.45,0],dele:d}))};
+
+/* et rundt mærke med et billede i, tegnet på et lærred */
+const STI={},sti=n=>STI[n]||(STI[n]=new Path2D([...IC[n].matchAll(/ d="([^"]+)"/g)].map(m=>m[1]).join('')));
+function maerke(c,x,y,r,F){c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle='#14100cf2';c.fill();c.lineWidth=r*.14;c.strokeStyle=F[1];c.stroke();const k=r*1.24/24;c.translate(x-12*k,y-12*k);c.scale(k,k);c.fillStyle=F[1];c.fill(sti(F[0]));c.restore()}
+
+/* ---------- HUD ----------
+   Heltens billede er den eneste vej ind i menuen. Er der noget nyt, viser mærket på billedet hvad, og et tryk åbner den rigtige fane. */
+const nyFane=()=>todo()?'tree':H.selv&&H.ap>0?'char':H.bag.some(better)?'gear':null;
+/* grunden til målet står der lidt, når målet er nyt, og går så væk igen */
+let hvorT=0,hvorN='';function visHvorfor(){const h=G.goal&&G.goal[2]||'',k=h+G.area;if(k===hvorN)return;hvorN=k;$('qH').textContent=h;hvorVis(!!h);clearTimeout(hvorT);if(h)hvorT=setTimeout(()=>hvorVis(false),11000)}
+const hvorVis=v=>document.body.classList.toggle('hvor',v);
+let last={};const set=(k,v,f)=>{if(last[k]!==v){last[k]=v;f(v)}};
+const MX=$('map').getContext('2d');
+function hud(){
+  const p=G.p,t=G.t;
+  set('hp',Math.ceil(p.hp)+'/'+S.hp,v=>{$('bHp').style.width=p.hp/S.hp*100+'%';$('tHp').textContent=fmt(Math.ceil(p.hp))+' / '+fmt(S.hp)});
+  set('mp',Math.floor(p.mp)+'/'+S.mp,()=>{$('bMp').style.width=p.mp/S.mp*100+'%'});
+  set('face',H.cls+(h3d(H.cls)?HELT3D.noegle():''),()=>{const v=H.cls;$('face').src=portrait(v);KNAP.saet('bDash',KNAP.maleri('rul','wind','#6ab8e0'));const po=IKON.bil('potion');KNAP.saet('bPot',po?[`<span class="vb"><img src="${po}" alt=""></span>`,'#ff4a56']:[KNAP.tegn('pot','#ff4a56'),'#ff4a56'],'<em></em>');delete last.pots});
+  set('xp',Math.round(H.xp/naeste()*300),v=>$('xp').firstElementChild.style.width=v/3+'%');set('lvl',H.lvl>=MEST.top&&mester().n?'★'+mester().n:H.lvl,v=>{$('lvl').textContent=v;$('lvl').classList.toggle('mester',typeof v==='string')});
+  const nf=nyFane()||'';set('nyt',nf+(nf==='tree'?H.sp:nf==='char'?H.ap:''),v=>{const n=/\d+$/.exec(v);$('nyt').innerHTML=n&&+n[0]?`<b>${n[0]}</b>`:svg({gear:'bag',tree:'tree',char:'man'}[nf]||'menu');$('nyt').classList.toggle('paa',!!v)});
+  set('pots',H.pots,v=>{$('bPot').querySelector('em').textContent=v});
+  const cd=(id,v,m,no)=>{set(id,Math.round(v/m*30),x=>$(id).style.setProperty('--c',x/30));set(id+'n',!!no,x=>$(id).classList.toggle('no',x))};
+  cd('bDash',p.dashCd,p.dashM||BAL.dash.cd);cd('bPot',p.potCd,BAL.potion.cd,H.pots<1);cd('bGuard',p.guardCd,p.guardCM||1);
+  const fo=p.form,un=ultNu(),uo=H.lvl>=un.lv||G.free,uk=fo?Math.ceil(fo.t/fo.m*100):uo?G.free?100:Math.floor(H.ult||0):-1;set('ult',H.cls+uk+(un.form||''),()=>{const b=$('s3'),u=un;b.style.setProperty('--u',Math.max(0,uk)/100);b.classList.toggle('full',uk>=100&&!fo);b.classList.toggle('iform',!!fo);b.classList.toggle('empty',uk<0);b.setAttribute('aria-label',u.n)});set('ulti',H.cls+(uo?1:0)+(un.form||'')+(fo?1:0),()=>{KNAP.saet('s3',!uo?KNAP.maleri('laas'):un.form?[KNAP.tegn(un.ic,KNAP.hex(un.c)),KNAP.hex(un.c)]:KNAP.maleri('ult_'+H.cls,un.ic));KNAP.saet('bGuard',KNAP.maleri('vaern_'+H.cls,GUARD[H.cls].ic,'#5a86ff'));$('bGuard').setAttribute('aria-label',GUARD[H.cls].n)});
+  for(let i=0;i<3;i++){const id=fo?fo.k+i:H.slots[i],k=fo?fo.F.ev[i]:id&&SK(id);set('sl'+i,id||'',v=>{const b=$('s'+i);KNAP.saet('s'+i,KNAP.maleri(k,k&&k.ic,fo&&KNAP.hex(fo.F.c)));b.classList.toggle('empty',!k);b.setAttribute('aria-label',k?k.n:'Tom plads')});if(k)cd('s'+i,fo?fo.cds[i]:p.cds[id]||0,!fo&&p.cdMax&&p.cdMax[id]||k.cd,!fo&&p.mp<k.cost)}
+  const u=G.use;set('use',u?u.n+u.sub:'',v=>{$('use').hidden=!v;$('bHit').classList.toggle('talk',!!v);if(v){$('use').innerHTML=`<b>${esc(u.n)}</b><span>${esc(u.sub||'')}</span>`}delete last.slag});
+  const w=H.gear.w;set('slag',u?'t'+u.id:fo?'f'+fo.k:H.cls+(w?w.n+w.ic+w.q+w.lv:''),()=>KNAP.saet('bHit',KNAP.slag(u&&(FAG[u.id]||['hand'])[0],fo)));
+  const b=G.boss&&G.boss.awake&&G.boss;set('boss',b?Math.ceil(b.hp):0,v=>{$('boss').hidden=!v;if(v){$('bossN').textContent=b.name||b.T.n;const f=bossDef(b).faser.slice(1).map(q=>`<b style="left:${q.ned*100}%"></b>`).join('');if($('bossB').parentNode.dataset.f!==f){$('bossB').parentNode.dataset.f=f;$('bossB').parentNode.querySelectorAll('b').forEach(x=>x.remove());$('bossB').insertAdjacentHTML('afterend',f)}$('bossB').style.width=v/b.max*100+'%'}});
+  const c=G.combo;set('combo',c.n>=5?c.n:0,v=>{$('combo').hidden=!v;if(v){$('comboN').textContent='x'+v;$('combo').classList.remove('pop');void $('combo').offsetWidth;$('combo').classList.add('pop')}});if(c.n>=5)$('comboT').style.transform=`scaleX(${clamp(c.t/BAL.combo.t,0,1)})`;
+  if(window.livHud)livHud(set);
+  set('floor',G.area+G.f+(G.goal||''),()=>{$('qT').textContent=G.goal?G.goal[0]:G.safe?'Askeporten':AREAS[G.area].n+(G.area==='dyb'?' '+(G.f+1):H.dif&&window.DIFN?', '+DIFN():'');$('qS').textContent=G.goal?G.goal[1]:G.safe?'Hvil, handl, og gå ud ad porten':G.land?'Gå, hvorhen du vil':G.f===0&&G.area==='hule'?'Find skattekammeret':G.F.boss?'Fæld '+FOES[G.F.boss].n:G.F.n+': find lysporten';visHvorfor()});
+  const bf=(G.buffs||[]).map(b=>b.k+Math.ceil(b.l)).join();set('buffs',bf,()=>{$('buffs').innerHTML=(G.buffs||[]).map(b=>`<i>${svg(b.ic||'sun')}<s>${Math.ceil(b.l)}</s></i>`).join('')});
+  set('bane',G.area==='bane'?1:0,v=>{$('bane').hidden=!v;if(v)drawBane()});if(G.area==='bane')baneTal();
+  if((G.mapT=(G.mapT||0)+1)%10===1)minimap();
+}
+/* Kortet "Slør": ingen ramme, svag jord, der toner ud i kanten, og en tynd streg langs landets kant.
+   Tre færdigtegnede lag: svag (land, man ikke har set, i de vide lande fra marken.js), jord (set) og streg. Kun felter, der er nye eller lavet om, tegnes til. Lagene er dækkende og bliver først gennemsigtige i minimap(), så felterne ikke får sømme. */
+const KORT={z:6.2,svag:.1,jord:.38,streg:.8,bag:.47,farve:['','#d6cdbc','#d6cdbc','#5fc3d2','#ffd98a']};let kortL=null,kortG=null,kortN=null,kortA=0,kortM=null;
+function kortLag(){const z=KORT.z,g=G.g,W=N*2*z|0,H=N*2*z*.62|0;
+  if(!kortL||kortL.svag.canvas.width!==W){kortG=null;kortL={};for(const n of['svag','jord','streg']){const c=document.createElement('canvas');c.width=W;c.height=H;kortL[n]=c.getContext('2d')}}
+  const land=k=>g[k]&&g[k]!==3,kode=k=>!land(k)?0:!G.seen[k]?G.vejAf?1:0:G.vand&&G.vand[k]?3:G.vejAf&&G.vejAf[k]===0?4:2;
+  let n=0;for(let k=0;k<N*N;k++)if(land(k))n++;let om=kortG!==g||n!==kortA; /* en væg, der åbner sig, flytter kanten */
+  if(!om)for(let k=0;k<N*N;k++)if(kortN[k]&&!kode(k)){om=true;break}
+  if(om){kortG=g;kortA=n;kortN=new Uint8Array(N*N);for(const q in kortL)kortL[q].clearRect(0,0,W,H)}
+  const kant=[null,null];
+  for(let k=0;k<N*N;k++){const c=kode(k);if(c===kortN[k])continue;kortN[k]=c;const i=k%N,j=k/N|0,x=(i-j+N)*z,y=(i+j)*z*.62,h=z*.62,X=c===1?kortL.svag:kortL.jord;
+    X.fillStyle=KORT.farve[c];X.beginPath();X.moveTo(x,y-.5);X.lineTo(x+z+.6,y+h);X.lineTo(x,y+2*h+.5);X.lineTo(x-z-.6,y+h);X.fill();
+    const s=c>1?1:0,linje=(d,x1,y1,x2,y2)=>{if(land(k+d))return;const P=kant[s]=kant[s]||new Path2D();P.moveTo(x1,y1);P.lineTo(x2,y2)};
+    linje(-N,x,y,x+z,y+h);linje(1,x+z,y+h,x,y+2*h);linje(N,x-z,y+h,x,y+2*h);linje(-1,x,y,x-z,y+h)}
+  const S=kortL.streg;S.lineCap='round';for(const s of[1,0])if(kant[s]){S.globalAlpha=s?1:.35;S.globalCompositeOperation=s?'source-over':'destination-over';S.strokeStyle='#f0e4cc';S.lineWidth=2.6;S.stroke(kant[s]);S.globalCompositeOperation='destination-over';S.strokeStyle='#000b';S.lineWidth=6;S.stroke(kant[s])}
+  return kortL}
+/* lagene, toningen og den mørke tåge bagved. Mærkerne tegnes bagefter og står derfor skarpt helt ud i kanten */
+function kortBund(dx,dy){const L=kortLag();for(const n of['svag','jord','streg']){MX.globalAlpha=KORT[n];MX.drawImage(L[n].canvas,dx,dy)}MX.globalAlpha=1;
+  if(!kortM){const ton=(...t)=>{const g=MX.createRadialGradient(0,0,0,0,0,100);for(const[p,a]of t)g.addColorStop(p,`rgba(12,11,10,${a})`);return g};kortM=[ton([0,1],[.6,1],[1,0]),ton([0,KORT.bag],[.55,KORT.bag*.67],[1,0])]}
+  MX.save();MX.scale(1.5,1);for(const[i,m]of[[0,'destination-in'],[1,'destination-over']]){MX.globalCompositeOperation=m;MX.fillStyle=kortM[i];MX.fillRect(-100,-100,200,200)}MX.restore()}
+function minimap(){const p=G.p,w=300,h=200;MX.setTransform(1,0,0,1,0,0);MX.clearRect(0,0,w,h);MX.translate(w/2,h/2);const z=KORT.z,o=(x,y)=>[((x-y)-(p.x-p.y))*z,((x+y)-(p.x+p.y))*z*.62];
+  kortBund(-(p.x-p.y+N)*z,-(p.x+p.y)*z*.62);for(const s of window.stederPaaKort?stederPaaKort():[]){const[x,y]=o(s.x,s.y);if(s.f){MX.fillStyle='#ffe2a0';MX.strokeStyle='#000';MX.lineWidth=2;MX.beginPath();MX.moveTo(x,y-8);MX.lineTo(x+7,y);MX.lineTo(x,y+8);MX.lineTo(x-7,y);MX.closePath();MX.stroke();MX.fill()}else{const X=clamp(x,-w/2+12,w/2-12),Y=clamp(y,-h/2+16,h/2-6);MX.font='700 26px Grenze,Georgia,serif';MX.textAlign='center';MX.lineWidth=4;MX.strokeStyle='#0008';MX.strokeText('?',X,Y+8);MX.fillStyle='#fff2cc99';MX.fillText('?',X,Y+8)}}
+  const vis=e=>G.seen[(e.y|0)*N+(e.x|0)],dot=(e,c,r)=>{const[x,y]=o(e.x,e.y);MX.fillStyle=c;MX.beginPath();MX.arc(x,y,r,0,TAU);MX.fill()};
+  for(const c of G.chests)if(!c.open&&vis(c))dot(c,'#f4d04e',5);for(const s of G.shrines)if(!s.used&&vis(s))dot(s,'#6fb4ff',5);for(const n of G.npcs){const F=fag(n),[x,y]=o(n.x,n.y);if(n.mark&&!F){MX.font='700 30px Grenze,Georgia,serif';MX.textAlign='center';MX.lineWidth=5;MX.strokeStyle='#000';MX.strokeText('!',x,y+10);MX.fillStyle=n.hoved||!G.safe&&!n.bud?MRK.hoved:MRK.side;MX.fillText('!',x,y+10)}else if(F)maerke(MX,x,y,12,F);else dot(n,'#efe8dc',3.5)}if(G.way&&(G.safe||vis(G.way)))dot(G.way,'#b58aff',7);for(const q of G.gates||[])if(!q.skjult&&vis(q))dot(q,q.ud?'#8fb8ff':'#ff9a5a',q.ud?6:7);if(G.exit&&(vis(G.exit)||G.reveal))dot(G.exit,'#c79bff',8);for(const m of G.markers||[])if(iFokus(m))dot(m,'#ffd75e',6);else dot(m,'#ffd75e80',4);for(const e of G.foes)if(vis(e)&&e.awake)dot(e,e.el||e.boss?MRK.fjende:'#ff4a4a',e.boss?8:e.el?5.500:3.500);
+  const[x,y]=o(p.x,p.y);MX.save();MX.translate(x,y);const a=p.a;MX.rotate(Math.atan2((Math.cos(a)+Math.sin(a))*.62,Math.cos(a)-Math.sin(a)));MX.fillStyle='#fff';MX.strokeStyle='#5a2fae';MX.lineWidth=3;MX.beginPath();MX.moveTo(11,0);MX.lineTo(-7,7);MX.lineTo(-3,0);MX.lineTo(-7,-7);MX.closePath();MX.stroke();MX.fill();MX.restore();ruteKort(MX,o,w,h);window.vejrIkon&&vejrIkon(MX,w)}
+/* En besked er en smal linje i siden, aldrig midt i billedet. En ny linje om det samme afløser den gamle, og der er højst tre */
+function toast(a,b='',c='',tid=0){const e=$('lines'),k=(a||b).split(':')[0];for(const q of[...e.children])if(q.k===k)q.remove();if(!k)return;
+  const p=document.createElement('p'),t=tid||(a?4.2:3);p.k=k;if(a){const s=document.createElement('b');s.textContent=a;p.append(s)}if(b)p.append(a?' '+b:b);p.style.setProperty('--d',t+'s');if(c)p.style.setProperty('--c',c);e.append(p);while(e.children.length>3)e.firstChild.remove();setTimeout(()=>p.remove(),t*1000)}
+
+/* stedkortet (trin.js): navnet på stedet og én sætning øverst på skærmen, der går væk af sig selv */
+function kortVis(o){const n=$('sted');n.hidden=true;if(!o)return;n.innerHTML=(o.over?`<i>${esc(tr(o.over))}</i>`:'')+`<b>${esc(tr(o.navn))}</b><span>${esc(tr(o.ord||''))}</span>`;n.classList.toggle('akt',!!o.akt);void n.offsetWidth;n.hidden=false}
+
+/* ---------- Prøvebanens knapper ---------- */
+const baneW=[];let baneT=0,baneM=0;
+function drawBane(){if(maalNu||maalVis){$('bane').innerHTML=maalNu?'<span id="baneT" class="maal"></span>':'<button data-bane="maal">Mål igen</button><button data-bane="ud" class="ud">Til lejren</button><span id="baneT" class="maal"></span>';return}$('bane').innerHTML=Object.entries(WAVES).map(([k,w])=>`<button data-bane="${k}">${w[0]}</button>`).join('')+`<button data-bane="ryd">Ryd</button><button data-bane="mere" class="${baneM?'on':''}">${baneM?'Mindre':'Mere'}</button>${baneM?`<button data-bane="pots">Krukker</button><button data-bane="god" class="${G.god?'on':''}">Udødelig</button><button data-bane="free" class="${G.free?'on':''}">Frie evner</button><button data-bane="maal">Mål en stor kamp</button>`:''}<button data-bane="ud" class="ud">Til lejren</button><span id="baneT"></span>`}
+function baneTal(){if(maalNu||maalVis)return;if(G.t-baneT<.5&&G.t>=baneT)return;baneT=G.t;baneW.push([G.t,G.dealt||0]);while(baneW.length>1&&(G.t-baneW[0][0]>5||baneW[0][0]>G.t))baneW.shift();const a=baneW[0],b=baneW[baneW.length-1];$('baneT').textContent=fmt(b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0)+' skade i sekundet'}
+$('bane').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-bane]');if(!b)return;e.preventDefault();e.stopPropagation();audio();SFX.ui();const k=b.dataset.bane;if(WAVES[k]){if(k==='boss'&&G.boss)return;summon(k)}else if(k==='ryd'){for(const f of G.foes)f.hp=0;G.foes=[];G.boss=null;G.shots=[];G.zones=[];music('kloster')}else if(k==='pots'){bringPots();G.fresh=1}else if(k==='maal')maalStart();else if(k==='ud'){ankom='bane';go('camp',0)}else if(k==='mere'){baneM=!baneM;drawBane()}else{G[k]=!G[k];last={};drawBane()}});
+
+/* ---------- Tekst og joystick oven på 3D ---------- */
+let navnA=1;
+function overlay(){
+  X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,W,HT);if(G.mode==='title')return;const p=G.p,f=UI;X.textAlign='center';X.lineJoin='round';
+  const text=(s,x,y,z,c,a=1,w=700)=>{s=tr(s);X.globalAlpha=a;X.font=`${w} ${z*f}px Grenze,Georgia,serif`;X.lineWidth=3.500*f;X.strokeStyle='#07080cdd';X.strokeText(s,x,y);X.fillStyle=c;X.fillText(s,x,y);X.globalAlpha=1};
+  /* navne må ikke ligge oven i hinanden: det næste rykker op, og er der heller ikke plads dér, vises det ikke */
+  const navne=[],navn=(s,x,y,z,c,a,w,h=z)=>{X.font=`${w} ${z*f}px Grenze,Georgia,serif`;const b=X.measureText(tr(s)).width/2+3*f,q=h*f;for(let i=0;i<3;i++){const v=y-i*q*.9;if(navne.some(n=>Math.abs(n[0]-x)<n[2]+b&&v-q<n[1]&&v>n[1]-n[3]))continue;navne.push([x,v,b,q]);text(s,x,v,z,c,a,w);return v}return null};
+  if(!$('sted').hidden)navne.push([W/2,96*f,190*f,96*f]); // stedkortet står her
+  const on=(x,y)=>x>-60&&y>-40&&x<W+60&&y<HT+40;
+  for(const l of G.loot)if(l.item&&l.t>.4&&dist(l,p)<9){const[x,y]=GFX.project(l.x,l.y,.75);if(!on(x,y))continue;const n=tr(iname(l.item));X.font=`600 ${14*f}px Grenze,Georgia,serif`;const w=X.measureText(n).width+14*f;X.fillStyle=l.q>1?'#140a22dd':'#090a10bb';X.fillRect(x-w/2,y-14*f,w,20*f);if(l.q>1){X.strokeStyle=l.c+'88';X.lineWidth=1;X.strokeRect(x-w/2,y-14*f,w,20*f)}X.fillStyle=l.c;X.fillText(n,x,y+1*f)}
+  for(const o of G.things||[])if(!o.used&&dist(o,p)<9){const[x,y]=GFX.project(o.x,o.y,1.5);if(on(x,y))navn(o.lab,x,y,15,o.curse?'#ff8a8a':'#ffd75e',.95,600)}
+  const kendt=new Set();
+  for(const e of G.foes){if(e.boss||!(e.el&&e.awake)&&!(G.t-(e.seenT||-9)<3)||e.born>0)continue;const[x,y]=GFX.project(e.x,e.y,(e.T.heavy?2.550:e.k==='imp'?1.050:2.050)*(e.sc||1)+.15);if(!on(x,y))continue;const w=(e.el===3?104:e.T.heavy||e.el===1?74:e.el?56:46)*f,h=5*f;X.fillStyle='#07080ccc';X.fillRect(x-w/2-1.500,y-1.500,w+3,h+3);X.fillStyle=e.el===2?'#4a9be0':e.el?'#f03a2e':'#b8242e';X.fillRect(x-w/2,y,w*clamp(e.hp/e.max,0,1),h);if(e.el===3){const v=navn(e.name,x,y-20*f,17,MRK.fjende,1,700);if(v!==null)navn(e.sub,x,v+14*f,12,'#ffc2b8',1,600,11)}else if(e.el===2&&kendt.has(e.name));else if(e.el||e.T.heavy||e.quest)kendt.add(e.name),navn(e.name||e.T.n,x,y-6*f,14,e.el===2?'#9ad0ff':e.el?MRK.fjende:'#efe8dc',1,600)}
+  for(const a of G.allies)if(a.id==='svend'){const[x,y]=GFX.project(a.x,a.y,a.look==='imp'?1.2:2.15);if(!on(x,y))continue;const w=44*f,q=clamp(a.hp/a.max,0,1);if(q<.995){X.fillStyle='#07080ccc';X.fillRect(x-w/2-1.5,y-1.5,w+3,4*f+3);X.fillStyle=q>.35?'#e0b34c':'#d8543c';X.fillRect(x-w/2,y,w*q,4*f)}else text(SVENDE[a.sid].n,x,y,13,'#ffe3a0',.8,600)}
+  // heltens eget navn, når der er ro. I kamp er det væk
+  if(H.navn&&!H.laan&&G.mode==='play'&&!p.dead&&!p.form){const kamp=!G.safe&&G.foes.some(e=>e.awake&&e.hp>0&&dist(e,p)<11);navnA=clamp(navnA+(kamp?-.06:.04),0,1);if(navnA>.02&&!(samNu&&samNu.u)){const[x,y]=GFX.project(p.x,p.y,2.35);X.globalAlpha=navnA*.92;X.font=`700 ${15*f}px Grenze,Georgia,serif`;X.lineWidth=3.5*f;X.strokeStyle='#07080cdd';X.strokeText(H.navn,x,y);X.fillStyle='#ffe9bd';X.fillText(H.navn,x,y);X.globalAlpha=1;navne.push([x,y,X.measureText(H.navn).width/2,15*f])}}
+  for(const n of G.npcs){const[x,y]=GFX.project(n.x,n.y,n.look==='imp'?1.3:2.250);if(!on(x,y)||n.siger||n.id==='landsby'&&dist(n,p)>2.2)continue;const F=fag(n),c=n.hoved||!G.safe&&!n.bud?MRK.hoved:MRK.side,naer=dist(n,p)<4.5;
+    text(n.n,x,y,15,F?F[1]:'#efe8dc',1,F?700:600);let t=y-16*f;if(F){maerke(X,x,t-12*f,15*f,F);if(n.mark)text('!',x+21*f,t-1*f,n.hoved?34:28,c)}else if(n.mark)text('!',x,t+3*f,n.hoved?40:32,c);
+    if(naer&&(F||n.act==='story')&&G.safe)text(n.sub,x,y+14*f,13,'#d6cdbd',.95,600)}
+  for(const s of G.shrines)if(!s.used){const[x,y]=GFX.project(s.x,s.y,1.300);if(on(x,y)&&dist(s,p)<6)navn(SHRINES[s.k][0],x,y,14,'#9fc9ff',.95,600)}
+  if(G.valgsted&&!G.valgsted.slut&&dist(G.valgsted,p)<8){const q=G.valgsted;q.c.forEach((c,i)=>{const[x,y]=GFX.project(c.x,c.y,.15);if(on(x,y)){text(q.V.o[i].n,x,y,18,i?'#c9bcff':'#ffd98a',1,700);text(q.V.o[i].s,x,y+16*f,13,'#d6dbe6',.95,600)}})}
+  if(G.gaade&&dist(G.gaade,p)<7){const q=G.gaade;for(const s of q.plader){const[x,y]=GFX.project(s.x,s.y,.35);if(on(x,y)&&!q.loest)text(PLADER[s.s][0],x,y,15,s.lyst?'#fff':'#d6dbe6',.95,600)}}
+  if(G.mode==='play'&&!p.dead&&DB.opt.guide!==false)guide(f);
+  if(G.exit&&dist(G.exit,p)<9){const[x,y]=GFX.project(G.exit.x,G.exit.y,2.500);text(G.exit.win?G.area==='revne'?'Tilbage til '+AREAS[AREAS.revne.hjem].n:'Lysporten til lejren':'Ned til næste etage',x,y,15,'#d9c2ff',.95,600)}
+  for(const q of G.gates||[]){const d=dist(q,p);if(q.grad&&G.mode==='play'){gradTekst(q,text,f,W);continue}if(q.skjult||d>6.5||G.mode!=='play')continue;const[x,y]=GFX.project(q.x,q.y,q.ud||q.op||q.til==='hule'?1.9:3.1);if(!on(x,y))continue;const lv=AREAS[q.til].floors&&q.til!=='camp'?floorOf(q.til,0).lv:0,l=q.lv||lv;const v=navn(q.n,x,y,18,'#efe8dc',clamp((6.5-d)*.8,0,1),700,l?32:18);if(l&&v!==null)text(q.laas?'Låst':'Niveau '+l,x,v+15*f,13,l>H.lvl+3?'#ff8a6a':'#b9c2d0',clamp((6.5-d)*.8,0,1),600)}
+  for(const t of G.txt){const[x,y]=GFX.project(t.x,t.y,t.z);const k=1-t.l,z=t.s*(t.stor?k<.16?1.85-k*5.300:1:k<.12?1.700-k*5.800:1);text(t.t,x,y,z,t.c,Math.min(1,t.l*3));if(t.sub)text(t.sub,x,y+17*f,16,'#ff9a3a',Math.min(1,t.l*3))}
+  if(window.tegnOrd)tegnOrd(X,f,W,HT);
+  if(G.mode!=='play')return;
+  if(window.slagLag){const[x,y]=GFX.project(p.x,p.y,1);slagLag(X,W,HT,x,y)}
+  if(p.hurt>0||p.hp<S.hp*.28&&!p.dead){const v=X.createRadialGradient(W/2,HT/2,Math.min(W,HT)*.4,W/2,HT/2,Math.max(W,HT)*.62);v.addColorStop(0,'#c4000000');v.addColorStop(1,`rgba(190,10,30,${p.hurt>0?.5:.26+.1*Math.sin(G.t*6)})`);X.fillStyle=v;X.fillRect(0,0,W,HT)}
+  if(touch||joy.id!==null){const a=joy.id!==null,r=52*f,x=a?joy.x:92*f,y=a?joy.y:HT-90*f;X.globalAlpha=a?.9:.5;X.lineWidth=1.500*f;X.strokeStyle='#8f98a8';X.fillStyle='#0b0d1466';X.beginPath();X.arc(x,y,r*1.220,0,TAU);X.fill();X.stroke();X.strokeStyle='#8f98a866';X.beginPath();X.arc(x,y,r*.82,0,TAU);X.stroke();X.fillStyle='#9aa3b4';for(let i=0;i<4;i++){X.save();X.translate(x,y);X.rotate(i*Math.PI/2);X.beginPath();X.moveTo(r*1.100,0);X.lineTo(r*.96,-6*f);X.lineTo(r*.96,6*f);X.fill();X.restore()}
+    const kx=x+joy.dx*r*.8,ky=y+joy.dy*r*.8,g=X.createRadialGradient(kx-6*f,ky-8*f,2,kx,ky,25*f);g.addColorStop(0,a?'#d9ccff':'#a7adba');g.addColorStop(1,a?'#5b46a0':'#4a4f5c');X.fillStyle=g;X.beginPath();X.arc(kx,ky,24*f,0,TAU);X.fill();if(a){X.strokeStyle='#b99cff';X.lineWidth=2;X.stroke()}X.globalAlpha=1}
+}
+
+/* pil på gulvet, der viser vejen til opgaven eller til næste etage */
+let gd={t:0,p:null,c:''};
+function guide(f){const p=G.p;if(G.safe)return;if(G.t>gd.t||gd.t-G.t>1){gd.t=G.t+.35;gd.p=null;if(!G.foes.some(e=>e.awake&&!e.passive&&dist(e,p)<8)&&!G.hold){
+    const R_=ruteNu(),m=R_&&R_.m;if(m&&dist(m,p)>2.2){const c=R_.v[Math.min(4,R_.v.length-1)];gd.p=Math.atan2(c.y-p.y,c.x-p.x);gd.c=m===G.exit?'#c79bff':m===G.boss?MRK.fjende:'#ffd75e'}}}
+  if(gd.p===null)return;gd.a=gd.a===undefined?gd.p:gd.a+Math.atan2(Math.sin(gd.p-gd.a),Math.cos(gd.p-gd.a))*.12;const a=gd.a,r=1.35+.08*Math.sin(G.t*5),P=(d,s)=>GFX.project(p.x+Math.cos(a)*d-Math.sin(a)*s,p.y+Math.sin(a)*d+Math.cos(a)*s,.04);X.globalAlpha=.85;X.fillStyle=gd.c;X.strokeStyle='#07080c';X.lineWidth=2*f;X.beginPath();[P(r+.36,0),P(r,.26),P(r+.1,0),P(r,-.26)].forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q));X.closePath();X.stroke();X.fill();X.globalAlpha=1}
+
+/* ---------- Menuer ---------- */
+const SCR=['title','menu','way','shop','smith','end','talk','kiste','hjul'];
+function show(id){samSlut();for(const s of SCR)if($(s))$(s).hidden=s!==id;$('hud').hidden=id==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release()}
+function closeAll(){samSlut();for(const s of SCR)if($(s))$(s).hidden=true;$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release()}
+const head=(t,x='')=>`<header><h2>${t}</h2>${x}<button class="x" data-do="close" aria-label="Luk">✕</button></header>`;
+const cell=(it,id,sel,ph='')=>`<button class="it${it?it.k==='gem'?' sten t'+(it.t||0)+(isRune(it)?' runest':''):' q'+it.q:''}${sel?' sel':''}${it?'':' none'}${it&&it.anc?' anc':''}" data-i="${id}" style="${it?'--q:'+(it.k==='gem'?stenC(it):QC[it.q]):''}" aria-label="${it?esc(iname(it)):ph||'Tom plads'}">${it?`<img src="${img(it)}" alt="">${it.up?`<b>+${it.up}</b>`:''}${it.so&&it.so.length?`<span class="so">${it.so.map(g=>`<i class="${isRune(g)?'ru':''}" style="${g?'background:'+stenC(g):''}"></i>`).join('')}</span>`:''}${typeof id==='number'?better(it)?'<u>▲</u>':svBedre(it)?'<u class="sv">▲</u>':'':''}`:`<span class="ph">${ph}</span>`}</button>`;
+const val=(k,v)=>`${v>0?'+':v<0?'−':''}${String(Math.abs(v)).replace('.',',')} ${LAB[k]||k}`.replace(' % ',' % ').replace(/(\d) % /,'$1 % ');
+function info(it,worn){
+  if(it.k==='gem'){const li=k=>val(...stenS(it,k)),O=isRune(it)?RUNEORD.filter(o=>o.r.includes(it.g)):[];return`<h3 style="--q:${stenC(it)}">${esc(iname(it))}</h3><p>Sættes i udstyr med et tomt hul.</p><ul><li>I våben: ${li('w')}</li><li>I andet udstyr: ${li('a')}</li></ul>${O.length?`<p class="sub">Indgår i runeordene ${O.map(o=>o.n).join(', ')}</p>`:''}`}
+  const s=istat(it),c=worn?null:H.gear[slotFor(it)],o=c?istat(c):{},ks=Object.keys({...s,...o}),df=k=>{const v=Math.round(((s[k]||0)-(o[k]||0))*10)/10;return c&&v?`<em class="${v>0?'up':'dn'}">${v>0?'+':'−'}${String(Math.abs(v)).replace('.',',')}</em>`:''};let h=`<h3 style="--q:${QC[it.q]}">${esc(iname(it))}</h3><p class="sub">${SLOTS[it.k]}, ${QN[it.q].toLowerCase()}, niveau ${it.lv}</p><ul class="st">${ks.map(k=>`<li${s[k]?'':' class="tab"'}>${s[k]?val(k,s[k]):LAB[k].replace(/^% /,'')} ${df(k)}</li>`).join('')}</ul>`;
+  if(it.pw)h+=`<p class="pw">${POWSK[it.pw]&&CLS[H.cls].sk.some(k=>k.id===POWSK[it.pw])?`<b>${CLS[H.cls].sk.find(k=>k.id===POWSK[it.pw]).n}:</b> `:''}${POW[it.pw]}</p>`;if(it.pw2)h+=`<p class="pw ind"><b>Indgraveret:</b> ${POW[it.pw2]}</p>`;const O=ordI(it);if(O)h+=`<p class="pw ord"><b>${O.n}:</b> ${POW[O.pw]}</p>`;if(it.set){const z=SETS[it.set],n=(S.sets[it.set]||0);h+=`<p class="set">Sæt, ${n} af 4 på.<br>2 dele: ${Object.entries(z.two).map(a=>val(...a)).join(', ')}<br>4 dele: ${Object.entries(z.four).map(a=>val(...a)).join(', ')}${z.pw?`<br>${POW[z.pw]}`:''}</p>`}
+  if(!worn){const[a,b]=compare(it),f=v=>`<b class="${v>.004?'up':v<-.004?'dn':''}">${v>0?'+':v<0?'−':''}${Math.abs(v*100).toFixed(0)} %</b>`;h=h.replace('<ul',`<p class="cmp"><span>Skade ${f(a)}</span><span>Overlevelse ${f(b)}</span></p><ul`)}
+  return h;
+}
+let tab='gear',optFane='spil',sel=null,selSk=null;
+/* tasken åbner med det bedste først, og den bedste nye ting er allerede valgt */
+const rankIt=i=>(i.k==='gem'?-1e4:0)+(better(i)?1e4:0)+score(i);
+function best(){const n=H.bag.findIndex(better);sel=n>=0?n:null}
+function menu(t){tab=t||tab;$('lines').textContent='';if(tab==='gear'){H.bag.sort((a,b)=>rankIt(b)-rankIt(a));best()}if(tab==='tree'){const u=C.sk.find(unset);if(u)selSk=u.id}show('menu');draw()}
+function draw(){
+  const T=[['gear','bag','Udstyr'],['tree','tree','Evner'],['char','man','Karakter'],...(window.svendTab&&H.svende&&Object.keys(H.svende).length?[['svend','twin','Svend']]:[]),...(window.questTab?[['quest','quest','Opgaver']]:[]),['opt','gear','Spil']].filter(x=>faneKan(x[0]));
+  const body={gear:gearTab,tree:treeTab,char:()=>window.mesterTab(charTab,window.udTab),quest:()=>window.questTab(),opt:optTab,svend:()=>window.svendTab()}[tab]();setTimeout(billeder,0);
+  $('menu').innerHTML=`<div class="panel big"><nav>${T.map(x=>`<button data-tab="${x[0]}" class="${tab===x[0]?'on':''}${x[0]==='tree'&&todo()&&!H.sp||x[0]==='char'&&(H.selv&&H.ap||mestFri()>0||H.nytUd)?' new':''}">${svg(x[1])}<span>${x[2]}</span>${x[0]==='tree'&&H.sp?`<em class="tal">${H.sp}</em>`:''}</button>`).join('')}<button class="x" data-do="close" aria-label="Luk">✕</button></nav><div class="body ${tab}">${body}</div></div>`;
+}
+function gearTab(){
+  const it=typeof sel==='string'?H.gear[sel]:H.bag[sel],worn=typeof sel==='string',g=(k)=>cell(H.gear[k],k,sel===k,SLOTS[k]);
+  let d;if(!it)d=`<p style="margin-right:48px" class="hint">Tryk på en ting for at se den. Grøn pil betyder, at den er bedre end det, du har på.</p>`;
+  else if(it.k==='gem'){const fits=Object.entries(H.gear).filter(([,x])=>x&&x.so&&x.so.includes(null));d=info(it)+`<div class="row">${fits.map(([k,x])=>`<button class="btn" data-gem="${k}">Sæt i ${esc(SLOTS[k].toLowerCase())}</button>`).join('')||'<p>Du har ingen tomme huller i dit udstyr.</p>'}<button class="btn alt" data-do="sell">Smadr for ${price(it)} guld</button></div>`}
+  else d=info(it,worn)+`<div class="row act2">${worn?`<button class="btn alt" data-do="off">Tag af</button>`:`<button class="btn" data-do="wear" ${egen(it)?'':'disabled'}>${egen(it)?'Tag på':'Til en anden klasse'}</button><button class="btn alt" data-do="sell">Smadr for ${fmt(price(it))} guld</button>`}</div>`;
+  return`<section class="doll"><div class="slots">${g('h')}${g('m')}${g('w')}<img class="fig" src="${figure(H.cls)}" alt="">${g('a')}${g('g')}${g('b')}${g('r')}${g('r2')}<p class="sub">Taske ${iTasken()} af ${BAL.bag}<br>${mynt('coins')}${fmt(H.gold)} guld ${mynt('stoev')}${fmt(H.stoev||0)} jernstøv</p></div></section><section class="bagg"><div class="grid">${Array.from({length:Math.max(30,Math.ceil((H.bag.length+1)/6)*6)},(_,i)=>cell(H.bag[i],i,sel===i)).join('')}</div><div class="row"><button class="btn alt" data-do="best" ${H.bag.some(better)?'':'disabled'}>Tag det bedste på</button><button class="btn alt" data-do="junk" ${H.bag.some(junk)?'':'disabled'}>Smadr det ringere</button></div></section><section class="det">${d}</section>`;
+}
+const kd=(k,r)=>{const m=k.mul*(1+.16*(r-1));let s=k.d;if(k.mul)s+=` ${Math.round(m*100)} % af din skade${k.use==='spin'||k.use==='zone'?' flere gange i sekundet':''}.`;return s};
+/* en evne, hvor man endnu ikke har valgt, hvordan den skal virke */
+const unset=k=>k.valg&&(H.sk[k.id]||0)>=VALGRANG&&!valgt(k),todo=()=>H.sp>0||H.formSe||C.sk.some(unset);
+/* den ultimative evne: sin egen, eller en af de skikkelser, man har fældet sig til */
+let formSel=null;
+function formDet(){const U=ULT[H.cls],k=formSel??(H.form||''),F=SKIKK[k],har=!F||harForm(k),x=F?(H.former||{})[k]||0:0,t=F?formTrin(k):0,next=FORMREG.trin[t+1];
+  const row=['',...Object.keys(SKIKK)].map(q=>`<button data-form="${q}" class="${(H.form||'')===q?'on':''}${k===q?' sel':''}${q&&!harForm(q)?' laast':''}" aria-label="${q?SKIKK[q].n:U.n}"><img alt="" src="${portrait(q?SKIKK[q].fra[0]:H.cls)}"></button>`).join('');
+  return`${kan('form')?`<div class="former">${row}</div>`:''}<h3>${F?F.n:U.n}${F&&har?` <small>trin ${t+1} af ${FORMREG.trin.length}</small>`:''}</h3><p>${F?F.d:U.d}</p>${F?`<ul class="fev">${F.ev.map(e=>`<li><i>${svg(e.ic)}</i><span><b>${e.n}</b> ${e.d}</span></li>`).join('')}</ul>`:''}
+  ${F&&!har?`<p class="ny">Fæld ${F.fra[1]>1?F.fra[1]+' '+(FLERE[F.fra[0]]||FOES[F.fra[0]].n):FOES[F.fra[0]].n} for at få den${F.fra[1]>1?`: ${formTal(k)} af ${F.fra[1]}`:''}</p>`:''}<p class="sub">${H.lvl<U.lv?'Åbner på niveau '+U.lv:F?(har?`Varer ${Math.round(formTid(k))} sekunder og længere, når du dræber. Tryk igen for at slutte med et brag.${next?` Næste trin om ${next-x} drab.`:''}`:'Skikkelser tager den ultimative knaps plads, når du vælger dem.'):'Fyldes, når du slår, dræber og parerer'}</p>`}
+const FLERE={wraith:'klagegenfærd',golem:'smeltegolemer'};
+function treeTab(){H.formSe&&selSk==='ult'&&(H.formSe=0);
+  const G2=GUARD[H.cls],U=ULT[H.cls],fast={guard:[G2,1,'Forsvar'],ult:[ultNu(),U.lv,H.formSe?'Ny skikkelse':'Ultimativ']},fk=fast[selSk];
+  const b0=C.sk.find(s=>s.id===selSk)||C.sk.find(unset)||C.sk[0];if(!fk)selSk=b0.id;const k=SK(b0.id),r=H.sk[k.id]||0,need=TIER[k.t],ok=H.lvl>=need,dec=v=>String(v).replace('.',',');
+  const node=k=>{const r=H.sk[k.id]||0,o=H.lvl>=TIER[k.t];return`<button class="node${r?' has':''}${o?'':' off'}${selSk===k.id?' sel':''}${k.use?' act':''}${unset(k)?' new':''}${H.sp&&o&&r<RANK?' kan':''}" data-sk="${k.id}" aria-label="${k.n}">${k.use?KNAP.maleri(k,k.ic)[0]:svg(k.ic)}<b>${r}/${RANK}</b></button>`};
+  const fnode=id=>{const[f,lv,t]=fast[id];return`<button class="node act${H.lvl>=lv?' has':' off'}${selSk===id?' sel':''}" data-sk="${id}" aria-label="${f.n}">${id==='ult'&&f.form?svg(f.ic):KNAP.maleri((id==='ult'?'ult_':'vaern_')+H.cls,f.ic)[0]}</button><small${id==='ult'&&H.formSe?' class="ny"':''}>${t}</small>`};
+  const cards=b0.valg?`<div class="valg">${b0.valg.map((v,i)=>`<button data-valg="${i}" class="${valgt(b0)===v?'on':''}" ${r>=VALGRANG?'':'disabled'}><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>${r<VALGRANG?`<p class="sub">Du kan vælge én af de to fra rang ${VALGRANG}.</p>`:unset(b0)?'<p class="ny">Vælg én af de to. Du kan altid skifte.</p>':''}`:'';
+  const pw=Object.keys(POWSK).find(q=>POWSK[q]===b0.id&&S.pw.has(q)),by=pw&&Object.values(H.gear).find(i=>i&&i.pw===pw);
+  return`<section class="tree"><p class="pts${H.sp?' paa':''}">${H.sp?`<b>${H.sp}</b><span>evnepoint. Vælg en evne, der lyser</span>`:`<span>Ingen evnepoint lige nu${H.lvl<MEST.top?'. Du får ét på niveau '+(H.lvl+1):''}</span>`}</p><div class="cols">${C.br.map((n,b)=>`<div><h4>${n}</h4>${[0,1,2,3].map(t=>`<div class="tier">${C.sk.filter(s=>s.b===b&&s.t===t).map(node).join('')||''}</div>`).join('')}</div>`).join('')}<div class="fasts"><h4>Altid med</h4>${fnode('guard')}${fnode('ult')}</div></div></section>
+  <section class="det">${selSk==='ult'?formDet():fk?`<h3>${fk[0].n}</h3><p class="sub">${selSk==='guard'?`Koster ikke mana. Ventetid ${dec(G2.cd)} sek., kortere når du parerer`:'Fyldes, når du slår, dræber og parerer'}</p><p>${fk[0].d}</p><p class="sub">${H.lvl<fk[1]?'Åbner på niveau '+fk[1]:'Har sin egen knap og skal ikke læres'}</p></section>`:`<h3>${k.n} <small>${r} af ${RANK}</small></h3><p class="sub">${k.use?`${k.cost} mana, ventetid ${dec(k.cd)} sek.`:'Virker altid.'}${r&&r<RANK&&k.mul?` Næste rang: ${Math.round(k.mul*(1+.16*r)*100)} % skade`:''}</p><p>${kd(k,Math.max(1,r+(r?S.sk:0)))}</p>${cards}${by?`<p class="pw">${esc(by.n)}: ${POW[pw]}</p>`:''}
+  <div class="row"><button class="btn" data-do="learn" ${H.sp&&ok&&r<RANK?'':'disabled'}>${!ok?'Kræver niveau '+need:r>=RANK?'Fuldt lært':(r?'Forbedr':'Lær')+' for 1 point'}</button>${k.use&&r?`<div class="sl" role="group" aria-label="Læg den på en knap">${[0,1,2].map(i=>`<button data-slot="${i}" class="${H.slots[i]===k.id?'on':''}" aria-label="Knap ${i+1}">${H.slots[i]?KNAP.maleri(SK(H.slots[i]))[0]:i+1}</button>`).join('')}</div>`:''}</div><button class="link" data-do="respec">Nulstil alle evner for ${fmt(H.lvl*40)} guld</button></section>`}`;
+}
+/* tegner igen uden at rulle op til toppen */
+const tegnRul=()=>{const y=$('menu').querySelector('.body').scrollTop;draw();$('menu').querySelector('.body').scrollTop=y};
+/* Karakter: tre tal, der betyder noget, og resten under Vis mere */
+let kMere=0;
+const treTal=()=>[['Skade',fmt(S.dmg),'i hvert slag','blade'],['Liv',fmt(S.hp),'så meget kan du tåle','heart'],['Rustning',fmt(S.arm),`stopper ${Math.round(S.red*100)} % af skaden`,'bash']];
+const livOrd=t=>t==='Liv'&&SPROG==='en'?'<span data-tr>Life</span>':t;   // skjalden hedder også Liv, og hun skal ikke oversættes
+function charTab(){
+  const A={str:['Styrke','rustning'+(C.main==='str'?' og skade':'')],dex:['Behændighed','kritisk chance og fart'+(C.main==='dex'?', skade':'')],vit:['Udholdenhed','liv'],ene:['Energi','mana'+(C.main==='ene'?' og skade':'')]};
+  const L=[['Skade i sekundet',fmt(dps())],['Mana',fmt(S.mp)],['Kritisk chance',Math.round(S.crit)+' %'],['Kritisk skade',Math.round(S.cdm)+' %'],['Angrebsfart','+'+Math.round(S.as)+' %'],['Fart','+'+Math.round(S.ms)+' %'],['Undvigelse',Math.round(S.dodge)+' %'],['Livsdræn',Math.round(S.leech)+' %'],['Flere fund','+'+Math.round(S.mf)+' %'],['Fældede fjender',fmt(H.kills)],['Dybeste etage i dybet',H.best||'ingen endnu']],top=H.lvl>=MEST.top;
+  const egne=`<section class="attr">${H.selv?`<p class="pts${H.ap?' paa':''}">${H.ap?`<b>${H.ap}</b><span>egenskabspoint</span>`:'<span>Alle egenskabspoint er brugt</span>'}</p>`:''}${Object.entries(A).map(([k,a])=>`<div class="at"><b>${a[0]}</b><span>${a[1]}</span><em>${Math.round(S[k])}</em>${H.selv&&H.ap?`<button class="btn" data-at="${k}" aria-label="Mere ${a[0].toLowerCase()}">+</button>`:''}</div>`).join('')}<button class="tog${H.selv?' on':''}" data-do="selv" role="switch" aria-checked="${!!H.selv}">Fordel selv<i></i></button><p class="hint">${H.selv?'Du får 3 egenskabspoint pr. niveau':'Helten bliver stærkere af sig selv, hver gang du stiger i niveau.'}</p>${H.selv?'<div class="row"><button class="btn alt" data-do="omfordel">Tag alle point tilbage</button></div>':''}</section>`;
+  return`<section class="kar"><header class="karh">${H.navn?`<h3 data-tr>${esc(H.navn)}</h3><span class="sub">${C.n}, niveau ${H.lvl}</span>`:`<h3>${C.n}, niveau ${H.lvl}</h3>`}<span class="sub">Sværhed: ${grad().n}</span>${H.titel?`<span class="sub">${H.titel}</span>`:''}</header>${top?'':`<div class="maal"><i style="width:${clamp(H.xp/naeste(),0,1)*100}%"></i><span>${Math.floor(H.xp/naeste()*100)} % af vejen til niveau ${H.lvl+1}</span></div>`}<div class="tre">${treTal().map(t=>`<div>${svg(t[3])}<h4>${livOrd(t[0])}</h4><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div>${H.selv&&H.ap&&!kMere?`<button class="btn" data-do="kmere">Du har ${H.ap} egenskabspoint</button>`:`<button class="btn alt" data-do="kmere">${kMere?'Vis mindre':'Vis mere'}</button>`}</section>${kMere?egne+`<section class="stats"><dl>${L.map(l=>`<dt>${l[0]}</dt><dd>${l[1]}</dd>`).join('')}</dl></section>`:''}`;
+}
+function optTab(){const o=DB.opt,r=(k,n)=>`<label>${n}<input type="range" min="0" max="1" step=".05" value="${o[k]}" data-opt="${k}" id="opt-${k}"></label>`,t=(k,n)=>`<button class="tog${o[k]?' on':''}" data-tog="${k}" role="switch" aria-checked="${!!o[k]}">${n}<i></i></button>`;
+  const F={spil:()=>`${G.safe?'':`<button class="btn" data-do="camp">Rejs hjem til lejren</button>`}<button class="btn alt" data-do="title">Til forsiden</button>${sprogValg()}${window.extraOpt?window.extraOpt():''}<p class="hint">Spillet gemmer selv. Du kan stoppe når som helst.</p><button class="link om" data-fane="om">Om spillet</button>`,om:()=>`<button class="link om" data-fane="spil">Tilbage</button><h3>Om spillet</h3><p class="hint">Heltenes og falkens figurer er bygget over ${HELT3D.KILDE.map(k=>`<a href="https://sketchfab.com/3d-models/${k[2]}" target="_blank" rel="noopener">${k[1]}</a>`).join(', ')} af Pigcraft. Alle har licensen <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. De er gjort lettere og har fået skelet.</p><p class="hint">Heltenes våben er bygget over ${VAABEN.KILDE.map(k=>`<a href="https://sketchfab.com/3d-models/${k[2]}" target="_blank" rel="noopener">${k[1]}</a> af ${k[3]}`).join(', ')}. Alle har licensen CC BY 4.0. De er gjort lettere.</p>${window.M3?`<p class="hint">Figurerne til monstre, folk og ting er bygget over ${M3.KILDE.map(k=>`<a href="https://sketchfab.com/3d-models/${k[2]}" target="_blank" rel="noopener">${k[1]}</a> af ${k[3]}`).join(', ')}. Alle har licensen CC BY 4.0. De er gjort lettere, og de levende har fået skelet.</p>`:''}`,lyd:()=>`${r('vol','Effekter')}${r('music','Musik')}${r('omg','Omgivelser')}${r('tale','Fortæller')}${window.laesOpt?window.laesOpt():''}${t('mute','Slå al lyd fra')}`,skaerm:()=>`${r('lys','Lysstyrke')}${window.gfxOpt?window.gfxOpt():''}${t('numbers','Vis skadetal')}${t('shake','Rystelser')}${t('spar','Spar strøm (30 billeder i sekundet)')}${t('guide','Pil, der viser vej')}${t('fps','Vis billeder i sekundet')}${G.safe?'<button class="btn alt" data-do="maal">Mål en stor kamp</button>':''}${DB.maal?`<p class="hint">Sidste måling: ${maalTekst(DB.maal)}</p>`:''}`};return faner(optFane,[['spil','Spil'],['lyd','Lyd'],['skaerm','Skærm']])+`<section class="opts ${optFane}">${F[optFane]()}</section>`}
+const back=()=>{SFX.ui();sel=null;closeAll()};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.closest('#hud')||b.closest('#title'))return;const d=b.dataset;audio();
+  if(d.do==='close')return back();if(d.tab){SFX.ui();sel=null;return menu(d.tab)}
+  if(window.uiHook&&window.uiHook(b,d))return;if(!b.closest('#menu'))return;
+  if(d.i!==undefined){SFX.ui();const v=/^\d+$/.test(d.i)?+d.i:d.i,x=typeof v==='number'?H.bag[v]:H.gear[v];sel=x&&sel!==v?v:null;return draw()}
+  if(d.gem){const g=H.bag[sel],it=H.gear[d.gem];it.so[it.so.indexOf(null)]={g:g.g,t:g.t};H.bag.splice(sel,1);sel=d.gem;SFX.forge();calc();return draw()}
+  if(d.sk){SFX.ui();selSk=d.sk;formSel=null;return draw()}if(d.valg!==undefined){H.mod[selSk]=+d.valg;SFX.lvl();persist();return draw()}if(d.slot!==undefined){const k=selSk||C.sk[0].id;H.slots=H.slots.map(x=>x===k?null:x);H.slots[+d.slot]=k;SFX.ui();return draw()}
+  if(d.form!==undefined){formSel=d.form;if(!d.form||harForm(d.form)){H.form=d.form||null;last={};persist();SFX.lvl()}else SFX.ui();return draw()}
+  if(d.sprog){nytSprog(d.sprog);return draw()}
+  if(d.look){const skift=()=>{DB.opt.look=d.look;LOOK.on=d.look==='ny';GFX.nulstil();hentKlasser();hentHelt();hentMonstre();persist();if(!$('menu').hidden)draw()};SFX.ui();if(d.look==='ny')skift();else GFX.gammelt().then(skift,()=>toast('','Det gamle look kunne ikke hentes'));return}
+  if(d.monstre){DB.opt.monstre=d.monstre;SFX.ui();persist();hentMonstre();tegnMonstre();return}
+  if(d.verden){SFX.ui();const skift=()=>{DB.opt.verden=d.verden;persist();GFX.igen();if(!$('menu').hidden)draw()};if(d.verden==='ny')skift();else GFX.gammelFlade().then(skift,()=>toast('','Det gamle look kunne ikke hentes'));return}
+  if(d.helt){DB.opt.helt=d.helt;SFX.ui();persist();if(d.helt==='ny'&&!HELT3D.klar(heltNu())){HELT3D.hent(heltNu()).then(tegnHelt,()=>{toast('','Figuren kunne ikke hentes. Prøv igen om lidt.');setTimeout(hentHelt,20000)})}tegnHelt();return}
+  if(d.cam){DB.opt.cam=d.cam;SFX.ui();applyQ();persist();return draw()}if(d.gfx){DB.opt.gfx=d.gfx;if(d.gfx==='auto'){TT=nytTempo();DB.tempo=0}SFX.ui();applyQ();persist();return draw()}if(d.at){if(H.ap<1)return;H.at[d.at]++;H.ap--;SFX.ui();calc();persist();return tegnRul()}if(d.tog){DB.opt[d.tog]=!DB.opt[d.tog];volume();persist();return draw()}
+  const a=d.do;
+  if(a==='maal')return maalStart();
+  if(a==='wear'){wear(sel);best()}else if(a==='off'){if(iTasken()<BAL.bag&&sel!=='w'){H.bag.push(H.gear[sel]);delete H.gear[sel];sel=null}else toast('','Du kan ikke gå uden våben')}
+  else if(a==='sell'){sell(sel);best()}else if(a==='junk'){const{g,s}=saelgSkrammel();best();SFX.gold();toast('',g?`+${fmt(g)} guld, +${s} jernstøv`:'Der var intet at smadre')}
+  else if(a==='best'){let n=0;for(let k=0;k<12;k++){const i=H.bag.findIndex(better);if(i<0)break;wear(i);n++}sel=null;toast('',n?'Du har taget '+n+(n===1?' ting på':' ting på'):'Du har allerede det bedste på')}
+  else if(a==='learn'){laerEvne(selSk||C.sk[0].id)}
+  else if(a==='respec'){const c=H.lvl*40;if(H.gold<c)toast('','Du mangler guld');else{H.gold-=c;const f=C.sk.find(s=>s.use).id;H.sp+=Object.values(H.sk).reduce((a,b)=>a+b,0)-1;H.sk={[f]:1};H.slots=[f,null,null];selSk=f}}
+  else if(a==='kmere'){kMere=!kMere;SFX.ui();draw();const q=kMere&&$('menu').querySelector('.attr');if(q)q.scrollIntoView({block:'start'});return}else if(a==='selv'||a==='omfordel'){if(a==='selv'){H.selv=H.selv?0:1;if(autoFordel())SFX.lvl();else SFX.ui()}else{fordelOm();SFX.ui()}calc();persist();return tegnRul()}else if(a==='camp'){closeAll();go('camp',0);return}else if(a==='title'){persist();title();return}else return;
+  calc();persist();if(!$('menu').hidden)draw();
+});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.opt;if(k){DB.opt[k]=+e.target.value;if(k==='lys')lysstyrke();else volume();persist()}});
+const lysstyrke=()=>GFX.lys(.6+.8*(DB.opt.lys??.5));
+function autoStat(){fordel();SFX.lvl()}
+function wear(i){const it=H.bag[i],k=slotFor(it),o=H.gear[k];H.gear[k]=it;if(o)H.bag[i]=o;else H.bag.splice(i,1);SFX.item();calc();if(k==='w'){GFX.drop(G.p);wield()}ev('wear')}
+function sell(i){smadr(H.bag[i]);H.bag.splice(i,1);SFX.gold()}
+
+/* ---------- Lejren: vejsten, købmand og smed ---------- */
+/* way(), vejstenens kort, ligger i verdenskort.js */
+const uiFoer=window.uiHook;window.uiHook=(b,d)=>{
+  if(d.go){const[a,f]=d.go.split(',');closeAll();go(a,+f);return true}
+  if(d.revne){closeAll();gaa({til:'revne',trin:+d.revne,lv:trinLv(+d.revne)});return true}
+  if(d.rejs){closeAll();ankom=d.rejs==='camp'?null:'sten';go(d.rejs,0);return true}
+  if(b.closest('#shop'))return butikTryk(b,d);
+  if(b.closest('#smith'))return smedTryk(b,d);
+  if(b.closest('#end')){if(d.do==='again'){closeAll();G.mode='play';go(G.area,G.f)}else if(d.do==='camp'){closeAll();G.mode='play';go('camp',0)}return true}
+  return window.moreHook&&window.moreHook(b,d)||(uiFoer?uiFoer(b,d):false)};
+function interact(){if(samNu){samVidere();return true}const u=G.use;if(!u)return false;SFX.ui();if(u.way)way();else if(window.talkTo&&window.talkTo(u));else if(u.act==='shop')shop();else if(u.act==='smith')smith();return true}
+function died(){if(G.area==='bane'){const p=G.p;p.dead=0;p.hp=S.hp;p.mp=S.mp;G.foes=[];G.shots=[];G.zones=[];G.boss=null;toast('Du faldt','Du er på benene igen');music('kloster');return}G.mode='end';const lost=Math.round(H.gold*.1);H.gold-=lost;persist();show('end');$('end').innerHTML=`<div class="panel"><h2>Du faldt</h2><p>${lost?`Dybet tog ${fmt(lost)} guld. `:''}Dit udstyr og dit niveau beholder du.</p>${doedKort()}<dl><dt>Sted</dt><dd>${esc(G.F.n)}</dd><dt>Niveau</dt><dd>${H.lvl}</dd><dt>Længste rus</dt><dd>x${G.combo.best}</dd></dl><div class="row"><button class="btn" data-do="again">Prøv igen</button><button class="btn alt" data-do="camp">Tilbage til lejren</button></div></div>`}
+
+/* ---------- Styring ---------- */
+function release(){pegOff();mem=null;for(const k in held)held[k]=0;joy.id=null;joy.dx=joy.dy=0;mouse.on=0;document.querySelectorAll('.act.on').forEach(b=>b.classList.remove('on'))}
+/* Evneknapper: et kort tryk slår til den nærmeste, hold nede for at blive ved, og træk for selv at sigte. Evnen kommer, når man slipper */
+let peg=null;const pegOff=()=>{if(peg){clearTimeout(peg.w);peg=null}G.sigt=null};
+function pegMove(e){if(!peg||e.pointerId!==peg.id)return;const dx=gx(e)-peg.x,dy=gy(e)-peg.y,d=Math.hypot(dx,dy)/UI;if(d<16&&!peg.on)return;
+  if(!peg.on){peg.on=1;clearTimeout(peg.w);held[peg.k]=0;if(mem&&mem.k===peg.k)mem=null}G.sigt=d<12?null:{a:Math.atan2(dy*1.25-dx,dx+dy*1.25),f:clamp((d-12)/58,.1,1),k:G.p.form?{...G.p.form.F.ev[+peg.k[1]],use:'proj'}:SK(H.slots[+peg.k[1]])}}
+function pegUp(e){if(!peg||e.pointerId!==peg.id)return;const q=peg,g=G.sigt;pegOff();if(q.on)g?press(q.k,g):press1(q.k);else if(!held[q.k])press1(q.k)}
+const press1=k=>{mem={k,t:BAL.husk}};
+const PADS=[];
+for(const[id,k]of[['bHit','hit'],['s0','s0'],['s1','s1'],['s2','s2'],['s3','s3'],['bDash','dash'],['bPot','pot'],['bGuard','guard']]){const b=$(id),one=/dash|pot|guard|s3/.test(k);PADS.push([b,k]);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();audio();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('on');if(k==='hit'&&G.use){if(interact())return}if(/^s[0-2]/.test(k)&&!H.slots[+k[1]]){tab='tree';b.classList.remove('on');return menu()}
+    if(/^s[0-2]/.test(k)&&!G.safe&&(G.p.form||canAim(SK(H.slots[+k[1]])))){pegOff();peg={k,id:e.pointerId,x:gx(e),y:gy(e),w:setTimeout(()=>{if(peg&&!peg.on)press(k)},170)};return}press(k)});
+  if(/^s[0-2]/.test(k)){b.addEventListener('pointermove',pegMove);b.addEventListener('pointerup',pegUp);b.addEventListener('pointercancel',pegOff)}
+  for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>{b.classList.remove('on');if(!one)held[k]=0})}
+$('port').onclick=()=>{audio();SFX.ui();menu(nyFane()||tab)};$('maal').onclick=()=>{audio();SFX.ui();if(!skiftFokus())menu('quest')};
+cv.addEventListener('pointerdown',e=>{if(G.mode!=='play')return;audio();if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e);if(e.button===2){held.s0=1;return}if(G.use){const[x,y]=GFX.pick(gx(e),gy(e)),u=G.use.way?G.way:G.use;if(Math.hypot(x-u.x,y-u.y)<1.6&&interact())return}mouse.on=1}else if(joy.id===null||gx(e)<W*.5)joyStart(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+/* Styrepinden må aldrig hænge: en ny finger til venstre tager altid over, og en finger, der stadig ligger der efter en samtale eller et vindue, får pinden igen */
+const joySlip=()=>{joy.id=null;joy.dx=joy.dy=0};
+function joyStart(e){joy.id=e.pointerId;joy.dx=joy.dy=0;joy.x=clamp(gx(e),62*UI,W-62*UI);joy.y=clamp(gy(e),62*UI,HT-62*UI);jmove(e)}
+function jmove(e){if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e)}else if(joy.id===null&&e.buttons&&G.mode==='play'&&gx(e)<W*.5)return joyStart(e);if(e.pointerId!==joy.id)return;const r=40*UI,dx=(gx(e)-joy.x)/r,dy=(gy(e)-joy.y)/r,l=Math.hypot(dx,dy),m=Math.max(1,l);if(l>1.05){joy.x+=(dx-dx/l*1.05)*r;joy.y+=(dy-dy/l*1.05)*r}joy.dx=l<.14?0:dx/m;joy.dy=l<.14?0:dy/m} // midten følger tommelen, så en vending kun er en lille bevægelse
+cv.addEventListener('pointermove',jmove);for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{mouse.on=0;if(e.button===2)held.s0=0;if(e.pointerId===joy.id)joySlip()});
+/* Telefonens egen liste over fingre er facit: ligger der ingen finger på banen eller på en knap, slippes den, også når beskeden om det løftede tryk er gået tabt */
+function fingre(e){const t=[...e.touches];if(joy.id!==null&&!t.some(q=>q.target===cv))joySlip();
+  for(const[b,k]of PADS)if(b.classList.contains('on')&&!t.some(q=>b.contains(q.target))){b.classList.remove('on');held[k]=0;if(peg&&peg.k===k)pegOff()}}
+for(const n of['touchstart','touchmove','touchend','touchcancel'])addEventListener(n,fingre,{capture:true,passive:true});
+for(const n of['touchstart','touchmove','touchend'])document.addEventListener(n,e=>{if(e.target===cv||e.target.closest&&e.target.closest('.pad'))e.preventDefault()},{passive:false});
+for(const n of['gesturestart','dblclick','contextmenu'])document.addEventListener(n,e=>e.preventDefault());
+const KEY={' ':'hit',j:'hit',1:'s0',2:'s1',3:'s2',4:'s3',k:'s0',l:'s1',r:'s3',Shift:'dash',q:'pot',f:'guard'};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(k==='Escape'){if(samNu)return closeAll();if(G.mode==='play')menu('opt');else if(G.mode==='pause')back();return}if(G.mode!=='play'||samNu&&k!==' '&&!/^(arrow|[wasd]$)/i.test(k))return;if(k==='i'||k==='b')return menu('gear');if(k==='t')return menu('tree');if(k==='c')return menu('char');if(k==='e'||k==='Enter'){if(interact())return}
+  if(k===' '||k.startsWith('Arrow'))e.preventDefault();if(KEY[k]){if(KEY[k]==='hit'&&G.use&&!e.repeat&&interact())return;if(!e.repeat)press(KEY[k]);else if(!/dash|pot|guard|s3/.test(KEY[k]))held[KEY[k]]=1}else held[k]=1});
+addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;held[KEY[k]||k]=0});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){release();if(G.mode==='play')menu('opt');persist();if(AC)AC.suspend()}else if(AC)AC.resume()});for(const n of['blur','pageshow','orientationchange'])addEventListener(n,release);addEventListener('pagehide',()=>persist());   // slås op hver gang: filer, der kommer efter, lægger sig uden om persist
+
+/* ---------- Løkken ---------- */
+let maxD=2;
+const QD=[1,1.5,2];let TT=nytTempo(),skipT=0;const autoG=()=>DB.opt.gfx===undefined||DB.opt.gfx==='auto',qNow=()=>autoG()?TEMPO.trin[TT.i][0]:+DB.opt.gfx;
+const CAM={naer:1.12,normal:.86,langt:.73};
+function applyQ(){lysstyrke();GFX.camera(CAM[DB.opt.cam]||1);GFX.quality(qNow());maxD=autoG()?TEMPO.trin[TT.i][1]:QD[qNow()];if(W)size()}
+/* Mobilen spiller altid vandret: holdes den lodret, drejes hele siden 90 grader, og alle fingre regnes om */
+let rot=false;const gx=e=>rot?e.clientY:e.clientX,gy=e=>rot?innerWidth-e.clientX:e.clientY;
+function grect(el){const q=el.getBoundingClientRect();return rot?{left:q.top,top:innerWidth-q.right,right:q.bottom,bottom:innerWidth-q.left,width:q.height,height:q.width}:q}
+function lay(){const w=innerWidth,h=innerHeight,b=document.body,d=document.documentElement.style;rot=touch&&h>w;W=rot?h:w;HT=rot?w:h;UI=clamp(Math.min(W,HT)/390,.8,1.45);
+  d.setProperty('--s',UI);d.setProperty('--vw',W/100+'px');d.setProperty('--vh',HT/100+'px');b.style.cssText=rot?`width:${W}px;height:${HT}px;inset:0 auto auto ${w}px;transform:rotate(90deg);transform-origin:0 0`:'width:auto;height:auto;inset:0;transform:none';
+  for(const[k,v]of[['rot',rot],['port',HT>W],['w5',W<=560],['w7',W<=760],['h4',HT<=420]])b.classList.toggle(k,v)}
+let sc=null;
+document.addEventListener('pointerdown',e=>{sc=null;if(!rot)return;const l=e.target.closest('label'),i=l&&l.querySelector('input[type=range]');if(i){sc={i,id:e.pointerId};slide(e);return}
+  let n=e.target;while(n&&n!==document.body&&!(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)))n=n.parentElement;if(n&&n!==document.body)sc={n,id:e.pointerId,y:gy(e),y0:gy(e),t:e.timeStamp,v:0,go:0}});
+function slide(e){const q=grect(sc.i);sc.i.value=clamp((gx(e)-q.left)/q.width,0,1);sc.i.dispatchEvent(new Event('input',{bubbles:true}))}
+document.addEventListener('pointermove',e=>{if(!sc||e.pointerId!==sc.id)return;if(sc.i)return slide(e);const y=gy(e);if(!sc.go&&Math.abs(y-sc.y0)<7)return;if(!sc.go){sc.go=1;sc.y=y}const d=sc.y-y,t=Math.max(1,e.timeStamp-sc.t);sc.n.scrollTop+=d;sc.v=sc.v*.6+d/t*.4;sc.y=y;sc.t=e.timeStamp});
+for(const n of['pointerup','pointercancel'])document.addEventListener(n,e=>{const s=sc;if(!s||e.pointerId!==s.id)return;if(s.i){s.i.dispatchEvent(new Event('change',{bubbles:true}));sc=null;return}if(!s.go){sc=null;return}s.end=e.timeStamp;let l=performance.now(),v=e.timeStamp-s.t>90?0:s.v;const f=t=>{if(sc!==s||Math.abs(v)<.02)return;s.n.scrollTop+=v*(t-l);v*=Math.pow(.996,t-l);l=t;requestAnimationFrame(f)};requestAnimationFrame(f)});
+document.addEventListener('click',e=>{if(sc&&sc.go&&sc.end&&e.timeStamp-sc.end<350){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('touchmove',e=>{if(rot&&e.cancelable)e.preventDefault()},{passive:false});
+lay();
+function size(){if(skrivF)return;lay();DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=HT*DPR;GFX.size(W,HT,Math.min(devicePixelRatio||1,maxD))}
+let prev=0,manual=false,zm=1,bx=0,bz=0;
+function tick(dt,dry){
+  shake=Math.max(0,shake-dt*34);
+  if(G.mode==='play'){if(stop>0)stop-=dt;else{const k=slo>0?.35:1;slo-=dt;update(dt*k)}if(G.mode==='play'||G.mode==='end')hud()}else if(G.mode!=='pause')G.t+=dt;
+  const o={shake:calm||!DB.opt.shake?0:shake,dry};if(G.mode==='title')o.film=forsideKam(dt);   // forside.js
+  else if(G.p){const b=G.boss,z=G.kz,on=z?!z.doed||G.t-z.doed<4:b&&b.awake&&b.hp>0&&dist(b,G.p)<12,c=z?{x:KZK+2,y:KZK+2}:b,k=1-Math.exp(-dt*2.2),m=z?.56:.42,dx=on?(c.x-G.p.x)*m:0,dy=on?(c.y-G.p.y)*m:0;zm+=((on?z?.68:.8:1)-zm)*k;const u=samNu&&samNu.u,q=u?Math.min(1,k*2.2):k;if(u){zm+=(1.22-zm)*q;bx+=((u.x-G.p.x)/2+.95-bx)*q;bz+=((u.y-G.p.y)/2+.95-bz)*q}else{bx+=(dx-bx)*k;bz+=(dy-bz)*k}const f=G.focus||G.p;o.zoom=zm*(window.slagZoom&&G.mode==='play'?slagZoom(dt):1);o.fx=f.x+bx;o.fz=f.y+bz}
+  if(G.p){GFX.frame(G,G.mode==='pause'?0:dt,o);overlay()}
+}
+/* Måleren: billeder i sekundet, det langsomste øjeblik i de sidste ti sekunder og den grafik, telefonen har fået */
+const mt0={n:0,t:0,w:[]};
+function meter(raw){const el=$('fps'),on=!!DB.opt.fps;if(el.hidden===on)el.hidden=!on;if(!on||raw>1000)return;mt0.n++;mt0.t+=raw;mt0.m=Math.max(mt0.m||0,raw);if(mt0.t<500)return;
+  mt0.w.push(mt0.m);if(mt0.w.length>20)mt0.w.shift();el.textContent=`${Math.round(mt0.n*1000/mt0.t)} billeder/s, lavest ${Math.round(1000/Math.max(...mt0.w))}, ${['Let','Mellem','Flot'][qNow()]} ${Math.min(devicePixelRatio||1,maxD).toFixed(1).replace('.',',')}x`;mt0.n=mt0.t=mt0.m=0}
+function loop(n){if(manual)return;if(DB.opt.spar&&n-prev<30){requestAnimationFrame(loop);return}const raw=n-prev,dt=Math.min(.05,raw/1000||0);prev=n;tick(dt);meter(raw);
+  maalTik(raw);if(!document.hidden&&autoG()&&tempo(TT,raw,!maalNu&&!(G.foes||[]).some(e=>e.awake&&dist(e,G.p)<16),DB.opt.spar)){DB.tempo=TT.i;applyQ()}
+  requestAnimationFrame(loop)}
+/* klassernes figurer er kommet: tegn forsiden og helten igen */
+function hentKlasser(){if(!nyt()||PAKUD.har('N_krop'))return;GFX.nyeKlasser().then(()=>{last={};if(G.p)GFX.drop(G.p);if(G.mode==='title')drawTitle();else if(!$('menu').hidden)draw()},()=>setTimeout(hentKlasser,20000))}
+/* den valgte helts 3D-figur hentes i baggrunden, hvis den ikke nåede med ved starten. Til den er der, vises den gamle figur */
+const heltNu=()=>G.mode==='title'||!H?pickC:H.cls;
+const tegnHelt=()=>{last={};if(G.p)GFX.drop(G.p);if(G.mode==='title')drawTitle();else if(!$('menu').hidden)draw()};
+/* monstrenes færdige 3D-figurer hentes i baggrunden. Når de er her, eller valget skifter, tegnes alle fjender igen */
+const tegnMonstre=n=>{last={};for(const e of[...G.foes||[],...G.allies||[],...G.corpses||[],...G.npcs||[]])if(!n||M3.TIL[M3.slags(e)]===n)GFX.drop(e);if(!$('menu').hidden&&(!n||!M3.venter))draw()};
+/* monstrenes 3D-figurer hentes efter hånden, som områderne har brug for dem */
+const hentMonstre=()=>{if(!nyt()||!window.M3)return;M3.naar=tegnMonstre;const L=new Set(['skel']);for(const e of[...G.foes||[],...G.allies||[],...G.npcs||[]])L.add(M3.slags(e));M3.omraade(L)};
+HOOK.push(t=>{if(t==='build')hentMonstre()});
+/* tingene i verden er kommet: tegn området igen */
+if(window.VERDEN3D)VERDEN3D.naar=()=>GFX.igen();
+if(window.TING)TING.naar=()=>{if(!G.g||G.mode!=='play')return;for(const q of[...G.chests,...G.things||[],...G.gates||[]])GFX.drop(q);if(!G.fresh)G.fresh=2};
+function hentHelt(){const c=heltNu();if(!nyt()||!HELT3D.har(c)||HELT3D.klar(c)||!HELT3D.valgt())return;HELT3D.hent(c).then(()=>c===heltNu()&&tegnHelt(),()=>setTimeout(hentHelt,20000))}
+/* fjenderne i akt 2 og 3 hentes i baggrunden, når helten er på vej derud. Så tegnes området igen med de rigtige */
+let aktHent=0;
+function hentAkt(){if(aktHent||PAKUD.har('Q_tang')||!GFX.aktPak)return;aktHent=1;GFX.aktPak().then(()=>{for(const e of G.foes||[])GFX.drop(e);if(G.g&&G.mode==='play'&&AREAS[G.area].akt)G.fresh=1;last={};if(!$('menu').hidden)draw()},()=>{aktHent=0;setTimeout(()=>naerAkt()&&hentAkt(),20000)})}
+const naerAkt=()=>H&&(H.lvl>=14||AREAS[G.area]&&AREAS[G.area].akt||H.open&&(H.open.hjerte||H.open.kyst));
+HOOK.push(t=>{if(t==='build'&&naerAkt())hentAkt()});
+async function boot(){load();if(DB.opt.sprog)sprog(DB.opt.sprog);const bar=$('loadB');bar.style.width='30%';await GFX.init($('gl'));bar.style.width='80%';TT=nytTempo(clamp(DB.tempo|0,0,TEMPO.trin.length-1));size();applyQ();addEventListener('resize',size);if(window.onBoot)await window.onBoot();title();bar.style.width='100%';tick(1/60);$('load').hidden=true;requestAnimationFrame(loop);hentKlasser();hentHelt();hentMonstre();if(window.syncCloud)syncCloud().catch(e=>console.warn('sky',e&&e.message))}
+boot().catch(e=>{$('loadT').textContent='Spillet kunne ikke starte 3D-grafikken på denne enhed.';console.error(e)});
+const sprogValg=()=>`<div class="seg" role="group" aria-label="Sprog"><span>Sprog</span>${[['da','Dansk'],['en','English']].map(([k,n])=>`<button data-sprog="${k}" class="${(DB.opt.sprog||'da')===k?'on':''}">${n}</button>`).join('')}</div>`;
+const nytSprog=v=>{DB.opt.sprog=v;sprog(v);SFX.ui();persist()};
+window.gfxOpt=()=>`${window.LOOK?`<div class="seg" role="group" aria-label="Look"><span>Look</span>${[['ny','Nyt'],['gl','Gammelt']].map(([k,n])=>`<button data-look="${k}" class="${(DB.opt.look||'ny')===k?'on':''}">${n}</button>`).join('')}</div>`:''}${window.LOOK&&(DB.opt.look||'ny')==='ny'?`<div class="seg" role="group" aria-label="Heltens figur"><span>Heltens figur</span>${[['ny','Ny'],['gl','Den gamle']].map(([k,n])=>`<button data-helt="${k}" class="${(DB.opt.helt||'ny')===k?'on':''}">${n}</button>`).join('')}</div><div class="seg" role="group" aria-label="Monstrenes figurer"><span>Monstre</span>${[['ny','Nye figurer'],['gl','De gamle']].map(([k,n])=>`<button data-monstre="${k}" class="${(DB.opt.monstre||'ny')===k?'on':''}">${n}</button>`).join('')}</div><div class="seg" role="group" aria-label="Verdens udseende"><span>Verden</span>${[['ny','Ny'],['gl','Den gamle']].map(([k,n])=>`<button data-verden="${k}" class="${(DB.opt.verden||'ny')===k?'on':''}">${n}</button>`).join('')}</div>`:''}<div class="seg" role="group" aria-label="Grafik"><span>Grafik</span>${[['auto','Automatisk'],['2','Flot'],['1','Mellem'],['0','Let']].map(([k,n])=>`<button data-gfx="${k}" class="${(DB.opt.gfx===undefined?'auto':DB.opt.gfx)===k?'on':''}">${n}</button>`).join('')}</div><div class="seg" role="group" aria-label="Kamera"><span>Kamera</span>${[['naer','Tæt'],['normal','Normal'],['langt','Langt']].map(([k,n])=>`<button data-cam="${k}" class="${(DB.opt.cam||'normal')===k?'on':''}">${n}</button>`).join('')}</div>`;
+window.askedyb={get G(){return G},get H(){return H},get S(){return S},get C(){return C},DB,held,joy,tick:(...a)=>tick(...a),go:(...a)=>go(...a),wear,better,autoStat,useSkill,manual(v){manual=v}};
