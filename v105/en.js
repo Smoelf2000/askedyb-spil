@@ -3463,6 +3463,16 @@ Ny evne|New skill
 1 drab til en ny skikkelse|1 kill to a new form
 {0} drab til en ny skikkelse|{0} kills to a new form
 Dit udstyr og dit niveau beholder du.|You keep your gear and your level.
+Knoglelejren|The Bone Camp
+De døde har slået lejr og venter på nogen|The dead have made camp and are waiting for someone
+Hængetræet|The Hanging Tree
+Én af dem hænger der ikke mere|One of them no longer hangs there
+Klokkerens tårn|The Bell-ringer's Tower
+Klokken er væk. Vogteren blev|The bell is gone. Its keeper stayed
+Offerstenen|The Offering Stone
+Nogen ligger bundet og er stadig i live|Someone lies bound and is still alive
+Der er en vej ned under stenene|There is a way down beneath the stones
+Du har fundet alle stederne|You have found every place
 Lykkehjulet|The Wheel of Fortune
 Skæve Sune|Crooked Sune
 Skæve Sune i lejren lader dig satse guld. Det er svært at vinde|Crooked Sune in camp lets you bet gold. It is hard to win
@@ -3492,4 +3502,8 @@ Legendarisk ting|Legendary item
 Sjælden ting|Rare item
 Magisk ting|Magic item
 Ingenting|Nothing
-Rune|Rune`;
+Rune|Rune
+Den tabte last|The Lost Cargo
+Kuskene løb. Kasserne blev|The drivers ran. The crates stayed
+Den stille grav|The Silent Grave
+Her er der ingen, der følger efter dig|No one follows you here`;

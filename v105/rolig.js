@@ -126,12 +126,12 @@ function roFlok(c){const s=roTrin(),lv=G.lv,l=(c.foes||[]).filter(e=>e.hp>0),maa
 const flokR=flokHer;flokHer=function(c,o){return rolig()&&iMark()&&!o?roFlok(c):flokR(c,o)};
 const livRo=liv;liv=function(a,Z,s){if(!rolig()||a!=='mark')return livRo(a,Z,s);
   G.hs=[];G.flokke=[];G.genT=0;
-  if(s.y>50){const c={x:20,y:49,lv:1,foes:[]};foe('skel',20,48.6);if(roTrin())foe('skel',18.6,49.4);c.foes=G.foes.slice();G.flokke.push(c);heap(16.4,54.4,3,['krukke','krukke','kasse']);heap(20.6,53.2,3,['krukke','toende'])}
-  for(let i=0;i<4;i++){const c=sted(7);if(c)G.chests.push({x:c.x,y:c.y,open:0,r:pick([0,Math.PI/2,Math.PI/4])})}
+  if(s.y>N-14){const c={x:29,y:78,lv:1,foes:[]};foe('skel',29,77.6);if(roTrin())foe('skel',27.6,78.4);c.foes=G.foes.slice();G.flokke.push(c);heap(25.4,85.4,3,['krukke','krukke','kasse']);heap(29.6,83.2,3,['krukke','toende'])}
+  for(let i=0;i<6;i++){const c=sted(7);if(c)G.chests.push({x:c.x,y:c.y,open:0,r:pick([0,Math.PI/2,Math.PI/4])})}
   {const c=sted(7);if(c){G.shrines.push({x:c.x,y:c.y,k:pick(Object.keys(SHRINES))});G.props.push({m:'waystone',x:c.x,y:c.y,s:.62,r:0});G.lights.push({x:c.x,y:c.y,r:3,i:.8,c:'cold'});G.hs.push({x:c.x,y:c.y})}}
   roFlokke(ROLIG.flokke[roTrin()]);G.nFoes=G.foes.length;G.pots=G.pots.filter(o=>![...G.chests,...G.shrines,...G.gates,...G.hs].some(q=>dist(q,o)<1.2))};
 /* flere flokke, hvor der er plads. fra: aldrig nærmere helten end det */
-function roFlokke(antal,fra){for(let i=0;i<antal*4&&G.flokke.length<antal;i++){const c=sted(3.2,{fra:G.flokke,vand:1});if(c&&!(fra&&dist(c,G.p)<fra)&&!G.flokke.some(q=>dist(q,c)<VERDEN.flok.afstand)){G.flokke.push(c);flokHer(c)}}}
+function roFlokke(antal,fra){for(let i=0;i<antal*4&&G.flokke.length<antal;i++){const c=sted(3.2,{fra:G.flokke,vand:1});if(c&&!(fra&&dist(c,G.p)<fra)&&!G.flokke.some(q=>dist(q,c)<flokLuft())){G.flokke.push(c);flokHer(c)}}}
 /* et nyt trin: der kommer flere til alle de steder, man ikke kan se */
 function roVoks(){for(const c of G.flokke)if(dist(c,G.p)>ROLIG.syn)flokHer(c);roFlokke(ROLIG.flokke[2]-(roTrin()<2?4:0),ROLIG.syn);G.nFoes=Math.max(G.nFoes,G.foes.length)}
 /* ét lys ad gangen */

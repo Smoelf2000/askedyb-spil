@@ -21,7 +21,7 @@ const VEJ=['camp','mark','skov','slagge'];   // rækkefølgen, man møder dem i
 const HULER={mark:['Den druknede kælder','Smuglernes hul','Rævens grav'],skov:['Rodkælderen','Svampegrotten','Under den væltede eg'],slagge:['Den kolde skorsten','Slaggelommen','Smedens gemme']};
 /* landets tal */
 const BANEUD={x:26.5,y:16.1};
-const VERDEN={staa:.55,flok:{afstand:7.2,start:9,antal:13},genkom:{tid:30,fra:17,del:.6},haendelser:3,port:.85,klar:1.7,tyv:{t:15,guld:.55},ritual:{t:13,r:9.5},navn:{liv:1.7}};
+const VERDEN={fri:{vej:3.5,port:.6,langt:33,flok:20,syn:.78},staa:.55,flok:{afstand:7.2,start:9,antal:13},genkom:{tid:30,fra:17,del:.6},haendelser:3,port:.85,klar:1.7,tyv:{t:15,guld:.55},ritual:{t:13,r:9.5},navn:{liv:1.7}};
 /* pletter: [x, y, radius, hvor meget jord]. veje: punkter, vejen går igennem. porte står for enden af en vej og vender ned mod skærmen */
 const LAND={
   mark:{fro:4107,start:'camp',sten:[21,31],
@@ -40,6 +40,9 @@ LAND.mark.plads=[[29,47],[50,45],[38,28]];LAND.skov.plads=[[27,44],[21,27],[41,3
 const landAf=a=>VEJ.includes(a)?a:AREAS[a]&&AREAS[a].hjem||'camp';
 
 /* ---------- Terrænet ---------- */
+/* hvor langt der er fra hvert felt til en hovedvej */
+function vejAfstand(D){const W=Math.SQRT2,til=(k,q,v)=>{if(D[q]+v<D[k])D[k]=D[q]+v};for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const k=y*N+x;til(k,k-1,1);til(k,k-N,1);til(k,k-N-1,W);til(k,k-N+1,W)}for(let y=N-2;y>0;y--)for(let x=N-2;x>0;x--){const k=y*N+x;til(k,k+1,1);til(k,k+N,1);til(k,k+N+1,W);til(k,k+N-1,W)}}
+const flokLuft=()=>G.vejAf?VERDEN.fri.flok:VERDEN.flok.afstand;   // på de vide lande er der mere luft mellem flokkene
 let ankom=null;const senest={},kort={};   // hvor man kommer fra, sidste indgang pr. område, og det kort, man har set i dag
 function land(a){
   const L=LAND[a],r0=R;base(a,0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),E=G.earth=new Float32Array(N*N),T=G.hgt=new Float32Array(N*N),res=new Uint8Array(N*N),pl=new Uint8Array(N*N);G.land=1;G.vand=null;G.bakke=landBakke(L);G.ruiner=G.uruin=0;G.gates=[];G.rooms=[];R=rng(L.fro);
@@ -48,9 +51,11 @@ function land(a){
     const h=(i,j,s)=>{let v=Math.imul(i*374761393^j*668265263^s*69069^L.fro,1274126177);v^=v>>>15;return((Math.imul(v,1103515245)>>>8)&65535)/65535},ns=(x,y,s)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,p=u*u*(3-2*u),q=v*v*(3-2*v);return(h(i,j,s)*(1-p)+h(i+1,j,s)*p)*(1-q)+(h(i,j+1,s)*(1-p)+h(i+1,j+1,s)*p)*q};
     for(const z of Z)for(let y=3;y<N-3;y++)for(let x=3;x<N-3;x++){const d=Math.hypot(x+.5-z.x,y+.5-z.y),k=y*N+x;if(g[k]||d+(ns(x*.17,y*.17,1)-.5)*7+(ns(x*.5,y*.5,2)-.5)*2.4>z.r)continue;if(d>4&&ns(x*.24,y*.24,3)>.82)continue;g[k]=1;room[k]=1;pl[k]=z.i+1;E[k]=z.e*(.75+.5*ns(x*.3,y*.3,4))}
     // veje er brolagte, og hvor der ingen jord er, bliver de til broer
-    const way=(x,y,b=1)=>{for(let j=-1;j<=b;j++)for(let i=-1;i<=b;i++){const p=Math.floor(x)+i,q=Math.floor(y)+j,k=q*N+p;if(p<1||q<1||p>N-2||q>N-2)continue;if(!g[k])g[k]=1;E[k]=room[k]?.26:0;res[k]=1}};
-    for(const v of L.veje)for(let i=1;i<v.length;i++){const[ax,ay]=v[i-1],[bx,by]=v[i],n=Math.ceil(Math.hypot(bx-ax,by-ay)*2.5),mx=(ax+bx)/2+rnd(-2.5,2.5),my=(ay+by)/2+rnd(-2.5,2.5),kort=n<26;for(let s=0;s<=n;s++){const t=s/n,u=1-t;way(kort?ax+(bx-ax)*t:u*u*ax+2*u*t*mx+t*t*bx,kort?ay+(by-ay)*t:u*u*ay+2*u*t*my+t*t*by)}}
-    landAaben(L,{g,room,E,pl,Z,ns});
+    const vej=G.vejAf=L.hoved?new Float32Array(N*N).fill(99):null;   // felter til hovedveje (LAND[a].hoved), kun i de vide lande (marken.js)
+    const way=(x,y,b=1,e)=>{for(let j=-1;j<=b;j++)for(let i=-1;i<=b;i++){const p=Math.floor(x)+i,q=Math.floor(y)+j,k=q*N+p;if(p<1||q<1||p>N-2||q>N-2)continue;if(!g[k])g[k]=1;E[k]=e!==undefined?res[k]?Math.min(E[k],e):e:room[k]?.26:0;res[k]=1;if(vej&&b)vej[k]=0}};
+    for(const v of L.veje)for(let i=1;i<v.length;i++){const[ax,ay]=v[i-1],[bx,by]=v[i],n=Math.ceil(Math.hypot(bx-ax,by-ay)*2.5),mx=(ax+bx)/2+rnd(-2.5,2.5),my=(ay+by)/2+rnd(-2.5,2.5),kort=n<26;for(let s=0;s<=n;s++){const t=s/n,u=1-t,q=!vej||L.hoved.includes(v);way(kort?ax+(bx-ax)*t:u*u*ax+2*u*t*mx+t*t*bx,kort?ay+(by-ay)*t:u*u*ay+2*u*t*my+t*t*by,q?1:0,vej?q?.1:.6:undefined)}}
+    if(vej)vejAfstand(vej);
+    landAaben(L,{g,room,E,pl,Z,ns,res});
     for(let n=0;n<2;n++)for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){const k=y*N+x;if(g[k]===1&&!res[k]&&(g[k+1]?1:0)+(g[k-1]?1:0)+(g[k+N]?1:0)+(g[k-N]?1:0)<2)g[k]=pl[k]=0}
     const flood=()=>{const[sx,sy]=L.veje[0][0],s=sy*N+sx,q=[s],ok=new Uint8Array(N*N);ok[s]=1;for(let i=0;i<q.length;i++)for(const d of[1,-1,N,-N])if(g[q[i]+d]===1&&!ok[q[i]+d]){ok[q[i]+d]=1;q.push(q[i]+d)}return ok};
     {const ok=flood();for(let k=0;k<N*N;k++)if(g[k]===1&&!ok[k])g[k]=pl[k]=room[k]=0}
@@ -85,7 +90,7 @@ function land(a){
   const fra=ankom||senest[a]||L.start;ankom=null;senest[a]=fra;const q=G.gates.find(q=>q.til===fra);let s;if(fra==='sten'||!q)s={x:G.way.x+.9,y:G.way.y+1.1};else s=q.ud?{x:q.x+(q.x<6?2.2:q.x>N-7?-2.2:0),y:q.y+(q.y<6?2.2:q.y>N-7?-2.2:0)}:{x:q.x,y:q.y+1.5};
   if(!open(s.x,s.y))s={x:L.veje[0][0][0]+.5,y:L.veje[0][0][1]+.5};G.start=s;
   liv(a,Z,s);const seen=kort[a];if(seen)G.seen=seen;kort[a]=G.seen;
-  player(s.x,s.y,Math.atan2(31-s.y,31-s.x));ev('build')}
+  player(s.x,s.y,Math.atan2(N/2-1-s.y,N/2-1-s.x));ev('build')}
 const PYNT={
   mark({Z,put,house,jars,g}){for(const i of[0,1,4,6])put(Z[i],['grav','grav','grav','kors'],i===1?20:9,{r:0,s:[.95,1.15]});put(Z[1],'tomb',2,{gap:2,r:0});put(Z[1],'statue',2,{gap:2});house(Z[2],6,5,{hi:2.1});house(Z[2],4,3,{hi:1.4});house(Z[0],4,4);house(Z[3],5,4,{hi:1.7});house(Z[6],5,4,{hi:1.5});put(Z[4],'pillar',4,{r:0});put(Z[5],'statue',2,{gap:1});put(Z[4],'brazier',3,{lamp:{lr:7.5}});
     for(const z of Z){put(z,['trae','trae2'],z.i===7?10:3,{s:[.8,1.1]});put(z,'candles',4,{soft:1,lamp:{s:.3,h:.36,lr:3,li:.75}});put(z,'bones',2,{soft:1})}jars(Z[0],3,[3,5]);jars(Z[2],3,[3,6])},
@@ -96,21 +101,21 @@ const PYNT={
 function kryptMur(q){if(!window.TING||!TING.paa())return;const x=q.x|0,y=q.y|0,g=G.g;for(let j=-3;j<=0;j++)for(let i=-2;i<=2;i++)if(g[(y+j)*N+x+i]!==1)return;if([G.p,...G.foes,...G.allies||[]].some(e=>Math.abs(e.x-q.x)<2&&e.y>y-2.6&&e.y<y+.4))return;for(let j=-2;j<0;j++)for(let i=-1;i<=1;i++)g[(y+j)*N+x+i]=2}
 /* ---------- Fjender, kister og hændelser: nye, hver gang man kommer ---------- */
 const naa=(x,y)=>G.naas[(y|0)*N+(x|0)]===1&&open(x,y);
-const niveau=(z,s)=>{const F=G.F,t=clamp((dist(z,s)-8)/38,0,1);return F.lv+Math.round((F.til+(F.lv-AREAS[G.area].floors[0].lv)-F.lv)*t)};
-function sted(min,o={}){for(let t=0;t<120;t++){const z=o.z||pick(G.rooms).z,a=R()*TAU,d=Math.sqrt(R())*z.r*(z.v||1),x=(z.x+Math.cos(a)*d|0)+.5,y=(z.y+Math.sin(a)*d|0)+.5;if(!naa(x,y)||[1,-1,N,-N].some(k=>G.g[(y|0)*N+(x|0)+k]!==1)||!o.vand&&iVand(x,y))continue;const s={x,y};if([...G.gates,G.way,...G.plads,...(o.fra||[]),...G.chests,...G.things,...G.npcs,...G.hs].some(q=>dist(q,s)<min)||dist(G.start,s)<(o.start||VERDEN.flok.start))continue;s.z=z;return s}return null}
+const niveau=(z,s)=>{const F=G.F,V=G.vejAf,t=V?clamp((dist(z,s)-10)/57*VERDEN.fri.port+V[(z.y|0)*N+(z.x|0)]/VERDEN.fri.langt*clamp((dist(z,s)-10)/14,0,1),0,1):clamp((dist(z,s)-8)/38,0,1);return F.lv+Math.round((F.til+(F.lv-AREAS[G.area].floors[0].lv)-F.lv)*t)};
+function sted(min,o={}){const V=!o.z&&G.vejAf;for(let t=0;t<(V?260:120);t++){let z=o.z||pick(G.rooms).z,x,y;if(V){x=ri(5,N-6)+.5;y=ri(5,N-6)+.5;if(V[(y|0)*N+(x|0)]<VERDEN.fri.vej)continue;z=G.rooms.reduce((b,q)=>dist(q.z,{x,y})-q.z.r<dist(b,{x,y})-b.r?q.z:b,G.rooms[0].z)}else{const a=R()*TAU,d=Math.sqrt(R())*z.r*(z.v||1);x=(z.x+Math.cos(a)*d|0)+.5;y=(z.y+Math.sin(a)*d|0)+.5}if(!naa(x,y)||[1,-1,N,-N].some(k=>G.g[(y|0)*N+(x|0)+k]!==1)||!o.vand&&iVand(x,y))continue;const s={x,y};if([...G.gates,G.way,...G.plads,...(o.fra||[]),...G.chests,...G.things,...G.npcs,...G.hs].some(q=>dist(q,s)<min)||dist(G.start,s)<(o.start||VERDEN.flok.start))continue;s.z=z;return s}return null}
 const taet=(c,m)=>{for(let i=0;i<24;i++){const x=c.x+rnd(-m,m),y=c.y+rnd(-m,m);if(naa(x,y)&&walkable(c,{x,y}))return{x,y}}return{x:c.x,y:c.y}};
 function flokHer(c,o={}){const lv=G.lv;G.lv=c.lv=c.lv||niveau(c,LANDPORT());try{const n=G.foes.length;flok(c,o.mix||G.F.mix,m=>taet(c,3-m));c.foes=G.foes.slice(n);for(const e of c.foes)e.lv=G.lv}finally{G.lv=lv}}
 const LANDPORT=()=>{const L=LAND[G.area],q=L.ud[0];return{x:q.x,y:q.y}};
 function liv(a,Z,s){
   G.hs=[];G.flokke=[];G.genT=0;const L=LAND[a];
   // den første flok står, så man møder den med det samme
-  if(a==='mark'&&s.y>50){const c={x:20.5,y:49.5,lv:G.F.lv};for(const[k,x,y]of[['skel',19,49.5],['skel',21,48.5],['imp',18,47.5],['imp',20.5,47],['skel',17,49]])if(naa(x,y))foe(k,x,y);c.foes=G.foes.slice();G.flokke.push(c);heap(16.4,54.4,3,['krukke','krukke','kasse']);heap(20.6,53.2,3,['krukke','toende'])}
+  if(a==='mark'&&s.y>N-14){const c={x:29.5,y:75.5,lv:G.F.lv};for(const[k,x,y]of[['skel',28,75.5],['skel',30,74.5],['imp',27,73.5],['imp',29.5,73],['skel',26,75]])if(naa(x,y))foe(k,x,y);c.foes=G.foes.slice();G.flokke.push(c);heap(25.4,85.4,3,['krukke','krukke','kasse']);heap(29.6,83.2,3,['krukke','toende'])}
   for(let i=0,n=4+((L.aaben||{}).kister||0);i<n;i++){const c=sted(7);if(c)G.chests.push({x:c.x,y:c.y,open:0,r:pick([0,Math.PI/2,Math.PI/4])})}
   for(let i=0;i<2;i++){const c=sted(7);if(c){G.shrines.push({x:c.x,y:c.y,k:pick(Object.keys(SHRINES))});G.props.push({m:'waystone',x:c.x,y:c.y,s:.62,r:0});G.lights.push({x:c.x,y:c.y,r:3,i:.8,c:'cold'});G.hs.push({x:c.x,y:c.y})}}
   // den skjulte hule: den kan først ses, når man er tæt på
   {const c=sted(6,{start:14});if(c){const q={x:c.x,y:c.y,til:'hule',n:pick(HULER[a]),c:[.35,.8,.7],skjult:1,lv:niveau(c,LANDPORT())};G.gates.push(q);G.hs.push(c);for(let i=0;i<5;i++){const b=i/5*TAU+R();G.props.push({m:i%2?'rubble':'sten2',x:c.x+Math.cos(b)*.95,y:c.y+Math.sin(b)*.95,r:R()*6,s:rnd(.8,1.1)})}}}
   const v=Object.keys(HAEND).sort(()=>R()-.5);if((H.ch||{}).m9==='knus')v.unshift(...v.splice(v.indexOf('stjerne'),1));for(let i=0,n=0;i<v.length&&n<VERDEN.haendelser;i++){const c=sted(9,{start:13});if(!c)break;c.lv=niveau(c,LANDPORT());G.hs.push(c);HAEND[v[i]](c);n++}
-  for(let i=0,n=flokAntal();i<n*3&&G.flokke.length<n;i++){const c=sted(3.2,{fra:G.flokke.map(q=>q),vand:1});if(c&&!G.flokke.some(q=>dist(q,c)<VERDEN.flok.afstand)){G.flokke.push(c);flokHer(c)}}
+  for(let i=0,n=flokAntal();i<n*3&&G.flokke.length<n;i++){const c=sted(3.2,{fra:G.flokke.map(q=>q),vand:1});if(c&&!G.flokke.some(q=>dist(q,c)<flokLuft())){G.flokke.push(c);flokHer(c)}}
   G.nFoes=G.foes.length;G.pots=G.pots.filter(o=>![...G.chests,...G.shrines,...G.gates,...G.hs].some(q=>dist(q,o)<1.2))}
 const NAVNE=['Den sultne Asger','Rane Knoglekæbe','Søster Sod','Bue-Birthe','Den tredje bror','Halvard Uden Hoved','Mor Mørke','Ligtoget'];
 const HAEND={
@@ -158,7 +163,7 @@ HOOK.push((t,d)=>{if(!H)return;
       else if(r.t<=0){G.ritual=null;for(const e of nu){e.passive=0;e.messer=0;e.awake=true}const lv=G.lv;G.lv=r.lv+1;const s=taet(r,2),e=foe(pick(['golem','brute']),s.x,s.y,{el:1,awake:1,born:.8});e.name='Det kaldte';e.lv=G.lv;e.navn=1;G.lv=lv;SFX.roar();shake=Math.max(shake,14);ring(r.x,r.y,3.4,[.6,.2,1],0x8a4dff,6,.8);toast('Ritualet lykkedes','Noget svarede dem','#ff9a7a')}}}
   const f=G.stjerne;if(f&&!f.t&&dist(f,p)<8.5&&los(f,p)){f.t=1.5;toast('En stjerne falder','Nå den, før gløden dør','#9fd0ff');G.zones.push({type:'tele',form:'cirkel',x:f.x,y:f.y,r:2.1,l:1.5,m:1.5,dmg:16*DMM(f.lv)*.7,c:[.5,.75,1],lc:0x8ac0ff,sidst(){const lv=G.lv;G.lv=f.lv;for(let i=0;i<4;i++){const s=taet(f,2.6);foe('imp',s.x,s.y,{awake:1,born:.4+i*.15}).lv=f.lv}G.lv=lv;G.things.push({x:f.x,y:f.y,m:'gem',s:3,lab:'Faldet stjerne',on(){G.things=G.things.filter(o=>o!==this);H.ult=100;p.hp=S.hp;p.mp=S.mp;const k=pick(Object.keys(SHRINES)),D=SHRINES[k];addBuff(k,30,D[2],'sun');SFX.lvl();ring(p.x,p.y,3,[.5,.75,1],0x8ac0ff,1,.6);spill(f,'stjerne',f.lv);toast('Stjernens kraft',D[1]+', og din store evne er klar','#9fd0ff')}})}});G.stjerne=null}
   // landet fyldes langsomt op igen, men aldrig hvor man kan se det
-  if((G.genT+=d)>VERDEN.genkom.tid){G.genT=0;if(G.foes.length<G.nFoes*VERDEN.genkom.del){const c=pick(G.flokke.filter(c=>dist(c,p)>VERDEN.genkom.fra&&!c.foes.some(e=>e.hp>0)).concat(null));if(c)flokHer(c)}}
+  if((G.genT+=d)>VERDEN.genkom.tid){G.genT=0;if(G.foes.length<G.nFoes*VERDEN.genkom.del){const c=pick(G.flokke.filter(c=>dist(c,p)>VERDEN.genkom.fra*(G.vejAf?1.5:1)&&!c.foes.some(e=>e.hp>0)).concat(null));if(c)flokHer(c)}}
 });
 HOOK.push((t,e)=>{if(t==='kill'&&G.area!=='bane'&&e.k==='tyv'){spill(e,'tyv',e.lv);SFX.chest();toast('Skattetyven er fanget','','#ffd75e')}if(t==='kill'&&e.navn)spill(e,'haendelse',e.lv)});
 /* sidste rum i en hule er altid et skattekammer */

@@ -11,7 +11,7 @@ Object.assign(LAND.slagge,{aaben:{r:3.6,sti:.4,flok:3,kister:2}});
 Object.assign(LAND.kyst,{aaben:{r:4.8,sti:.86,vand:1,flok:3,kister:2}});
 Object.assign(LAND.vidde,{aaben:{r:4.8,sti:.66,flok:3,kister:2}});
 /* kaldes af land(), når pletter og stier er lagt, og før noget bliver stillet op */
-function landAaben(L,{g,room,E,pl,Z,ns}){const A=L.aaben;if(!A)return;
+function landAaben(L,{g,room,E,pl,Z,ns,res}){const A=L.aaben;if(!A)return;
   const D=new Float32Array(N*N).fill(99),W=Math.SQRT2;for(let k=0;k<N*N;k++)if(g[k])D[k]=0;
   const til=(k,q,v)=>{if(D[q]+v<D[k])D[k]=D[q]+v};
   for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const k=y*N+x;til(k,k-1,1);til(k,k-N,1);til(k,k-N-1,W);til(k,k-N+1,W)}
@@ -23,16 +23,18 @@ function landAaben(L,{g,room,E,pl,Z,ns}){const A=L.aaben;if(!A)return;
   const K=AABEN.kant;for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(!g[k]&&D[k]<A.r*(.2+1.5*ns(x*.1,y*.1,7)))ny(x,y)}
   // søer midt i landet: [x, y, radius]
   for(const[X,Y,q]of A.soe||[])for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(Math.hypot(x+.5-X,y+.5-Y)+(ns(x*.22,y*.22,9)-.5)*3.2>q||toer.some(([a,b])=>Math.hypot(a-x,b-y)<3.4))continue;if(!g[k])ny(x,y);G.vand=G.vand||new Uint8Array(N*N);G.vand[k]=1}
+  // klipper: [x, y, radius]. De rejser sig af jorden, og vejene går altid fri af dem
+  for(const[X,Y,q]of A.klip||[])for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(Math.hypot(x+.5-X,y+.5-Y)+(ns(x*.3,y*.3,11)-.5)*2.6>q||toer.some(([a,b])=>Math.hypot(a-x,b-y)<4))continue;let vej=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)vej|=res[k+j*N+i];if(!vej){g[k]=0;if(G.vand)G.vand[k]=0}}
   // små huller er bare i vejen
   const set=new Uint8Array(N*N);for(let s=0;s<N*N;s++){if(g[s]||set[s])continue;const q=[s];set[s]=1;for(let i=0;i<q.length;i++){const x=q[i]%N;for(const d of[1,-1,N,-N]){const k=q[i]+d;if(k<0||k>=N*N||d===1&&x===N-1||d===-1&&!x||g[k]||set[k])continue;set[k]=1;q.push(k)}}if(q.length<AABEN.hul)for(const k of q)ny(k%N,k/N|0)}
   if(THEMES[G.area].sand)for(let k=0;k<N*N;k++)if(!g[k])E[k]=1;   // der er også sand uden om banen
   // en plet, der har fået mere jord, skal også have sine ting spredt ud over den
   for(const z of Z)z.v=1.3}
-/* bakkerne: 96x96 højder, der også dækker det uden om banen. Spillet er stadig fladt; det er kun billedet, der løfter sig (hoj() i gfx.js).
+/* bakkerne: højderne for banen og 16 felter uden om. Spillet er stadig fladt; det er kun billedet, der løfter sig (hoj() i gfx.js).
    LAND[a].bakke: {h: hvor høje, l: hvor lange i felter, skarp: om de er spidse som klitter, trin: hvor mange afsatser bjerget har, fod: [x, y, radius] steder, der er flade}. Omkring søer er der altid fladt */
-function landBakke(L){const B=L.bakke;if(!B)return null;const A=new Float32Array(96*96),q=L.fro%97,s=(x,y,l)=>Math.sin(x/l+q)*Math.cos(y/l*.83-q*1.7)+.5*Math.sin((x*.6+y*.9)/l*1.7+q*2.3)+.35*Math.sin((x*.9-y*.5)/l*2.6-q),
+function landBakke(L){const B=L.bakke;if(!B)return null;const M=N+32;const A=new Float32Array(M*M),q=L.fro%97,s=(x,y,l)=>Math.sin(x/l+q)*Math.cos(y/l*.83-q*1.7)+.5*Math.sin((x*.6+y*.9)/l*1.7+q*2.3)+.35*Math.sin((x*.9-y*.5)/l*2.6-q),
     F=[...(B.fod||[]),...((L.aaben||{}).soe||[]).map(([x,y,r])=>[x,y,r+2.5]),...L.porte.map(p=>[p.x,p.y,2])];
-  for(let j=0;j<96;j++)for(let i=0;i<96;i++){const x=i-16,y=j-16;let v=s(x,y,B.l/6.283)/1.85;v=B.skarp?1-Math.abs(v)*1.5:v*.5+.5;v=Math.max(0,Math.min(1,v));v=v*v*(3-2*v);if(B.trin){const q=v*B.trin,f=q%1,u=Math.max(0,Math.min(1,(f-.3)/.4));v=(q-f+u*u*(3-2*u))/B.trin}for(const[a,b,r]of F){const d=Math.hypot(x-a,y-b);v*=Math.max(0,Math.min(1,(d-r)/7))}A[j*96+i]=v*B.h}return A}
+  for(let j=0;j<M;j++)for(let i=0;i<M;i++){const x=i-16,y=j-16;let v=s(x,y,B.l/6.283)/1.85;v=B.skarp?1-Math.abs(v)*1.5:v*.5+.5;v=Math.max(0,Math.min(1,v));v=v*v*(3-2*v);if(B.trin){const q=v*B.trin,f=q%1,u=Math.max(0,Math.min(1,(f-.3)/.4));v=(q-f+u*u*(3-2*u))/B.trin}for(const[a,b,r]of F){const d=Math.hypot(x-a,y-b);v*=Math.max(0,Math.min(1,(d-r)/7))}A[j*M+i]=v*B.h}return A}
 const iVand=(x,y)=>!!G.vand&&G.vand[(y|0)*N+(x|0)]===1&&!(G.bro&&G.bro[(y|0)*N+(x|0)]);   // på en gangbro (G.bro) går man tørt over vandet
 /* et større land har flere flokke, men ikke tættere sammen */
 const flokAntal=()=>VERDEN.flok.antal+(((LAND[G.area]||{}).aaben||{}).flok||0);
