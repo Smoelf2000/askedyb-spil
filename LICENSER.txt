@@ -296,7 +296,9 @@ Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
   "Fantasy: Lament for a Warrior's Soul" af RandomMind, https://opengameart.org/content/fantasy-lament-for-a-warriors-soul
   "frozen orchard" af Bobjt, https://opengameart.org/content/frozen-orchard
   "JRPG Pack 3 Evil" af SubspaceAudio, https://opengameart.org/content/jrpg-pack-3-evil
+  "Medieval: King's Feast" af RandomMind, https://opengameart.org/content/medieval-kings-feast
   "Medieval: The Bard's Tale" af RandomMind, https://opengameart.org/content/medieval-the-bards-tale
+  "Medieval: The Old Tower Inn" af RandomMind, https://opengameart.org/content/medieval-the-old-tower-inn
   "Medieval: Victory Theme" af RandomMind, https://opengameart.org/content/medieval-victory-theme
   "Orchestra Loop" af HaelDB, https://opengameart.org/content/orchestra-loop
   "The Devil" af Tarush Singhal, https://opengameart.org/content/the-devil
