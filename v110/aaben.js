@@ -17,12 +17,12 @@ function landAaben(L,{g,room,E,pl,Z,ns,res}){const A=L.aaben;if(!A)return;
   for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const k=y*N+x;til(k,k-1,1);til(k,k-N,1);til(k,k-N-1,W);til(k,k-N+1,W)}
   for(let y=N-2;y>0;y--)for(let x=N-2;x>0;x--){const k=y*N+x;til(k,k+1,1);til(k,k+N,1);til(k,k+N+1,W);til(k,k+N-1,W)}
   const naermest=(x,y)=>Z.reduce((b,z)=>{const d=Math.hypot(z.x-x,z.y-y)-z.r;return d<b[0]?[d,z]:b},[99])[1],V=A.vand?G.vand=new Uint8Array(N*N):null;
-  const ny=(x,y)=>{const k=y*N+x,z=naermest(x,y);g[k]=1;room[k]=1;pl[k]=z.i+1;E[k]=A.vand?.9:Math.min(1,z.e*(.8+.6*ns(x*.3,y*.3,4)));if(V&&!toer.some(([a,b])=>Math.hypot(a-x,b-y)<3.4))V[k]=1},
-    toer=[...L.porte,...L.ud].map(q=>[q.x,q.y+(L.ud.includes(q)?0:1)]).concat([L.sten]);   // porte og vejsten står altid tørt
+  const ny=(x,y)=>{const k=y*N+x,z=naermest(x,y);g[k]=1;room[k]=1;pl[k]=z.i+1;E[k]=A.vand?.9:Math.min(1,z.e*(.8+.6*ns(x*.3,y*.3,4)));if(V&&!toer.some(([a,b,r=3.4])=>Math.hypot(a-x,b-y)<r))V[k]=1},
+    toer=[...L.porte,...L.ud].map(q=>[q.x,q.y+(L.ud.includes(q)?0:1)]).concat([L.sten],(VIDDER[G.area]||{steder:[]}).steder.map(s=>[s.x,s.y,6.5]));   // porte, vejsten og stederne i de vide lande står altid tørt
   if(A.sti)for(let k=0;k<N*N;k++)if(g[k]&&(!room[k]||Math.abs(E[k]-.26)<.001))E[k]=A.sti;
   const K=AABEN.kant;for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(!g[k]&&D[k]<A.r*(.2+1.5*ns(x*.1,y*.1,7)))ny(x,y)}
   // søer midt i landet: [x, y, radius]
-  for(const[X,Y,q]of A.soe||[])for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(Math.hypot(x+.5-X,y+.5-Y)+(ns(x*.22,y*.22,9)-.5)*3.2>q||toer.some(([a,b])=>Math.hypot(a-x,b-y)<3.4))continue;if(!g[k])ny(x,y);G.vand=G.vand||new Uint8Array(N*N);G.vand[k]=1}
+  for(const[X,Y,q]of A.soe||[])for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(Math.hypot(x+.5-X,y+.5-Y)+(ns(x*.22,y*.22,9)-.5)*3.2>q||toer.some(([a,b,r=3.4])=>Math.hypot(a-x,b-y)<r))continue;if(!g[k])ny(x,y);G.vand=G.vand||new Uint8Array(N*N);G.vand[k]=1}
   // klipper: [x, y, radius]. De rejser sig af jorden, og vejene går altid fri af dem
   for(const[X,Y,q]of A.klip||[])for(let y=K;y<N-K;y++)for(let x=K;x<N-K;x++){const k=y*N+x;if(Math.hypot(x+.5-X,y+.5-Y)+(ns(x*.3,y*.3,11)-.5)*2.6>q||toer.some(([a,b])=>Math.hypot(a-x,b-y)<4))continue;let vej=0;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)vej|=res[k+j*N+i];if(!vej){g[k]=0;if(G.vand)G.vand[k]=0}}
   // små huller er bare i vejen

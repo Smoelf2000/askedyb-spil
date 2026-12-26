@@ -14,7 +14,7 @@ function audio(){
   if(AC){if(AC.state!=='running')AC.resume();return}
   try{AC=new(window.AudioContext||window.webkitAudioContext)();lydnet();setInterval(()=>MUSIK.tik(),90)}catch(e){AC=null}
 }
-function volume(){if(!AC)return;const o=DB.opt;busS.gain.value=o.mute?0:o.vol;busM.gain.value=o.mute?0:o.music*.8;busA.gain.value=o.mute?0:o.omg}
+function volume(){if(!AC)return;const o=DB.opt;busS.gain.value=o.mute?0:o.vol;busM.gain.cancelScheduledValues(0);busM.gain.value=o.mute?0:o.music*.8;busA.gain.value=o.mute?0:o.omg}
 /* Optagede lyde. lyd_1.js (LYDE: effekter, stemmer og enkeltlyde) og lyd_2.js (LYDRING: omgivelser i ring) er bygget af tools/lyd/byg.py.
    De korte pakkes ud, når siden er hentet, resten første gang de skal bruges. En lyd, der ikke er klar, bliver bare ikke hørt */
 const LYDBANK=(()=>{
@@ -44,16 +44,25 @@ addEventListener('load',()=>setTimeout(()=>LYDBANK.korte(),600));
 const lastS={};
 /* Hver effekt har sin egen styrke. Tallene er fundet med tools/lyd.js, så slag og eksplosioner også kan høres i en telefons lille
    højttaler, der næsten intet gengiver under 350 Hz. Kanalen "varme" mætter lyden let, og det giver de dybe slag overtoner */
-const STYRKE={die:0.68,pot:0.25,ult:1.07,spin:0.66,dash:0.83,guard:0.96,parry:1.83,crack:1.51,smash:1.33,roar:0.87,forge:0.4,ui:0.19,talk:0.34,tung:1.97,legende:0.67,serie:2.09,rival:0.79,frit:0.31,vindstoed:0.35,ambolt:0.84,knit:0.36,torden:1.03,rune:0.63,klokke:0.36,skridt:0.1,hjerte:0.69,swing:0.28,hit:0.78,kill:0.88,hurt:2.26,gold:0.63,item:0.45,rare:0.42,combo:1.14,lvl:0.4,chest:0.49,bolt:0.9,zap:1.18,boom:1.7};
+const STYRKE={die:0.68,pot:0.25,ult:1.07,spin:0.66,dash:0.83,guard:0.96,parry:1.83,crack:1.51,smash:1.33,roar:0.87,forge:0.4,ui:0.19,talk:0.34,tung:1.97,legende:0.67,serie:2.09,rival:0.79,frit:0.31,vindstoed:0.35,ambolt:0.84,knit:0.36,torden:1.03,rune:0.63,klokke:0.36,skridt:0.1,hjerte:0.69,swing:0.28,hit:0.78,kill:0.88,hurt:2.26,gold:0.63,item:0.45,rare:0.42,combo:1.14,lvl:0.4,chest:0.49,bolt:0.9,zap:1.18,boom:1.7,anslag:0.8,itu:1.15,ultstart:0.55,ultbrag:1.28};
 let varme=null,lysere=null,kanaler={};
 function kanal(n){let k=kanaler[n];if(!k){k=kanaler[n]=AC.createGain();k.gain.value=STYRKE[n]||1;k.connect(lysere)}return k}
 /* f får s(navn, styrke, valg), som spiller en optagelse på effektens egen kanal i en lidt ny tonehøjde hver gang */
 const sfx=(n,gap,f)=>(...a)=>{if(!AC||DB.opt.mute)return;const t=AC.currentTime;if(t-(lastS[n]||-9)<gap)return;lastS[n]=t;const bus=kanal(n),p=.95+Math.random()*.1;f((navn,v=1,o={})=>LYDBANK.spil(navn,{...o,v,r:p*(o.r||1),t:o.om?t+o.om:0,bus}),...a)};
 const mand=()=>typeof H!=='undefined'&&H&&/^(weaver|knight|binder)$/.test(H.cls);
 let stoenT=-9;
+const artK=A=>{const a=A||(typeof artNu!=='undefined'?artNu:null);return a?a.k:''};
+/* musikken træder et øjeblik tilbage, så den ultimative evne har pladsen */
+function daemp(til,sek){if(!AC||!busM||!AC.createGain)return;const g=busM.gain,t=AC.currentTime,v=DB.opt.mute?0:DB.opt.music*.8;g.cancelScheduledValues(t);g.setTargetAtTime(v*til,t,.04);g.setTargetAtTime(v,t+sek,.35)}
 const SFX={
   // m: 1 for bue, 2 for magi. Heltens egne skud er pile hos Falkejægeren og magi hos de andre
   swing:sfx('swing',.05,(s,m,b)=>m===2||m&&m!==1&&!(H&&H.cls==='falk')?s('bolt',.45,{r:1.15}):m?s('bue',1,{rum:.05}):s(b?'swingstor':'swing',b?1.2:1,{rum:.05})),
+  // oven på selve slaget: det, evnen er lavet af. trin 0 almindeligt, 1 tungt, 2 kritisk, 3 ultimativt
+  anslag:sfx('anslag',.055,(s,k,q=0)=>{const v=[.32,.55,.85,.7][q];({knus(){s('tung',v*.8,{r:1.15});if(q)s('hitsten',v*.6)},ild(){s('bolt',v,{r:1.35})},is(){s('smashkrukke',v*.8,{r:1.55})},lyn(){s('zap',v,{r:1.2})},skygge(){s('r_aand',v*.6,{r:.8});s('hit',v*.6,{r:.8})},ben(){s('hitknogle',v,{r:.9})},pil(){s('hitklik',v*.7,{r:1.2})},lys(){s('parry',v*.35,{r:.7,rum:.3})},gift(){s('smashsaek',v,{r:.8})}}[k]||(()=>{if(q>1)s('swingstor',v*.5,{r:1.2})}))();if(q===2)s('crack',.42,{r:1.2});if(q===3)s('killstor',.5,{r:.9})}),
+  // en fjende slået i stykker, efter hvad den er lavet af
+  itu:sfx('itu',.07,(s,k)=>{s('killstor',.8,{rum:.15});({is(){s('smashkrukke',1,{r:1.2,rum:.25})},knogle(){s('hitknogle',1.1,{r:.75,rum:.12});s('smashtrae',.5,{r:1.3,om:.04})},sten(){s('crack',1,{rum:.15});s('hitsten',.8)},aand(){s('r_aand_d',.9,{r:.8,rum:.3})}}[k]||(()=>s('smashsaek',1,{r:.75})))()}),
+  ultstart:sfx('ultstart',.5,(s,k)=>{daemp(.35,1.2);s('vindstoed',.7,{r:1.5});s({lys:'klokke',ben:'r_dybt',ild:'bolt',pil:'bue'}[k]||'r_aand',.85,{r:.7,rum:.5})}),
+  ultbrag:sfx('ultbrag',.09,(s,k,v=1)=>{if(v>=1)daemp(.3,.9);s('boom',v,{r:.7,rum:.25});s('tung',v*.9,{r:.75});if(v>=1){s('torden',.8,{rum:.2});s('killstor',.9,{r:.8})}({lys(){s('klokke',.8+.4*v,{r:1.05-.3*v,rum:.4})},ben(){s('hitknogle',v,{r:.65,rum:.2})},skygge(){s('krit',v,{r:.8,rum:.2})},pil(){s('swingstor',1.2*v,{r:.8});s('hitsten',v*.7)},ild(){s('crack',v,{r:.8,rum:.2})}}[k]||(()=>{}))()}),
   hit:sfx('hit',.035,(s,c,k)=>{const n=STOF[k];if(c)s('krit',1.15,{rum:.08});s(n||'hit',c?.5:k==='aand'?.6:1,{rum:.08})}),
   kill:sfx('kill',.05,(s,b)=>s(b?'killstor':'kill',b?1.3:1,{rum:.1})),
   hurt:sfx('hurt',.12,s=>{s('hurt',1,{rum:.05});const t=AC.currentTime;if(mand()&&t-stoenT>1.6&&Math.random()<.45){stoenT=t;s('stoen',.8,{om:.03,rum:.08})}}),
@@ -64,7 +73,8 @@ const SFX={
   serie:sfx('serie',.2,(s,n=1)=>s('serie',.8+.1*Math.min(4,n),{r:1.08-.05*Math.min(4,n)})),combo:sfx('combo',.3,s=>s('combo')),lvl:sfx('lvl',.3,s=>s('lvl',1,{sen:1})),
   rival:sfx('rival',1,s=>s('rival',1,{sen:1})),frit:sfx('frit',.5,s=>s('frit',1,{sen:1})),vindstoed:sfx('vindstoed',2,s=>s('vindstoed',1,{sen:1})),
   chest:sfx('chest',.2,s=>s('chest',1,{sen:1})),pot:sfx('pot',.1,s=>s('pot')),
-  bolt:sfx('bolt',.05,s=>s('bolt',1,{rum:.1})),zap:sfx('zap',.05,s=>s('zap',1,{rum:.12})),boom:sfx('boom',.07,s=>s('boom',1,{rum:.12,sen:1})),ult:sfx('ult',.5,s=>s('ult',1,{sen:1})),
+  // hver slags evne har sin egen klang (ARTER i tyngde.js)
+  bolt:sfx('bolt',.05,(s,A)=>({is(){s('smashkrukke',.5,{r:1.5,rum:.2});s('vindstoed',.5,{r:1.6})},lys(){s('bolt',.55,{r:.8,rum:.25});s('parry',.22,{r:.6,rum:.4})},ben(){s('hitknogle',.9,{r:.8,rum:.12});s('swingstor',.5)},snit(){s('swing',2.4,{r:1.25});s('knit',1.2,{om:.04})},pil(){s('bue',1.6,{rum:.05})},skygge(){s('bolt',.6,{r:.62,rum:.3});s('r_aand',.35,{r:.8})},gift(){s('r_boble',.6);s('bolt',.4,{r:.8})}}[artK(A)]||(()=>s('bolt',1,{rum:.1})))()),zap:sfx('zap',.05,s=>s('zap',1,{rum:.12})),boom:sfx('boom',.07,(s,A)=>({is(){s('smashkrukke',.75,{r:1.3,rum:.2});s('crack',.6,{r:1.25});s('boom',.35,{r:1.3})},knus(){s('boom',.75,{r:.78,rum:.15});s('crack',.7,{r:.85})},lys(){s('boom',.8,{r:1.15,rum:.3});s('parry',.25,{r:.55,rum:.5})},skygge(){s('boom',.8,{r:.68,rum:.3});s('r_aand',.4,{r:.7})},ben(){s('hitknogle',1,{r:.7,rum:.15});s('boom',.6,{r:.85})}}[artK(A)]||(()=>s('boom',1,{rum:.12,sen:1})))()),ult:sfx('ult',.5,s=>s('ult',1,{sen:1})),
   spin:sfx('spin',.1,s=>s('spin',1,{rum:.05})),dash:sfx('dash',.1,s=>s('dash')),guard:sfx('guard',.1,s=>s('guard',1,{rum:.08})),
   parry:sfx('parry',.08,(s,fint)=>{s('parry',fint?1.15:1,{rum:.15});if(fint)s('tung',.5)}),crack:sfx('crack',.15,s=>s('crack',1,{rum:.12})),
   smash:sfx('smash',.03,(s,k)=>s(k==='kasse'||k==='toende'?'smashtrae':k==='saek'?'smashsaek':'smashkrukke',1,{rum:.06})),
