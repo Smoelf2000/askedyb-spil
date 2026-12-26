@@ -19,6 +19,7 @@ const AABNER={
   oeve:[()=>byHar(1),'Broen er faldet i dybet. Når Abbed Morvar er væk, tør vi hente tømmer til en ny.'],
   lund:[()=>byHar(1)||folk('odd')>0||Object.keys(H.boss||{}).length>0,'Derovre ligger Mindelunden. Vi bygger broen, når der er en sejr at mindes.'],
   gamle:[()=>byTrin()>1,'Den gamle by. Halvdelen af broen ligger i dybet. Så længe Kharn lever, går ingen derover.'],
+  hjem:[()=>byAaben('oeve'),''],
   oevre:[()=>byTrin()>2,'Låst indefra. Edda siger, at den åbner sig, når Stemmen tier.']};
 const byAaben=id=>!AABNER[id]||AABNER[id][0]();
 /* tre trin hver. giver: det, trinnet gør. plet: hvor man står for at bygge */
@@ -26,10 +27,11 @@ const BYG={
   smedje:{n:'Smedjen',plet:[35.6,16.6],giver:['Alt hos Brok koster 10 % mindre.','Alt hos Brok koster 20 % mindre, og nyt udstyr fra ham er +1 fra starten.','Alt hos Brok koster 30 % mindre, nyt udstyr er +2, og han kan forstærke én gang mere.']},
   torv:{n:'Torvet',plet:[9.2,16.6],giver:['Ylva har to varer mere.','Ylva har fire varer mere, og én af dem hører altid til et sæt.','Alt hos Ylva koster 15 % mindre.']},
   kro:{n:'Kroen',plet:[19.6,40],giver:['Du går mæt ud ad porten: 6 % mere liv i 10 minutter.','Du går mæt ud ad porten: 9 % mere liv i 15 minutter.','Du går mæt ud ad porten: 12 % mere liv i 20 minutter.']},
-  taarn:{n:'Tårnet',plet:[39.4,30.6],giver:['Når du går ud, står den nærmeste kiste på dit kort.','Når du går ud, står de to nærmeste kister på dit kort.','Når du går ud, står de tre nærmeste kister på dit kort.']}};
+  taarn:{n:'Tårnet',plet:[39.4,30.6],giver:['Når du går ud, står den nærmeste kiste på dit kort.','Når du går ud, står de to nærmeste kister på dit kort.','Når du går ud, står de tre nærmeste kister på dit kort.']},
+  hjem:{n:'Dit hjem',plet:[35.4,45.4],giver:['En hytte med plads til fire våben på væggen. En nat i sengen giver 10 % mere erfaring i 15 minutter.','Et rigtigt hus med plads til seks våben. En nat i sengen giver 15 % mere erfaring i 15 minutter.','Din egen gård med plads til otte våben. En nat i sengen giver 20 % mere erfaring i 20 minutter.']}};
 const BYPRIS=[[250,0],[3000,40],[12000,120]],BYKRAV=[0,1,3],MAETTE=[[6,600],[9,900],[12,1200]],BYTUR={drab:12,foerst:40};
 /* må den bygges nu? ellers en grund */
-const bygNej=id=>{const l=bygT(id);if(l>2)return'Færdig';if(id==='taarn'&&!byAaben('oeve')||byTrin()<BYKRAV[l]&&!(H.byGl&&BYKRAV[l]<2))return'Når '+(BYKRAV[l]>1?'Stemmen':'Abbed Morvar')+' er faldet';return''};
+const bygNej=id=>{const l=bygT(id);if(l>2)return'Færdig';if((id==='taarn'||id==='hjem')&&!byAaben('oeve')||byTrin()<BYKRAV[l]&&!(H.byGl&&BYKRAV[l]<2))return'Når '+(BYKRAV[l]>1?'Stemmen':'Abbed Morvar')+' er faldet';return''};
 function bygOp(id){const l=bygT(id);if(l>2||bygNej(id)||!betalt(...BYPRIS[l]))return false;H.byg[id]=l+1;if(id==='torv')stock.length=0;byHaendt('byg');calc();ev('bygget',id);persist();return true}
 
 /* ---------- Bygmesteren ---------- */
@@ -85,8 +87,9 @@ function byKvarter(K){const{P,B,lamp,lys,skaer,lygte,jord}=K,t=byTrin(),g=G.g;
     plet('kikkert',51.2,18.8,'Stjernekikkerten',H.byKi?'Skyerne er i vejen':'Se efter noget sjældent',kikkerten);
     if(!fund('oevre')){P('chest',54.4,19.6,{r:-V90});plet('oevre',53.6,19.7,'Vogterens kiste','Den har ventet på dig',vogterKiste,1.2)}}
   else G.lights.push({x:47,y:20,r:9,i:.9,c:'cold'});
+  hjemStil(K);
   plet('statue',26.7,22.8,'Statuen','Læs på soklen',statuen,1.3);
-  for(const id in BYG)if(id!=='taarn'||byAaben('oeve'))plet('byg_'+id,...BYG[id].plet,BYG[id].n,bygT(id)>2?'Færdig':`Trin ${bygT(id)} af 3`,()=>bygVis(id),1.4);
+  for(const id in BYG)if(id!=='taarn'&&id!=='hjem'||byAaben('oeve'))plet('byg_'+id,...BYG[id].plet,BYG[id].n,bygT(id)>2?'Færdig':`Trin ${bygT(id)} af 3`,()=>bygVis(id),id==='hjem'?1.25:1.4);
 }
 /* statuen ved bålet: navnet står der, når Stemmen er faldet. heltNavn() er heltens eget navn, hvis den har et */
 function statuen(){const n=byTrin()<3?'':typeof window.heltNavn==='function'&&heltNavn()||tr(CLS[H.cls].n);tale(n,'',n?'I soklen er der hugget nye ord: Gik ned. Kom op igen.':'Ansigtet er slidt væk. Nogen har gjort soklen ren, som om de venter på et nyt navn.',1)}
@@ -167,7 +170,7 @@ HOOK.push((t,d)=>{if(!H||H.laan)return;
   if(t==='item'&&d&&d.q===4&&!G.safe){byHaendt('sagn');return}
   if(t==='revne'){byHaendt('revne');return}
   if(t==='build'){if(G.area!=='camp')return;H.byg=H.byg||{};H.byF=H.byF||{};
-    if(H.kills-(H.byK||0)>=BYTUR.drab){H.byK=H.kills;H.byA=H.byKi=0;if(!H.nyt)nytNy()}
+    if(H.kills-(H.byK||0)>=BYTUR.drab){H.byK=H.kills;H.byA=H.byKi=0;H.hvilK=0;dagNy();if(!H.nyt)nytNy()}
     const n=npcAt('grethe',GRETHE[0],GRETHE[1],'enc','Bygmester');n.a=GRETHE[2];n.enc=grethe;nytSaet();beboere();return}
   if(t!=='enter')return;const fra=byFra;byFra=G.area;
   if(G.area==='camp'){let v=1.2;const trin=byTrin(),nye=Object.keys(BEBOERE).filter(k=>bor(k)&&!H.byF[k]);

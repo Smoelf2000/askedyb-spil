@@ -3935,4 +3935,196 @@ Genvej til lejren|Shortcut to camp
 En genvej er åben|A shortcut has opened
 Den går hjem til lejren, og du kan gå tilbage igen|It leads home to camp, and you can come back again
 Vejen deler sig|The road divides
-Den døde skov er vejen i historien. Sangskoven er en stille omvej|The Dead Forest is the way of the story. The Singing Wood is a quiet detour`;
+Den døde skov er vejen i historien. Sangskoven er en stille omvej|The Dead Forest is the way of the story. The Singing Wood is a quiet detour
+Prøvesten: {0}|Trial Stone: {0}
+En prøvesten er vågnet: {0}|A trial stone has awoken: {0}
+Prøven er bestået: {0}|Trial passed: {0}
+Prøvestenen sover igen|The trial stone sleeps again
+Den venter på dig|It is waiting for you
+Sværmen|The Swarm
+Rækken|The Line
+Kredsen|The Circle
+Horden|The Horde
+Udfordreren|The Challenger
+Parret|The Pair
+Mange, svage og tæt sammen|Many, weak and close together
+De står på linje|They stand in a line
+Skytter hele vejen rundt|Archers all around
+Din store evne er ladet|Your ultimate is charged
+Én, der er værd at prøve kræfter med|One worth testing yourself against
+To stærke på én gang|Two strong ones at once
+Prøvet og bestået|Tried and Proven
+Bestå {0} styrkeprøver|Pass {0} trials of strength
+Tilbage fra de døde|Back from the Dead
+Saml {0} dødsmærker|Collect {0} death marks
+Dødsporten|The Death Gate
+Dødsport: {0}|Death Gate: {0}
+Dødsporte|Death Gates
+Dødsport, trin {0}: kræver niveau {1}|Death Gate, tier {0}: requires level {1}
+Dødsmærker: {0} af {1}|Death marks: {0} of {1}
+{0}: trin {1}, kræver niveau {2}|{0}: tier {1}, requires level {2}
+Porten kræver niveau {0}|The gate requires level {0}
+Gå ind igen, hvis du tør alligevel|Enter again if you dare anyway
+Du har fundet en dødsport|You have found a Death Gate
+Den kræver niveau {0}. Den er kun for den, der har lyst|It requires level {0}. It is only for those who want it
+Du har fået et dødsmærke|You have earned a death mark
++{0} % skade og +{1} % liv for altid. {2} af {3}|+{0}% damage and +{1}% life forever. {2} of {3}
+Porten er åben til trin {0}|The gate is open to tier {0}
+Fæld herren, eller gå op igen|Slay the master, or go back up
+Du er stærk nok til dødsporten i {0}|You are strong enough for the Death Gate in {0}
+Den første krypt|The First Crypt
+Rodens underside|The Underside of the Root
+Køkkenet under kroen|The Kitchen Beneath the Inn
+Galgehulen|The Gallows Cave
+Den sorte sols kammer|Chamber of the Black Sun
+Den nederste esse|The Lowest Forge
+Under tidevandet|Beneath the Tide
+Den tolvte time|The Twelfth Hour
+Isens hjerte|Heart of the Ice
+Den knuste tone|The Shattered Note
+Abbed Ulrik den Glemte|Abbot Ulrik the Forgotten
+Rodfader|Root Father
+Kokken Slam|Slam the Cook
+Den Hængte|The Hanged One
+Den Sorte Sol|The Black Sun
+Hammerfader Dorn|Hammerfather Dorn
+Den Druknede Søster|The Drowned Sister
+Natvægter Tolv|Night Watchman Twelve
+Isjomfruen|The Ice Maiden
+Den Knuste Tone|The Shattered Note
+Morvar fik klokken efter mig. Jeg fik aldrig lov at dø.|Morvar got the bell after me. I was never allowed to die.
+Ring igen. Ring, til de kommer op.|Ring again. Ring until they rise.
+Klostrets første abbed. Hans navn blev hugget ud af alle bøger.|The first abbot of the monastery. His name was cut out of every book.
+Når klokken slår, er midten farlig først og kanten bagefter.|When the bell tolls, the middle is dangerous first and the edge after.
+Ulrik? Det navn har jeg kun set som et hul i en bog.|Ulrik? I have only seen that name as a hole in a book.
+Alt, hvad du går på, er mig.|Everything you walk on is me.
+Jeg har drukket kongers blod. Dit er tyndt.|I have drunk the blood of kings. Yours is thin.
+Rodkongen var kun et skud på ham.|The Root King was only a shoot of him.
+Bliv ikke stående, hvor jorden slår revner.|Do not stay where the ground cracks.
+Skoven sover tungt i dag. Var det dig?|The forest sleeps deeply today. Was that you?
+Gryden mangler noget. Den mangler altid noget.|The pot is missing something. It is always missing something.
+Rør rundt! Rør rundt!|Stir it! Stir it!
+Han lavede mad til kroen. Så slap maden op, men ikke gæsterne.|He cooked for the inn. Then the food ran out, but not the guests.
+Han kan ikke dreje, når han løber. Træd til siden.|He cannot turn while he runs. Step aside.
+Jeg har spist på den kro. Sig ikke mere.|I have eaten at that inn. Say no more.
+De tog ned rebet. De tog ikke mig ned.|They took down the rope. They did not take me down.
+Du er ikke den første, der kom for sent.|You are not the first to come too late.
+Dømt for noget, en anden gjorde. Den anden er død nu.|Condemned for what another did. The other is dead now.
+Han lander, hvor du står. Rul, når ringen kommer.|He lands where you stand. Roll when the ring appears.
+Rebet hænger stille nu. Tak.|The rope hangs still now. Thank you.
+Amrek tog lyset med sig. Jeg er resten.|Amrek took the light with him. I am what was left.
+Se ikke op. Der er ikke noget deroppe mere.|Do not look up. There is nothing up there anymore.
+Solens bagside har også en konge.|The far side of the sun has a king too.
+Strålerne drejer. Gå med dem rundt.|The rays turn. Walk around with them.
+Der var en skygge på solen i går. Den er væk.|There was a shadow on the sun yesterday. It is gone.
+Kharn var min lærling. Han var den blide.|Kharn was my apprentice. He was the gentle one.
+Koldt jern knækker. Lad os se, hvad du er.|Cold iron breaks. Let us see what you are.
+Den første smed under klostret. Hans ild gik ud, og han smedede videre.|The first smith beneath the monastery. His fire went out, and he kept forging.
+Lok ham ind i en mur, når han løber. Så er han åben.|Lure him into a wall when he runs. Then he is open.
+Dorn lærte min farfars farfar at slå. Og du slog ham.|Dorn taught my great-great-grandfather to strike. And you struck him down.
+Min søster fik kronen. Jeg fik havet på hovedet.|My sister got the crown. I got the sea on my head.
+Træk vejret. Bare én gang. Så er det overstået.|Take a breath. Just one. Then it is over.
+Ysra havde en søster. Det står der ingen steder.|Ysra had a sister. It is written nowhere.
+Kuglerne følger dig, men de er langsomme. Løb i en bue.|The orbs follow you, but they are slow. Run in an arc.
+Så Ysra havde en søster. Stakkels begge to.|So Ysra had a sister. Poor things, both of them.
+Klokken er tolv. Den har været tolv længe.|It is twelve o'clock. It has been twelve for a long time.
+Alle skal være inde nu. Alle.|Everyone must be indoors now. Everyone.
+Han gik runden hver nat. Så blev det ikke morgen.|He walked his round every night. Then morning never came.
+Tæl slagene. Der er altid en pause efter det sidste.|Count the strokes. There is always a pause after the last.
+Klokken slog ét i nat. For første gang i mange år.|The clock struck one last night. For the first time in many years.
+Stå stille. Så gør det ikke ondt.|Stand still. Then it will not hurt.
+Du er varm endnu. Det går over.|You are still warm. It will pass.
+Hun frøs ihjel, mens hun ventede på nogen. Hun venter endnu.|She froze to death waiting for someone. She is still waiting.
+Når alt bliver mørkt, så find en af de lyse pletter.|When everything goes dark, find one of the bright spots.
+Det er mildere i dag. Mærker I det?|It is milder today. Do you feel it?
+Bjerget sang engang. Jeg er der, hvor det holdt op.|The mountain sang once. I am where it stopped.
+En tone til. Den, der flækker alt.|One more note. The one that splits everything.
+Et stykke af bjerget, som slog sig løs, da sangen stoppede.|A piece of the mountain that broke loose when the song stopped.
+Bølgerne kommer indefra og ud. Gå ind, når den første er slået.|The waves come from the inside out. Step in once the first has struck.
+Bjerget nynnede i morges. Jeg svarede.|The mountain hummed this morning. I answered.
+Dit hjem|Your home
+Seng, skab og våben|Bed, wardrobe and weapons
+En hytte med plads til fire våben på væggen. En nat i sengen giver 10 % mere erfaring i 15 minutter.|A cabin with room for four weapons on the wall. A night in the bed gives 10% more experience for 15 minutes.
+Et rigtigt hus med plads til seks våben. En nat i sengen giver 15 % mere erfaring i 15 minutter.|A proper house with room for six weapons. A night in the bed gives 15% more experience for 15 minutes.
+Din egen gård med plads til otte våben. En nat i sengen giver 20 % mere erfaring i 20 minutter.|Your own farmstead with room for eight weapons. A night in the bed gives 20% more experience for 20 minutes.
+Våbenvæggen|The weapon wall
+Våbenvæggen, {0} af {1}|The weapon wall, {0} of {1}
+{0} af {1} våben|{0} of {1} weapons
+Hvert våben på væggen giver 1 % mere skade.|Every weapon on the wall gives 1% more damage.
+Hæng op: {0}|Hang up: {0}
+Tag et våben ned|Take a weapon down
+Lad det hænge|Leave it hanging
+Det kommer op i tasken.|It goes into your bag.
+{0} % mere skade fra væggen|{0}% more damage from the wall
+Væggen er tom. Et sjældent våben, du ikke bruger mere, kan hænge her og gøre dig stærkere.|The wall is empty. A rare weapon you no longer use can hang here and make you stronger.
+Din seng|Your bed
+Dit telt|Your tent
+Læg dig lidt|Lie down for a bit
+Du er udhvilet|You are well rested
+Udhvilet|Well rested
+{0} % mere erfaring i {1} minutter|{0}% more experience for {1} minutes
+Du er ikke træt endnu. Sengen står her, når du kommer hjem igen.|You are not tired yet. The bed will be here when you come home again.
+Klædeskabet|The wardrobe
+Skift udseende|Change your look
+Den sidste, der faldt for dig|The last one to fall to you
+Den sidste, der faldt for dig.|The last one to fall to you.
+Så dybt har du været.|This is how deep you have been.
+Der er stadig plads øverst.|There is still room at the top.
+Revne {0}|Rift {0}
+Så dybt har du været|This is how deep you have been
+Der er stadig plads øverst|There is still room at the top
+Der er fest i lejren|There is a feast in camp
+Sæt dig til bords. Den er for dig|Take a seat. It is for you
+Det er markedsdag|It is market day
+Fremmede boder ved bålet, og Ylva sælger billigere|Strange stalls by the fire, and Ylva sells for less
+Vagten har set fakler ude på vejen|The guard has seen torches on the road
+Ring med portklokken, når du er klar til at tage imod dem|Ring the gate bell when you are ready to meet them
+Solveig|Solveig
+Trine|Trine
+Holger|Holger
+Synger ved bålet|Sings by the fire
+Bytter tre for én|Trades three for one
+Smag, det er gratis|Have a taste, it is free
+Sæt dig. Den næste er god.|Sit down. The next one is good.
+Strengene er kolde. Giv mig et øjeblik.|The strings are cold. Give me a moment.
+Tre for én. Bedre bliver det ikke.|Three for one. It does not get better.
+Vis mig, hvad du ikke vil have.|Show me what you do not want.
+Smag først. Spørg bagefter.|Taste first. Ask later.
+Det er pølse. Jeg siger ikke af hvad.|It is sausage. I will not say of what.
+Den gik ned, da alle gik hjem. {0} så op og slog blikket ned.|One went down when all went home. {0} looked up and looked away.
+{0} var stor, og natten var lang. Nu er der kun denne sang.|{0} was great and the night was long. All that is left is this one song.
+Syv mand sagde: det kan ikke ske. {0} sagde det samme, og faldt ned.|Seven men said it can not be done. {0} said the same, and now is gone.
+Hæld op for den, der gik derud. {0} blev derude. Her er lys og brød.|Pour one for the one who went. {0} stayed out there. Here is light and bread.
+Der gik en helt ud ad porten i dag. Vi synger resten, når turen er slut.|A hero walked out of the gate today. We will sing the rest when the journey is done.
+Visen bliver i hovedet|The song stays in your head
+10 % mere guld og mere liv, der kommer igen, i 10 minutter|10% more gold and faster healing for 10 minutes
+Kom med tre ting af samme slags sjældenhed. Så får du én, der er bedre.|Bring me three things of the same rarity. Then you get one that is better.
+Trine bytter|Trine trades
+Tre af dine for én af mine. Jeg tager dem, du har mindst brug for.|Three of yours for one of mine. I take the ones you need the least.
+Byt: {0}|Trade: {0}
+Ikke i dag|Not today
+Du har fået. Lad være med at se på mig på den måde.|You have had yours. Stop looking at me like that.
+Det smager af røg og peber|It tastes of smoke and pepper
+15 % mere guld og fund i 15 minutter, og bæltet er fyldt|15% more gold and finds for 15 minutes, and your belt is full
+Der er mere, hvis du kan. Det kan ingen.|There is more, if you can. Nobody can.
+Mæt og glad|Full and happy
+10 % mere skade og liv i 20 minutter, og {0} guld fra dem alle sammen|10% more damage and life for 20 minutes, and {0} gold from all of them
+Festbordet|The feast table
+Sæt dig til bords|Take a seat
+Slå alarm|Raise the alarm
+De er ved porten!|They are at the gate!
+Ind i teltene! Nu!|Into the tents! Now!
+Hold dem ude ved porten!|Hold them at the gate!
+Jeg vidste det. Jeg sagde det.|I knew it. I told you.
+Lejren bliver angrebet|The camp is under attack
+Hold porten|Hold the gate
+Den sidste flok|The last pack
+Der kommer flere|More are coming
+Deres fører er med|Their leader is with them
+Porten holdt|The gate held
+Lejren har lagt en tak til dig ved porten|The camp has left you a thank you by the gate
+De andre løb til|The others came running
+Resten blev jaget væk. Du er på benene igen|The rest were driven off. You are back on your feet
+Du stod der bare. Midt i porten.|You just stood there. Right in the gate.
+Jeg gemte mig bag gryden. Fortæl det ikke til nogen.|I hid behind the pot. Do not tell anyone.
+Hvis de kommer igen, så ring. Så gemmer jeg mig igen.|If they come again, ring the bell. Then I will hide again.`;

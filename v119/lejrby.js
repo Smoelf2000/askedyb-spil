@@ -10,8 +10,9 @@ const LEJRBY={
     {id:'lund',n:'Mindelunden',s:'Støtter og sejre',x0:3,y0:31,x1:13,y1:41,skilt:[8,29.6]},
     {id:'oeve',n:'Øvepladsen',s:'Prøv dine evner',x0:32,y0:29,x1:42,y1:39,skilt:[37,27.6]},
     {id:'gamle',n:'Den gamle by',s:'Folk fra landene',x0:16,y0:46,x1:30,y1:56,skilt:[22.5,44.4]},
-    {id:'oevre',n:'Den øvre by',s:'Hvor man kan se langt',x0:44,y0:15,x1:55,y1:26,skilt:[42.4,21.4]}],
-  broer:[[20,30,23,32],[36,26,37,28,'oeve'],[29,36,31,37,'oeve'],[14,36,15,37,'lund'],[7,28,8,30,'lund'],[21,43,23,45,'gamle'],[41,20,43,22,'oevre']],   // en bro med et navn er først hel, når delen er åben (byen.js)
+    {id:'oevre',n:'Den øvre by',s:'Hvor man kan se langt',x0:44,y0:15,x1:55,y1:26,skilt:[42.4,21.4]},
+    {id:'hjem',n:'Dit hjem',s:'Seng, skab og våben',x0:32,y0:42,x1:42,y1:52,skilt:[34,40.6]}],
+  broer:[[20,30,23,32],[36,26,37,28,'oeve'],[29,36,31,37,'oeve'],[14,36,15,37,'lund'],[7,28,8,30,'lund'],[21,43,23,45,'gamle'],[41,20,43,22,'oevre'],[33,40,34,41,'hjem']],   // en bro med et navn er først hel, når delen er åben (byen.js)
   staa:{ylva:[14.3,20.1,.3],brok:[31.2,19.3,2.2],edda:[18.6,21.8,.2],tove:[26.6,24.6,2.6],aske:[25.7,19.1,1.2]},
   revne:[27.4,27.6],svende:[[20.4,38.6,.3],[24.6,37.2,3.6],[20.8,41.2,-.6],[26.6,40.4,2.4]],
   folk:[[24.4,26.4,2.4],[17,24.6,.2],[6.4,22,.8],[26.6,36.8,2.8],[33.4,23.2,3],[19.3,41.6,.9],[11.2,22.6,3.6]],
@@ -37,7 +38,7 @@ function camp(){
   for(let y=17;y<=27;y++){g[y*N+14]=1;room[y*N+14]=1}for(let y=17;y<=24;y++){g[y*N+29]=1;room[y*N+29]=1}   // de brede åbninger til Torvet og Smedjen
   for(const[x0,y0,x1,y1,id]of L.broer)if(!id||byAaben(id))for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)g[y*N+x]=1;
   // hjørnerne er knækket af ud mod dybet
-  for(const[x,y]of[[28,29],[15,29],[13,27],[3,27],[40,25],[40,14],[16,42],[28,42],[28,33],[3,41],[13,41],[13,31],[42,29],[42,39],[32,39],[16,56],[30,56],[30,46],[55,26],[44,26],[55,15]]){g[y*N+x]=0;room[y*N+x]=0}
+  for(const[x,y]of[[28,29],[15,29],[13,27],[3,27],[40,25],[40,14],[16,42],[28,42],[28,33],[3,41],[13,41],[13,31],[42,29],[42,39],[32,39],[16,56],[30,56],[30,46],[55,26],[44,26],[55,15],[32,52],[42,52],[42,42]]){g[y*N+x]=0;room[y*N+x]=0}
   const mur=(x,y,h)=>{if(g[y*N+x]!==1||y===15||y===12){g[y*N+x]=3;room[y*N+x]=0}if(h)T[y*N+x]=h};
   for(let x=2;x<=14;x++)mur(x,12);for(let y=13;y<=27;y++)mur(2,y,y>24?1.2+(y%2)*.35:0);for(let y=13;y<=16;y++)mur(14,y,1.15+y%2*.2);
   for(let x=14;x<=29;x++)mur(x,15);for(let x=29;x<=41;x++)mur(x,13);for(const y of[14,15,16])mur(29,y,1.2+y%2*.25);
@@ -93,7 +94,7 @@ function camp(){
 }
 
 /* ---------- Ting, man kan røre ved ---------- */
-function plet(id,x,y,n,sub,enc,r=1.45){G.pletter.push({id:'plet_'+id,plet:1,x,y,n,sub,enc,r})}
+function plet(id,x,y,n,sub,enc,r=1.45,h){G.pletter.push({id:'plet_'+id,plet:1,x,y,n,sub,enc,r,h})}
 /* den nærmeste ting, hvis ingen person står nærmere (kaldes fra game.js) */
 function pletBrug(){const p=G.p;let b=G.use?dist(G.use.way?G.way:G.use,p):9;for(const o of G.pletter){const l=dist(o,p);if(l<o.r&&l<b){b=l;G.use=o}}}
 const fund=(k,v)=>{const f=H.lejrF=H.lejrF||{};if(v!==undefined){f[k]=v;persist()}return f[k]};
@@ -126,11 +127,11 @@ function barnTik(n,d){const o=G.npcs.find(q=>q.barn&&q!==n),p=G.p;if(!o||n.siger
 
 /* ---------- Vejen til det, man skal bruge: små mærker i kanten, når smeden, købmanden, porten eller historien er uden for billedet ---------- */
 const PORTM=['map','#8fb8ff'];
-function lejrMaal(){const L=[],h=G.npcs.find(n=>n.hoved&&n.mark);if(h)L.push([h,null]);for(const id of['ylva','brok']){const n=G.npcs.find(n=>n.id===id);if(n&&n!==h)L.push([n,FAG[id]])}const q=(G.gates||[]).find(q=>q.ud);if(q&&!h)L.push([{x:q.x,y:q.y},PORTM]);const w=byNyt();if(w)L.push([w,NYTM]);return L}
+function lejrMaal(){const L=[],h=G.npcs.find(n=>n.hoved&&n.mark);if(h)L.push([h,null]);for(const id of['ylva','brok']){const n=G.npcs.find(n=>n.id===id);if(n&&n!==h)L.push([n,FAG[id]])}const q=(G.gates||[]).find(q=>q.ud);if(q&&!h)L.push([{x:q.x,y:q.y},PORTM]);for(const w of[byNyt(),dagSted()])if(w)L.push([w,NYTM]);return L}
 {const f0=window.tegnOrd;window.tegnOrd=(X,f,W,HT)=>{if(G.area==='camp'&&G.pletter&&G.mode==='play'){const p=G.p;X.textAlign='center';
     const skriv=(s,x,y,z,c,a,w=600)=>{X.globalAlpha=a;X.font=`${w} ${z*f}px Grenze,Georgia,serif`;X.lineWidth=3.5*f;X.strokeStyle='#07080cdd';s=tr(s);X.strokeText(s,x,y);X.fillStyle=c;X.fillText(s,x,y)};
     if(!G.udsigt){for(const o of LEJRBY.omr){if(!o.skilt)continue;const d=Math.hypot(o.skilt[0]-p.x,o.skilt[1]-p.y);if(d>6.5||p.x>=o.x0&&p.x<=o.x1+1&&p.y>=o.y0&&p.y<=o.y1+1)continue;const[x,y]=GFX.project(o.skilt[0],o.skilt[1],.5),a=clamp((6.5-d)*.7,0,1);skriv(o.n,x,y,19,'#efe3c4',a,700);skriv(byAaben(o.id)?o.s:'Lukket endnu',x,y+15*f,13,'#c9c0ae',a)}
-    for(const o of G.pletter){const d=dist(o,p);if(d>4.2||o.r<1.3&&o!==G.use||o.id.startsWith('plet_spaer'))continue;const[x,y]=GFX.project(o.x,o.y,1.1);skriv(o.n,x,y,14,'#dfe6f2',clamp((4.2-d)*.9,0,.95))}
+    for(const o of G.pletter){const d=dist(o,p);if(d>4.2||o.r<1.3&&o!==G.use||o.id.startsWith('plet_spaer'))continue;const[x,y]=GFX.project(o.x,o.y,o.h??1.1);skriv(o.n,x,y,14,'#dfe6f2',clamp((4.2-d)*.9,0,.95))}
     for(const[m,F]of lejrMaal()){const[x,y]=GFX.project(m.x,m.y,1.2);if(x>40*f&&x<W-40*f&&y>24*f&&y<HT-14*f&&!(x>W-200*f&&y>HT-190*f)&&!(x<205*f&&y<100*f))continue;const dx=x-W/2,dy=y-HT/2,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,k=1/Math.max(Math.abs(ux)/(W/2-(ux>0?205:235)*f),Math.abs(uy)/(HT/2-(uy>0?26:30)*f)),px=W/2+ux*k,py=HT/2+uy*k,v=Math.atan2(uy,ux);
       X.globalAlpha=.92;if(F)maerke(X,px,py,12*f,F);else skriv('!',px,py+10*f,30,MRK.hoved,.95,700);X.save();X.translate(px+ux*20*f,py+uy*20*f);X.rotate(v);X.fillStyle=F?F[1]:MRK.hoved;X.beginPath();X.moveTo(6*f,0);X.lineTo(-3*f,5*f);X.lineTo(-3*f,-5*f);X.fill();X.restore()}}
     X.globalAlpha=1}

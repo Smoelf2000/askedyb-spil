@@ -17,7 +17,7 @@ const kvNiv=a=>{const A=AREAS[a].floors[0],q=floorOf(a,0);return[q.lv,q.til+(q.l
 /* opgaverne i et land: først historien, så sideopgaverne */
 const kvOpg=a=>{const m=storyOn()&&mainQ(),L=[];if(m&&m.a&&landAf(m.a)===a)L.push([m,1]);for(const q of active())if(q.a&&landAf(q.a)===a)L.push([q,0]);return L};
 /* det underjordiske i et land, og hvad helten har fundet af det */
-const kvUnder=a=>Object.keys(AREAS).filter(k=>AREAS[k].hjem===a&&!['hule','revne','kaempe'].includes(k)&&((LAND[a]||{}).porte||[]).some(p=>p.a===k));
+const kvUnder=a=>Object.keys(AREAS).filter(k=>AREAS[k].hjem===a&&!['hule','revne','kaempe','doedsport'].includes(k)&&((LAND[a]||{}).porte||[]).some(p=>p.a===k));
 const kvAabent=k=>(H.open[k]||0)>0;
 const kvFund=a=>{const S=window.VIDDER_?VIDDER_()[a]:null,f=(H.fund||{})[a]||[],u=kvUnder(a);return{steder:S?S.steder.length:0,set:S?S.steder.filter(s=>f.includes(s.id)).length:0,under:u.length,uset:u.filter(kvAabent).length}};
 window.VIDDER_=()=>typeof VIDDER==='undefined'?{}:VIDDER;
@@ -33,7 +33,7 @@ function kvSide(){const a=kvValgt;if(!a)return'';
   const tal=(n,s,m)=>m?`<div class="vkt"><span>${n}</span><b>${s} af ${m}</b><i style="--d:${s/m}"></i></div>`:'';
   return`<header><h3>${A.n}</h3><p class="sub">${a==='camp'?'Lejren':`Niveau ${l1} til ${l2}`}</p></header>
   <div class="vkr">${o.map(([q,h])=>`<p class="vko${h?' hoved':''}"><i>!</i><span>${q.n}</span></p>`).join('')}
-  <p class="sub">${A.d}</p>${a==='camp'?'':tal('Steder fundet',F.set,F.steder)+tal('Dungeons fundet',F.uset,F.under)}
+  <p class="sub">${A.d}</p>${a==='camp'?'':tal('Steder fundet',F.set,F.steder)+tal('Dungeons fundet',F.uset,F.under)+portLinje(a)}
   ${g&&((H.fund||{})[a]||[]).includes(g.id)?'<p class="sub">Genvejen til lejren er åben</p>':''}
   ${kvUnder(a).filter(k=>kvAabent(k)&&!AREAS[k].hidden).map(kvEtager).join('')}</div>
   <footer>${nu?'<p class="sub">Du er her</p>':ok?`<button class="btn" data-rejs="${a}">Rejs hertil</button>`:'<p class="sub">Vejstenen er ikke fundet</p>'}</footer>`}

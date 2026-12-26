@@ -3,10 +3,10 @@
    KLANG  hvad man hører rundt om helten: vind, vand, ild, dyr og dryp
    MUSIK  spiller det hele. Er der mange fjender vågne tæt på helten, tager kampmusikken over, og bagefter fortsætter stykket, hvor det slap. */
 'use strict';
-const STYKKE={titel:{l:54.8225,v:1.52},lejr:{l:51.15,v:0.76},mark:{l:77.55,v:1.18},skov:{l:84.45,v:0.89},slagge:{l:92.90325,v:1.15},kloster:{l:72.0,v:0.77},krypt:{l:28.0,v:1.48},dyb:{l:70.05,v:1.27},kyst:{l:67.95,v:0.64},vidde:{l:104.254708,v:0.79},taarn:{l:58.45,v:0.99},kamp:{l:47.5,v:2.06},kamp2:{l:53.8,v:1.43},boss:{l:94.5,v:1.63},slut:{l:61.25,v:2.55},sejr:{l:32.0,v:1.66}};
+const STYKKE={titel:{l:54.8225,v:1.52},lejr:{l:51.15,v:0.76},aften:{l:49.951375,v:0.87},fest:{l:42.9,v:0.68},mark:{l:77.55,v:1.18},skov:{l:84.45,v:0.89},slagge:{l:92.90325,v:1.15},kloster:{l:72.0,v:0.77},krypt:{l:28.0,v:1.48},dyb:{l:70.05,v:1.27},kyst:{l:67.95,v:0.64},vidde:{l:104.254708,v:0.79},taarn:{l:58.45,v:0.99},kamp:{l:47.5,v:2.06},kamp2:{l:53.8,v:1.43},boss:{l:94.5,v:1.63},slut:{l:61.25,v:2.55},sejr:{l:32.0,v:1.66}};
 /* hvilket stykke et område har, og hvilken boss der har sit eget */
-const STYKKER={title:'titel',camp:'lejr',start:'mark',mark:'mark',skov:'skov',slagge:'slagge',kloster:'kloster',glod:'slagge',hjerte:'dyb',dyb:'dyb',dag:'dyb',bane:'kloster',rede:'slagge',hoj:'krypt',spejl:'taarn',hule:'dyb',revne:'dyb',kaempe:'krypt',kyst:'kyst',vrag:'kyst',by:'kyst',vidde:'vidde',ulvehi:'vidde',taarn:'taarn',win:'sejr'},
-  BOSSANG={stemme:'slut',ysra:'slut',lytter:'slut'},KAMP2={slagge:1,glod:1,rede:1,dyb:1,hjerte:1,spejl:1,by:1,ulvehi:1,taarn:1,revne:1,dag:1};   // de sene steder har deres egen kampmusik
+const STYKKER={title:'titel',camp:'lejr',start:'mark',mark:'mark',skov:'skov',slagge:'slagge',kloster:'kloster',glod:'slagge',hjerte:'dyb',dyb:'dyb',dag:'dyb',bane:'kloster',rede:'slagge',hoj:'krypt',spejl:'taarn',hule:'dyb',revne:'dyb',kaempe:'krypt',doedsport:'krypt',kyst:'kyst',vrag:'kyst',by:'kyst',vidde:'vidde',ulvehi:'vidde',taarn:'taarn',win:'sejr'},
+  BOSSANG={stemme:'slut',ysra:'slut',lytter:'slut'},KAMP2={slagge:1,glod:1,rede:1,dyb:1,hjerte:1,spejl:1,by:1,ulvehi:1,taarn:1,revne:1,dag:1,doedsport:1};   // de sene steder har deres egen kampmusik
 /* hvad man hører rundt om helten. l: det der bliver ved, e: det der kommer en gang imellem [lyd, sekunder imellem, 'dag' eller 'nat'], r: rumklang */
 const KLANG={
   camp:{r:.4,l:{ild:.55,vind:.16,vand:.2},e:[['knirk',17],['krage',24,'dag']]},

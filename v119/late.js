@@ -26,7 +26,7 @@ function dailyCard(){const D=daily(),d=H.day&&H.day.d===D.d?H.day:null;dialog({w
 /* ---------- Regler på banen ---------- */
 const floorOf0=floorOf;floorOf=(a,f)=>{
   if(a==='dag'){const D=daily(H.day?H.day.d:today());return{n:'Prøve '+(f+1)+' af 3',lv:(H.dayLv||H.lvl)+f,rooms:f===2?4:5,mix:D.mix,boss:f===2?D.boss:0}}
-  const F=floorOf0(a,f);return a==='camp'||a==='dyb'||a==='revne'||a==='dag'&&!dif().lv||a==='bane'?F:loft(F,a)};
+  const F=floorOf0(a,f);return a==='camp'||a==='dyb'||a==='revne'||a==='doedsport'||a==='dag'&&!dif().lv||a==='bane'?F:loft(F,a)};
 function loft(F,a){const b=Math.max(F.lv,Math.min(F.lv+(dif().lv||0),a==='dag'?99:dif().loft||99)),lv=a==='dag'?b:med(b);return{...F,lv,op:lv-b}}
 /* områderne følger lidt med helten, så de ikke bliver tomme for fare, når man har ryddet meget undervejs. De bliver aldrig lettere, end de er tegnet */
 function med(lv){const M=BAL.med;return H?Math.max(lv,Math.min(lv+M.op,H.lvl-M.bag)):lv}

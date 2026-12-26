@@ -508,6 +508,7 @@ const BOG={
 const BEDR=[
   ['mange','Kamp','Mange af dem','Fæld {0} fjender','kills',[250,1500,6000]],['navn','Kamp','Navnløse nu','Fæld {0} anførere','anfører',[3,20,80]],
   ['fald','Kamp','Høje fald','Fæld {0} bosser','boss',[3,12,40]],['kaempe','Kamp','Tårnfald','Fæld {0} forskellige kæmper','kaemper',[1,3]],
+  ['proeve','Kamp','Prøvet og bestået','Bestå {0} styrkeprøver','proeve',[3,15,50]],['doedsport','Kamp','Tilbage fra de døde','Saml {0} dødsmærker','doedsmaerker',[1,10,30]],
   ['kaede','Kamp','Uden at trække vejret','Nå en kæde på {0} slag','kæde',[60,150,400]],['flok','Kamp','Alle på én gang','Fæld {0} fjender på tre sekunder','flok',[8,14,20]],
   ['parade','Kamp','Det så jeg komme','Lav {0} perfekte parader','parade',[15,120]],['ren','Kamp','Ikke en skramme','Fæld {0} bosser uden at blive ramt','ren',[1,5]],['taend','Kamp','På et hængende hår','Fæld {0} bosser med under en tiendedel af dit liv tilbage','taend',[1,5]],
   ['rum','Verden','Nogen har muret en dør til','Find {0} skjulte rum','rum',[3,15]],['gaade','Verden','Svaret er nej','Løs {0} gåder','gåde',[3,12]],['skat','Verden','Kryds på kortet','Grav {0} skatte op','skat',[1,8]],

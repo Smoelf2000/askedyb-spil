@@ -79,4 +79,11 @@ window.LEJRTING={lav({T,geo,kit,box,turned,V3}){
   geo.kikkert=kit([...[0,1,2].map(i=>stang([Math.cos(i*2.1+.4)*.6,0,Math.sin(i*2.1+.4)*.6],[0,1.15,0],.07)),rund([-.55,.95,.3],[.75,1.85,-.4],.12,[.36,.24,.09],[90,220,0,0],10),rund([.7,1.81,-.37],[.88,1.94,-.47],.17,[.42,.28,.1],jm,10),rund([-.75,.81,.41],[-.55,.95,.3],.08,JN,jm,8),[new T.SphereGeometry(.12,8,6).translate(0,1.2,0),JN,jm]]);
   // en snor med små lamper mellem to stolper, 6 lang
   {const f=t=>2.75-.75*Math.sin(Math.PI*t),L=[];for(const x of[-3,3])L.push([new T.CylinderGeometry(.06,.09,2.8,6).translate(x,1.4,0),MK]);for(let i=0;i<10;i++)L.push(rund([-3+i*.6,f(i/10),0],[-3+(i+1)*.6,f((i+1)/10),0],.014,JN,kl,4));for(let i=1;i<10;i++)L.push([new T.SphereGeometry(.085,6,5).translate(-3+i*.6,f(i/10)-.12,0),i%3?[1,.55,.2]:[1,.32,.12],gl]);geo.lyssnor=kit(L)}
+  /* ---------- Dagene i lejren og heltens hjem (byliv.js og hjem.js) ---------- */
+  // en lille harpe: søjle, hals, klangkasse og strenge
+  {const G1=[.42,.26,.09],L=[rund([-.42,.12,0],[-.5,1.55,0],.045,G1,[90,190,0,0]),rund([-.42,.12,0],[.36,.95,0],.085,TR)];const h=t=>[-.5+.86*t,1.55-.6*t+.16*Math.sin(t*Math.PI*1.6),0];for(let i=0;i<6;i++)L.push(rund(h(i/6),h((i+1)/6),.05,G1,[90,190,0,0]));for(let i=1;i<8;i++){const t=i/8.5;L.push(rund([-.42+.78*t,.16+.82*t,0],h(t),.008,[.8,.72,.5],[90,120,40,0],4))}L.push([box(.5,.1,.36,-.3,.05,0),MK]);geo.harpe=kit(L)}
+  // våbenvæggen: brædder mellem tre stolper med knager og et lille tag. 5 bred
+  geo.vaabenvaeg=kit([...vaeg(5,2.3,.12,0,0,[.12,.08,.05]),...[-2.5,0,2.5].map(x=>[box(.18,2.75,.18,x,1.37,-.02),MK]),...[.95,2.05].map(y=>[box(5,.09,.1,0,y,.07),MK]),...[-1.9,-.65,.65,1.9].flatMap(x=>[.95,2.05].map(y=>[box(.3,.05,.16,x,y+.07,.14),JN,jm])),...tag(5.3,.5,2.7,.3,[.085,.07,.062]),...[-1.25,1.25].map(x=>[box(.2,.26,.2,x,2.45,.22),LY,gl])]);
+  // klædeskab med åben dør
+  geo.skab=kit([[box(1.1,1.9,.55,0,1,0),ton([.15,.09,.05])],[box(1.2,.1,.65,0,1.98,0),MK],[box(.44,1.6,.03,-.26,1.02,.28),[.02,.016,.014]],[box(.07,1.1,.02,-.36,1.05,.3),[.26,.028,.03],kl],[box(.07,1.05,.02,-.24,1.07,.3),[.05,.09,.2],kl],[box(.07,1.15,.02,-.12,1.02,.3),[.3,.22,.1],kl],[box(.5,1.7,.05,.27,1.02,.29),ton(TR)],[new T.SphereGeometry(.04,6,5).translate(.08,1,.34),JN,jm]]);
 }};

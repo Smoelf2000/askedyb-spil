@@ -17,7 +17,7 @@ function saelgSkrammel(){let g=0,s=0,n=0;H.bag=H.bag.filter(i=>{if(!junk(i))retu
 
 /* ---------- Købmanden ---------- */
 const HANDEL={varer:6,bedre:3,proev:40,pris:5,eliksir:l=>25+l*3,chance:l=>60+l*35,fund:{lv:2,up:2,pris:l=>Math.round((200+150*l+45*l*l)/50)*50}};
-const cost=i=>Math.round(price(i)*HANDEL.pris*(bygT('torv')>2?.85:1)),eliksirC=()=>HANDEL.eliksir(H.lvl),gambleC=()=>HANDEL.chance(H.lvl);
+const cost=i=>Math.round(price(i)*HANDEL.pris*(bygT('torv')>2?.85:1)*markedPris()),eliksirC=()=>HANDEL.eliksir(H.lvl),gambleC=()=>HANDEL.chance(H.lvl);
 /* en vare skal ikke kun have en grøn pil. Den skal også kunne mærkes i skade eller overlevelse */
 const rigtigGod=i=>{if(!better(i))return false;const[a,b]=compare(i);return a+b>.01};
 /* seks ting og en ædelsten. De tre første er bedre end det, helten har på, hvis det kan lade sig gøre */

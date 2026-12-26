@@ -48,7 +48,9 @@ const STEPS=[
   // rivalen, de steder i landet, der er ryddet, og hvor mange falske købmænd man har mødt
   h=>{h.rival={ro:1};h.rivaler=0;h.ryddet={};h.falsk=0},
   // lejren vokser (byen.js). En helt fra før beholder alle de boder og folk, der var, og har smedjen og torvet på andet trin
-  h=>{h.byGl=1;h.byg={smedje:2,torv:2,kro:(h.boss||{}).stemme?1:0};h.byF={};h.byS=0}];
+  h=>{h.byGl=1;h.byg={smedje:2,torv:2,kro:(h.boss||{}).stemme?1:0};h.byF={};h.byS=0},
+  // dagene i lejren (byliv.js) og heltens eget hjem (hjem.js). De sejre, der allerede er vundet, får ingen fest
+  h=>{h.dag=null;h.dagN=0;h.festN=Object.keys(h.boss||{}).length;h.vaeg=[]}];
 const HV=STEPS.length;
 /* ---------- Pladser og navne ---------- */
 const PLADSER=8,NAVNL=14;
