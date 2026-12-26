@@ -20,8 +20,8 @@ window.BUND=(()=>{
 let I=null,m=null,flade=null;const M={};
 const HOVED=`uniform sampler2D uFx,uL,uD,uIs;uniform float uT,uFl;uniform vec3 uFog,uHero,uFall,uWarm,uLava,uKerne;varying vec3 vW;float ns(vec2 p){return texture2D(uFx,p).b;}
   float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
-  uniform sampler2D uAfst;uniform float uStrand,uSand;float vade(){return texture2D(uAfst,(vW.xz+16.)/96.).g;}
-  float langt(){return texture2D(uAfst,(vW.xz+16.)/96.).r*8.;} // felter til land
+  uniform sampler2D uAfst;uniform float uStrand,uSand;float vade(){return texture2D(uAfst,(vW.xz+16.)/float(textureSize(uAfst,0).x)).g;}
+  float langt(){return texture2D(uAfst,(vW.xz+16.)/float(textureSize(uAfst,0).x)).r*8.;} // felter til land
   float strand(){float d=langt();return smoothstep(1.6,.5,d)*smoothstep(.0,.45,d);}
   vec3 lys(){vec2 u=vW.xz/64.;float inn=step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.);vec4 l=texture2D(uL,u);return(uWarm*l.r*l.r*uFl+vec3(.13,.42,1.)*l.g*l.g)*inn;}\n`;
 /* hver slags er en funktion, der giver farven. p er stedet, d er afstanden til helten */
@@ -42,13 +42,13 @@ function stof(k){if(M[k])return M[k];const T=THREE;return M[k]=new T.ShaderMater
     #include <colorspace_fragment>
     }`})}
 /* hvor mange felter der er til banen, 16 felter ud til alle sider. Skum og lavt vand slår op i den i stedet for at lede */
-function afstand(G){const T=THREE,n=96,a=new Float32Array(n*n).fill(99),d=new Uint8Array(n*n*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(G.g[y*64+x]&&!(G.vand&&G.vand[y*64+x]))a[(y+16)*n+x+16]=0;const w=Math.SQRT2;
+function afstand(G){const T=THREE,n=N+32,a=new Float32Array(n*n).fill(99),d=new Uint8Array(n*n*4);for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(G.g[y*N+x]&&!(G.vand&&G.vand[y*N+x]))a[(y+16)*n+x+16]=0;const w=Math.SQRT2;
   for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x;a[i]=Math.min(a[i],a[i-1]+1,a[i-n]+1,a[i-n-1]+w,a[i-n+1]+w)}for(let y=n-2;y>0;y--)for(let x=n-2;x>0;x--){const i=y*n+x;a[i]=Math.min(a[i],a[i+1]+1,a[i+n]+1,a[i+n+1]+w,a[i+n-1]+w)}
-  if(G.vand)for(let y=0;y<64;y++)for(let x=0;x<64;x++)if(G.vand[y*64+x]){const i=(y+16)*n+x+16;d[i*4+1]=255}   // her kan man vade: vandet skal være lyst og klart
+  if(G.vand)for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(G.vand[y*N+x]){const i=(y+16)*n+x+16;d[i*4+1]=255}   // her kan man vade: vandet skal være lyst og klart
   for(let i=0;i<n*n;i++){d[i*4]=Math.min(255,a[i]/8*255);d[i*4+3]=255}const t=new T.DataTexture(d,n,n);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t}
 return{F,bind(i){I=i},
   /* svaret er 1, når fladen er lagt, og tågen nede i dybet ikke skal tegnes */
   laeg(th,G){const b=th.bund;if(!b){if(flade)flade.visible=false;return 0}if(!flade){flade=new THREE.Mesh(new THREE.PlaneGeometry(150,150).rotateX(-Math.PI/2),stof(b.k));flade.frustumCulled=false;flade.renderOrder=-1;I.scene.add(flade)}
-    flade.material=stof(b.k);if(b.k==='is'&&window.VERDEN3D)flade.material.uniforms.uIs.value=VERDEN3D.tx('vd_is');const u=flade.material.uniforms;if(u.uAfst.value)u.uAfst.value.dispose();u.uAfst.value=afstand(G);u.uStrand.value=b.strand||0;flade.position.set(32,b.y,32);flade.visible=true;return 1},
+    flade.material=stof(b.k);if(b.k==='is'&&window.VERDEN3D)flade.material.uniforms.uIs.value=VERDEN3D.tx('vd_is');const u=flade.material.uniforms;if(u.uAfst.value)u.uAfst.value.dispose();u.uAfst.value=afstand(G);u.uStrand.value=b.strand||0;flade.scale.set((N+86)/150,1,(N+86)/150);flade.position.set(N/2,b.y,N/2);flade.visible=true;return 1},
   skjul(){if(flade)flade.visible=false}}
 })();

@@ -85,7 +85,7 @@ function stil(){const O=G.omg=omgTom(),a=G.area,F=G.F||{};if(G.safe||a==='bane'|
   const varm=/glod|hjerte|slagge/.test(a)||G.theme===THEMES.glod,groen=/skov|rede/.test(a);let v=0;
   for(const c of C){if(O.faelder.length>=A.faelder)break;if(R()<.45)continue;const k=varm&&R()<.6?'gejser':groen&&R()<.65?'roedder':'pigge',q=punkt(c,2,5,q=>{q.x=Math.round(q.x);q.y=Math.round(q.y);return![-.5,.5].some(i=>[-.5,.5].some(j=>iVand(q.x+i,q.y+j)))&&open(q.x-.5,q.y-.5)&&open(q.x+.5,q.y-.5)&&open(q.x-.5,q.y+.5)&&open(q.x+.5,q.y+.5)&&langt(q,2)&&langt(q,2.8,ting())&&langt(q,5,G.start?[G.start]:[])});if(q){O.faelder.push({k,x:q.x,y:q.y,st:0,t:rnd(0,2)});G.pots=G.pots.filter(o=>dist(o,q)>1.3)}}
   // flammer ud af væggen
-  const V=[];for(let y=2;y<N-7;y++)for(let x=2;x<N-7;x++){if(g[y*N+x]!==1)continue;for(const[dx,dy]of[[1,0],[0,1]])if(at(x-dx,y-dy)===3&&[1,2,3,4].every(i=>at(x+dx*i,y+dy*i)===1)&&!G.props.some(q=>/torch|arch/.test(q.m)&&Math.hypot(q.x-x-.5,q.y-y-.5)<1.1))V.push({x:x+.5-dx*.45,y:y+.5-dy*.45,a:dx?0:Math.PI/2})}
+  const V=[];for(let y=2;y<N-7;y++)for(let x=2;x<N-7;x++){if(g[y*N+x]!==1)continue;for(const[dx,dy]of[[1,0],[0,1]])if(at(x-dx,y-dy)===3&&!iVand(x,y)&&!iVand(x+1,y)&&!iVand(x,y+1)&&!iVand(x-1,y)&&!iVand(x,y-1)&&[1,2,3,4].every(i=>at(x+dx*i,y+dy*i)===1)&&!G.props.some(q=>/torch|arch/.test(q.m)&&Math.hypot(q.x-x-.5,q.y-y-.5)<1.1))V.push({x:x+.5-dx*.45,y:y+.5-dy*.45,a:dx?0:Math.PI/2})}
   V.sort(()=>R()-.5);for(const q of V){if(v>=2||O.faelder.length>=A.faelder+2)break;if(!langt(q,2.5)||!langt(q,3.5,ting())||!langt(q,6,G.start?[G.start]:[])||!C.some(c=>dist(c,q)<8))continue;O.faelder.push({k:'flamme',x:q.x,y:q.y,a:q.a,st:0,t:rnd(0,3)});v++}
 }
 /* en svag bro er de tre midterste felter af en gang med tomrum på begge sider */

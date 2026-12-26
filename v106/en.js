@@ -3502,4 +3502,64 @@ Legendarisk ting|Legendary item
 Sjælden ting|Rare item
 Magisk ting|Magic item
 Ingenting|Nothing
-Rune|Rune`;
+Rune|Rune
+Den tabte last|The Lost Cargo
+Kuskene løb. Kasserne blev|The drivers ran. The crates stayed
+Den stille grav|The Silent Grave
+Her er der ingen, der følger efter dig|No one follows you here
+Kulsviernes lejr|The Charcoal Burners' Camp
+Milerne ryger endnu. Folkene gør ikke|The kilns still smoke. The people do not
+Kongeegen|The King Oak
+Den døde sidst. Noget bor i den|It died last. Something lives in it
+Skovridertårnet|The Forester's Tower
+Han så det komme. Det hjalp ikke|He saw it coming. It did not help
+Ulvegraven|The Wolf Pit
+Nogen faldt i. Nogen råber|Someone fell in. Someone is shouting
+Rodgabet|The Root Maw
+Rødderne har åbnet en vej ned|The roots have opened a way down
+Den væltede brændevogn|The Overturned Wood Cart
+Brænde til en vinter, der ikke hørte op|Firewood for a winter that never ended
+Svamperingen|The Mushroom Ring
+Træd ind. Her er der stille|Step inside. It is quiet here
+Minefolkenes lejr|The Miners' Camp
+De graver stadig. De har bare glemt hvorfor|They still dig. They have only forgotten why
+Den kolde ovn|The Cold Furnace
+Ilden gik ud. Fyrbøderen blev stående|The fire went out. The stoker stayed
+Skorstenen|The Chimney
+Den ses fra hele marken. Det ved de godt|It can be seen from the whole field. They know
+Lænkepladsen|The Chain Yard
+Én af lænkerne rasler endnu|One of the chains still rattles
+Den glemte skakt|The Forgotten Shaft
+Stigen er væk. Vejen er der endnu|The ladder is gone. The way is still there
+Malmvognen|The Ore Cart
+Ingen kom efter den sidste last|No one came for the last load
+Smedens hvil|The Smith's Rest
+En ambolt og lidt skygge|An anvil and a little shade
+Strandrøvernes lejr|The Wreckers' Camp
+De tændte falske blus. Nu venter de på dig|They lit false beacons. Now they wait for you
+Skibsribbene|The Ship's Ribs
+Et skib døde her. Noget andet flyttede ind|A ship died here. Something else moved in
+Fyrpasserens tårn|The Lighthouse Keeper's Tower
+Lyset gik ud. Vagten gjorde ikke|The light went out. The guard did not
+Tidevandspælen|The Tide Stake
+Bundet til lavvande. Vandet stiger|Bound at low tide. The water is rising
+Smuglerkløften|The Smugglers' Cleft
+Tovet hænger der endnu|The rope still hangs there
+Den strandede båd|The Stranded Boat
+Lasten er tør. Næsten|The cargo is dry. Almost
+Muslingehaven|The Mussel Garden
+Havet kommer herop for at hvile|The sea comes up here to rest
+Pelsjægernes lejr|The Trappers' Camp
+Bålet brænder. Ingen fryser mere|The fire burns. No one is cold any more
+Frostkongens sæde|The Frost King's Seat
+Han satte sig for at hvile. Så kom sneen|He sat down to rest. Then came the snow
+Stjernekiggerens tårn|The Stargazer's Tower
+Kikkerten peger stadig opad|The spyglass still points upward
+Isgrebet|The Grip of Ice
+Frosset fast, men ikke færdig|Frozen fast, but not finished
+Den blå sprække|The Blue Crevice
+Vinden kommer nedefra|The wind comes from below
+Den tabte slæde|The Lost Sledge
+Hundene løb hjem. Slæden blev|The dogs ran home. The sledge stayed
+De varme sten|The Warm Stones
+Her smelter sneen. Ingen ved hvorfor|The snow melts here. No one knows why`;

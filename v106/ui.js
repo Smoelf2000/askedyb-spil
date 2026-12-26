@@ -59,16 +59,28 @@ function hud(){
   set('bane',G.area==='bane'?1:0,v=>{$('bane').hidden=!v;if(v)drawBane()});if(G.area==='bane')baneTal();
   if((G.mapT=(G.mapT||0)+1)%10===1)minimap();
 }
-/* kortets jord ligger færdigtegnet, og kun de felter, der er nye eller lavet om, bliver tegnet til. I de vide lande (marken.js) ses resten af landet svagt */
-let kortC=null,kortX=null,kortG=null,kortN=null;const KFARVE=['','#4a453e','#a89d8c','#5fa3aa','#d8c08a'];
-function kortLag(){const z=6.2,g=G.g;if(!kortC){kortC=document.createElement('canvas');kortC.width=N*2*z;kortC.height=N*2*z*.62;kortX=kortC.getContext('2d')}
-  const kode=k=>!g[k]||g[k]===3?0:!G.seen[k]?G.vejAf?1:0:G.vand&&G.vand[k]?3:G.vejAf&&G.vejAf[k]===0?4:2;
-  if(kortG===g)for(let k=0;k<N*N;k++)if(kortN[k]&&!kode(k)){kortG=null;break}
-  if(kortG!==g){kortG=g;kortN=new Uint8Array(N*N);kortX.clearRect(0,0,kortC.width,kortC.height)}
-  for(let k=0;k<N*N;k++){const c=kode(k);if(c===kortN[k])continue;kortN[k]=c;const i=k%N,j=k/N|0,x=(i-j+N)*z,y=(i+j)*z*.62;kortX.fillStyle=KFARVE[c];kortX.beginPath();kortX.moveTo(x,y-.5);kortX.lineTo(x+z+.6,y+z*.62);kortX.lineTo(x,y+z*1.24+.5);kortX.lineTo(x-z-.6,y+z*.62);kortX.fill()}
-  return kortC}
-function minimap(){const p=G.p,w=300,h=200;MX.setTransform(1,0,0,1,0,0);MX.clearRect(0,0,w,h);MX.translate(w/2,h/2);const z=6.2,o=(x,y)=>[((x-y)-(p.x-p.y))*z,((x+y)-(p.x+p.y))*z*.62];
-  const L=kortLag();MX.globalAlpha=.8;MX.drawImage(L,-(p.x-p.y+N)*z,-(p.x+p.y)*z*.62);MX.globalAlpha=1;for(const s of window.stederPaaKort?stederPaaKort():[]){const[x,y]=o(s.x,s.y);if(s.f){MX.fillStyle='#ffe2a0';MX.strokeStyle='#000';MX.lineWidth=2;MX.beginPath();MX.moveTo(x,y-8);MX.lineTo(x+7,y);MX.lineTo(x,y+8);MX.lineTo(x-7,y);MX.closePath();MX.stroke();MX.fill()}else{const X=clamp(x,-w/2+12,w/2-12),Y=clamp(y,-h/2+16,h/2-6);MX.font='700 26px Grenze,Georgia,serif';MX.textAlign='center';MX.lineWidth=4;MX.strokeStyle='#0008';MX.strokeText('?',X,Y+8);MX.fillStyle='#fff2cc99';MX.fillText('?',X,Y+8)}}
+/* Kortet "Slør": ingen ramme, svag jord, der toner ud i kanten, og en tynd streg langs landets kant.
+   Tre færdigtegnede lag: svag (land, man ikke har set, i de vide lande fra marken.js), jord (set) og streg. Kun felter, der er nye eller lavet om, tegnes til. Lagene er dækkende og bliver først gennemsigtige i minimap(), så felterne ikke får sømme. */
+const KORT={z:6.2,svag:.1,jord:.38,streg:.8,bag:.47,farve:['','#d6cdbc','#d6cdbc','#5fc3d2','#ffd98a']};let kortL=null,kortG=null,kortN=null,kortA=0,kortM=null;
+function kortLag(){const z=KORT.z,g=G.g,W=N*2*z|0,H=N*2*z*.62|0;
+  if(!kortL||kortL.svag.canvas.width!==W){kortG=null;kortL={};for(const n of['svag','jord','streg']){const c=document.createElement('canvas');c.width=W;c.height=H;kortL[n]=c.getContext('2d')}}
+  const land=k=>g[k]&&g[k]!==3,kode=k=>!land(k)?0:!G.seen[k]?G.vejAf?1:0:G.vand&&G.vand[k]?3:G.vejAf&&G.vejAf[k]===0?4:2;
+  let n=0;for(let k=0;k<N*N;k++)if(land(k))n++;let om=kortG!==g||n!==kortA; /* en væg, der åbner sig, flytter kanten */
+  if(!om)for(let k=0;k<N*N;k++)if(kortN[k]&&!kode(k)){om=true;break}
+  if(om){kortG=g;kortA=n;kortN=new Uint8Array(N*N);for(const q in kortL)kortL[q].clearRect(0,0,W,H)}
+  const kant=[null,null];
+  for(let k=0;k<N*N;k++){const c=kode(k);if(c===kortN[k])continue;kortN[k]=c;const i=k%N,j=k/N|0,x=(i-j+N)*z,y=(i+j)*z*.62,h=z*.62,X=c===1?kortL.svag:kortL.jord;
+    X.fillStyle=KORT.farve[c];X.beginPath();X.moveTo(x,y-.5);X.lineTo(x+z+.6,y+h);X.lineTo(x,y+2*h+.5);X.lineTo(x-z-.6,y+h);X.fill();
+    const s=c>1?1:0,linje=(d,x1,y1,x2,y2)=>{if(land(k+d))return;const P=kant[s]=kant[s]||new Path2D();P.moveTo(x1,y1);P.lineTo(x2,y2)};
+    linje(-N,x,y,x+z,y+h);linje(1,x+z,y+h,x,y+2*h);linje(N,x-z,y+h,x,y+2*h);linje(-1,x,y,x-z,y+h)}
+  const S=kortL.streg;S.lineCap='round';for(const s of[1,0])if(kant[s]){S.globalAlpha=s?1:.35;S.globalCompositeOperation=s?'source-over':'destination-over';S.strokeStyle='#f0e4cc';S.lineWidth=2.6;S.stroke(kant[s]);S.globalCompositeOperation='destination-over';S.strokeStyle='#000b';S.lineWidth=6;S.stroke(kant[s])}
+  return kortL}
+/* lagene, toningen og den mørke tåge bagved. Mærkerne tegnes bagefter og står derfor skarpt helt ud i kanten */
+function kortBund(dx,dy){const L=kortLag();for(const n of['svag','jord','streg']){MX.globalAlpha=KORT[n];MX.drawImage(L[n].canvas,dx,dy)}MX.globalAlpha=1;
+  if(!kortM){const ton=(...t)=>{const g=MX.createRadialGradient(0,0,0,0,0,100);for(const[p,a]of t)g.addColorStop(p,`rgba(12,11,10,${a})`);return g};kortM=[ton([0,1],[.6,1],[1,0]),ton([0,KORT.bag],[.55,KORT.bag*.67],[1,0])]}
+  MX.save();MX.scale(1.5,1);for(const[i,m]of[[0,'destination-in'],[1,'destination-over']]){MX.globalCompositeOperation=m;MX.fillStyle=kortM[i];MX.fillRect(-100,-100,200,200)}MX.restore()}
+function minimap(){const p=G.p,w=300,h=200;MX.setTransform(1,0,0,1,0,0);MX.clearRect(0,0,w,h);MX.translate(w/2,h/2);const z=KORT.z,o=(x,y)=>[((x-y)-(p.x-p.y))*z,((x+y)-(p.x+p.y))*z*.62];
+  kortBund(-(p.x-p.y+N)*z,-(p.x+p.y)*z*.62);for(const s of window.stederPaaKort?stederPaaKort():[]){const[x,y]=o(s.x,s.y);if(s.f){MX.fillStyle='#ffe2a0';MX.strokeStyle='#000';MX.lineWidth=2;MX.beginPath();MX.moveTo(x,y-8);MX.lineTo(x+7,y);MX.lineTo(x,y+8);MX.lineTo(x-7,y);MX.closePath();MX.stroke();MX.fill()}else{const X=clamp(x,-w/2+12,w/2-12),Y=clamp(y,-h/2+16,h/2-6);MX.font='700 26px Grenze,Georgia,serif';MX.textAlign='center';MX.lineWidth=4;MX.strokeStyle='#0008';MX.strokeText('?',X,Y+8);MX.fillStyle='#fff2cc99';MX.fillText('?',X,Y+8)}}
   const vis=e=>G.seen[(e.y|0)*N+(e.x|0)],dot=(e,c,r)=>{const[x,y]=o(e.x,e.y);MX.fillStyle=c;MX.beginPath();MX.arc(x,y,r,0,TAU);MX.fill()};
   for(const c of G.chests)if(!c.open&&vis(c))dot(c,'#f4d04e',5);for(const s of G.shrines)if(!s.used&&vis(s))dot(s,'#6fb4ff',5);for(const n of G.npcs){const F=fag(n),[x,y]=o(n.x,n.y);if(n.mark&&!F){MX.font='700 30px Grenze,Georgia,serif';MX.textAlign='center';MX.lineWidth=5;MX.strokeStyle='#000';MX.strokeText('!',x,y+10);MX.fillStyle=n.hoved||!G.safe?MRK.hoved:MRK.side;MX.fillText('!',x,y+10)}else if(F)maerke(MX,x,y,12,F);else dot(n,'#efe8dc',3.5)}if(G.way&&(G.safe||vis(G.way)))dot(G.way,'#b58aff',7);for(const q of G.gates||[])if(!q.skjult&&vis(q))dot(q,q.ud?'#8fb8ff':'#ff9a5a',q.ud?6:7);if(G.exit&&(vis(G.exit)||G.reveal))dot(G.exit,'#c79bff',8);for(const m of G.markers||[])dot(m,'#ffd75e',6);for(const e of G.foes)if(vis(e)&&e.awake)dot(e,e.el||e.boss?MRK.fjende:'#ff4a4a',e.boss?8:e.el?5.500:3.500);
   const[x,y]=o(p.x,p.y);MX.save();MX.translate(x,y);const a=p.a;MX.rotate(Math.atan2((Math.cos(a)+Math.sin(a))*.62,Math.cos(a)-Math.sin(a)));MX.fillStyle='#fff';MX.strokeStyle='#5a2fae';MX.lineWidth=3;MX.beginPath();MX.moveTo(11,0);MX.lineTo(-7,7);MX.lineTo(-3,0);MX.lineTo(-7,-7);MX.closePath();MX.stroke();MX.fill();MX.restore();window.vejrIkon&&vejrIkon(MX,w)}
