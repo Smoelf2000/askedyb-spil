@@ -81,7 +81,7 @@ function land(a){
     {const ting={Z,put,house,jars,cell,lamp,P,take,clear,g,HOME},nej=()=>null;PYNT[a]({...ting,put:nej,jars:nej,cell:nej,P:nej,lamp:nej});PYNT[a]({...ting,house:nej})}
     for(const z of Z){put(z,'sten2',5,{soft:1,s:[.8,1.4]});put(z,'rubble',3,{soft:1});for(let i=0;i<z.e*42*M;i++){const c=cell(z,0,8);if(c&&E[c[1]*N+c[0]]>.35){const q=ri(1,3);for(let k=0;k<q;k++)P('graes',c[0]+rnd(.1,.9),c[1]+rnd(.1,.9),{s:rnd(.8,1.5)})}}jars(z,2,[2,4])}
     for(let k=0;k<N*N;k++)if(g[k]===1&&!room[k]&&R()<.03){const x=k%N+.5,y=(k/N|0)+.5;if(R()<.5)heap(x,y,ri(1,3),HOME);else{P('candles',x,y);lamp(x,y,{s:.3,h:.36,lr:3,li:.8})}}
-    G.naas=flood();
+    vandSpaer(g);G.naas=flood();
     G.plads=(L.plads||[]).map(([x,y])=>{let b=null,m=99;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const k=(y+j)*N+x+i,d=Math.hypot(i,j);if(d<m&&G.naas[k]&&[1,-1,N,-N].every(q=>g[k+q]===1)){m=d;b={x:x+i+.5,y:y+j+.5}}}return b}).filter(Boolean);
   }finally{R=r0}
   G.pots=G.pots.filter(o=>G.naas[(o.y|0)*N+(o.x|0)]&&!iVand(o.x,o.y)&&!G.plads.some(q=>dist(q,o)<1.2)&&!G.gates.some(q=>dist(q,o)<1.6)&&dist(G.way,o)>1.3);
@@ -166,9 +166,9 @@ HOOK.push((t,d)=>{if(!H)return;
   if(t==='enter'){const a=G.area;if(!G.safe&&a!=='bane'&&a!=='dag'&&!G.land&&(H.open[a]||0)<G.f+1&&!AREAS[a].kort)H.open[a]=G.f+1;return}
   if(t!=='tick'||G.mode!=='play'||!G.p||G.p.dead)return;const p=G.p;
   if(portRet){const v=styrRet();if(v===null||Math.cos(v-portRet.v)<.5||G.area===portRet.til)portRet=null}
-  for(const q of G.gates||[]){const e=dist(q,p);if(q.skjult){if(e<4.6&&los(q,p)){q.skjult=0;kryptMur(q);ring(q.x,q.y,1.8,[.35,.9,.75],0x60ffd0,6,.6);SFX.item();toast('Du fandt en skjult hule',q.n,'#8fe8cf')}continue}if(!q.klar){if(e>VERDEN.klar&&!(portRet&&q.til===portRet.til))q.klar=1;continue}if(q.grad){if(!(p.ulT>0)&&gennemPort(q,p)){gaa(q);return}continue}if(e>=VERDEN.port||p.ulT>0){q.staa=0;continue}
+  for(const q of G.gates||[]){const e=dist(q,p);if(q.skjult){if(e<4.6&&los(q,p)){q.skjult=0;if(!q.ned)kryptMur(q);ring(q.x,q.y,1.8,[.35,.9,.75],0x60ffd0,6,.6);SFX.item();toast('Du fandt en skjult hule',q.n,'#8fe8cf')}continue}if(!q.klar){if(e>VERDEN.klar&&!(portRet&&q.til===portRet.til))q.klar=1;continue}if(q.grad){if(!(p.ulT>0)&&gennemPort(q,p)){gaa(q);return}continue}if(e>=(q.nedA?NEDT.port:VERDEN.port)||p.ulT>0){q.staa=0;continue}
     // op og revner kræver, at man bliver stående et øjeblik, så man ikke ryger ud midt i en kamp
-    if((q.op||q.til==='revne')&&(q.staa=(q.staa||0)+d)<VERDEN.staa){if(!q.lyst||G.t-q.lyst>1){q.lyst=G.t;ring(q.x,q.y,1.5,q.c||[.5,.3,1],0x8a5aff,5,VERDEN.staa)}continue}
+    if((q.op||q.til==='revne')&&(q.staa=(q.staa||0)+d)<VERDEN.staa){if(!q.lyst||G.t-q.lyst>1){q.lyst=G.t;ring(q.x,q.y,1.5,(portFarve(q)||q).jord||q.c||[.5,.3,1],0x8a5aff,5,VERDEN.staa)}continue}
     q.staa=0;gaa(q);return}
   if(!G.land)return;
   // stenen vågner, når den kommer på kortet, og ikke først helt henne ved den. Ellers står den på kortet som fundet, uden at man kan rejse til den

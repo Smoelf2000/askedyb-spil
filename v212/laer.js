@@ -56,6 +56,10 @@ const talkL=window.talkTo;window.talkTo=u=>{const g=u.id==='brok'&&!kan('smed')&
 
 /* ---------- En evne læres under Evner i menuen ---------- */
 function laerEvne(id){const k=C.sk.find(s=>s.id===id);if(!k||!H.sp||H.lvl<TIER[k.t]||(H.sk[id]||0)>=RANK)return false;H.sp--;H.sk[id]=(H.sk[id]||0)+1;if(k.use&&H.sk[id]===1&&!H.slots.includes(id)){const i=H.slots.indexOf(null);if(i>=0)H.slots[i]=id}SFX.lvl();return true}
+/* evnen, hvis den kan ligge på en knap */
+const kanTraekkes=id=>{const k=id&&C.sk.find(s=>s.id===id);return k&&k.use&&H.sk[id]?k:null};
+/* lægger evnen på knap i. Lå den på en anden knap, bytter de to plads, så der ikke bliver et hul */
+function laegEvne(id,i){if(!kanTraekkes(id)||!(i>=0&&i<3)||H.slots[i]===id)return false;const fra=H.slots.indexOf(id),ud=H.slots[i];H.slots[i]=id;if(fra>=0)H.slots[fra]=ud;persist();return true}
 
 /* ---------- Belønninger i den første time ---------- */
 /* noget, der er bedre end det, man har på. Aldrig et våben, der ligner det gamle */

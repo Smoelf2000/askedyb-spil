@@ -59,7 +59,7 @@ function murSlip(){const p=G.p,K=KRAFT.mur,n=p.murN;p.murN=0;if(p.dead)return;sh
 /* alle, stormløbet har ramt, bliver foran skjoldet. Bosser og de tunge kan ikke flyttes */
 function plovTid(p){const c=Math.cos(p.da),s=Math.sin(p.da);for(const e of p.charge.hit)if(e.hp>0&&!e.boss&&!e.kz&&!e.T.heavy){const L=p.plov||(p.plov=new Map());if(!L.has(e))L.set(e,clamp(-(e.x-p.x)*s+(e.y-p.y)*c,-.8,.8));const w=L.get(e),dx=p.x+c*1.05-s*w-e.x,dy=p.y+s*1.05+c*w-e.y,n=Math.min(12,Math.ceil(Math.hypot(dx,dy)/.2));for(let i=0;i<n;i++)step(e,dx/n,dy/n,Math.min(.3,e.T.r));e.kx=e.ky=0}}
 function plovSlut(p){const L=p.plov,K=KRAFT.plov,c=Math.cos(p.da),s=Math.sin(p.da),m=p.plovM;p.plov=null;let mur=0;
-  for(const[e]of L){if(e.hp<=0)continue;const v=[.5,.9,1.3].some(q=>at(e.x+c*q,e.y+s*q)>1);if(v){mur=1;hitFoe(e,m*K.mur,0,0,{w:3,stun:1})}else{hitFoe(e,m*K.kast,c*.5,s*.5,{w:1.6});if(e.hp>0){e.kx=c*K.fart;e.ky=s*K.fart}}}
+  for(const[e]of L){if(e.hp<=0)continue;const v=[.5,.9,1.3].some(q=>[2,3].includes(at(e.x+c*q,e.y+s*q)));if(v){mur=1;hitFoe(e,m*K.mur,0,0,{w:3,stun:1})}else{hitFoe(e,m*K.kast,c*.5,s*.5,{w:1.6});if(e.hp>0){e.kx=c*K.fart;e.ky=s*K.fart}}}
   if(mur){SFX.boom();shake=Math.max(shake,11);ring(p.x+c*1.4,p.y+s*1.4,1.8,C.fxc,C.lc,6,.35)}}
 /* ilden fra Hellig ild får mere tid og fylder mere */
 function naerIld(e){const K=KRAFT.evigild;if(!every('evigild',.15))return;for(const z of G.zones)if((z.hellig&&dist(z,e)<z.r+K.naer)||(z.sol&&dist(G.p,e)<3.6)){if(z.l<=0)continue;if(!z.l0){z.l0=z.m||z.l;z.r0=z.r}z.l=Math.min(z.l0,z.l+K.l);z.r=Math.min(z.r0*K.vokser,z.r+K.r)}}

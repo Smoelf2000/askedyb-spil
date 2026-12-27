@@ -139,3 +139,15 @@ function hopHusk(efter){hopTil('kloster',AREAS.kloster.floors.length-1);const h=
   if(b){G.p.x=b.x;G.p.y=b.y;G.p.a=Math.atan2(m.y-b.y,m.x-b.x)}toast(efter?'Gravmarken efter Morvar':'Joar står lige foran dig',efter?'Du spiller med en testhelt':'Slå ham næsten ned, og vælg så en af de to cirkler','#ffb84d')}
 const optHH=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopjoar">Test: mød Joar</button><button class="btn" data-do="hopefter">Test: Gravmarken efter Morvar</button>`+(optHH?optHH():'');
 const uiHH=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopjoar'||d.do==='hopefter'){SFX.ui();hopHusk(d.do==='hopefter');return true}return uiHH?uiHH(b,d):false};
+
+/* ---------- Test: se nedgangene ----------
+   Lavet 27. december til nedgange.js. Stiller prøvehelten foran en af de nye nedgange eller en dødsport. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+const HOPG=[['mark','rede','Krypt'],['mark','hule','Skjult krypt'],['kyst','by','Trappe ned i vandet'],['kyst','vrag','Hul i skibet'],...HOPT.lande.map(a=>[a,'doedsport','Dødsport'])];
+function hopPort(a,til){hopUdoed=1;for(let n=0;n<4;n++){hopTil(a,0);const q=G.gates.find(q=>q.til===til&&(til!=='hule'||q.ned));if(!q)continue;let b=null,m=99;for(let y=0;y<6;y++)for(let x=0;x<6;x++){const o={x:(q.x|0)+x+.5,y:(q.y|0)+y+.5},d=Math.hypot(x-2,y-2);if(d<m&&dist(o,q)>1.9&&fri4(o.x,o.y)&&(til==='hule'||naa(o.x,o.y))){m=d;b=o}}
+    if(!b)continue;q.skjult=0;q.klar=0;G.p.x=b.x;G.p.y=b.y;G.p.a=Math.atan2(q.y-b.y,q.x-b.x);G.foes=G.foes.filter(e=>dist(e,b)>9);if(window.GFX&&GFX.igen)GFX.igen();toast('Gå selv ind, hvis du vil se, hvor den fører hen','Du kan ikke dø, og intet bliver gemt','#ffb84d');return true}return false}
+function hopGVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: se nedgangene')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, der ikke kan dø, og intet bliver gemt. Din egen helt venter uændret.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPG.map(([a,t,n])=>`<button data-hopg="${a},${t}"><b>${n}</b><span>${AREAS[a].n}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
+const optHG=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopg">Test: se nedgangene</button>`+(optHG?optHG():'');
+const uiHG=window.uiHook;window.uiHook=(b,d)=>{
+  if(d.do==='hopg'){SFX.ui();hopGVindue();return true}
+  if(d.hopg){const[a,t]=d.hopg.split(',');SFX.ui();hopPort(a,t);return true}
+  return uiHG?uiHG(b,d):false};

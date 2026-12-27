@@ -451,7 +451,6 @@ Forbedr|Improve
 Lær|Learn
 Forbedr, {0} point|Improve, {0} points
 Lær, {0} point|Learn, {0} points
-Læg den på en knap|Put it on a button
 Knap {0}|Button {0}
 Nulstil alle evner for {0} guld|Reset all skills for {0} gold
 Styrke|Strength
@@ -5048,7 +5047,8 @@ Få Ekkoet til at tie|Silence the Echo
 Den sjette vagt|The Sixth Watch
 Sten uden sne|Stones Without Snow
 Ildmoder|Mother of Fire
-Ilden er dit barn. Den springer fra fjende til fjende, og du går selv ind i den.|The fire is your child. It leaps from foe to foe, and you walk into it yourself.
+Ild, tæt på|Fire, up close
+Gå helt ind i flokken, og lad ilden springe fra fjende til fjende.|Walk right into the pack and let the fire leap from foe to foe.
 Løbeild|Wildfire
 Dine slag brænder mere, og du gør 10 % mere skade mod det, der brænder. Dør en brændende fjende, springer ilden videre til tre andre.|Your hits burn more, and you deal 10% more damage to anything that burns. When a burning foe dies, the fire leaps to three others.
 Ildfugl|Firebird
@@ -5056,7 +5056,8 @@ En fugl af ild flyver gennem fjenderne og hjem til dig igen. Den rammer på begg
 Bålet går|The Walking Pyre
 Du bliver selv til ild i otte sekunder. Alt i nærheden brænder, du løber hurtigere og tager halvt så meget skade. Til sidst springer bålet.|You become fire for eight seconds. Everything near you burns, you run faster and take half as much damage. At the end, the pyre explodes.
 Stormvinter|Winterstorm
-Først kulden, så lynet. Det, der fryser, kan knuses.|First the cold, then the lightning. What freezes can be shattered.
+Is og lyn, på afstand|Ice and lightning, from afar
+Bliv på afstand. Frys dem først, og lad så lynet knuse dem.|Keep your distance. Freeze them first, then let the lightning shatter them.
 Statisk kulde|Static Cold
 Dine almindelige skud køler, og du gør 10 % mere skade mod kolde fjender. Rammer et lyn en kold fjende, springer isen og river alle omkring den.|Your basic shots chill, and you deal 10% more damage to cold foes. When lightning hits a cold foe, the ice bursts and tears at everyone around it.
 Lynkrystal|Storm Crystal
@@ -5117,21 +5118,10 @@ Vælg {0}|Choose {0}
 En af dine evner kan få begge sine former på én gang. Tryk på dit billede, og vælg den|One of your skills can have both its forms at once. Tap your picture and choose it
 Du er klar til at vælge din vej. Tryk på dit billede, og se de to veje|You are ready to choose your path. Tap your picture and see the two paths
 Din vej|Your path
-Egen evne|Own skill
-Egen ultimativ|Own ultimate
-Egen ultimativ evne|Own ultimate
-Vejen til niveau 40|The road to level 40
-Den kommer af sig selv og koster intet point.|It comes by itself and costs no point.
-Den følger med den vej, du vælger på niveau {0}.|It comes with the path you choose at level {0}.
-Den følger med den vej, du vælger.|It comes with the path you choose.
-Niveauerne stopper her. Derefter giver erfaring mesterpoint, som aldrig hører op. Du giver dem ud under Karakter.|Levels stop here. After that, experience gives mastery points that never end. You spend them under Character.
-Vælg en evne, der skal have begge sine former på én gang. Du kan altid flytte det til en anden.|Choose a skill that gets both its forms at once. You can always move it to another.
-Endnu en evne får begge sine former på én gang. Du kan altid flytte det til en anden.|One more skill gets both its forms at once. You can always move it to another.
 Ingen af dine evner har rang {0} endnu.|None of your skills has rank {0} yet.
 niveau {0}|level {0}
 Skiftes i lejren|Changed in camp
 Skift for {0} guld|Change for {0} gold
-Du kan skifte vej i lejren for guld.|You can change path in camp for gold.
 Begge på én gang|Both at once
 {0} af {1} brugt|{0} of {1} used
 Flyttes hertil fra {0}.|Moves here from {0}.
@@ -5139,6 +5129,12 @@ Begge|Both
 Pointene gælder stadig, og der kommer flere efter niveau {0}|The points still count, and more come after level {0}
 Mesterskab {0}. Pointene gælder stadig, og der kommer flere efter niveau {1}.|Mastery {0}. The points still count, and more come after level {1}.
 Test: se de nye monstre|Test: see the new monsters
+Test: se nedgangene|Test: see the entrances
+Krypt|Crypt
+Skjult krypt|Hidden crypt
+Trappe ned i vandet|Stairs into the water
+Hul i skibet|Hole in the ship
+Gå selv ind, hvis du vil se, hvor den fører hen|Walk in if you want to see where it leads
 Test: se slutningen|Test: watch the ending
 Mild slutning|Gentle ending
 Du hjalp alle, du mødte|You helped everyone you met
@@ -5363,4 +5359,25 @@ Du har ikke noget af den slags i tasken.|You have nothing of that kind in your b
 Dine fisk|Your fish
 Andre fisk|Other fish
 Ylva i lejren køber dem alle for {0} guld. De fylder ikke i tasken.|Ylva in camp buys them all for {0} gold. They take no room in your bag.
-Let for dig nu. Her er der kun lidt guld og få sjældne ting.|Easy for you now. There is only a little gold and few rare items here.`;
+Let for dig nu. Her er der kun lidt guld og få sjældne ting.|Easy for you now. There is only a little gold and few rare items here.
+To veje venter|Two paths await
+Ny evne på niveau {0}|New skill at level {0}
+Ny ultimativ på niveau {0}|New ultimate at level {0}
+Evne på niveau {0}|Skill at level {0}
+Ultimativ på niveau {0}|Ultimate at level {0}
+Se {0}|See {0}
+Det nye kommer af sig selv.|The new things come by themselves.
+Vælg én. Du beholder alle dine evner, og det nye kommer af sig selv.|Choose one. You keep all your skills, and the new things come by themselves.
+Vælg en evne, der skal have begge sine former på én gang. Du kan altid flytte det.|Choose a skill that gets both its forms at once. You can always move it.
+Vælg to evner, der skal have begge sine former på én gang. Du kan altid flytte det.|Choose two skills that get both their forms at once. You can always move it.
+Dine tre knapper|Your three buttons
+Træk en evne over på en af de tre knapper|Drag a skill onto one of the three buttons
+Træk den over på en af de tre knapper.|Drag it onto one of the three buttons.
+Den har sin egen knap|It has its own button
+Lær evnen først|Learn the skill first
+Den virker altid og skal ikke ligge på en knap|It is always active and needs no button
+Den slap væk|It got away
+Rudskalle|Rudd
+Karpe|Carp
+Stør|Sturgeon
+Tilbage til evnerne|Back to skills`;

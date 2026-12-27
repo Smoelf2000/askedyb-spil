@@ -92,7 +92,7 @@ nytLand('mose',{n:'Tågemosen',akt:1,fra:'skov',vej:[[25,46],[31,60]],lv:[9,11],
   land:{fro:6421,start:'skov',sten:[29,17],pletter:[[31,9,7,.9],[14,19,6.5,1],[47,18,6.5,1],[31,30,7,.9],[14,43,6.5,1],[50,38,6.5,1],[33,51,7,.9]],
     veje:[[[31,3],[31,9],[31,30],[33,51]],[[31,9],[14,19],[14,43],[33,51]],[[31,9],[47,18],[50,38],[33,51]],[[14,43],[31,30],[50,38]],[[14,43],[9,34]]],
     ud:[{til:'skov',x:31,y:3}],porte:[{a:'kro',x:9,y:32,c:[.65,1,.2],stor:1}],plads:[[14,20],[48,19],[33,50]],
-    aaben:{r:5,sti:.9,vand:1,flok:3,kister:3,soe:[[22,37,3.4],[41,34,3.4],[21,14,2.8],[40,13,2.8],[23,47,3],[42,45,3],[31,40,3]]}},
+    aaben:{r:5,sti:.9,vand:1,bred:3.8,flok:3,kister:3,soe:[[22,37,3.4],[41,34,3.4],[21,14,2.8],[40,13,2.8],[23,47,3],[42,45,3],[31,40,3]]}},
   pynt({Z,put,house,jars,g,P}){moseVej('mose',P);for(const z of Z){put(z,'pil',z.i===3?2:3,{gap:1,s:[.95,1.3]});put(z,['trae','trae2'],1,{s:[.8,1.2]});put(z,'stub',2);put(z,'siv',5,{soft:1,s:[.8,1.3]});put(z,'svamp',3,{soft:1,s:[.9,1.5]});put(z,'bones',2,{soft:1});put(z,'lygtepael',2,{lamp:{lr:6.5}})}
     put(Z[1],'baad',1,{gap:1});put(Z[5],'baad',1,{gap:1});for(const i of[2,6])put(Z[i],['grav','kors'],5,{r:0});house(Z[4],5,4,{hi:1.6});house(Z[2],4,4);house(Z[6],5,4);jars(Z[4],3,[3,6])},
   junk:['krukke','saek','toende'],huler:['Tørvegraverens hul','Den kolde kælder','Under pilen'],faelder:['gift','gift','frost'],vejr:['mosetaage','mosetaage','regn'],musik:'skov',klang:{r:.4,l:{vind:.2,regn:.12},e:[['knirk',12],['hvisk',17],['ulv',38,'nat']]}});
@@ -111,7 +111,7 @@ const BOBLE={tid:[1.1,2.2],vokser:1.5,r:1.35,sky:2.6,skade:.045};let bobT=2;
 HOOK.push((t,d)=>{if(t==='build'){bobT=3;return}if(t!=='tick'||G.mode!=='play'||!G.land||!G.theme.bobler||!G.vand||!G.p||G.p.dead)return;const p=G.p;
   for(const z of G.zones)if(z.boble&&z.l<=.05&&!z.brast){z.brast=1;SFX.smash('saek');ring(z.x,z.y,z.r*1.2,[.55,1,.15],0xa8ff3a,1,.4);burst(z,12,['#b8ff4a','#5a7a1a'],3,22);const s={x:z.x,y:z.y,r:BOBLE.r,l:BOBLE.sky,m:BOBLE.sky,c:[.4,.85,.12],d:5};
       G.zones.push({...s,tick:.25,dmg:S.hp*BOBLE.skade},{...s,own:1,a:.2,tick:.3,mul:.3,st:{w:.1},giftsky:1})}
-  if((bobT-=d)>0)return;bobT=rnd(...BOBLE.tid);for(let i=0;i<9;i++){const a=R()*TAU,q=rnd(1.5,7),x=p.x+Math.cos(a)*q,y=p.y+Math.sin(a)*q;if(!iVand(x,y)||G.g[(y|0)*N+(x|0)]!==1||G.zones.some(z=>dist(z,{x,y})<2.4))continue;G.zones.push({x,y,r:BOBLE.r*.8,l:BOBLE.vokser,m:BOBLE.vokser,tick:99,dmg:0,c:[.5,.8,.15],d:5,boble:1});break}});
+  if((bobT-=d)>0)return;bobT=rnd(...BOBLE.tid);for(let i=0;i<9;i++){const a=R()*TAU,q=rnd(1.5,7),x=p.x+Math.cos(a)*q,y=p.y+Math.sin(a)*q;if(!iVand(x,y)||G.zones.some(z=>dist(z,{x,y})<2.4))continue;G.zones.push({x,y,r:BOBLE.r*.8,l:BOBLE.vokser,m:BOBLE.vokser,tick:99,dmg:0,c:[.5,.8,.15],d:5,boble:1});break}});
 
 /* ---------- Krystaltinderne: afsatser og stier langs klippen, broer over skyerne og en syngende grotte (niveau 25 til 27, syd for Hvidvidden) ---------- */
 nySlags('klippeulv','rimulv',{n:'Klippeulv',farve:[.85,.72,.62,.75],gore:['#8a7a6a','#5a4a40']});

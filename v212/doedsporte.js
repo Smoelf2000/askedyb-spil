@@ -77,8 +77,8 @@ const portFundet=a=>!!(H.porte||{})[a];
 /* ligger først i rækken, så alt det, der skiftes ud hver gang (revner, huler, folk), finder plads uden om porten */
 HOOK.unshift((t,d)=>{if(!H||!G)return;
   if(t==='build'&&G.land&&PORTE[G.area]&&!rolig()){const a=G.area,c=portPlads(a),n=portTrin(a);if(!c)return;const D=PORTE[a];
-    G.gates.push({x:c.x,y:c.y,til:'doedsport',op:1,n:'Dødsport: '+D.sted,krav:portKrav(a),trin:n,lv:portKamp(a),c:DOEDSP.c});G.hs.push(c);G.lights.push({x:c.x,y:c.y,r:6,i:1.2,c:'lava'});
-    for(const s of[-1.5,1.5]){G.props.push({m:'obelisk',x:c.x+s,y:c.y-.4,r:0,s:.8});G.props.push({m:'candles',x:c.x+s*1.1,y:c.y+.7,r:s})}for(let i=0;i<4;i++)G.props.push({m:i%2?'bones':'rubble',x:c.x+Math.cos(i*1.7+.4)*1.7,y:c.y+Math.sin(i*1.7+.4)*1.3,r:i,s:.9});
+    G.gates.push({x:c.x,y:c.y,til:'doedsport',op:1,n:'Dødsport: '+D.sted,krav:portKrav(a),trin:n,lv:portKamp(a),c:DOEDSP.c});G.hs.push(c);
+    for(const[u,v]of[[1.5,-.9],[-.9,1.5]])G.props.push({m:'candles',x:c.x+u,y:c.y+v,r:u});G.props.push({m:'bones',x:c.x+1.5,y:c.y+.5,r:1,s:.9},{m:'bones',x:c.x-.2,y:c.y+1.7,r:3,s:.8});   // selve porten: nedting.js og nedgange.js
     G.pots=G.pots.filter(o=>dist(o,c)>2);G.foes=G.foes.filter(e=>dist(e,c)>5||e.boss||e.bounty);
     if(senest[a]==='doedsport'&&portNu){const s=taet({x:c.x,y:c.y+1.6},.8),p=G.p;p.x=G.start.x=s.x;p.y=G.start.y=s.y}return}
   if(t==='enter'&&G.area==='doedsport'&&portNu){const q=portNu;G.goal=[FOES[PORTE[q.a].k].n,'Fæld herren, eller gå op igen'];toast(PORTE[q.a].sted,'Trin '+q.trin+(q.regler.length?': '+q.regler.map(k=>RULES[k][0]).join(' og '):''),DOEDSP.tx);if(G.boss){const t=q.trin-1;G.boss.hp=G.boss.max*=DOEDSP.liv*(1+DOEDSP.trin.liv*t);G.boss.dmg*=DOEDSP.skade*(1+DOEDSP.trin.skade*t)}return}

@@ -5,11 +5,11 @@
    H.vej er vejen, H.vejU er 0, når man hellere vil beholde sin gamle ultimative evne, og H.beg er de evner, der har begge former. Prøves af tools/t-veje.js og måles af tools/veje.js */
 const VEJT={vej:30,evne:32,begge:[34,38],ult:36,vis:27,pris:100};            // niveauerne, hvornår man kan se det komme, og guld pr. niveau for at skifte vej
 const VEJE={witch:[
-  {id:'ildmoder',n:'Ildmoder',col:'#ff8a3a',d:'Ilden er dit barn. Den springer fra fjende til fjende, og du går selv ind i den.',
+  {id:'ildmoder',n:'Ildmoder',col:'#ff8a3a',ord:'Ild, tæt på',d:'Gå helt ind i flokken, og lad ilden springe fra fjende til fjende.',
     pas:{n:'Løbeild',ic:'fire',d:'Dine slag brænder mere, og du gør 10 % mere skade mod det, der brænder. Dør en brændende fjende, springer ilden videre til tre andre.',s:{burn:12},mod:.1,spring:3,r:3.4,mul:.5},
     ev:{ic:'fire',cost:30,cd:8,use:'fugl',sigt:1,range:8,r:1.5,mul:3.4,burn:.5,spor:.12,c:[1,.42,.1],n:'Ildfugl',d:'En fugl af ild flyver gennem fjenderne og hjem til dig igen. Den rammer på begge ture og sætter ild til jorden.'},
     ult:{n:'Bålet går',ic:'meteor',lv:3,use:'ildmoder',dur:8,every:.4,r:3.3,mul:1.25,burn:.4,slut:5,slutR:4.6,vaern:.45,fart:25,d:'Du bliver selv til ild i otte sekunder. Alt i nærheden brænder, du løber hurtigere og tager halvt så meget skade. Til sidst springer bålet.'}},
-  {id:'stormvinter',n:'Stormvinter',col:'#7ad0ff',d:'Først kulden, så lynet. Det, der fryser, kan knuses.',
+  {id:'stormvinter',n:'Stormvinter',col:'#7ad0ff',ord:'Is og lyn, på afstand',d:'Bliv på afstand. Frys dem først, og lad så lynet knuse dem.',
     pas:{n:'Statisk kulde',ic:'ice',d:'Dine almindelige skud køler, og du gør 10 % mere skade mod kolde fjender. Rammer et lyn en kold fjende, springer isen og river alle omkring den.',mod:.1,kulde:1,r:2,mul:.8,ro:1,max:3},
     ev:{ic:'ice',cost:30,cd:8,use:'krystal',sigt:1,range:7,r:2.5,mul:5.6,slow:3,stun:1.3,gren:6,c:[.3,.7,1],n:'Lynkrystal',d:'En krystal af is vokser op og fryser alle omkring den. Så slår lynet ned i den, og den springer.'},
     ult:{n:'Den hvide storm',ic:'storm',lv:3,use:'stormvinter',dur:8,every:.24,r:5.5,mul:2.1,kold:.22,slut:4,d:'En snestorm følger dig i otte sekunder. Den gør alle langsomme, og lynene slår ned i dem. Til sidst fryser alt til.'}}]};

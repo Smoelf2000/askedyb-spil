@@ -4,7 +4,7 @@ window.TING=(()=>{
 'use strict';
 const T=THREE;let I=null,naar=null;
 // hvad spillet kalder tingen, og hvilken fil den er i. bil: tingen låner en andens billeder. lys: hvor lyst billedet tegnes. gl: hvor meget runerne lyser
-const FIG={waystone:{f:'sten',lys:1.15,gl:2.6},tomb:{f:'grav',lys:.8},port:{f:'port',lys:.85},krypt:{f:'krypt',lys:1.1},chest:{f:'kiste',lys:1.25,gl:.5},lid:{f:'kiste_laag',bil:'kiste',lys:1.25,gl:.5}};
+const FIG={waystone:{f:'sten',lys:1.15,gl:2.6},tomb:{f:'grav',lys:.8},port:{f:'port',lys:.85},krypt:{f:'krypt',lys:1.1},chest:{f:'kiste',lys:1.25,gl:.5},lid:{f:'kiste_laag',bil:'kiste',lys:1.25,gl:.5},doed:{f:'doed',lys:1},vrag:{f:'vrag',lys:2},kapel:{f:'kapel',lys:1}};
 // buer, der er større end dette, står frit og er porte. Resten sidder i en mur og bliver, som de er
 const PORT={fra:1.2,max:1.35};
 const B={},V={};
@@ -24,7 +24,7 @@ const har=k=>FIG[k]&&FIG[k].geo?FIG[k]:null;
 /* navn og størrelse for en ting, der står fast i området */
 const prop=p=>p.m==='arch'&&(p.s||1)>=PORT.fra?['port',Math.min(p.s,PORT.max)]:[p.m,p.s||1];
 /* alt, hvad et område bruger */
-const omraade=G=>[...G.props.map(p=>p.m==='arch'&&(p.s||1)>=PORT.fra?'port':p.m),...(G.things||[]).map(o=>o.m),...(G.chests.length?['chest']:[]),...((G.gates||[]).some(e=>e.til==='hule')?['krypt']:[])].flatMap(k=>k==='chest'?['chest','lid']:[k]);
+const omraade=G=>[...G.props.map(p=>p.m==='arch'&&(p.s||1)>=PORT.fra?'port':p.m),...(G.things||[]).map(o=>o.m),...(G.chests.length?['chest']:[]),...((G.gates||[]).some(e=>e.til==='hule'&&!e.ned)?['krypt']:[]),...(window.nedTing?nedTing(G):[])].flatMap(k=>k==='chest'?['chest','lid']:[k]);
 /* er alt det her, som området bruger, og hvilke billeder har det? slip: det, området ikke bruger, ud af grafikkortet */
 const iBrug=G=>new Set([...omraade(G),'waystone','chest','lid']);let nu=new Set;
 const klarTil=G=>[...(nu=iBrug(G))].every(k=>!FIG[k]||FIG[k].geo),billeder=()=>[...nu].flatMap(k=>FIG[k]&&FIG[k].bill||[]);

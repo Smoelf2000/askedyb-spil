@@ -127,6 +127,8 @@ const SLUTHIMMEL={
   skumring:{hor:[.36,.12,.05],mid:[.12,.045,.055],zen:[.018,.014,.034],sol:{az:12,el:5},solC:[.65,.22,.07],dis:[.17,.065,.04],taet:.016,fra:14,amb:.95,maane:1,sky:1,stoev:[.14,.07,.05]},
   nat:{hor:[.03,.055,.085],mid:[.014,.026,.05],zen:[.004,.007,.018],sol:{az:14,el:15},solC:[.09,.14,.21],skive:7,dis:[.022,.04,.062],taet:.018,fra:14,amb:1,maane:1.1,sky:.9,stoev:[.03,.045,.06]}};
 const slutMaal=S=>S.hos==='helt'?G.p:S.hos?G.npcs.find(n=>n.id===S.hos)||G.p:S.mod&&S.mod()||G.gates.find(g=>g.til===S.port)||G.way||G.p;
+// har man knust knebelen, hænger der ingen klokke i lejren i slutfilmen. I selve lejren bliver den hængende, for den kan ringes med
+window.udenKlokke=()=>!!(FILM&&FILM.slut&&H&&(H.ch||{}).m9==='knus');
 const ILD={get x(){return luft(23.1,22.5).x},get y(){return luft(23.1,22.5).y},a:Math.atan2(21-22.5,22-23.1)};   // helten står ved bålet i lejren
 function filmEpilog(){if(FILM||G.area!=='camp')return;const p0={x:G.p.x,y:G.p.y,a:G.p.a},ur0=H.ur,klip=[];let nu='camp';
   const sted=S=>{if(S.a!==nu||S.a!=='camp'){build(S.a,0);nu=S.a;G.mode='play';music(S.a);const v=S.vis&&S.vis()||[];G.foes=G.foes.filter(e=>v.includes(e.k)&&!e.name&&!(e.mods&&e.mods.length));G.valgsted=null;G.gaade=null;G.pots=[];G.chests=[];G.omg=omgTom();G.allies=[];if(S.a!=='camp')G.p.x=G.p.y=2}H.ur=DOGN.faser[S.ur].fra+.03;if(nu==='camp')Object.assign(G.p,ILD)};

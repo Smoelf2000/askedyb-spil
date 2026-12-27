@@ -184,9 +184,9 @@ function glide(p,dx,dy){
   if(gx!==gy&&Math.abs(gx?ux:uy)>.38){step(p,gx?Math.sign(ux)*l*.8:0,gy?Math.sign(uy)*l*.8:0,.28);return}
   const ax=Math.abs(ux)>Math.abs(uy);for(let q=.12;q<=BAL.loeb.hjoerne;q+=.12)for(const s of[1,-1]){const a=ax?p.x+Math.sign(ux)*.2:p.x+s*q,b=ax?p.y+s*q:p.y+Math.sign(uy)*.2;if(fri4(a,b)){step(p,ax?0:s*Math.min(q,l),ax?s*Math.min(q,l):0,.28);return}}
 }
-function step(o,dx,dy,r,fly){const helt=o===G.p,x0=o.x,y0=o.y,ok=helt?(x,y)=>fri4(x,y,r):fly?(x,y)=>at(x,y)!==3&&x>0&&y>0&&x<N&&y<N:(x,y)=>open(x-r,y-r)&&open(x+r,y-r)&&open(x-r,y+r)&&open(x+r,y+r);if(!fly&&!ok(o.x,o.y))free(o,r);if(ok(o.x+dx,o.y))o.x+=dx;if(ok(o.x,o.y+dy))o.y+=dy;if(helt&&!udAf(o)&&!rundVed(x0,y0)){o.x=x0;o.y=y0}}
-/* sidder nogen fast i en mur, flyttes de blidt ud på nærmeste frie felt */
-function free(o,r){let b=null,bd=1e9;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(open(o.x+i,o.y+j)){const cx=(o.x+i|0)+.5,cy=(o.y+j|0)+.5,x=clamp(o.x,cx-.5+r+.01,cx+.5-r-.01),y=clamp(o.y,cy-.5+r+.01,cy+.5-r-.01),d=Math.hypot(x-o.x,y-o.y);if(d<bd){bd=d;b=[x,y]}}if(b){o.x=b[0];o.y=b[1]}}
+function step(o,dx,dy,r,fly){let x0=o.x,y0=o.y;const helt=o===G.p,ok=helt?(x,y)=>fri4(x,y,r):fly?(x,y)=>at(x,y)!==3&&x>0&&y>0&&x<N&&y<N:(x,y)=>open(x-r,y-r)&&open(x+r,y-r)&&open(x-r,y+r)&&open(x+r,y+r);if(!fly&&!ok(o.x,o.y)){free(o,r);x0=o.x;y0=o.y}if(ok(o.x+dx,o.y))o.x+=dx;if(ok(o.x,o.y+dy))o.y+=dy;if(helt&&!udAf(o)&&!rundVed(x0,y0)){o.x=x0;o.y=y0}}
+/* sidder nogen fast i en mur eller i vandet, flyttes de blidt ud på nærmeste frie felt */
+function free(o,r,q=3){let b=null,bd=1e9;for(let j=-q;j<=q;j++)for(let i=-q;i<=q;i++)if(open(o.x+i,o.y+j)){const cx=(o.x+i|0)+.5,cy=(o.y+j|0)+.5,x=clamp(o.x,cx-.5+r+.01,cx+.5-r-.01),y=clamp(o.y,cy-.5+r+.01,cy+.5-r-.01),d=Math.hypot(x-o.x,y-o.y);if(d<bd){bd=d;b=[x,y]}}if(b){o.x=b[0];o.y=b[1]}else if(q<40)free(o,r,q*4)}
 
 /* ---------- Kamp ---------- */
 const say=(o,t,c='#fff',s=17,z=1.9,sub)=>{if(G.txt.length<40)G.txt.push({x:o.x+rnd(-.15,.15),y:o.y,z,t,c,s,sub,l:1,m:1})};

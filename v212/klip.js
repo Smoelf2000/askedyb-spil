@@ -129,7 +129,7 @@ const KLIP=(()=>{
     const k=evneK(id);return`<div class="klip" id="klip"><button data-klip="ud" aria-label="Luk klippet">✕</button></div>${nu.p?talHtml():''}${k&&k.valg?`<div class="klipv" role="group">${['Uden valg',...k.valg.map(v=>v.n),...(H.lvl>=VEJT.begge[0]?['Begge']:[])].map((n,i)=>`<button data-klip="${i}" class="${nu.v===i-1?'on':''}">${n}</button>`).join('')}</div>`:''}`}
   function tryk(q){SFX.ui();if(q==='ind')aabn(selSk);else if(q.startsWith('se:'))aabn(q.slice(3));else if(q==='ud')luk();else aabn(nu.id,+q-1);tegnRul()}
   const uiK=window.uiHook;window.uiHook=(b,d)=>{if(d.klip){tryk(d.klip);return true}return uiK?uiK(b,d):false};
-  return{html,tik,luk,aabn,get aaben(){return!!nu},get nu(){return nu},
+  return{html,tik,luk,aabn,get aaben(){return!!nu},get nu(){return nu},get gik(){return!!gik},
     /* til prøverne: kører scenen i s sekunder uden billede og fortæller, hvad der skete */
     proev(id,v,s=7,dt=1/60){aabn(id,v);const o={skade:0,faldne:0,venner:0,skud:0,felter:0,fx:0,ture:0};let t=0;const hf=hitFoe;ind();try{hitFoe=(...a)=>{const d=hf(...a);o.skade+=d||0;return d};for(let i=0;i<s/dt;i++){skridt(dt*(dt>1/60?.6+i%3*.4:1));if(nu.t<t)o.ture++;t=nu.t;o.faldne=Math.max(o.faldne,G.corpses.length-(nu.o.lig||0));o.venner=Math.max(o.venner,G.allies.length);o.skud=Math.max(o.skud,G.shots.length);o.felter=Math.max(o.felter,G.zones.length);o.fx=Math.max(o.fx,G.fx.length);o.liv=G.p.hp/S.hp;o.buffs=Math.max(o.buffs||0,(G.buffs||[]).length);o.doed=o.doed||!!G.p.dead}if(nu.p){o.res=nu.p.res;o.L=nu.p.L;o.m=nu.p.m}}finally{hitFoe=hf;ud();nu=rum=null}return o}}})();
 window.KLIP=KLIP;
