@@ -15,7 +15,7 @@ function dagNy(){H.dag=null;H.dagB=H.dagU=H.dagS=0;if(H.festN===undefined)H.fest
   if(typeof rolig==='function'&&rolig()||!byHar(1))return;const n=(H.dagN=(H.dagN||0)+1)%DAGE.hver;if(n===DAGE.marked)H.dag='marked';else if(n===DAGE.angreb&&H.lvl>=DAGE.vagt.fra)H.dag='angreb'}
 const DAGORD={fest:['Der er fest i lejren','Sæt dig til bords. Den er for dig'],marked:['Det er markedsdag','Fremmede boder ved bålet, og Ylva sælger billigere'],angreb:['Vagten har set fakler ude på vejen','Ring med portklokken, når du er klar til at tage imod dem']};
 /* det sted, man skal hen, eller null */
-const dagSted=()=>dagEr('fest')&&!H.dagB?{x:DAGE.fest.sted[0],y:DAGE.fest.sted[1]}:dagEr('angreb')&&!G.vagt?{x:27.2,y:17.6}:null;
+const dagSted=()=>dagEr('fest')&&!H.dagB?luft(...DAGE.fest.sted):dagEr('angreb')&&!G.vagt?luft(27.2,17.6):null;
 const markedPris=()=>H&&H.dag==='marked'?DAGE.boder.pris:1;
 
 /* ---------- Folk, der kun er der nogle gange ---------- */
@@ -32,11 +32,11 @@ function byttet(){const L=[1,2].map(q=>[q,H.bag.filter(i=>i.k!=='gem'&&i.q===q&&
   if(!L.length)return tale('Trine','trine','Kom med tre ting af samme slags sjældenhed. Så får du én, der er bedre.',1);
   dialog({who:'Trine',face:'trine',title:'Trine bytter',text:'Tre af dine for én af mine. Jeg tager dem, du har mindst brug for.',opts:[...L.map(([q,l])=>[`Byt: ${l.slice(0,3).map(i=>iname(i)).join(', ')}`,()=>{H.bag=H.bag.filter(i=>!l.slice(0,3).includes(i));giv(makeItem(H.lvl+1,{q:q+1}));SFX.rare(q+1);persist()}]),['Ikke i dag',null,1]]})}
 function smagen(){if(H.dagB)return tale('Holger','holger','Du har fået. Lad være med at se på mig på den måde.',1);H.dagB=1;H.pots=potMax();addBuff('smag',...DAGE.boder.smag,'pot');SFX.pot();toast('Det smager af røg og peber','15 % mere guld og fund i 15 minutter, og bæltet er fyldt','#ffc070');persist()}
-function festen(){if(H.dagB)return tale('Gerda','landsby','Der er mere, hvis du kan. Det kan ingen.',1);H.dagB=1;const g=gaveGuld(100,40);H.gold+=g;addBuff('fest',...DAGE.fest.buff,'sun');SFX.lvl();ring(19.8,23.8,3,[1,.75,.35],0xffc060,1,.8);
+function festen(){if(H.dagB)return tale('Gerda','landsby','Der er mere, hvis du kan. Det kan ingen.',1);H.dagB=1;const g=gaveGuld(100,40);H.gold+=g;addBuff('fest',...DAGE.fest.buff,'sun');SFX.lvl();ring(luft(19.8,23.8).x,luft(19.8,23.8).y,3,[1,.75,.35],0xffc060,1,.8);
   toast('Mæt og glad',`10 % mere skade og liv i 20 minutter, og ${fmt(g)} guld fra dem alle sammen`,'#ffd75e');for(const n of G.npcs)if(n.id!=='dyr'&&!n.barn&&dist(n,G.p)<6&&R()<.6)n.gest=['h_raise',1.4,0];persist()}
 
 /* ---------- Tingene, dagen stiller op ---------- */
-function dagStil(){const P=(m,x,y,o={})=>G.props.push({m,x,y,r:0,...o}),B=(x0,y0,x1=x0,y1=y0)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(G.g[y*N+x]===1)G.g[y*N+x]=2},lys=(x,y,r,i=1)=>G.lights.push({x,y,r,i,c:'warm'}),hvem=(id,x,y,a,sub,f)=>{const n=npcAt(id,x,y,'enc',sub);n.a=a;n.enc=f;return n};
+function dagStil(){const P=(m,x,y,o={})=>G.props.push({m,x,y,r:0,...o}),B=(x0,y0,x1=x0,y1=y0)=>{G.spaer.push([x0,y0,x1,y1]);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(G.g[y*N+x]===1)G.g[y*N+x]=2},lys=(x,y,r,i=1)=>G.lights.push({x,y,r,i,c:'warm'}),hvem=(id,x,y,a,sub,f)=>{const n=npcAt(id,x,y,'enc',sub);n.a=a;n.enc=f;return n};
   if(H.dag==='fest'){const[x,y]=DAGE.fest.bord;P('bord',x,y,{r:Math.PI/2});B(x|0,(y|0)-1,x|0,(y|0)+1);P('candles',x,y,{h:.62,s:.8});G.lamps.push({x,y,s:.35,h:1});P('krukke',x-.1,y-.8,{h:.62,s:.6});P('krukke',x+.1,y+.8,{h:.62,s:.5});P('toende',18.9,21.9,{s:.8});lys(x,y,6,1.2);P('lyssnor',19,24.8,{r:1.2});plet('fest',...DAGE.fest.sted,'Festbordet','Sæt dig til bords',festen,1.5)}
   if(H.dag==='marked'){const b=DAGE.boder;P('bod_b',28.4,20.2,{r:-Math.PI/2});B(28,19,28,21);lys(27.4,20.2,5.5,1.2);P('bod',16,21.2,{r:Math.PI/2});B(15,20,16,22);lys(17.4,21.2,5.5,1.2);P('fane',28.4,22.6);P('kasse',27.6,18.5,{s:.8,r:.4});P('saek',15.6,23.4);P('lyssnor',22,18.9,{r:.05});
     hvem('trine',...b.byt,'Bytter tre for én',byttet);hvem('holger',...b.mad,'Smag, det er gratis',smagen)}
@@ -44,23 +44,23 @@ function dagStil(){const P=(m,x,y,o={})=>G.props.push({m,x,y,r:0,...o}),B=(x0,y0
   if(aften()&&byHar(1)){hvem('solveig',24.2,24.3,-2,'Synger ved bålet',visen);P('harpe',23.7,23.7,{r:-.9})}
 }
 /* alle samles om bålet til festen. Kun dem, der ellers går rundt */
-function samles(){const L=G.npcs.filter(n=>n.rund&&!n.mark&&n.id!=='dyr'&&!n.barn&&n.id!=='nyt').slice(0,DAGE.fest.n);let i=0;for(const n of L)for(;i<16;){const a=i++*TAU/16+.2,q={x:22+Math.cos(a)*3.1,y:21+Math.sin(a)*3.1};if(!open(q.x,q.y)||G.npcs.some(m=>m!==n&&dist(m,q)<1.1)||dist(q,G.p)<1.2)continue;n.x=q.x;n.y=q.y;n.hjem=q;n.vej=null;n.va=n.a=Math.atan2(21-q.y,22-q.x);n.hvil=60+i*3;break}}
-function skud(n){const x=22+rnd(-7,7),y=17+rnd(-6,3),c=pick([['#ffd75e','#ffb050'],['#ff7a6a','#ffd0b0'],['#8fd0ff','#e0f0ff'],['#b58aff','#f0d0ff'],['#7dffb0','#e0ffe8']]);burst({x,y},26,c,5.2,190);if(n<4)SFX.torden&&SFX.torden(.25)}
+function samles(){const L=G.npcs.filter(n=>n.rund&&!n.mark&&n.id!=='dyr'&&!n.barn&&n.id!=='nyt').slice(0,DAGE.fest.n);const B=LIVET.baal;let i=0;for(const n of L)for(;i<16;){const a=i++*TAU/16+.2,q={x:B.x+Math.cos(a)*4.2,y:B.y+Math.sin(a)*4.2};if(!open(q.x,q.y)||G.npcs.some(m=>m!==n&&dist(m,q)<1.1)||dist(q,G.p)<1.2)continue;n.x=q.x;n.y=q.y;n.hjem=q;n.vej=null;n.va=n.a=Math.atan2(B.y-q.y,B.x-q.x);n.hvil=60+i*3;break}}
+function skud(n){const B=luft(22,17),x=B.x+rnd(-8,8),y=B.y+rnd(-6,4),c=pick([['#ffd75e','#ffb050'],['#ff7a6a','#ffd0b0'],['#8fd0ff','#e0f0ff'],['#b58aff','#f0d0ff'],['#7dffb0','#e0ffe8']]);burst({x,y},26,c,5.2,190);if(n<4)SFX.torden&&SFX.torden(.25)}
 
 /* ---------- Angrebet på porten ---------- */
 const VAGTORD=['De er ved porten!','Ind i teltene! Nu!','Hold dem ude ved porten!','Jeg vidste det. Jeg sagde det.'];
-function vagtStart(){if(G.vagt||!dagEr('angreb'))return;const p=G.p;H.dag=null;G.vagt={n:-1,t:DAGE.vagt.start,skudT:3,lv:G.lv,porte:G.gates,dag:1};G.gates=[];G.lv=Math.max(1,H.lvl);G.safe=false;G.use=null;SFX.klokke&&SFX.klokke();SFX.roar&&SFX.roar();ring(27.2,17.2,4,[1,.4,.2],0xff6030,1,1);
+function vagtStart(){if(G.vagt||!dagEr('angreb'))return;const p=G.p;H.dag=null;G.vagt={n:-1,t:DAGE.vagt.start,skudT:3,lv:G.lv,porte:G.gates,dag:1};G.gates=[];G.lv=Math.max(1,H.lvl);G.safe=false;G.use=null;SFX.klokke&&SFX.klokke();SFX.roar&&SFX.roar();ring(luft(27.2,17.2).x,luft(27.2,17.2).y,4,[1,.4,.2],0xff6030,1,1);
   let i=0;for(const n of G.npcs){n.act0=n.act;n.act=null;n.vej=null;n.mv=0;if(n.id!=='dyr'&&!n.barn&&i<3&&dist(n,p)<9){sig(n,VAGTORD[i++],1)}}
   if(window.svFrem||typeof svFrem==='function')svFrem();toast('Lejren bliver angrebet','Hold porten','#ff8a6a');calc()}
-function vagtBoelge(V){const[n,el]=DAGE.vagt.boelger[V.n],M=DAGE.vagt.mix.filter(m=>H.lvl>=m[0]).pop()[1];for(let i=0;i<n;i++){const e=foe(M[(i+V.n)%M.length],22.4+(i%2)*1.1,15-Math.floor(i/2)*1.05,{awake:true,...(i===0&&el?{el}:{})});e.lv=G.lv;e.vagt=1;e.seenT=G.t}SFX.roar&&SFX.roar();if(V.n)toast(V.n===2?'Den sidste flok':'Der kommer flere',V.n===2?'Deres fører er med':'','#ff8a6a')}
+function vagtBoelge(V){const[n,el]=DAGE.vagt.boelger[V.n],M=DAGE.vagt.mix.filter(m=>H.lvl>=m[0]).pop()[1];for(let i=0;i<n;i++){const e=foe(M[(i+V.n)%M.length],luft(22.4,15).x+(i%2)*1.1,15-Math.floor(i/2)*1.05,{awake:true,...(i===0&&el?{el}:{})});e.lv=G.lv;e.vagt=1;e.seenT=G.t}SFX.roar&&SFX.roar();if(V.n)toast(V.n===2?'Den sidste flok':'Der kommer flere',V.n===2?'Deres fører er med':'','#ff8a6a')}
 /* tårnet skyder med, hvis det er bygget */
-function vagtTaarn(V,d){const l=bygT('taarn');if(!l||(V.skudT-=d)>0)return;V.skudT=DAGE.vagt.taarn[l-1];const e=G.foes.filter(e=>e.hp>0&&e.vagt).sort((a,b)=>a.hp-b.hp)[0];if(!e)return;const v=e.max*(e.el?.08:.3);e.hp-=v;e.hurt=.15;G.fx.push({bolt:1,x:40.5,y:30.1,x2:e.x,y2:e.y,l:.22,sd:R()*9,c3:[1,.8,.4],lc:0xffc060});burst(e,8,['#ffd98a'],2,50);if(DB.opt.numbers)say(e,fmt(v),'#ffd98a',17,2);if(e.hp<=0)slay(e)}
+function vagtTaarn(V,d){const l=bygT('taarn');if(!l||(V.skudT-=d)>0)return;V.skudT=DAGE.vagt.taarn[l-1];const e=G.foes.filter(e=>e.hp>0&&e.vagt).sort((a,b)=>a.hp-b.hp)[0];if(!e)return;const v=e.max*(e.el?.08:.3);e.hp-=v;e.hurt=.15;G.fx.push({bolt:1,...luft(40.5,30.1),x2:e.x,y2:e.y,l:.22,sd:R()*9,c3:[1,.8,.4],lc:0xffc060});burst(e,8,['#ffd98a'],2,50);if(DB.opt.numbers)say(e,fmt(v),'#ffd98a',17,2);if(e.hp<=0)slay(e)}
 function vagtSlut(vandt){const V=G.vagt;if(!V)return;G.vagt=null;G.foes=G.foes.filter(e=>!e.vagt||e.gone);G.shots=[];G.zones=[];G.safe=true;G.gates=V.porte;G.lv=V.lv;for(const n of G.npcs){n.act=n.act0||n.act;delete n.act0;n.hvil=2}G.svend=null;G.allies=G.allies.filter(a=>a.id!=='svend');G.p.hp=S.hp;G.pots=G.pots||[];H.byK=H.kills;calc();
-  if(vandt){H.vagtN=(H.vagtN||0)+1;SFX.lvl();SFX.klokke&&SFX.klokke();for(let i=0;i<3;i++)later(i*.5+.2,()=>skud(i),1);drop({x:22.6,y:18},{item:makeItem(H.lvl+2,{q:H.vagtN%3?3:4})});drop({x:21.6,y:18.8},{item:H.lvl>=8?makeRune():makeGem(H.lvl+1)});drop({x:23.8,y:18.8},{gold:150+H.lvl*60});stoevHer(8+H.lvl);toast('Porten holdt','Lejren har lagt en tak til dig ved porten','#ffd75e');byHaendt('vagt');
+  if(vandt){H.vagtN=(H.vagtN||0)+1;SFX.lvl();SFX.klokke&&SFX.klokke();for(let i=0;i<3;i++)later(i*.5+.2,()=>skud(i),1);drop(luft(22.6,18),{item:makeItem(H.lvl+2,{q:H.vagtN%3?3:4})});drop(luft(21.6,18.8),{item:H.lvl>=8?makeRune():makeGem(H.lvl+1)});drop(luft(23.8,18.8),{gold:150+H.lvl*60});stoevHer(8+H.lvl);toast('Porten holdt','Lejren har lagt en tak til dig ved porten','#ffd75e');byHaendt('vagt');
     let i=0;for(const n of G.npcs)if(n.id!=='dyr'&&!n.mark&&i<8&&dist(n,G.p)<10){n.a=Math.atan2(G.p.y-n.y,G.p.x-n.x);n.gest=['h_raise',1.5,0];i++}}
   else{toast('De andre løb til','Resten blev jaget væk. Du er på benene igen','#ffd0a0')}persist()}
 /* kaldes fra died() i ui.js: i lejren er man aldrig alene */
-function faldVagt(){if(!G.vagt)return false;const p=G.p;p.dead=0;p.mp=S.mp;p.x=21.6;p.y=24.6;G.mode='play';vagtSlut(false);return true}
+function faldVagt(){if(!G.vagt)return false;const p=G.p;p.dead=0;p.mp=S.mp;Object.assign(p,luft(21.6,24.6));G.mode='play';vagtSlut(false);return true}
 const klokkeL=portKlokke;portKlokke=function(){if(dagEr('angreb')&&!G.vagt)return vagtStart();if(!G.vagt)klokkeL()};
 HAENDT.vagt=['Du stod der bare. Midt i porten.','Jeg gemte mig bag gryden. Fortæl det ikke til nogen.','Hvis de kommer igen, så ring. Så gemmer jeg mig igen.'];
 
@@ -76,4 +76,4 @@ HOOK.push((t,d)=>{if(!H||H.laan)return;
   const m=byMusik();if(m!==G.byMus&&G.t>.5){G.byMus=m;if(MUSIK.omr!==(STYKKER[m]||m))music(m)}
   if(!!G.npcs.some(n=>n.id==='solveig')!==(aften()&&byHar(1))){if(aften())dagStilAften();else{G.npcs=G.npcs.filter(n=>n.id!=='solveig');G.props=G.props.filter(p=>p.m!=='harpe');G.fresh=2}}
   if(H.dag==='fest'){if(!G.samlet&&G.t>.2){G.samlet=1;samles()}if(G.skudN<DAGE.fest.skud&&(G.skudT-=d)<0){G.skudT=rnd(.5,1.9);skud(G.skudN++)}}});
-function dagStilAften(){const n=npcAt('solveig',24.2,24.3,'enc','Synger ved bålet');n.a=-2;n.enc=visen;G.props.push({m:'harpe',x:23.7,y:23.7,r:-.9});G.fresh=2}
+function dagStilAften(){const s=luft(24.2,24.3),h=luft(23.7,23.7),n=npcAt('solveig',s.x,s.y,'enc','Synger ved bålet');n.a=-2;n.enc=visen;G.props.push({m:'harpe',...h,r:-.9});G.fresh=2}

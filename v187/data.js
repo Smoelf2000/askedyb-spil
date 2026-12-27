@@ -322,7 +322,7 @@ const BAL={
   pots:12,bag:30,pung:60,                                   // plads til eliksirer og ting
   potion:{hp:.45,blod:.22,mp:.4,cd:1.2,start:4},    // andel af liv og mana, ventetid
   med:{op:6,bag:1}, // områdernes niveau følger helten: højst så mange niveauer op, og altid så langt bag helten
-  loeb:{v:6.4,slag:.8,vaern:.7,kulde:.72,fuld:.38,gaa:.5,takt:13.6,hjoerne:.85,spark:.18}, // løb: felter i sekundet, andel under slag, bag parade og i kulde, hvor langt tommelen skal ud for fuldt løb, gang, skridttakt, hjælp om hjørner
+  loeb:{v:6.4,lejr:1.2,slag:.8,vaern:.7,kulde:.72,fuld:.38,gaa:.5,takt:13.6,hjoerne:.85,spark:.18}, // løb: felter i sekundet, hvor meget hurtigere hjemme i lejren (den er stor, og man skal hurtigt ind og ud), andel under slag, bag parade og i kulde, hvor langt tommelen skal ud for fuldt løb, gang, skridttakt, hjælp om hjørner
   fjendefart:1.35,                                   // ganger alle fjenders fart, så forholdet til helten er som i Diablo 2
   // sigte uden at trække: hvem slaget går efter. Point i felter, og den med færrest bliver valgt. vend: hvad det koster at stå vinkelret på eller bag den vej, styrepinden peger, staar: det samme, når helten står stille og bare ser den vej,
   // sover: en, der ikke har set helten, holde: det sidste mål beholdes, og resten er, hvor meget nærmere en farlig fjende tæller. De lægges sammen, men aldrig over loft. taet: faren tæller kun mellem dem, der står så tæt på. vifte: så langt ude rammer en vifte af pile stadig godt

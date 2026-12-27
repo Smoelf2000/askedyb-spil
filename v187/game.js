@@ -1,7 +1,7 @@
 /* Askedyb: spillets regler. Tegning ligger i gfx.js, skærm og menuer i ui.js, indhold i data.js. */
 'use strict';
 const $=id=>document.getElementById(id),TAU=Math.PI*2;let N=64,R=Math.random;   // N er kortets side i felter. Et vidt land kan have sin egen (LAND[a].n)
-const kortStr=a=>{N=typeof LAND!=='undefined'&&LAND[a]&&LAND[a].n||64};
+const kortStr=a=>{N=a==='camp'?LEJRBY.n:typeof LAND!=='undefined'&&LAND[a]&&LAND[a].n||64};
 const rnd=(a,b)=>a+R()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[ri(0,a.length-1)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const fmt=n=>Math.round(n).toLocaleString('da-DK'),HOOK=[],ev=(t,d)=>{for(const f of HOOK)f(t,d)};
 /* det, der hører til selve kampen: evner, kræfter og slag. Klippet på evnesiden (klip.js) kører kun disse, så opgaver, råd og lejr ikke mærker det */
@@ -350,7 +350,7 @@ function update(dt){
     const m=Math.hypot(wx,wy);p.mv=0;p.mdir=null;
     if(p.dash>0){p.dash-=dt;for(let i=0;i<3;i++)step(p,Math.cos(p.da)*p.dashV*dt/3,Math.sin(p.da)*p.dashV*dt/3,.28);crush(p.x,p.y,.4);if(S.pw.has('firedash')&&every('fd',.07))G.zones.push({x:p.x,y:p.y,r:.8,l:2,m:2,own:1,mul:.35,tick:0,c:[1,.4,.1],fire:2,d:5,st:{}});
       if(p.charge)for(const e of G.foes)if(!p.charge.hit.has(e)&&dist(e,p)<1.2+e.T.r){p.charge.hit.add(e);hitFoe(e,p.charge.m,Math.cos(p.da)*1.2,Math.sin(p.da)*1.2,{stun:1,w:BAL.weight.charge})}}
-    else if(m>.05){const L=BAL.loeb,mag=Math.hypot(sx,sy)<L.fuld?L.gaa:1,v=L.v*(1+S.ms/100)*mag*(p.ulT>0?0:p.guard>0?L.vaern:p.atk>0&&!p.hitDone&&!p.spin?L.slag:1)*(p.slow>0?L.kulde:1);wx/=m;wy/=m;p.mdir=Math.atan2(wy,wx);if(!(p.atk>0&&!p.hitDone)&&!(p.cast>0))p.a=p.mdir;glide(p,wx*v*dt,wy*v*dt);p.mv=v>0?mag:0;p.walk+=dt*L.takt*(mag<1?.62:1)*(1+S.ms/250);bump(p,dt,v*dt)}
+    else if(m>.05){const L=BAL.loeb,mag=Math.hypot(sx,sy)<L.fuld?L.gaa:1,hj=G.area==='camp'&&G.safe?L.lejr:1,v=L.v*hj*(1+S.ms/100)*mag*(p.ulT>0?0:p.guard>0?L.vaern:p.atk>0&&!p.hitDone&&!p.spin?L.slag:1)*(p.slow>0?L.kulde:1);wx/=m;wy/=m;p.mdir=Math.atan2(wy,wx);if(!(p.atk>0&&!p.hitDone)&&!(p.cast>0))p.a=p.mdir;glide(p,wx*v*dt,wy*v*dt);p.mv=v>0?mag:0;p.walk+=dt*hj*L.takt*(mag<1?.62:1)*(1+S.ms/250);bump(p,dt,v*dt)}
     p.slow=Math.max(0,(p.slow||0)-dt);
     for(const k of['dash','pot','guard','s3'])if(held[k]){held[k]=0;if(!mem.some(m=>m.k===k))huskTryk(k)}
     hands(dt);if(p.guard>0)p.guard=Math.max(0,p.guard-dt);

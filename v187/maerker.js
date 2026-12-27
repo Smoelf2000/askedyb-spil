@@ -3,7 +3,7 @@
    Gult er historien, blåt er sideopgaver. n.tegn sættes af marks() i quests.js. Fanger og sendebud i landene sætter kun n.mark og får deres tegn her.
    De samme tegn står på det lille kort og i skærmens kant. Navne og fagmærker er små og stille, til man er tæt på. */
 // h: tegnets højde over hovedet, kant: i skærmens kant, kort: på det lille kort (som er dobbelt så fint). 46 og 34 var for stort på en iPhone
-const TEGN={h:27,op:17,sving:2,kort:22,kant:22,navn:[5,7],ude:[9,12],fag:[10,15],maks:3,linje:4600};
+const TEGN={h:27,op:17,sving:2,kort:22,kant:22,navn:[5,7],lejr:3.6,ude:[9,12],fag:[10,15],maks:3,linje:4600};
 const TEGNF={gul:['#fff6cf','#ffd23e','#e08a12','255,196,60'],blaa:['#f2fbff','#8fd0ff','#3d86d8','120,190,255'],graa:['#e4e2dc','#a9a7a2','#6f6d69','0,0,0']};
 const klarHos=u=>{const m=storyOn()&&mainQ();return!!(u.quest||m&&m.who===u.id&&(m.type==='talk'&&G.area===m.a||m.type==='npc'&&G.safe)||G.safe&&(choices().some(q=>q.valg.who===u.id)||SIDE.some(q=>q.who===u.id&&q.ch2&&(H.q[q.id]||{}).s===2)))};
 const tegnFor=(u,T)=>klarHos(u)?'klar':T.some(t=>t[3])?'ny':active().some(q=>q.who===u.id)?'igang':'';
@@ -25,8 +25,12 @@ function tegnQ(c,n,x,y,h,{a=1,gloed=1}={}){const t=tegnAf(n);if(!t)return;const 
    I lejren står tegnet enten over personen eller i kanten (lejrMaal i lejrby.js), aldrig begge steder. Det må ikke gemme sig bag knapperne eller helten i hjørnet */
 const tegnSes=n=>{const f=UI,[x,y]=GFX.project(n.x,n.y,n.look==='imp'?1.3:2.25);return x>24*f&&x<W-24*f&&y>4*f&&y<HT-8*f&&!(x>W-215*f&&y>HT-200*f)&&!(x<235*f&&y<172*f)};
 const tegnNaer=(d,[a,b])=>clamp((b-d)/(b-a),0,1);
+/* I lejren står der kun ét navn ad gangen: den nærmeste persons, og kun når man er tæt på. Navnet glider ind og ud (n.nv). Questmærker og fagmærker ses stadig langt fra, og hunden får kun navn, når man kan klø ham */
+let navnT=-1,navnHos=null;
+function navnNaermest(){if(navnT===G.t)return navnHos;navnT=G.t;let b=null,m=TEGN.lejr;for(const n of G.npcs){if(n.tavs||n.siger||n.hund&&n!==G.use)continue;const d=dist(n,G.p)-(n===navnHos?.35:0);if(d<m){m=d;b=n}}return navnHos=G.use&&G.use.k==='npc'&&!G.use.siger?G.use:b}
+const navnK=n=>n.nv=clamp((n.nv||0)+(n===navnNaermest()?.09:-.09),0,1);
 function folkTegn(n,x,y,f,text){if(!$('hjem').hidden&&Math.abs(x-W/2)<150*f&&y<112*f)return;   // linjen ved hjemkomst står her
-  const d=dist(n,G.p),F=fag(n),t=tegnAf(n),k=tegnNaer(d,G.safe?TEGN.navn:TEGN.ude);
+  const d=dist(n,G.p),F=fag(n),t=tegnAf(n),k=G.area==='camp'?navnK(n):tegnNaer(d,G.safe?TEGN.navn:TEGN.ude);
   if(k>.02)text(n.n,x,y,15,F?F[1]:'#efe8dc',k,F?700:600);
   if(t&&(!G.safe||!n.mark||tegnSes(n))){const stil=t==='igang',h=(stil?TEGN.h*.75:TEGN.h)*f;tegnQ(X,n,x,Math.max(h*.62,y-TEGN.op*f-h/2+(stil?0:Math.sin(G.t*2.6+n.x)*TEGN.sving*f)),h,{a:stil?.8:1})}
   if(!F)return;

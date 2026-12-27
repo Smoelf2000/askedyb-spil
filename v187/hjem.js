@@ -12,7 +12,7 @@ const gaveH=window.giftStats;window.giftStats=()=>{const o=gaveH();if(H&&H.vaeg&
 const xpH=window.xpBonus;window.xpBonus=()=>{const b=(G.buffs||[]).find(b=>b.k==='hvile');return xpH()*(b?1+(H.hvilP||10)/100:1)};
 function vaeggen(){const V=H.vaeg,fri=V.length<hjemPl(),L=fri?H.bag.filter(hjemKan).sort((a,b)=>b.q-a.q||score(b)-score(a)).filter((i,n,A)=>A.findIndex(x=>x.n===i.n)===n).slice(0,4):[];
   if(!V.length&&!L.length)return tale('','','Væggen er tom. Et sjældent våben, du ikke bruger mere, kan hænge her og gøre dig stærkere.',1);
-  dialog({who:'Våbenvæggen',title:`Våbenvæggen, ${V.length} af ${hjemPl()}`,text:'Hvert våben på væggen giver 1 % mere skade.',opts:[...L.map(i=>[`Hæng op: ${iname(i)}`,()=>{if(!haengOp(i))return;SFX.forge();SFX.rare(i.q);burst({x:33.4,y:47},14,QC[i.q],2,70);toast(iname(i),`${H.vaeg.length} % mere skade fra væggen`,QC[i.q]);vaabenOp()}]),...(V.length?[['Tag et våben ned',tagVaelg,1]]:[]),['Lad det hænge',null,1]]})}
+  dialog({who:'Våbenvæggen',title:`Våbenvæggen, ${V.length} af ${hjemPl()}`,text:'Hvert våben på væggen giver 1 % mere skade.',opts:[...L.map(i=>[`Hæng op: ${iname(i)}`,()=>{if(!haengOp(i))return;SFX.forge();SFX.rare(i.q);burst(luft(33.4,47),14,QC[i.q],2,70);toast(iname(i),`${H.vaeg.length} % mere skade fra væggen`,QC[i.q]);vaabenOp()}]),...(V.length?[['Tag et våben ned',tagVaelg,1]]:[]),['Lad det hænge',null,1]]})}
 function tagVaelg(){dialog({who:'Våbenvæggen',title:'Tag et våben ned',text:'Det kommer op i tasken.',opts:[...H.vaeg.map(i=>[iname(i),()=>{if(tagNed(i)){SFX.item();vaabenOp()}}]),['Lad det hænge',null,1]]})}
 function sengen(){if(H.hvilK)return tale('','','Du er ikke træt endnu. Sengen står her, når du kommer hjem igen.',1);const[p,s]=HJEM.seng[bygT('hjem')]||HJEM.telt;H.hvilK=1;H.hvilP=p;addBuff('hvile',s,{},'sun');G.p.hp=S.hp;G.p.mp=S.mp;SFX.pot();toast('Udhvilet',`${p} % mere erfaring i ${s/60} minutter`,'#9fc9ff');persist()}
 
@@ -34,7 +34,7 @@ function hjemStil({P,B,lamp,lys,skaer,lygte,jord}){const l=bygT('hjem'),A=byAabe
 /* ---------- Våbnene på væggen ---------- */
 let vaegM=[];const vaegS=()=>window.GFX&&GFX.inner&&GFX.inner.scene;
 function vaegVaek(){const s=vaegS();for(const m of vaegM)if(s&&s.remove)s.remove(m);vaegM=[]}
-function vaabenOp(){vaegVaek();const o=G.pletter&&G.pletter.find(p=>p.id==='plet_vaeg');if(o)o.sub=`${H.vaeg.length} af ${hjemPl()} våben`;if(!window.VAABEN||G.area!=='camp'||!byAaben('hjem'))return;const g=G.g,[x,y]=HJEM.vaeg;
+function vaabenOp(){vaegVaek();const o=G.pletter&&G.pletter.find(p=>p.id==='plet_vaeg');if(o)o.sub=`${H.vaeg.length} af ${hjemPl()} våben`;if(!window.VAABEN||G.area!=='camp'||!byAaben('hjem'))return;const g=G.g,{x,y}=luft(...HJEM.vaeg);
   H.vaeg.forEach((it,i)=>{const op=()=>{if(G.g!==g||G.area!=='camp'||!H.vaeg.includes(it))return;const k=VAABEN.til(it,op);if(!k||vaegM.some(m=>m.vaegI===it))return;const m=VAABEN.byg(k);m.vaegI=it;haengPaa(m,x,y,i);vaegS().add(m);vaegM.push(m)};op()})}
 /* fire på hver række, og større, så længe der kun er en. Lidt bredere end i hånden, så de kan ses oppe fra. Spidsen op, og fladen ud mod den, der ser på */
 function haengPaa(m,x,y,i){const en=H.vaeg.length<5;m.geometry.computeBoundingBox();const b=m.geometry.boundingBox,s=m.scale;if(b.max.z-b.min.z>=b.max.y-b.min.y){s.x*=1.5;s.y*=1.5}const l=Math.max((b.max.z-b.min.z)*s.z,(b.max.y-b.min.y)*s.y),bue=(b.max.y-b.min.y)>(b.max.z-b.min.z),k=Math.min(2.2,(en?1.75:1.25)/l),sx=(b.max.x-b.min.x)*s.x,sy=(b.max.y-b.min.y)*s.y,tyk=Math.min(sx,sy)*k;m.scale.multiplyScalar(k);
