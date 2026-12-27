@@ -17,22 +17,6 @@ Heltenes våben (CC BY 4.0, gjort lettere):
   "Medieval Longsword - Battle-Ready Fantasy Weapon" af NicholasDeStefano
   https://sketchfab.com/3d-models/medieval-longsword-battle-ready-fantasy-weapon-90eb329cd2fe4cb4b13ce79055826766
 
-Falken (af Pigcraft, CC BY 4.0, gjort lettere, med skelet og ny stilling):
-  "Night Falcon, Dark Fantasy Amber-Eyed Bird"
-  https://sketchfab.com/3d-models/night-falcon-dark-fantasy-amber-eyed-bird-c855f7fdb1b6403681409691ee118db8
-
-Ting i verden (alle CC BY 4.0, gjort lettere):
-  "Floating Rune Monolith - Ancient Stone" af Pigcraft
-  https://sketchfab.com/3d-models/floating-rune-monolith-ancient-stone-b704ecaec4fd4215a775baef7d64924a
-  "Ancient Stone Gate Ruin - Moss Covered" af Pigcraft
-  https://sketchfab.com/3d-models/ancient-stone-gate-ruin-moss-covered-bb1b8cefb79b45b3b3c771cc0c61bcd7
-  "Stone Sarcophagus with Effigy Lid" af Pigcraft
-  https://sketchfab.com/3d-models/stone-sarcophagus-with-effigy-lid-4f3d8c87a8614490bb616649d14fd27e
-  "Weathered Stone Crypt Entrance" af Pigcraft
-  https://sketchfab.com/3d-models/weathered-stone-crypt-entrance-9595297ceeb8487c847e6dba9f875d95
-  "Runic Treasure Chest - Iron Bound" af Pigcraft
-  https://sketchfab.com/3d-models/runic-treasure-chest-iron-bound-d57648971877449ea0d74ffff95b98ae
-
 Bevægelser: Quaternius, Universal Animation Library (CC0), https://quaternius.com
 Bevægelser: KayKit (CC0), https://kaylousberg.com
 3D: three.js (MIT), teksten står herunder
@@ -252,4 +236,4 @@ Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
   "War on Water" af yd, https://opengameart.org/content/war-on-water-tracks
   "When the Shadows Gather" af Tsorthan Grove, https://opengameart.org/content/when-the-shadows-gather
 
-Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, bosserne, de fleste monstre og folk, gravkapellet, skibsvraget, dødsporten og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner er lavet til spillet med Google Gemini.
+Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, falken, bosserne, de fleste monstre og folk, vejstenen, portene, sarkofagerne, gravindgangene, kisterne, gravkapellet, skibsvraget, dødsporten og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner er lavet til spillet med Google Gemini.
