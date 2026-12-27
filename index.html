@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<base href="v136/">
+<base href="v152/">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../dreadfall-192.png"><link rel="apple-touch-icon" href="../dreadfall-180.png">
 <meta name="robots" content="noindex"><meta name="description" content="DREADKNELL, et mørkt hack and slash-spil">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DREADKNELL"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#04090b">
 <title>DREADKNELL</title>
+<script>
+/* Glipper nettet, og mangler bare én af spillets filer, må spillet ikke gå i gang: en helt, der læses uden alle regler, ville miste sine kræfter. Så gemmes der intet (store i save.js), og siden henter det hele igen. Prøves med tools/halvhentet.js */
+window.MANGLER=0;addEventListener('error',e=>{const t=e.target;if(t&&/^(SCRIPT|LINK)$/.test(t.tagName)&&document.readyState==='loading')window.MANGLER=1},true);
+addEventListener('DOMContentLoaded',()=>{let n=0;try{n=+sessionStorage.askedybIgen||0;if(MANGLER)sessionStorage.askedybIgen=n+1;else sessionStorage.removeItem('askedybIgen')}catch(e){n=9}if(!MANGLER)return;
+  document.getElementById('loadT').textContent=n<5?'Henter det sidste igen':'Nettet glippede. Luk spillet, og åbn det igen';if(n<5)setTimeout(()=>location.reload(),500*(n+1))});
+</script>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -18,8 +24,9 @@
     <button id="port" aria-label="Menu"><img id="face" alt=""><b id="lvl"></b><i id="nyt"></i></button>
     <div class="bars"><div class="bar hp"><i id="bHp"></i><span id="tHp"></span></div><div class="bar mp"><i id="bMp"></i></div><div id="buffs"></div></div>
   </div>
+  <button id="hjemB" aria-label="Portal til lejren" hidden></button>
   <button id="maal" aria-label="Opgaver"><b id="qT"></b><u id="qA"></u><span id="qS"></span><em id="qH"></em><i id="qN"></i></button>
-  <div class="mapbox"><canvas id="map" width="300" height="200"></canvas></div>
+  <button class="mapbox" id="mapK" aria-label="Kort"><canvas id="map" width="300" height="200"></canvas></button>
   <div id="combo" hidden><b id="comboN"></b><span>Dybderus</span><i id="comboT"></i></div>
   <div id="serie" hidden><b></b><span></span><i id="serieT"></i></div>
   <div id="boss" hidden><span id="bossN"></span><div><i id="bossB"></i></div></div>
@@ -36,14 +43,14 @@
   </div>
 </div>
 <div id="fps" hidden></div>
-<div class="screen" id="title" hidden></div><div class="screen" id="menu" hidden></div><div class="screen" id="way" hidden></div><div class="screen" id="shop" hidden></div><div class="screen" id="kiste" hidden></div><div class="screen" id="hjul" hidden></div><div class="screen" id="smith" hidden></div><div class="screen" id="talk" hidden></div><div class="screen" id="end" hidden></div>
+<div class="screen" id="title" hidden></div><div class="screen" id="menu" hidden></div><div class="screen" id="way" hidden></div><div class="screen" id="landkort" hidden></div><div class="screen" id="shop" hidden></div><div class="screen" id="kiste" hidden></div><div class="screen" id="hjul" hidden></div><div class="screen" id="smith" hidden></div><div class="screen" id="talk" hidden></div><div class="screen" id="end" hidden></div>
 <div id="feed" role="status"><p id="tip" hidden></p><div id="lines"></div></div>
 <div id="load"><h1>DREADKNELL</h1><div><i id="loadB"></i></div><p id="loadT">Tænder faklerne</p></div>
 <script src="three.min.js"></script>
 <script src="pak.js"></script><script src="pak_ud.js"></script>
 <script src="data.js"></script><script src="en.js"></script><script src="sprog.js"></script>
 <script src="ikoner.js"></script><script src="ydelse.js"></script><script src="efter.js"></script><script src="helt3d.js"></script><script src="vaaben3d.js"></script><script src="monstre3d.js"></script><script src="verden3d.js"></script><script src="look.js"></script><script src="ting3d.js"></script>
-<script src="kaempe3d.js"></script><script src="landting.js"></script><script src="lejrting.js"></script><script src="gfx.js"></script>
+<script src="kaempe3d.js"></script><script src="landting.js"></script><script src="lejrting.js"></script><script src="gfx.js"></script><script src="udsyn.js"></script>
 <script src="audio.js"></script>
 <script src="game.js"></script>
 <script src="kamp.js"></script><script src="evner.js"></script><script src="klassevner.js"></script><script src="nyeklasser.js"></script><script src="former.js"></script><script src="bosser.js"></script><script src="fjender.js"></script><script src="udvalgte.js"></script><script src="verden.js"></script>
@@ -52,11 +59,11 @@
 <script src="late.js"></script><script src="runer.js"></script><script src="hemmeligheder.js"></script><script src="kaemper.js"></script><script src="lejr.js"></script><script src="svende.js"></script><script src="handel.js"></script><script src="bog.js"></script><script src="vejr.js"></script><script src="udseende.js"></script><script src="folkeliv.js"></script>
 <script src="akter.js"></script><script src="aaben.js"></script><script src="bund.js"></script>
 <script src="valg.js"></script>
-<script src="musik.js"></script><script src="start.js"></script><script src="magt.js"></script><script src="liv.js"></script><script src="tyngde.js"></script><script src="rolig.js"></script><script src="trin.js"></script><script src="lejrby.js"></script><script src="grad.js"></script><script src="sidelande.js"></script><script src="straaler.js"></script><script src="laer.js"></script><script src="hjul.js"></script><script src="byen.js"></script><script src="byliv.js"></script><script src="hjem.js"></script><script src="marken.js"></script><script src="vidder.js"></script><script src="fokus.js"></script><script src="maerker.js"></script><script src="proever.js"></script><script src="doedsporte.js"></script><script src="kraefter.js"></script><script src="saerslag.js"></script><script src="udforsk.js"></script><script src="forud.js"></script>
+<script src="musik.js"></script><script src="start.js"></script><script src="magt.js"></script><script src="liv.js"></script><script src="tyngde.js"></script><script src="rolig.js"></script><script src="trin.js"></script><script src="lejrby.js"></script><script src="grad.js"></script><script src="sidelande.js"></script><script src="straaler.js"></script><script src="laer.js"></script><script src="hjul.js"></script><script src="byen.js"></script><script src="byliv.js"></script><script src="hjem.js"></script><script src="dagens.js"></script><script src="marken.js"></script><script src="dukke.js"></script><script src="vidder.js"></script><script src="fokus.js"></script><script src="maerker.js"></script><script src="proever.js"></script><script src="doedsporte.js"></script><script src="kraefter.js"></script><script src="saerslag.js"></script><script src="udforsk.js"></script><script src="forud.js"></script>
 <script src="save.js"></script>
 <script src="cloud.js"></script>
-<script src="tempo.js"></script><script src="ansigter.js"></script><script src="knapper.js"></script><script src="forside.js"></script><script src="ui.js"></script><script src="samtale.js"></script><script src="smedje.js"></script><script src="butik.js"></script><script src="verdenskort.js"></script><script src="hjul_ui.js"></script>
-<script src="tips.js"></script><script src="laer_ui.js"></script><script src="fokus_ui.js"></script><script src="film.js"></script><script src="oplaes.js"></script><script src="fort_linjer.js"></script><script src="fort_liste.js"></script><script src="fortael.js"></script><script src="flyt.js"></script><script src="hop.js"></script>
+<script src="tempo.js"></script><script src="ansigter.js"></script><script src="knapper.js"></script><script src="skue.js"></script><script src="forside.js"></script><script src="ui.js"></script><script src="samtale.js"></script><script src="smedje.js"></script><script src="butik.js"></script><script src="verdenskort.js"></script><script src="hjul_ui.js"></script>
+<script src="tips.js"></script><script src="laer_ui.js"></script><script src="fokus_ui.js"></script><script src="portal.js"></script><script src="landkort.js"></script><script src="film.js"></script><script src="oplaes.js"></script><script src="fort_linjer.js"></script><script src="fort_liste.js"></script><script src="fortael.js"></script><script src="flyt.js"></script><script src="trygt.js"></script><script src="hop.js"></script>
 <script async src="lyd_1.js"></script><script async src="lyd_2.js"></script><script async src="lyd_3.js"></script>
 <script src="app.js"></script>
 </body>
