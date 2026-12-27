@@ -2,6 +2,9 @@
    Alle steder i lejren står her: delene i LEJRBY.omr, hvem der står hvor i LEJRBY.staa, og broerne i LEJRBY.broer. x går ned mod højre på skærmen og y ned mod venstre, så det, der skal ses, står op ad muren mod nord (lavt y) eller vest (lavt x).
    Tingene, man kan røre ved, er G.pletter: et navn, en linje og det, der sker (enc). Intet åbner sig af sig selv. Det, helten har fundet, ligger i H.lejrF. Prøves i tools/t-lejrby.js. */
 const LEJRBY={
+  n:76,   // kortets side, når lejren er strakt
+  // luft: [tegningens tal, lejrens tal] langs x og y. Imellem dem strækkes der jævnt. Hvor de to vokser lige meget (mure, broer, porten), bliver intet strakt
+  luft:{x:[[0,0],[4,4],[12,15],[16,19],[27,35],[31,39],[40,51],[45,56],[54,67],[64,77]],y:[[0,0],[17,17],[28,33],[33,38],[41,48],[47,54],[55,64],[64,73]]},
   // id, navn, en kort linje, felt fra x,y til x,y, og hvor navnet står
   omr:[{id:'plads',n:'Ildpladsen',x0:15,y0:16,x1:28,y1:29},
     {id:'torv',n:'Torvet',s:'Køb og sælg',x0:3,y0:13,x1:13,y1:27,skilt:[14.4,21.8]},
@@ -13,7 +16,8 @@ const LEJRBY={
     {id:'oevre',n:'Den øvre by',s:'Hvor man kan se langt',x0:44,y0:15,x1:55,y1:26,skilt:[42.4,21.4]},
     {id:'hjem',n:'Dit hjem',s:'Seng, skab og våben',x0:32,y0:42,x1:42,y1:52,skilt:[34,40.6]}],
   broer:[[20,30,23,32],[36,26,37,28,'oeve'],[29,36,31,37,'oeve'],[14,36,15,37,'lund'],[7,28,8,30,'lund'],[21,43,23,45,'gamle'],[41,20,43,22,'oevre'],[33,40,34,41,'hjem']],   // en bro med et navn er først hel, når delen er åben (byen.js)
-  staa:{ylva:[14.3,20.1,.3],brok:[31.2,19.3,2.2],edda:[18.6,21.8,.2],tove:[26.6,24.6,2.6],aske:[25.7,19.1,1.2]},
+  staa:{ylva:[14.9,20.3,.3],brok:[31.2,19.3,2.2],edda:[18.6,21.8,.2],tove:[26.6,24.6,2.6],aske:[25.7,19.1,1.2]},
+  vis:{skilt:5.5,ting:3.2},   // så tæt på skal man være, før et skilt eller en ting får navn på
   revne:[27.4,27.6],svende:[[20.4,38.6,.3],[24.6,37.2,3.6],[20.8,41.2,-.6],[26.6,40.4,2.4]],
   folk:[[24.4,26.4,2.4],[17,24.6,.2],[6.4,22,.8],[26.6,36.8,2.8],[33.4,23.2,3],[19.3,41.6,.9],[11.2,22.6,3.6]],
   brand:{pris:l=>15+l*5,tid:300,held:12},
@@ -31,6 +35,24 @@ const BOERN=[{n:'Vips',x:17.2,y:27.3,tint:[.5,.26,.16,.8],look:'cult'},{n:'Lærk
 const BARNORD=['Du kan ikke fange mig!','Jeg er Klokkekolossen! Bom! Bom!','Er det et rigtigt sværd?','Tove siger, at jeg må få en bue, når jeg er ti.','Har du set en drage?','Hunden sover i min seng.'];
 const VARSEL=['Falsk alarm!','Hvem ringer?','Er de her? Er de her nu?','Ti stille med den klokke!'];
 
+/* ---------- Luft mellem tingene ----------
+   Alle tal om lejren, her og i de andre filer, er skrevet i tegningens mål. Når alt er stillet op, strækker lejrLuft() det hele ud: pladserne bliver større, og der kommer mere plads mellem huse, folk og ting,
+   mens hver ting beholder sin størrelse. Det, der bliver stillet op under 'build', flytter med af sig selv. Bruger man et sted i lejren bagefter, skal det gennem luft(x,y) */
+const strak=(L,v)=>{let i=1;while(i<L.length-1&&v>L[i][0])i++;const[a,A]=L[i-1],[b,B]=L[i];return A+(v-a)*(B-A)/(b-a)},luft=(x,y)=>({x:strak(LEJRBY.luft.x,x),y:strak(LEJRBY.luft.y,y)}),luftL=l=>l.map(([x,y])=>luft(x,y));
+function lejrLuft(){const g=G.g,L=LEJRBY.luft,om=l=>l.map(([a,b])=>[b,a]),fra=l=>Array.from({length:N},(_,i)=>Math.min(N-1,Math.floor(strak(om(l),i+.5)))),fx=fra(L.x),fy=fra(L.y),S_=G.spaer.slice(),taget=new Set();
+  for(const[a,b,c,d]of S_)for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)taget.add(y*N+x);for(let k=0;k<N*N;k++)if(g[k]===2){if(!taget.has(k))S_.push([k%N,k/N|0,k%N,k/N|0]);g[k]=1}
+  for(const k of['g','room','hgt','earth']){const A=G[k].slice(),Z=G[k];for(let y=0;y<N;y++)for(let x=0;x<N;x++)Z[y*N+x]=A[fy[y]*N+fx[x]]}
+  for(const[a,b,c,d]of S_){const cx=(a+c+1)/2,cy=(b+d+1)/2;let q={x:cx,y:cy},m=9;for(const p of G.props)if(!p.h&&!/^(candles|graes|rubble|lygte)$/.test(p.m)&&p.x>=a-.3&&p.x<=c+1.3&&p.y>=b-.3&&p.y<=d+1.3){const l=Math.hypot(p.x-cx,p.y-cy);if(l<m){m=l;q=p}}   // feltet følger den ting, der står på det
+    const v=luft(q.x,q.y),hen=(a,c,q,v)=>c-a<2?Math.floor(v)-Math.floor(q)+a:Math.round(v+a-q),X=hen(a,c,q.x,v.x),Y=hen(b,d,q.y,v.y);for(let y=Y;y<=Y+d-b;y++)for(let x=X;x<=X+c-a;x++)if(g[y*N+x]===1)g[y*N+x]=2}
+  G.rooms=G.rooms.map(r=>{const a=luft(r.x,r.y),b=luft(r.x+r.w,r.y+r.h),x=Math.round(a.x),y=Math.round(a.y),w=Math.round(b.x)-x,h=Math.round(b.y)-y;return{...r,x,y,w,h,cx:x+(w>>1),cy:y+(h>>1)}});
+  // det, der ligger oven på noget, følger det, det ligger på
+  const paa=new Map();for(const p of G.props)if(p.h&&p.m!=='torch'){let b=null,m=1.3;for(const q of G.props)if(!q.h){const d=dist(p,q);if(d<m){m=d;b=q}}if(b)paa.set(p,[b,p.x-b.x,p.y-b.y])}
+  const set_=new Set();for(const l of[G.props,G.lamps,G.lights,G.npcs,G.gates||[],G.pletter,G.hoens||[],[G.way,G.start,G.p]])for(const o of l)if(o&&!set_.has(o)){set_.add(o);const q=luft(o.x,o.y);if(o.hx!==undefined){const h=luft(o.hx,o.hy);o.hx=h.x;o.hy=h.y}o.x=q.x;o.y=q.y}
+  for(const[p,[b,x,y]]of paa){p.x=b.x+x;p.y=b.y+y}
+  // palisaden må ikke få huller
+  G.props=G.props.filter(p=>p.m!=='palisade');if(byHar(1)){const P=(x,y,r=0)=>G.props.push({m:'palisade',x,y,r}),rk=(a,b,f)=>{const n=Math.round((b-a)/2);for(let i=0;i<=n;i++)f(a+(b-a)*i/n)};for(const[a,b,y]of[[16,20,14.6],[26,28,14.6],[3,13,11.6],[31,41,12.6]]){const A=luft(a,y),B=luft(b,y);rk(A.x,B.x,x=>P(x,A.y))}const A=luft(1.6,14),B=luft(1.6,22);rk(A.y,B.y,y=>P(A.x,y,Math.PI/2))}
+}
+
 function camp(){
   base('camp',0);const L=LEJRBY,g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),T=G.hgt=new Float32Array(N*N),E=G.earth=new Float32Array(N*N);
   G.rooms=L.omr.map(o=>({x:o.x0,y:o.y0,w:o.x1-o.x0+1,h:o.y1-o.y0+1,cx:(o.x0+o.x1)>>1,cy:(o.y0+o.y1)>>1,hall:1}));G.pletter=[];
@@ -45,8 +67,8 @@ function camp(){
   for(let y=46;y<=55;y++)mur(15,y,y%3?0:1.3);for(let x=16;x<=29;x++)if(x<20||x>24)mur(x,45,.7+x%3*.2);for(let x=44;x<=54;x++)mur(x,14);for(let y=15;y<=18;y++)mur(43,y,1+y%2*.3);
   if(!byHar(1))for(let k=0;k<N*N;k++)if(g[k]===3)T[k]=.35+(k*37%11)*.085;   // i begyndelsen er murene kun stumper
   for(let y=10;y<=15;y++)for(const x of[22,23]){g[y*N+x]=1;room[y*N+x]=0}   // porten ud til landet
-  const P=(m,x,y,o={})=>G.props.push({m,x,y,r:0,...o}),B=(x0,y0,x1=x0,y1=y0)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(g[y*N+x]===1)g[y*N+x]=2},lamp=(x,y,o={})=>{G.lamps.push({x,y,...o});G.lights.push({x,y,r:o.lr||6.8,i:o.li||1,c:o.cold?'cold':'warm'})},
-    lys=(x,y,o)=>{P('candles',x,y,{r:x});lamp(x,y,{s:.3,h:.36,lr:2.8,li:.6,...o})},skaer=(x,y,r,i=1)=>G.lights.push({x,y,r,i,c:'warm'}),lygte=(x,y,r=0)=>{if(!byHar(1))return;P('lygte',x,y,{r});skaer(x+Math.cos(r)*.4,y-Math.sin(r)*.4,5,.95)},fakkel=(x,y,v)=>{if(!byHar(1))return;P('torch',x,y,{r:v?Math.PI/2:0,h:1.35});lamp(v?x+.22:x,v?y:y+.22,{h:1.5,s:.62,lr:5.5,li:.8})},jord=(x0,y0,x1,y1,k=1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(g[y*N+x])E[y*N+x]=k*(.75+((x*7+y*13)%5)*.06)};
+  const P=(m,x,y,o={})=>G.props.push({m,x,y,r:0,...o}),B=(x0,y0,x1=x0,y1=y0)=>{G.spaer.push([x0,y0,x1,y1]);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(g[y*N+x]===1)g[y*N+x]=2},lamp=(x,y,o={})=>{G.lamps.push({x,y,...o});G.lights.push({x,y,r:o.lr||6.8,i:o.li||1,c:o.cold?'cold':'warm'})},
+    lys=(x,y,o)=>{P('candles',x,y,{r:x});lamp(x,y,{s:.3,h:.36,lr:2.8,li:.6,...o})},skaer=(x,y,r,i=1)=>G.lights.push({x,y,r,i,c:'warm'}),lygte=(x,y,r=0)=>{if(!byHar(1))return;P('lygte',x,y,{r});skaer(x+Math.cos(r)*.4,y-Math.sin(r)*.4,5,.95)},fakkel=(x,y,v)=>{if(!byHar(1))return;P('torch',x,y,{r:v?Math.PI/2:0,h:1.35});lamp(v?x+.22:x,v?y:y+.22,{h:1.5,s:.62,lr:5.5,li:.8})},jord=(x0,y0,x1,y1,k=1)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(g[y*N+x])E[y*N+x]=k*(.75+((x*7+y*13)%5)*.06)};G.spaer=[];
   const PI2=Math.PI/2;
 
   /* Ildpladsen: bålet, bænkene, porten med fanerne, portklokken og vejviseren */
@@ -90,7 +112,7 @@ function camp(){
 
   const npc=(id,n,look,tint,sub,act)=>{const[x,y,a]=L.staa[id];G.npcs.push({id,k:'npc',look,n,x,y,a,tint,sub,act,T:{r:.3},seed:x,walk:0,mv:0,lk:{wr:null,wl:null},wind:0,hurt:0})};
   npc('ylva','Ylva','witch',[.5,.42,.3,.75],'Købmand','shop');npc('brok','Brok','knight',[.5,.3,.2,.7],'Smed','smith');
-  G.way={x:18.5,y:25};G.start={x:21.6,y:24.6};player(21.6,24.6,-2);G.p.a=-2.2;ev('build');
+  G.way={x:18.5,y:25};G.start={x:21.6,y:24.6};player(21.6,24.6,-2);G.p.a=-2.2;ev('build');lejrLuft();
 }
 
 /* ---------- Ting, man kan røre ved ---------- */
@@ -100,20 +122,20 @@ function pletBrug(){const p=G.p;let b=G.use?dist(G.use.way?G.way:G.use,p):9;for(
 const fund=(k,v)=>{const f=H.lejrF=H.lejrF||{};if(v!==undefined){f[k]=v;persist()}return f[k]};
 const giv=it=>{if(plads(it))H.bag.push(it);else drop(G.p,{item:it});toast('Du fandt '+iname(it),'','#ffd75e');SFX.item()};
 const fjernPlet=id=>{G.pletter=G.pletter.filter(p=>p.id!=='plet_'+id);G.use=null};
-function loesSten(){fund('sten',1);fjernPlet('sten');SFX.chest();burst({x:3.9,y:40.6},16,'#ffd98a',2);giv(makeItem(H.lvl+1,{q:3}));tale('','','Bag stenen lå en seddel: "Til den, der bliver længere end jeg."',1)}
-function glemtKiste(){fund('kasse',1);fjernPlet('kasse');SFX.chest();burst({x:38.8,y:19.4},14,'#ffd98a',2);giv(H.lvl>=8?makeRune():makeGem(H.lvl+1));tale('Brok','brok','Den kiste har jeg ledt efter i to år. Behold det, der var i.',1)}
+function loesSten(){fund('sten',1);fjernPlet('sten');SFX.chest();burst(luft(3.9,40.6),16,'#ffd98a',2);giv(makeItem(H.lvl+1,{q:3}));tale('','','Bag stenen lå en seddel: "Til den, der bliver længere end jeg."',1)}
+function glemtKiste(){fund('kasse',1);fjernPlet('kasse');SFX.chest();burst(luft(38.8,19.4),14,'#ffd98a',2);giv(H.lvl>=8?makeRune():makeGem(H.lvl+1));tale('Brok','brok','Den kiste har jeg ledt efter i to år. Behold det, der var i.',1)}
 /* ønskebrønden: lidt held i fem minutter. Den svarer kun én gang */
 function oenske(){const B=LEJRBY.brand,c=B.pris(H.lvl);if((G.buffs||[]).some(b=>b.k==='broend'))return tale('','','Vandet er stadig uroligt. Lad det falde til ro først.',1);
   if(H.gold<c){toast('','Du mangler guld');SFX.ui();return}
-  dialog({who:'Ønskebrønden',title:'Ønskebrønden',text:'Mønter blinker dybt nede. Nogen har ønsket før dig.',opts:[[`Kast ${c} guld i vandet`,()=>{if(H.gold<c)return;H.gold-=c;SFX.gold();ring(8.6,20.8,1.6,[.4,.7,1],0x6ac0ff,1,.5);addBuff('broend',B.tid,{mf:B.held},'drop');toast('Brønden hørte dig',`+${B.held} % held med fund i fem minutter`,'#9fc9ff');persist();if(!fund('broend')){fund('broend',1);later(2.4,()=>tale('Stemmen','stemme','Hvad ønskede du dig? Jeg hørte det ikke helt.'))}}],['Lad være',null,1]]})}
+  dialog({who:'Ønskebrønden',title:'Ønskebrønden',text:'Mønter blinker dybt nede. Nogen har ønsket før dig.',opts:[[`Kast ${c} guld i vandet`,()=>{if(H.gold<c)return;H.gold-=c;SFX.gold();ring(luft(8.6,20.8).x,luft(8.6,20.8).y,1.6,[.4,.7,1],0x6ac0ff,1,.5);addBuff('broend',B.tid,{mf:B.held},'drop');toast('Brønden hørte dig',`+${B.held} % held med fund i fem minutter`,'#9fc9ff');persist();if(!fund('broend')){fund('broend',1);later(2.4,()=>tale('Stemmen','stemme','Hvad ønskede du dig? Jeg hørte det ikke helt.'))}}],['Lad være',null,1]]})}
 /* portklokken: alle ser op, og en af dem brokker sig */
-let klokT=-99;function portKlokke(){if(G.t-klokT<6&&G.t>=klokT)return;klokT=G.t;SFX.klokke&&SFX.klokke();ring(27.2,17.2,3,[1,.75,.35],0xffc060,1,.8);let b=null,m=99;for(const n of G.npcs){if(n.id==='dyr')continue;n.vej=null;n.hvil=3;n.va=null;n.a=Math.atan2(17.2-n.y,27.2-n.x);const d=dist(n,G.p);if(d>1.5&&d<m&&!n.siger){m=d;b=n}}if(b)later(1.1,()=>sig(b,pick(VARSEL),.4),1);fund('klokke',(fund('klokke')||0)+1)}
+let klokT=-99;function portKlokke(){if(G.t-klokT<6&&G.t>=klokT)return;klokT=G.t;const K=luft(27.2,17.2);SFX.klokke&&SFX.klokke();ring(K.x,K.y,3,[1,.75,.35],0xffc060,1,.8);let b=null,m=99;for(const n of G.npcs){if(n.id==='dyr')continue;n.vej=null;n.hvil=3;n.va=null;n.a=Math.atan2(K.y-n.y,K.x-n.x);const d=dist(n,G.p);if(d>1.5&&d<m&&!n.siger){m=d;b=n}}if(b)later(1.1,()=>sig(b,pick(VARSEL),.4),1);fund('klokke',(fund('klokke')||0)+1)}
 /* udsigten: kameraet går op, og klostret står ude i mørket */
 function udsigten(){if(G.udsigt)return;G.udsigt={t:0,kig:0,x:G.p.x,y:G.p.y,lejr:1};UDSYN.banke(G.p,[[48,14,-3,30,5,.8,.3],[44,-18,-3,26,4.5,.7,.25],[40,30,-4,24,5,.8,.35],[34,2,-3.5,22,3.4,.5,.4]]);SFX.vindstoed&&SFX.vindstoed();tale('','',(H.boss||{}).stemme?'Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.':'Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.',1)}
 
 /* ---------- Hunden og børnene ---------- */
 const hundKan=()=>!window.M3||!M3.klar||!!M3.klar.ulv;
-function hundIn(){const n={id:'dyr',hund:1,k:'npc',look:'ulv',n:'Vaks',x:20,y:22.4,a:.4,tint:[.42,.27,.15,.6],sub:'Klø ham bag øret',act:'enc',T:{r:.35},sc:.6,seed:4,walk:0,mv:0,lk:{wr:null,wl:null},wind:0,hurt:0,til:null,t:0,med:0,vent:4};
+function hundIn(){const n={id:'dyr',hund:1,k:'npc',look:'ulv',n:'Vaks',...luft(20,22.4),a:.4,tint:[.42,.27,.15,.6],sub:'Klø ham bag øret',act:'enc',T:{r:.35},sc:.6,seed:4,walk:0,mv:0,lk:{wr:null,wl:null},wind:0,hurt:0,til:null,t:0,med:0,vent:4};
   n.enc=()=>{const g=(fund('hund')||0)+1;fund('hund',g);n.glad=2.2;SFX.talk&&SFX.talk();burst(n,8,'#ffb0c0',1.4,40);toast(n.n,g===1?'kan lide dig nu':'logrer','#ffb0c0');n.med=LEJRBY.hund.foelg*2};G.npcs.push(n);n.hjem={x:n.x,y:n.y};n.rund=false;return n}
 function gaaMod(n,m,fart,d){if(!n.sti||!n.sti.length||n.stiT<G.t){n.sti=vejTil(n,m)||[];n.stiT=G.t+.6}const q=n.sti[0];if(!q){n.mv*=.8;return true}const dx=q.x-n.x,dy=q.y-n.y,l=Math.hypot(dx,dy),s=fart*d,a=Math.atan2(dy,dx),v=Math.atan2(Math.sin(a-n.a),Math.cos(a-n.a));n.a+=v*Math.min(1,d*10);n.mv+=(Math.min(1,fart/5)-n.mv)*Math.min(1,d*8);if(l<=s+.03){n.x=q.x;n.y=q.y;n.sti.shift()}else{n.x+=dx/l*s;n.y+=dy/l*s}return!n.sti.length}
 /* hunden går altid den vej, han peger: han drejer i en bue, sætter farten op og ned lidt efter lidt og skyder genvej over åbent gulv. fart 0: stands */
@@ -127,19 +149,25 @@ function hundTik(n,d){const p=G.p,B=LEJRBY.hund,dp=dist(n,p),mod=Math.atan2(p.y-
   if(n.glad>0){n.glad-=d;hundGaa(n,null,0,d);hundDrej(n,mod+Math.sin(G.t*13)*.12,d);return}
   if(n.med>0){n.med-=d;n.efter=dp>B.naer+(n.efter?0:.9);if(n.efter)hundGaa(n,{x:p.x,y:p.y},clamp((dp-1.3)*2.1,1.1,B.loeb),d);else{hundGaa(n,null,0,d);n.sti=null;if(dp>.4)hundDrej(n,mod,d)}return}
   if(dp<2.6&&p.mv>.4&&(n.vent-=d)<0){n.vent=rnd(14,26);n.med=B.foelg;n.sti=null;return}
-  if(n.til){if(hundGaa(n,n.til,B.gang,d)){n.til=null;n.t=rnd(7,18)}return}hundGaa(n,null,0,d);if(dp<2.4&&dp>.4)hundDrej(n,mod,d);if((n.t-=d)<0){const l=[n.hjem,n.hjem,{x:21.4,y:37.6},{x:12.6,y:16.6},{x:24.4,y:18.6},{x:18.4,y:27.4}].filter(q=>open(q.x,q.y)&&dist(q,n)>1);n.til=pick(l);n.sti=null}}
+  if(n.til){if(hundGaa(n,n.til,B.gang,d)){n.til=null;n.t=rnd(7,18)}return}hundGaa(n,null,0,d);if(dp<2.4&&dp>.4)hundDrej(n,mod,d);if((n.t-=d)<0){const l=[n.hjem,n.hjem,...luftL([[21.4,37.6],[12.6,16.6],[24.4,18.6],[18.4,27.4]])].filter(q=>open(q.x,q.y)&&dist(q,n)>1);n.til=pick(l);n.sti=null}}
 /* den ene løber, den anden er efter, og når hun får fat, bytter de */
 function barnTik(n,d){const o=G.npcs.find(q=>q.barn&&q!==n),p=G.p;if(!o||n.siger&&dist(n,p)<3){n.mv*=.8;return}if(n.pause>0){n.pause-=d;n.mv*=.8;return}
   if(n.jag){if(dist(n,o)<.9){n.jag=0;o.jag=1;o.pause=rnd(1.4,3);n.til=null;n.sti=null;if(!n.siger&&dist(n,p)<9)sig(n,BARNORD[0]);return}gaaMod(n,{x:o.x,y:o.y},LEJRBY.barn.fart*1.12,d);return}
-  if(!n.til||gaaMod(n,n.til,LEJRBY.barn.fart,d)){const l=[[17,23.4],[18.6,28.4],[21,27.6],[25.2,27.6],[26,21],[18.2,19.4],[21.6,34.4],[22,31],[13.6,24.6],[10.4,24]].map(([x,y])=>({x,y})).filter(q=>open(q.x,q.y)&&dist(q,o)>3.5);n.til=pick(l);n.sti=null;if(R()<.22)n.pause=rnd(.8,2)}}
+  if(!n.til||gaaMod(n,n.til,LEJRBY.barn.fart,d)){const l=luftL([[17,23.4],[18.6,28.4],[21,27.6],[25.2,27.6],[26,21],[18.2,19.4],[21.6,34.4],[22,31],[13.6,24.6],[10.4,24]]).filter(q=>open(q.x,q.y)&&dist(q,o)>3.5);n.til=pick(l);n.sti=null;if(R()<.22)n.pause=rnd(.8,2)}}
 
 /* ---------- Vejen til det, man skal bruge: små mærker i kanten, når smeden, købmanden, porten eller historien er uden for billedet ---------- */
 const PORTM=['map','#8fb8ff'];
-function lejrMaal(){const h=G.npcs.find(n=>n.hoved&&n.mark),r=n=>tegnAf(n)==='klar'?0:n.hoved?1:2,S_=G.npcs.filter(n=>n.mark).sort((a,b)=>r(a)-r(b)).slice(0,TEGN.maks),L=S_.map(n=>[n,null]);for(const id of['ylva','brok']){const n=G.npcs.find(n=>n.id===id);if(n&&!S_.includes(n))L.push([n,FAG[id]])}const q=(G.gates||[]).find(q=>q.ud);if(q&&!h)L.push([{x:q.x,y:q.y},PORTM]);for(const w of[byNyt(),dagSted()])if(w)L.push([w,NYTM]);return L}
+function lejrMaal(){const h=G.npcs.find(n=>n.hoved&&n.mark),r=n=>tegnAf(n)==='klar'?0:n.hoved?1:2,S_=G.npcs.filter(n=>n.mark).sort((a,b)=>r(a)-r(b)).slice(0,TEGN.maks),L=S_.map(n=>[n,null]);for(const id of['ylva','brok']){const n=G.npcs.find(n=>n.id===id);if(n&&!S_.includes(n))L.push([n,FAG[id]])}const q=(G.gates||[]).find(q=>q.ud);if(q&&!h)L.push([{x:q.x,y:q.y},PORTM]);const w=byNyt()||dagSted();if(w)L.push([w,NYTM]);return L}
+/* delene, som de ligger i den strakte lejr */
+let omrM=null;const lejrOmr=()=>omrM=omrM||LEJRBY.omr.map(o=>{const a=luft(o.x0,o.y0),b=luft(o.x1+1,o.y1+1),s=o.skilt&&luft(...o.skilt);return{...o,x0:a.x,y0:a.y,x1:b.x,y1:b.y,skilt:s&&[s.x,s.y]}});
 {const f0=window.tegnOrd;window.tegnOrd=(X,f,W,HT)=>{if(G.area==='camp'&&G.pletter&&G.mode==='play'){const p=G.p;X.textAlign='center';
     const skriv=(s,x,y,z,c,a,w=600)=>{X.globalAlpha=a;X.font=`${w} ${z*f}px Grenze,Georgia,serif`;X.lineWidth=3.5*f;X.strokeStyle='#07080cdd';s=tr(s);X.strokeText(s,x,y);X.fillStyle=c;X.fillText(s,x,y)};
-    if(!G.udsigt){for(const o of LEJRBY.omr){if(!o.skilt||[...G.gates.filter(q=>q.hport),...(G.dagens?[{x:DAGST[0],y:DAGST[1]}]:[])].some(q=>dist(q,{x:o.skilt[0],y:o.skilt[1]})<3&&dist(q,p)<4))continue;const d=Math.hypot(o.skilt[0]-p.x,o.skilt[1]-p.y);if(d>6.5||p.x>=o.x0&&p.x<=o.x1+1&&p.y>=o.y0&&p.y<=o.y1+1)continue;const[x,y]=GFX.project(o.skilt[0],o.skilt[1],.5),a=clamp((6.5-d)*.7,0,1);skriv(o.n,x,y,19,'#efe3c4',a,700);skriv(byAaben(o.id)?o.s:'Lukket endnu',x,y+15*f,13,'#c9c0ae',a)}
-    for(const o of G.pletter){const d=dist(o,p);if(d>4.2||o.r<1.3&&o!==G.use||o.id.startsWith('plet_spaer'))continue;const[x,y]=GFX.project(o.x,o.y,o.h??1.1);skriv(o.n,x,y,14,'#dfe6f2',clamp((4.2-d)*.9,0,.95))}
+    // ét skilt og én ting ad gangen: det, der er nærmest. Står man ved en person, er det personens navn, der gælder
+    if(!G.udsigt){const V=LEJRBY.vis,dags=G.dagens?luft(...DAGST):null,porte=G.gates.filter(q=>q.hport);let o=null,m=V.skilt;
+      for(const q of lejrOmr()){if(!q.skilt)continue;const s={x:q.skilt[0],y:q.skilt[1]},d=dist(s,p);if(d>=m||p.x>=q.x0&&p.x<=q.x1&&p.y>=q.y0&&p.y<=q.y1||[...porte,dags].some(w=>w&&dist(w,s)<3&&dist(w,p)<4))continue;m=d;o=q}
+      if(o){const[x,y]=GFX.project(...o.skilt,.5),a=clamp((V.skilt-m)*.7,0,1);skriv(o.n,x,y,19,'#efe3c4',a,700);skriv(byAaben(o.id)?o.s:'Lukket endnu',x,y+15*f,13,'#c9c0ae',a)}
+      let t=null,l=V.ting;if(G.use&&G.use.plet)t=G.use;else if(!G.use)for(const q of G.pletter){const d=dist(q,p);if(d<l&&q.r>=1.3){l=d;t=q}}
+      if(t&&!t.id.startsWith('plet_spaer')){const d=dist(t,p),[x,y]=GFX.project(t.x,t.y,t.h??1.1);skriv(t.n,x,y,14,'#dfe6f2',t===G.use?.95:clamp((V.ting-d)*1.2,0,.95))}
     const kanter=[];for(const[m,F]of lejrMaal()){const[x,y]=GFX.project(m.x,m.y,1.2);if(F?x>40*f&&x<W-40*f&&y>24*f&&y<HT-14*f&&!(x>W-200*f&&y>HT-190*f)&&!(x<205*f&&y<100*f):tegnSes(m))continue;const dx=x-W/2,dy=y-HT/2,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,k=1/Math.max(Math.abs(ux)/(W/2-(ux>0?uy>.05?250:205:235)*f),Math.abs(uy)/(HT/2-(uy>0?26:30)*f)),rum=kanter.some(([a,b])=>Math.hypot(a-W/2-ux*k,b-HT/2-uy*k)<34*f),side=Math.abs(ux)/(W/2)>Math.abs(uy)/(HT/2)?1:0,px=W/2+ux*k+(rum&&!side?36*f:0),py=HT/2+uy*k+(rum&&side?36*f*(uy>0?-1:1):0),v=Math.atan2(uy,ux);
       kanter.push([px,py]);X.globalAlpha=F?.8:1;if(F)maerke(X,px,py,10*f,F);else tegnQ(X,m,px,py,TEGN.kant*f);X.save();X.translate(px+ux*(F?20:16)*f,py+uy*(F?20:16)*f);X.rotate(v);X.fillStyle=F?F[1]:TEGNF[tegnFarve(m)][1];X.beginPath();X.moveTo(6*f,0);X.lineTo(-3*f,5*f);X.lineTo(-3*f,-5*f);X.fill();X.restore()}}
     X.globalAlpha=1}
@@ -151,6 +179,6 @@ HOOK.push((t,d)=>{if(!H||H.laan)return;if(G.area!=='camp'){if(t==='build')G.plet
   if(t==='enter'){if(byAaben('oeve'))UDSYN.hent();for(const n of G.npcs)if(n.fast||n.barn)n.rund=false;if(window.M3&&M3.omraade&&!hundKan())later(2.5,()=>M3.ogsaa(['ulv']),1);return}
   if(t!=='tick'||G.mode!=='play'||!G.pletter)return;const p=G.p;
   if(!G.npcs.some(n=>n.hund)&&!G.vaksVaek&&hundKan())hundIn();
-  for(const n of G.npcs){if(n.hund)hundTik(n,d);else if(n.barn)barnTik(n,d);else if(n.oev&&!n.siger&&dist(n,p)>2.2&&!samNuMed(n)){n.a=-1.57;if((n.slagT=(n.slagT??1)-d)<0){n.slagT=rnd(1.3,2.6);n.gest=['b_a1',.95,0];G.acts.push({t:.42,f(){if(G.area==='camp'){burst({x:34.5,y:32},5,'#c9a868',1.4,40)}}})}}}
+  for(const n of G.npcs){if(n.hund)hundTik(n,d);else if(n.barn)barnTik(n,d);else if(n.oev&&!n.siger&&dist(n,p)>2.2&&!samNuMed(n)){n.a=-1.57;if((n.slagT=(n.slagT??1)-d)<0){n.slagT=rnd(1.3,2.6);n.gest=['b_a1',.95,0];G.acts.push({t:.42,f(){if(G.area==='camp'){burst(luft(34.5,32),5,'#c9a868',1.4,40)}}})}}}
   // udsigten: kameraet ned igen, når man går
   const U=G.udsigt;if(U&&U.lejr){U.t+=d;if(Math.hypot(p.x-U.x,p.y-U.y)>.6)U.slut=1;const vil=U.t<LEJRBY.kig.tid&&!U.slut?1:0;U.kig+=clamp(vil-U.kig,-d*1.5,d*.75);if(U.t>1&&U.kig<=0)G.udsigt=null}});

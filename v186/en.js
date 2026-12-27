@@ -839,6 +839,7 @@ Et nyt evnepoint og 3 egenskabspoint|A new skill point and 3 attribute points
 Undveg|Dodged
 Druknet ansigt giver dig livet tilbage|Drowned Face gives your life back
 Mangler mana|Not enough mana
+Ingen fjender nær|No enemies nearby
 Vælg, hvor du vil hen|Choose where to go
 Rejs til et andet sted|Travel somewhere else
 Tal|Talk
@@ -4440,6 +4441,31 @@ Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Your he
 Se den i brug|See it in action
 Uden valg|No choice
 Luk klippet|Close the clip
+Uden|Without
+Med|With
+Rang 5|Rank 5
+Uden evnen|Without it
+Med evnen|With it
+Skade i klippet|Damage in the clip
+Skade taget|Damage taken
+Liv tilbage|Life left
+Gange brugt|Times used
+Mana at bruge|Mana to spend
+Liv og mana fra drab|Life and mana from kills
+Brandskade|Burn damage
+Største combobonus|Highest combo bonus
+Løbefart|Running speed
+Skade, du tager|Damage you take
+Ventetid|Cooldown
+Mest liv|Most life
+Skade tilbage|Damage returned
+Liv i sekundet|Life per second
+Mana i sekundet|Mana per second
+Mest mana|Most mana
+Liv og mana pr. drab|Life and mana per kill
+Skade fra dem, der hjælper dig|Damage from your helpers
+Skade mod det, der brænder|Damage to burning foes
+Skade mod kolde fjender|Damage to cold foes
 Sporet i skoven|The Trail in the Forest
 Vaks lå ikke ved bålet i morges. Der er kun spor efter ham, ud ad porten og mod Den døde skov. Han har aldrig før forladt mig om natten. Find ham.|Rusty was not by the fire this morning. There are only his tracks, out through the gate and toward the Dead Forest. He has never left me at night before. Find him.
 Han valgte dig. Det gør han kun én gang.|He chose you. He only does that once.

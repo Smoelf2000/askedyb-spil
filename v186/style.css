@@ -50,6 +50,7 @@ h1,h2{font-family:"Grenze Gotisch",Grenze,serif;font-weight:800;margin:0;line-he
 .pad .tg,.pad .vb{background:radial-gradient(circle at 62% 30%,color-mix(in srgb,var(--f) 26%,#0000),#0000 46%),radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--f) 40%,#150d0c),color-mix(in srgb,var(--f) 15%,#0b0808) 52%,#040303 74%)}.pad .tg svg{width:56%;height:56%;color:color-mix(in srgb,var(--f) 38%,#fff);filter:drop-shadow(0 1px 0 #000) drop-shadow(0 2px 2px #000)}
 .pad .vb img{width:80%;height:80%;object-fit:contain;filter:brightness(1.18) drop-shadow(0 2px 3px #000)}
 .act.on{transform:scale(.93)}.pad .act.on .fl,.pad .act.on .vb,.pad .act.on .tg{filter:brightness(1.5)}.act.no .fl,.act.no .vb{filter:saturate(.2) brightness(.55)}.pad .act.empty{background:none}.pad .act.empty::after{content:none}.lock{width:34%;height:34%;border:2px solid #6a6476;transform:rotate(45deg)}
+.pad .nejlys{--f2:#ff5a4a;position:absolute;z-index:4;inset:-5%;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--f2) 45%,#0000) 30%,color-mix(in srgb,var(--f2) 80%,#0000) 66%,#0000 72%)}.pad .nejlys.mana{--f2:#4f9dff}
 .act em{position:absolute;z-index:3;right:6%;bottom:0;font-style:normal;font-weight:700;font-size:calc(var(--t3)*var(--s));color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
 .pad .act.main{--n:0;--r:-7px;right:calc(40px*var(--s));bottom:calc(38px*var(--s));width:calc(98px*var(--s));height:calc(98px*var(--s))}
 #s0{right:calc(150px*var(--s));bottom:calc(18px*var(--s))}#s1{right:calc(160px*var(--s));bottom:calc(82px*var(--s))}#s2{right:calc(122px*var(--s));bottom:calc(138px*var(--s))}
@@ -281,7 +282,7 @@ body.stormind #hud>:not(#tale),body.stormind #feed #tip{opacity:0;transition:opa
 
 #bane span.maal{font-size:var(--t3);color:#fff;background:#07080cd9;width:auto;padding:4px 14px}
 
-.node .fl{width:100%;height:100%}.node:not(.has) .fl{filter:saturate(.25) brightness(.7)}.node.kan:not(.has) .fl{filter:saturate(.7) brightness(.9)}.sl button .fl{width:36px;height:36px}
+.node .fl{width:100%;height:100%}.node:not(.act) .fl{border-radius:10px}.node:not(.has) .fl{filter:saturate(.25) brightness(.7)}.node.kan:not(.has) .fl{filter:saturate(.7) brightness(.9)}.sl button .fl{width:36px;height:36px}
 
 /* stedkortet (trin.js): navnet og én sætning, øverst mellem livet og kortet. Det kan ikke trykkes på og stopper intet */
 #sted{position:absolute;left:50%;top:calc(30px*var(--s));transform:translateX(-50%);width:min(calc(44*var(--vw)),calc(370px*var(--s)));text-align:center;pointer-events:none;text-shadow:0 1px 5px #000,0 0 10px #000c;animation:sted 5.6s both}
@@ -433,9 +434,11 @@ body.film #hud #mapK{pointer-events:none}#landkort:not([hidden])~#feed{visibilit
 /* klippet på evnesiden (klip.js): knappen under beskrivelsen, selve billedet og de to valg */
 .klipk{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;flex:none;min-height:44px;margin:2px 0 0;padding:0 14px 0 6px;font-size:var(--t3);font-weight:600;color:#f0cb85;background:none;border:0}.klipk i{position:relative;width:30px;height:30px;border-radius:50%;background:#2b251d;box-shadow:inset 0 0 0 1.5px #b98a40}.klipk i::after{content:'';position:absolute;left:12px;top:8.5px;border:6.5px solid #0000;border-left:10px solid #f0cb85;border-right:0}
 .klip{position:relative;flex:none;width:100%;aspect-ratio:16/9;max-height:56vh;margin:6px 0 0;border-radius:6px;overflow:hidden;background:#0b0908}.klip canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.klip button{position:absolute;z-index:1;right:0;top:0;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;font-size:var(--t3);text-shadow:0 0 4px #000,0 1px 3px #000}
-.h4 .klip{aspect-ratio:2/1}
+.h4 .klip{aspect-ratio:2/1}.h4 .klip:has(+.klipt){aspect-ratio:2.3/1}
 .klipv{display:flex;flex:none;gap:4px;margin-top:6px}.klipv button{flex:1 1 0;min-width:0;min-height:44px;padding:3px 5px;border:0;border-radius:6px;background:#1f1a15;color:#c4bcb2;font-size:var(--t2);line-height:1.1}.klipv button.on{background:#2f2650;color:#fff;box-shadow:inset 0 0 0 1px #c79bff}
 .det p:has(+.klip){padding-right:42px}
+/* de samme tal uden og med en evne, der altid virker. Den kamp, der kører lige nu, står lyst */
+.klipt{flex:none;width:100%;border-collapse:collapse;margin-top:6px;font-size:var(--t2);line-height:1.2;color:#c4bcb2}.klipt td,.klipt th{padding:4px 6px;text-align:right;font-weight:600;white-space:nowrap}.klipt td:first-child{text-align:left;white-space:normal;padding-left:0}.klipt tr+tr{border-top:1px solid #2e2820}.klipt th{color:var(--dim)}.klipt td:last-child{color:#c9a4ff}.klipt[data-med="0"] :is(td,th):nth-child(2),.klipt[data-med="1"] :is(td,th):nth-child(3){background:#2b251d;color:#fff}
 /* overflødige sæt og legendariske ting hos Ylva, og plusser, der flyttes hos Brok */
 .sv1.ovr{background:#4fdc7a22;box-shadow:0 0 0 2px #4fdc7a22}.skram.ovf{margin-top:2px}
 .it.fl::after{content:'';position:absolute;left:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#ffd75e;box-shadow:0 0 6px #ffb84a}

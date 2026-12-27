@@ -151,7 +151,7 @@ function hundSlut(){const S_=G.sporet,v=S_.v,q=S_.q;H.vaks=1;DB.vaks=1;hundFase(
 HOOK.push((t,d)=>{if(!H||!G)return;
   if(t==='build'){G.hoens=[];G.vaksVaek=G.area==='camp'&&hundVaek();G.vaksSpor=null;return}
   if(t==='enter'){hoensInd();if(H.laan)return;
-    if(G.area==='camp'){if(G.vaksVaek){const q=(G.gates||[]).find(g=>g.ud)||(G.gates||[])[0],s=q&&vejTil({x:20,y:22.4},q);if(s&&s.length>4)G.vaksSpor=s.map((a,i)=>{const b=s[Math.min(s.length-1,i+2)],o=s[Math.max(0,i-1)];return{x:(a.x*2+b.x+o.x)/4,y:(a.y*2+b.y+o.y)/4,a:Math.atan2(b.y-o.y,b.x-o.x)}}).filter((_,i)=>i%2===0&&i>0)}
+    if(G.area==='camp'){if(G.vaksVaek){const q=(G.gates||[]).find(g=>g.ud)||(G.gates||[])[0],s=q&&vejTil(luft(20,22.4),q);if(s&&s.length>4)G.vaksSpor=s.map((a,i)=>{const b=s[Math.min(s.length-1,i+2)],o=s[Math.max(0,i-1)];return{x:(a.x*2+b.x+o.x)/4,y:(a.y*2+b.y+o.y)/4,a:Math.atan2(b.y-o.y,b.x-o.x)}}).filter((_,i)=>i%2===0&&i>0)}
       else if(H.vaks===1){H.vaks=2;later(1.6,()=>{tale('Edda','edda','Der er du, gamle dreng. Kom, så får du dit bånd på igen. Han er din nu. Pas på ham, så passer han på dig.');for(const n of G.npcs)if(n.hund){n.baand=1;n.glad=1.6}SFX.item();persist()},1)}return}
     G.npcs=G.npcs.filter(n=>!n.foelger);if(vaksMed()&&!H.vaksT){if(window.M3&&M3.ogsaa)M3.ogsaa(['ulv']);vaksInd(2)}return}
   if(t==='item'&&d&&d.q===4&&d.k!=='gem'){const n=vaksNu();if(n&&!n.vaek&&n.foelger)vaksDans();return}

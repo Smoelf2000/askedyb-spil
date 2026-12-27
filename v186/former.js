@@ -68,7 +68,7 @@ const useSkillForm=useSkill;useSkill=function(id,s){if(G.p&&G.p.form){const i=H.
 const ultimateForm=ultimate;ultimate=function(){const p=G.p;if(p.form){if(p.dead)return true;if(p.form.m-p.form.t<.8)return true;formSlut(1);return true}const u=ultNu();if(!u.form)return ultimateForm();
   if(p.dead||G.safe)return true;if(p.ulT>0||p.dash>0)return false;
   if(!G.free){if(H.lvl<u.lv){say(p,'Åbner på niveau '+u.lv,'#c9b0ff',17);return true}if((H.ult||0)<100){say(p,'Ikke klar endnu','#c9b0ff',17);return true}}
-  if(!G.foes.some(e=>e.hp>0&&!e.friend&&dist(e,p)<9))return true;H.ult=0;p.guard=0;p.lg=null;SFX.ult();slo=.3;shake=Math.max(shake,14);ev('ult');bliv(u.form);return true};
+  if(!G.foes.some(e=>e.hp>0&&!e.friend&&dist(e,p)<9)){ingen('s3');return true}H.ult=0;p.guard=0;p.lg=null;SFX.ult();slo=.3;shake=Math.max(shake,14);ev('ult');bliv(u.form);return true};
 const hurtForm=hurt;hurt=function(d,from,src){const f=G.p.form;if(f){if(f.F.red)d*=1-f.F.red;if(f.skal>0){d*=.15;ring(G.p.x,G.p.y,1.3,f.F.c,f.F.lc,7,.2)}f.e.hurt=.12}return hurtForm(d,from,src)};
 const goForm=go;go=function(a,f){const o=G.p&&!G.p.dead&&G.p.form,r=goForm(a,f);if(o&&!G.safe&&o.t>1&&o.cls===H.cls){bliv(o.k,o.t);G.p.form.m=o.m;G.p.form.plus=o.plus;G.p.form.cds=o.cds}else if(o){G.buffs=(G.buffs||[]).filter(b=>b.k!=='form');calc()}return r};
 /* kroppen følger helten og får de samme bevægelser som en fjende */

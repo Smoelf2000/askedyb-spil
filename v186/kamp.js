@@ -40,7 +40,7 @@ function wave(o,r,m,st,t=6){ring(o.x,o.y,r,C.fxc,C.lc,t,.5);SFX.boom();crush(o.x
 function ultimate(){
   const p=G.p,u=ULT[H.cls];if(p.dead||G.safe)return true;if(p.ulT>0||p.dash>0)return false;
   if(!G.free){if(H.lvl<u.lv){say(p,'Åbner på niveau '+u.lv,'#c9b0ff',17);return true}if((H.ult||0)<100){say(p,'Ikke klar endnu','#c9b0ff',17);return true}}
-  if(!G.foes.some(e=>e.hp>0&&!e.friend&&dist(e,p)<(u.r>3?u.r:7)))return true; // ingen at ramme: den bliver ikke brugt op
+  if(!G.foes.some(e=>e.hp>0&&!e.friend&&dist(e,p)<(u.r>3?u.r:7))){ingen('s3');return true} // ingen at ramme: den bliver ikke brugt op
   H.ult=0;p.spin=0;p.guard=0;p.atk=0;p.hitDone=1;p.lg=null;SFX.ult();slo=.3;shake=Math.max(shake,14);ev('ult');
   if(ULTF[u.use]){ULTF[u.use](p,u);return true}
   if(u.use==='waves'){p.ulT=.5;p.cast=.6;heal(S.hp*u.heal);u.waves.forEach(([r,m],i)=>G.acts.push({t:.12+i*u.every,f(){if(p.dead)return;shake=Math.max(shake,14+i*3);wave(p,r,m,{w:5,stun:1.1})}}));return true}

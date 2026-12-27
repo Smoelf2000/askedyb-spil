@@ -1,7 +1,7 @@
 /* Askedyb: spillets regler. Tegning ligger i gfx.js, skærm og menuer i ui.js, indhold i data.js. */
 'use strict';
 const $=id=>document.getElementById(id),TAU=Math.PI*2;let N=64,R=Math.random;   // N er kortets side i felter. Et vidt land kan have sin egen (LAND[a].n)
-const kortStr=a=>{N=typeof LAND!=='undefined'&&LAND[a]&&LAND[a].n||64};
+const kortStr=a=>{N=a==='camp'?LEJRBY.n:typeof LAND!=='undefined'&&LAND[a]&&LAND[a].n||64};
 const rnd=(a,b)=>a+R()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[ri(0,a.length-1)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const fmt=n=>Math.round(n).toLocaleString('da-DK'),HOOK=[],ev=(t,d)=>{for(const f of HOOK)f(t,d)};
 /* det, der hører til selve kampen: evner, kræfter og slag. Klippet på evnesiden (klip.js) kører kun disse, så opgaver, råd og lejr ikke mærker det */
@@ -262,7 +262,9 @@ function sigteMaal(range,yderst=range){
 const evneNaar=k=>k.use==='leap'?k.range:k.kast?9:k.use==='cone'?k.bane?k.bane*1.15+1:k.skjold?8:k.r:k.use==='charge'?6:k.revne?k.revne*1.2+1:k.use==='proj'&&k.cnt>1&&!k.aoe&&!k.alle&&!k.soeger?BAL.sigte.vifte:9;
 function shoot(o,a,v,d,x={}){G.shots.push({x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:x.l||3.2,d,af:o,c:x.c,s:x.s||1,...x})}
 const aim=e=>{if(e)G.p.a=Math.atan2(e.y-G.p.y,e.x-G.p.x)};
-let lowT=0;const low=()=>{if(G.t-lowT>.8){lowT=G.t;say(G.p,'Mangler mana','#9db8ff',16)}};
+/* Et tryk, der ikke kan blive til noget, siger hvorfor: knappen blinker (nej står i ui.js), og der står et par ord over helten. Holdes knappen nede, kommer det kun af og til, men et nyt tryk blinker altid */
+let lowT=0,nej=()=>{};const afvis=(k,ord,f,mana)=>{const ny=G.t-lowT>.8||G.t<lowT;if(ny){lowT=G.t;say(G.p,ord,f,16)}if(k&&(ny||G.p.tryk))nej(k,mana)},
+  plads3=id=>{const i=H.slots.indexOf(id);return i<0?'':'s'+i},low=id=>afvis(plads3(id),'Mangler mana','#9db8ff',1),ingen=k=>afvis(k,'Ingen fjender nær','#c9b0ff');
 function attack(){
   const p=G.p,A=C.atk;if(p.cd>0||p.spin>0||p.dash>0||p.guard>0||p.ulT>0||p.dead)return false;const e=sigteMaal(A.ranged?8:2.6);aim(e||nearPot(A.ranged?6:2.3));
   // tre slag i træk, og det tredje er tungt
@@ -282,9 +284,9 @@ function aimAt(k,g){const p=G.p,c=Math.cos(g.a),s=Math.sin(g.a),R0=aimLen(k)*(k.
   for(let d=.2;d<=R0;d+=.2){const u=p.x+c*d,v=p.y+s*d;if(at(u,v)===3||u<1||v<1||u>N-1||v>N-1)break;if(k.use!=='leap'||fits4(u,v)){x=u;y=v}}return{x,y,hp:0,T:{r:0},pt:1}}
 const fits4=(a,b)=>open(a-.28,b-.28)&&open(a+.28,b-.28)&&open(a-.28,b+.28)&&open(a+.28,b+.28);
 function useSkill(id,sigt){
-  const p=G.p,k=id&&SK(id);if(!k||!k.use||p.dead||G.safe)return true;if((p.cds[id]||0)>0||p.dash>0||p.guard>0||p.ulT>0||p.spin>0&&k.use!=='buff')return false;const r=rank(id);if(!r)return true;const cost=G.free||p.gratis>G.t?0:k.cost;if(p.mp<cost){low();return true}
+  const p=G.p,k=id&&SK(id);if(!k||!k.use||p.dead||G.safe)return true;if((p.cds[id]||0)>0||p.dash>0||p.guard>0||p.ulT>0||p.spin>0&&k.use!=='buff')return false;const r=rank(id);if(!r)return true;const cost=G.free||p.gratis>G.t?0:k.cost;if(p.mp<cost){low(id);return true}
   const c=k.c||C.fxc,lc=k.c?new THREE.Color(...k.c.map(v=>Math.min(1,v))).getHex():C.lc,m=mulOf(k),man=sigt&&canAim(k),e=man?aimAt(k,sigt):sigteMaal(evneNaar(k),k.use==='leap'?k.range:9),st={slow:k.slow,stun:k.stun,burn:k.burn,w:BAL.weight[k.use]};
-  if(k.use==='leap'&&!e)return true;
+  if(k.use==='leap'&&!e){ingen(plads3(id));return true}
   if(man)p.a=sigt.a;p.mp-=cost;p.cds[id]=(G.free?.4:k.cd)*(1-S.cdr/100);p.cdMax=p.cdMax||{};p.cdMax[id]=p.cds[id];
   if(saer(p,k,m,e,st,c,lc,man,r));
   else if(k.use==='spin'){if(k.kast)vortex(p,k,m,e);else{p.spin=k.dur;p.spinR=k.r;p.spinM=m;p.spinK=k;p.spinN=p.spinX=0;p.tick=0}SFX.spin()}
@@ -307,13 +309,31 @@ function potion(){const p=G.p;if(p.dead||H.pots<1||(p.hp>=S.hp&&p.mp>=S.mp))retu
 function blast(s){SFX.boom(s.st&&s.st.art);shake=Math.max(shake,5);const c=s.cc||C.fxc;ring(s.x,s.y,s.aoe,c,s.lc,1,.35);burst(s,14,[C.col,'#ffe0b0'],4);for(const e of G.foes)if(e.hp>0){const d=dist(e,s);if(d<s.aoe+e.T.r)hitFoe(e,s.mul,(e.x-s.x)/(d+.1)*.5,(e.y-s.y)/(d+.1)*.5,s.st||{})}crush(s.x,s.y,s.aoe)}
 
 /* ---------- Trin for trin ---------- */
-/* Et tryk, der kommer lidt for tidligt, huskes et øjeblik og bliver udført, så snart det kan lade sig gøre */
-let mem=null;const press=(k,sigt)=>{if(!sigt)held[k]=1;mem={k,t:BAL.husk,sigt}};
+/* Et tryk, der kommer lidt for tidligt, huskes et øjeblik (BAL.husk) og bliver udført, så snart det kan lade sig gøre. mem er de ventende tryk i den rækkefølge, de skal bruges:
+   - rul og forsvar står altid forrest. Et nyt sletter det, der ventede, og et senere tryk kan aldrig slette dem, men venter bag dem, til de er brugt
+   - af evner og den ultimative huskes kun den seneste. Et tryk på slagknappen sletter den ikke, og eliksiren sletter ingenting
+   - er der længere igen, end spillet husker, bliver trykket ikke gemt og sletter heller intet: knappen blinker i stedet. Det samme sker, når et ventende tryk løber ud
+   Alle tryk går gennem huskTryk. Skriv aldrig til mem andre steder */
+let mem=[];const FLUGT=/^(dash|guard)$/,ENGANG=/^(dash|pot|guard|s3)$/;
+const ventIgen=k=>{const p=G.p;return k==='dash'?p.dashCd:k==='guard'?p.guardCd:k==='pot'?p.potCd:/^s[0-2]$/.test(k)?(p.form?p.form.cds[+k[1]]:p.cds[H.slots[+k[1]]])||0:0};
+const glem=k=>{mem=mem.filter(m=>m.k!==k)};
+function huskTryk(k,sigt){
+  const p=G.p;if(!p||p.dead||G.safe&&k!=='dash'&&k!=='pot')return;
+  if(ventIgen(k)>BAL.husk){if(!(G.t-((p.brugt||{})[k]??-9)<BAL.dobbelt))nej(k);return}   // et dobbelttryk på noget, der lige er brugt, er ikke en fejl
+  if(k==='s3'&&!p.form&&!G.free&&(H.ult||0)<100||k==='pot'&&H.pots<1)nej(k);
+  const m={k,t:BAL.husk,sigt},evne=q=>!FLUGT.test(q.k)&&q.k!=='pot'&&q.k!=='hit';
+  if(FLUGT.test(k))mem=[m,...mem.filter(q=>q.k==='pot')];
+  else{mem=mem.filter(q=>FLUGT.test(q.k)||q.k!==k&&(k==='pot'||q.k==='pot'||k==='hit'&&evne(q)));mem.push(m)}
+}
+const press=(k,sigt)=>{if(!sigt&&!ENGANG.test(k))held[k]=1;huskTryk(k,sigt)};
 const act=(k,sigt)=>k==='hit'?attack():k==='dash'?dash():k==='pot'?potion():k==='guard'?guard():k==='s3'?ultimate():evne(+k[1],sigt);
 /* i en skikkelse er det dens tre evner, der ligger på knapperne */
 const evne=(i,sigt)=>G.p.form?formEvne(i,sigt):useSkill(H.slots[i],sigt);
 function hands(dt){
-  if(mem){mem.t-=dt;const k=mem.k;if(k==='pot'||!G.safe||k==='dash'){if(act(k,mem.sigt)!==false)mem=null}else mem=null;if(mem&&mem.t<=0)mem=null}
+  const p=G.p;for(const m of mem){if(!mem.includes(m))continue;m.t-=dt;p.tryk=1;const ok=G.safe&&m.k!=='dash'&&m.k!=='pot'||act(m.k,m.sigt)!==false;p.tryk=0;
+    if(ok){mem=mem.filter(q=>q!==m);(p.brugt=p.brugt||{})[m.k]=G.t}
+    else if(m.t<=0){mem=mem.filter(q=>q!==m);if(m.k!=='hit')nej(m.k)}
+    else if(FLUGT.test(m.k))break}   // de næste venter bag rul og forsvar, og deres tid går ikke imens
   if(!G.safe){if(held.hit)attack();for(let i=0;i<3;i++)if(held['s'+i])evne(i)}
 }
 const held={},joy={id:null,x:0,y:0,dx:0,dy:0},mouse={on:0,x:0,y:0};
@@ -323,16 +343,16 @@ function update(dt){
   if(G.buffs&&G.buffs.length){const n=G.buffs.length;for(const b of G.buffs)b.l-=dt;G.buffs=G.buffs.filter(b=>b.l>0);if(G.buffs.length!==n)calc()}
   if(G.combo.n&&(G.combo.t-=dt)<=0){ev('combo',G.combo.n);G.combo.n=0}
   if(!p.dead){p.mp=Math.min(S.mp,p.mp+S.mreg*dt);p.hp=Math.min(S.hp,p.hp+S.reg*dt*(G.safe?20:1))}
-  if(p.dead){p.dead+=dt;if(p.dead>2.2&&G.mode==='play')died()}
+  if(p.dead){mem=[];p.dead+=dt;if(p.dead>2.2&&G.mode==='play')died()}
   else{
     let sx=joy.dx,sy=joy.dy;if(held.ArrowLeft||held.a)sx-=1;if(held.ArrowRight||held.d)sx+=1;if(held.ArrowUp||held.w)sy-=1;if(held.ArrowDown||held.s)sy+=1;let wx=sx+sy*1.25,wy=sy*1.25-sx;
     if(mouse.on){const[mx,my]=GFX.pick(mouse.x,mouse.y);if(!G.safe&&(target(1.4)||G.pots.some(o=>!o.gone&&Math.hypot(o.x-mx,o.y-my)<.6&&dist(o,p)<1.7)))attack();else if(Math.hypot(mx-p.x,my-p.y)>.35){wx=mx-p.x;wy=my-p.y;sx=1}}
     const m=Math.hypot(wx,wy);p.mv=0;p.mdir=null;
     if(p.dash>0){p.dash-=dt;for(let i=0;i<3;i++)step(p,Math.cos(p.da)*p.dashV*dt/3,Math.sin(p.da)*p.dashV*dt/3,.28);crush(p.x,p.y,.4);if(S.pw.has('firedash')&&every('fd',.07))G.zones.push({x:p.x,y:p.y,r:.8,l:2,m:2,own:1,mul:.35,tick:0,c:[1,.4,.1],fire:2,d:5,st:{}});
       if(p.charge)for(const e of G.foes)if(!p.charge.hit.has(e)&&dist(e,p)<1.2+e.T.r){p.charge.hit.add(e);hitFoe(e,p.charge.m,Math.cos(p.da)*1.2,Math.sin(p.da)*1.2,{stun:1,w:BAL.weight.charge})}}
-    else if(m>.05){const L=BAL.loeb,mag=Math.hypot(sx,sy)<L.fuld?L.gaa:1,v=L.v*(1+S.ms/100)*mag*(p.ulT>0?0:p.guard>0?L.vaern:p.atk>0&&!p.hitDone&&!p.spin?L.slag:1)*(p.slow>0?L.kulde:1);wx/=m;wy/=m;p.mdir=Math.atan2(wy,wx);if(!(p.atk>0&&!p.hitDone)&&!(p.cast>0))p.a=p.mdir;glide(p,wx*v*dt,wy*v*dt);p.mv=v>0?mag:0;p.walk+=dt*L.takt*(mag<1?.62:1)*(1+S.ms/250);bump(p,dt,v*dt)}
+    else if(m>.05){const L=BAL.loeb,mag=Math.hypot(sx,sy)<L.fuld?L.gaa:1,hj=G.area==='camp'&&G.safe?L.lejr:1,v=L.v*hj*(1+S.ms/100)*mag*(p.ulT>0?0:p.guard>0?L.vaern:p.atk>0&&!p.hitDone&&!p.spin?L.slag:1)*(p.slow>0?L.kulde:1);wx/=m;wy/=m;p.mdir=Math.atan2(wy,wx);if(!(p.atk>0&&!p.hitDone)&&!(p.cast>0))p.a=p.mdir;glide(p,wx*v*dt,wy*v*dt);p.mv=v>0?mag:0;p.walk+=dt*hj*L.takt*(mag<1?.62:1)*(1+S.ms/250);bump(p,dt,v*dt)}
     p.slow=Math.max(0,(p.slow||0)-dt);
-    for(const k of['dash','pot','guard','s3'])if(held[k]){held[k]=0;if(!mem||mem.k!==k)mem={k,t:BAL.husk}}
+    for(const k of['dash','pot','guard','s3'])if(held[k]){held[k]=0;if(!mem.some(m=>m.k===k))huskTryk(k)}
     hands(dt);if(p.guard>0)p.guard=Math.max(0,p.guard-dt);
     if(p.push){step(p,p.push.x*15*dt,p.push.y*15*dt,.28);if((p.push.t-=dt)<=0)p.push=null}
     if(p.lg){step(p,Math.cos(p.a)*p.lg.v*dt,Math.sin(p.a)*p.lg.v*dt,.28);if((p.lg.t-=dt)<=0)p.lg=null}

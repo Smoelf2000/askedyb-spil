@@ -25,7 +25,7 @@ const DAGENS={
       return['Vælg én ting, du har på. Jeg slår ét slag, og det er gratis.',['Se, hvad han kan gøre']]},
     vis(){const L=eskilTing();return{L:L.map(([,i])=>({...i,up:(i.up||0)+1})),slot:L.map(([k])=>k),paa:1,knap:'Slå på den her',tag(n){const i=L[n][1];i.up=(i.up||0)+1;ev('forge');SFX.forge();toast(iname(i),'Den er blevet stærkere','#ffd75e');return 1}}}},
   kiste:{ting:'En drivvåd kiste',sub:'Den stod her i morges',nyt:'Der står en fremmed kiste i lejren',
-    brug(){SFX.chest();SFX.rare(3);burst({x:DAGST[0],y:DAGST[1]},24,'#ffd75e',2.6);const g=gaveGuld(60,30);H.gold+=g;giv(makeItem(H.lvl+1,{q:R()<.2?4:3}));toast('',`+${fmt(g)} guld`,'#ffd75e');tale('','','Ingen ved, hvem der har stillet den. I låget står der dit navn, stavet forkert.',1);return 1}},
+    brug(){SFX.chest();SFX.rare(3);burst(luft(...DAGST),24,'#ffd75e',2.6);const g=gaveGuld(60,30);H.gold+=g;giv(makeItem(H.lvl+1,{q:R()<.2?4:3}));toast('',`+${fmt(g)} guld`,'#ffd75e');tale('','','Ingen ved, hvem der har stillet den. I låget står der dit navn, stavet forkert.',1);return 1}},
   hjordis:{sub:'Vælg en ædelsten',nyt:'Hjørdis har ædelsten med fra bjerget',tak:'Godt. Så kan jeg gå oprejst igen.',frem:()=>dagensTre(()=>makeGem(H.lvl+4)),
     valg(q){return['Tag én. Så er der to tilbage, og det er lige, hvad jeg kan bære.',['Se dem']]},
     vis:dagensGave},
@@ -46,7 +46,7 @@ function dagensBrug(){const q=dagensNu();if(!q)return;const D=DAGENS[q.k];if(D.t
   const[text,L]=D.valg(q),se=()=>{const o=D.vis(q);udstil({...o,hvem:n,tag(k){if(!q.taget&&o.tag(k)===1)dagensTaget(q,D)}})};
   dialog({who:n,face:q.k,title:n,text,opts:[...(typeof L[0]==='string'?[[L[0],se]]:L.map(([o,f,x])=>[o,()=>{if(!q.taget&&f()===1)dagensTaget(q,D)},x])),['Ikke lige nu',null,1]]})}
 /* mærket over pladsen, til man har været der */
-const dagensSted=()=>{const q=H&&!H.laan&&G.area==='camp'&&!G.vagt&&H.dagens;return q&&!q.taget&&q.d===G.dagens?{x:DAGST[0],y:DAGST[1]}:null};
+const dagensSted=()=>{const q=H&&!H.laan&&G.area==='camp'&&!G.vagt&&H.dagens;return q&&!q.taget&&q.d===G.dagens?luft(...DAGST):null};
 {const f0=window.tegnOrd;window.tegnOrd=(X,f,W,HT)=>{const m=G.mode==='play'&&dagensSted();if(m){const[x,y]=GFX.project(m.x,m.y,DAGENS[H.dagens.k].ting?1.5:3.3);if(x>0&&y>0&&x<W&&y<HT)maerke(X,x,y+Math.sin(G.t*2.4)*3*f,14*f,DAGENS[H.dagens.k].pris?SALGM:NYTM)}if(f0)f0(X,f,W,HT)}}
 HOOK.push(t=>{if(!H||H.laan||G.area!=='camp')return;
   if(t==='build'){G.dagens=0;const q=dagensNu();if(!q)return;G.dagens=q.d;const D=DAGENS[q.k],[x,y,a]=DAGST;

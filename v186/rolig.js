@@ -151,7 +151,7 @@ HOOK.push((t,d)=>{if(!H||H.laan||G.area!=='camp')return;const n=G.npcs.find(n=>n
   if(t==='tick'&&(roT+=d)>1.2&&dist(n,G.p)<5&&(!tales.length||roT>4)&&!(typeof samNu!=='undefined'&&samNu))eddaSiger()});
 /* indbydelsen op til klostret giver kun mening, til man går derind */
 const KUNPAA={mark:[(Q.n1.end[1].split('\n')[1])]};
-let roT=0;const ROEDDA={x:22.1,y:19.4};
+let roT=0;const ROEDDA={get x(){return luft(22.1,18.4).x},get y(){return luft(22.1,18.4).y}};
 
 /* ---------- Gravmarken i tre trin ---------- */
 function roFlok(c){const s=roTrin(),lv=G.lv,l=(c.foes||[]).filter(e=>e.hp>0),maal=flokStr(ri(...ROLIG.str[s])),n=G.foes.length;G.lv=c.lv=Math.min(niveau(c,LANDPORT()),1+s);

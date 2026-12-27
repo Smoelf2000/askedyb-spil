@@ -45,7 +45,7 @@ function bygVis(id){if(!kan('byg'))return grethe();const B=BYG[id],l=bygT(id),ne
   if(l>2)return tale('Grethe','grethe','Den er færdig. Klap den på muren, når du går forbi.',1);
   if(nej)return tale('Grethe','grethe',BYKRAV[l]>1?'Mere kan jeg ikke bygge, så længe Stemmen hvisker i stenene.':'Ikke før Abbed Morvar er væk. Jeg bygger ikke noget, han kan brænde af.',1);
   dialog({who:'Grethe',face:'grethe',title:`${B.n}, trin ${l+1} af 3`,text:B.giver[l],opts:[[`Byg for ${kost(BYPRIS[l])}`,()=>{if(!bygOp(id))return;const p={x:G.p.x,y:G.p.y,a:G.p.a};go('camp',0);if(open(p.x,p.y))Object.assign(G.p,p);SFX.forge();SFX.lvl();
-    const[x,y]=B.plet;for(let i=0;i<3;i++)om(i*.18,()=>{burst({x:x+rnd(-1,1),y:y+rnd(-1.4,.2)},16,['#c9a868','#8d8478'],2.4,40);SFX.crack&&SFX.crack()});ring(x,y,3,[1,.75,.3],0xffc060,1,.7);shake=Math.max(shake,5);toast(`${B.n} er på trin ${l+1}`,B.giver[l],'#ffd75e')}],['Ikke nu',null,1]]})}
+    const{x,y}=luft(...B.plet);for(let i=0;i<3;i++)om(i*.18,()=>{burst({x:x+rnd(-1,1),y:y+rnd(-1.4,.2)},16,['#c9a868','#8d8478'],2.4,40);SFX.crack&&SFX.crack()});ring(x,y,3,[1,.75,.3],0xffc060,1,.7);shake=Math.max(shake,5);toast(`${B.n} er på trin ${l+1}`,B.giver[l],'#ffd75e')}],['Ikke nu',null,1]]})}
 
 /* ---------- Sådan ser bygningerne ud (kaldes fra camp() i lejrby.js). K er de små hjælpere derfra ---------- */
 const V90=Math.PI/2,grund=(K,x,y,r=0)=>{K.P('byggeplads',x,y,{r});K.B(x|0,y|0)};
@@ -98,11 +98,11 @@ const byHer=n=>n==='Bodil'?bygT('torv')>1||!!H.byGl:n==='Frej'?byAaben('oeve'):t
 /* ét ønske, hver gang man har været ude */
 const VELSIGN=[['Styrke','8 % mere skade i 15 minutter',{ed:8}],['Liv','8 % mere liv i 15 minutter',{hpp:8}],['Rigdom','15 % mere guld og fund i 15 minutter',{gf:15,mf:15}]];
 function alteret(){if(H.byA)return tale('','','Stenen er kold. Den varmes op igen, mens du er ude.',1);
-  dialog({who:'Det gamle alter',title:'Det gamle alter',text:'Navnene er slidt væk, men stenen er varm. Du kan bede om én ting.',opts:[...VELSIGN.map(([n,s,b])=>[`${n}: ${s}`,()=>{if(H.byA)return;H.byA=1;addBuff('alter',900,b,'sun');SFX.lvl();ring(23.3,50.9,2.4,[1,.85,.4],0xffd070,1,.7);toast(n,s,'#ffd75e');persist()}]),['Ikke nu',null,1]]})}
+  dialog({who:'Det gamle alter',title:'Det gamle alter',text:'Navnene er slidt væk, men stenen er varm. Du kan bede om én ting.',opts:[...VELSIGN.map(([n,s,b])=>[`${n}: ${s}`,()=>{if(H.byA)return;H.byA=1;addBuff('alter',900,b,'sun');SFX.lvl();ring(luft(23.3,50.9).x,luft(23.3,50.9).y,2.4,[1,.85,.4],0xffd070,1,.7);toast(n,s,'#ffd75e');persist()}]),['Ikke nu',null,1]]})}
 /* kikkerten viser vej til et sjældent væsen eller et skattekort, én gang for hver tur */
 function kikkerten(){if(H.byKi)return tale('','','Skyerne er i vejen. Prøv igen, når du har været ude.',1);const h=hem(),L=Object.keys(SJAELDNE).filter(k=>SJAELDNE[k].omr.length&&!h.sjael[k]&&LANDE.concat('kloster','glod','dyb').includes(SJAELDNE[k].omr[0])&&naaet(SJAELDNE[k].omr[0]));
   if(!H.rygte&&L.length){H.rygte=pick(L);const S=SJAELDNE[H.rygte];tale('','',S.n+' er set ved '+AREAS[S.omr[0]].n+'.',1)}else if(h.kort.length<HEMM.kort.max){faaKort();tale('','','Et kryds, ridset i en klippe langt ude. Du tegner det af.',1)}else return tale('','','Du har allerede nok at lede efter.',1);H.byKi=1;SFX.item();persist()}
-function vogterKiste(){fund('oevre',1);fjernPlet('oevre');SFX.chest();SFX.rare(4);burst({x:54.4,y:19.6},26,'#ffb050',2.6);giv(makeItem(H.lvl+2,{q:4}));tale('','','I låget er der ridset et tal for hver vinter. Der er plads til én til.',1)}
+function vogterKiste(){fund('oevre',1);fjernPlet('oevre');SFX.chest();SFX.rare(4);burst(luft(54.4,19.6),26,'#ffb050',2.6);giv(makeItem(H.lvl+2,{q:4}));tale('','','I låget er der ridset et tal for hver vinter. Der er plads til én til.',1)}
 
 /* ---------- Folk fra landene ----------
    b: den, der skal falde. sted: hvor de bor. gave: det, de har med, første gang man taler med dem */
@@ -161,9 +161,9 @@ function nytNy(){if(H.byL){H.nyt={t:'tak',v:H.byL};H.byL=0;return}if(H.kills<BYT
   const L=Object.keys(NYHED).filter(k=>!NYHED[k].aldrig&&k!==H.nytS&&(!NYHED[k].kan||NYHED[k].kan())),t=pick(L);H.nytS=t;H.nyt={t,...(NYHED[t].lav?NYHED[t].lav():{})}}
 function nytSaet(){const v=H.nyt,D=v&&NYHED[v.t];if(!D){H.nyt=null;return}const[x,y]=NYTSTED;if(D.ting){G.props.push({m:D.ting,x,y,r:.4,nyt:1,s:D.ting==='kasse'?.8:1});plet('nyt',x,y,D.n,D.s,D.enc,1.7)}else{const n=npcAt('nyt',x,y,'enc',D.sub);Object.assign(n,{n:D.n,look:D.look,a:.3});n.enc=D.enc}}
 /* der, hvor det nye står, eller null */
-const byNyt=()=>G.area==='camp'&&H&&H.nyt&&G.pletter?{x:NYTSTED[0],y:NYTSTED[1]}:null;
+const byNyt=()=>G.area==='camp'&&H&&H.nyt&&G.pletter?luft(...NYTSTED):null;
 {const f0=window.tegnOrd;window.tegnOrd=(X,f,W,HT)=>{if(G.area==='camp'&&G.mode==='play'&&H&&!H.laan){const m=(x0,y0,z)=>{const[x,y]=GFX.project(x0,y0,z);if(x>0&&y>0&&x<W&&y<HT)maerke(X,x,y+Math.sin(G.t*2.4)*3*f,14*f,NYTM)};
-    if(H.nyt&&NYHED[H.nyt.t].ting)m(...NYTSTED,1.5);for(const n of G.npcs)if(n.gave&&dist(n,G.p)<12)m(n.x,n.y,3.7)}if(f0)f0(X,f,W,HT)}}
+    if(H.nyt&&NYHED[H.nyt.t].ting){const q=byNyt();if(q)m(q.x,q.y,1.5)};for(const n of G.npcs)if(n.gave&&dist(n,G.p)<9)m(n.x,n.y,3.1)}if(f0)f0(X,f,W,HT)}}
 
 /* ---------- Hjem og ud igen ---------- */
 let byFra='';
@@ -175,7 +175,7 @@ HOOK.push((t,d)=>{if(!H||H.laan)return;
     const n=npcAt('grethe',GRETHE[0],GRETHE[1],'enc','Bygmester');n.a=GRETHE[2];n.enc=grethe;nytSaet();beboere();return}
   if(t!=='enter')return;const fra=byFra;byFra=G.area;
   if(G.area==='camp'){let v=1.2;const trin=byTrin(),nye=Object.keys(BEBOERE).filter(k=>bor(k)&&!H.byF[k]);
-    if(trin>(H.byS||0)){H.byS=trin;byHaendt('trin');later(v,()=>{toast(BYTRIN[trin].n,BYTRIN[trin].s,'#ffd75e');SFX.lvl();SFX.klokke&&SFX.klokke();ring(22,21,4.4,[1,.75,.35],0xffc060,1,1.2);burst({x:22,y:21},40,['#ffb050','#ffe0a0'],3.4,90)},1);v+=3.4}
+    if(trin>(H.byS||0)){H.byS=trin;byHaendt('trin');later(v,()=>{toast(BYTRIN[trin].n,BYTRIN[trin].s,'#ffd75e');SFX.lvl();SFX.klokke&&SFX.klokke();const B=luft(22,21);ring(B.x,B.y,4.4,[1,.75,.35],0xffc060,1,1.2);burst(B,40,['#ffb050','#ffe0a0'],3.4,90)},1);v+=3.4}
     if(nye.length){for(const k of nye)H.byF[k]=1;later(v,()=>toast(nye.length>1?`${nye.length} nye folk i lejren`:`${BEBOERE[nye[0]].n} er flyttet ind`,nye.length>1?'De har alle noget med til dig':BEBOERE[nye[0]].sub,'#7dffb0'),1);v+=3}
     if(H.nyt&&!H.nyt.set){H.nyt.set=1;const s=NYHED[H.nyt.t].s;later(v,()=>toast('Nyt i lejren',s,'#7dffb0'),1)}persist();return}
   if(fra!=='camp'||G.safe||['bane','start','vej'].includes(G.area))return;

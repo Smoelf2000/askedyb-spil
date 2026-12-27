@@ -322,7 +322,7 @@ const BAL={
   pots:12,bag:30,pung:60,                                   // plads til eliksirer og ting
   potion:{hp:.45,blod:.22,mp:.4,cd:1.2,start:4},    // andel af liv og mana, ventetid
   med:{op:6,bag:1}, // områdernes niveau følger helten: højst så mange niveauer op, og altid så langt bag helten
-  loeb:{v:6.4,slag:.8,vaern:.7,kulde:.72,fuld:.38,gaa:.5,takt:13.6,hjoerne:.85,spark:.18}, // løb: felter i sekundet, andel under slag, bag parade og i kulde, hvor langt tommelen skal ud for fuldt løb, gang, skridttakt, hjælp om hjørner
+  loeb:{v:6.4,lejr:1.2,slag:.8,vaern:.7,kulde:.72,fuld:.38,gaa:.5,takt:13.6,hjoerne:.85,spark:.18}, // løb: felter i sekundet, hvor meget hurtigere hjemme i lejren (den er stor, og man skal hurtigt ind og ud), andel under slag, bag parade og i kulde, hvor langt tommelen skal ud for fuldt løb, gang, skridttakt, hjælp om hjørner
   fjendefart:1.35,                                   // ganger alle fjenders fart, så forholdet til helten er som i Diablo 2
   // sigte uden at trække: hvem slaget går efter. Point i felter, og den med færrest bliver valgt. vend: hvad det koster at stå vinkelret på eller bag den vej, styrepinden peger, staar: det samme, når helten står stille og bare ser den vej,
   // sover: en, der ikke har set helten, holde: det sidste mål beholdes, og resten er, hvor meget nærmere en farlig fjende tæller. De lægges sammen, men aldrig over loft. taet: faren tæller kun mellem dem, der står så tæt på. vifte: så langt ude rammer en vifte af pile stadig godt
@@ -333,7 +333,7 @@ const BAL={
   champ:{fra:2,p:.28,per:.012,loft:22,xp:3.5},      // chance for udvalgte fjender og deres erfaring
   xpDrop:{per:.2,min:.06,max:1.15},                // erfaring falder, når helten er højere end banen
   slag:[{mul:.75,t:.78,w:.7},{mul:.75,t:.78,w:.7},{mul:1.35,t:1,w:1.9,arc:.35,reach:.2,kb:1.5,big:1}],slagTid:.7,ram:.16, // tre slag i træk: skade, tid, vægt. Det tredje er tungt. ram: hvor tidligt i slaget det rammer
-  husk:.3,                                          // så længe huskes et tryk, der kom lidt for tidligt
+  husk:.3,dobbelt:.45,                              // så længe huskes et tryk, der kom lidt for tidligt. dobbelt: så længe efter blinker knappen ikke, hvis man trykker en gang til
   vakl:{t:.6,ro:1.6,el:1.7,boss:2.6,bossRo:9,aaben:1.25}, // vaklen, ro bagefter, udvalgtes ekstra ro, bossens åbning og skaden i den
   weight:{spin:.5,proj:.8,leap:2,nova:1.8,cone:2.8,charge:2.2,zone:.2,rain:1.6,chain:.7,summon:.4},
   flok:{imp:[6,8],andre:[4,6],spred:1.8,liv:2.1,xp:.66},   // små fjender kommer i store flokke: antal, spredning, liv (ganges på som liv herunder) og erfaring for hver

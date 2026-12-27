@@ -2,7 +2,7 @@
    Ordene står over hovedet på den, der taler, og forsvinder af sig selv. Intet her åbner et vindue eller venter på et svar. Tallene står i LIVET, og ordene i HILS, BOSSORD og SNAKKE. */
 const LIVET={gang:1.25,naer:3,hils:3.6,igen:100,mellem:6,snak:[9,20],hoer:6,
   steder:[[23.8,22.9],[20.3,22.7],[23.9,19.4],[20.5,19.2],[22.6,17.9],[25.4,25.4],[19.6,26.4],[16.6,22.4],[27.6,20.2],[14.6,22.6],[10.6,17.4],[7.2,19],[10.6,23.4],[6.6,26.2],[34.6,20.6],[37,19.4],[33.2,22.4],[22.4,36.6],[24.4,35.4],[20.4,37],[24.2,41.6],[7,34.6],[9.6,36.6],[36.2,34.6],[39.6,36.4]],
-  bliver:['ylva','brok','sigrid','ib','vigga','kaare','odd','liv'],ambolt:{x:32.3,y:18.3},essen:{x:32.5,y:15.7},baal:{x:22,y:21},slag:1.05};
+  bliver:['ylva','brok','sigrid','ib','vigga','kaare','odd','liv'],get ambolt(){return luft(32.3,18.3)},get essen(){return luft(32.5,15.7)},get baal(){return luft(22,21)},slag:1.05};
 /* det første, man hører, når man kommer hjem fra en boss. De første tre, man går forbi, siger hver sit */
 const BOSSORD={
   boss:['Klokken har stået stille siden i går. Tak for det.','Morvar døbte min søn. Jeg er glad for, at det blev dig.','Så abbeden er borte. Hvem holder nu døren?'],
@@ -68,7 +68,7 @@ function hilsen(n){
   return n.sidst=pick(L)}
 function gaaTur(n){
   // hver tredje gang går man hen til en anden for at tale
-  const ven=R()<.6?pick(G.npcs.filter(q=>q!==n&&!q.vej&&q.id!=='dyr')):null,L=ven?[[ven.x+1.5,ven.y+.8],[ven.x-1.5,ven.y+.8],[ven.x+.8,ven.y+1.5],[ven.x-.8,ven.y-1.5]].map(([x,y])=>({x,y})):[...LIVET.steder.map(([x,y])=>({x,y})),n.hjem,n.hjem],m=pick(L.filter(p=>open(p.x,p.y)&&!optagetSted(p,n)&&dist(p,n)>1));
+  const ven=R()<.6?pick(G.npcs.filter(q=>q!==n&&!q.vej&&q.id!=='dyr')):null,L=ven?[[ven.x+1.5,ven.y+.8],[ven.x-1.5,ven.y+.8],[ven.x+.8,ven.y+1.5],[ven.x-.8,ven.y-1.5]].map(([x,y])=>({x,y})):[...luftL(LIVET.steder),n.hjem,n.hjem],m=pick(L.filter(p=>open(p.x,p.y)&&!optagetSted(p,n)&&dist(p,n)>1));
   if(!m)return;const v=vejTil(n,m);if(v&&v.length<46){n.vej=v;n.maal=m;n.ven=ven;n.bord=ven?1:0}}
 function livFolk(n,d){const p=G.p,taler=samNuMed(n),dp=dist(n,p);
   if(n.siger&&dist(n,G.p)>LIVET.hoer+2.5){n.siger.d=Math.min(n.siger.d,n.siger.t+.4);if(window.sigHoejt)sigHoejt()}if(n.siger&&(n.siger.t+=d)>n.siger.d)n.siger=null;

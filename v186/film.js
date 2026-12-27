@@ -125,15 +125,15 @@ const SLUTHIMMEL={
   skumring:{hor:[.36,.12,.05],mid:[.12,.045,.055],zen:[.018,.014,.034],sol:{az:12,el:5},solC:[.65,.22,.07],dis:[.17,.065,.04],taet:.016,fra:14,amb:.95,maane:1,sky:1,stoev:[.14,.07,.05]},
   nat:{hor:[.03,.055,.085],mid:[.014,.026,.05],zen:[.004,.007,.018],sol:{az:14,el:15},solC:[.09,.14,.21],skive:7,dis:[.022,.04,.062],taet:.018,fra:14,amb:1,maane:1.1,sky:.9,stoev:[.03,.045,.06]}};
 const slutMaal=S=>S.hos==='helt'?G.p:S.hos?G.npcs.find(n=>n.id===S.hos)||G.p:S.mod&&S.mod()||G.gates.find(g=>g.til===S.port)||G.way||G.p;
-const ILD={x:23.1,y:22.5,a:Math.atan2(21-22.5,22-23.1)};   // helten står ved bålet i lejren
+const ILD={get x(){return luft(23.1,22.5).x},get y(){return luft(23.1,22.5).y},a:Math.atan2(21-22.5,22-23.1)};   // helten står ved bålet i lejren
 function filmEpilog(){if(FILM||G.area!=='camp')return;const p0={x:G.p.x,y:G.p.y,a:G.p.a},ur0=H.ur,klip=[];let nu='camp';
   const sted=S=>{if(S.a!==nu||S.a!=='camp'){build(S.a,0);nu=S.a;G.mode='play';music(S.a);const v=S.vis&&S.vis()||[];G.foes=G.foes.filter(e=>v.includes(e.k)&&!e.name&&!(e.mods&&e.mods.length));G.valgsted=null;G.gaade=null;G.pots=[];G.chests=[];G.omg=omgTom();G.allies=[];if(S.a!=='camp')G.p.x=G.p.y=2}H.ur=DOGN.faser[S.ur].fra+.03;if(nu==='camp')Object.assign(G.p,ILD)};
   for(const S of SLUTSTED){const T=S.l.map(slutLinje).filter(Boolean);if(S.dom)T.push(slutDom());if(!T.length)continue;let m;
     const i=klip.length;klip.push({l:Math.max(FILMREG.laesMin,1.5+tr(T.join('\n')).length*FILMREG.laes),jaevn:1,udsyn:SLUTHIMMEL[S.ur],naer:S.hos?3.6:5.6,sig:T,ord:T.map(l=>esc(tr(l))).join('<br>'),start(){sted(S);m=slutMaal(S);if(S.ud)S.ud(m)},
-      fra:()=>S.ud2?{x:22,y:21.6,h:1.5,hv:6.4,el:8,az:14,fov:44}:S.hos==='helt'?{x:22.2,y:21.8,h:1.5,hv:6.6,el:9,az:34,fov:44}:S.hos?{x:m.x,y:m.y,h:1.5,hv:5.8,el:8,az:i%2?-24:24,fov:42}:{x:m.x+.5,y:m.y+2.6,h:2.4,hv:10.5,el:10,az:i%2?-26:26,fov:48,fri:.8},
-      til:()=>S.ud2?{x:22,y:21.6,h:1.7,hv:9,el:13,az:4,fov:46}:S.hos==='helt'?{x:22.2,y:21.8,h:1.5,hv:5.4,el:6,az:20,fov:44}:S.hos?{x:m.x,y:m.y,h:1.5,hv:4.6,el:5,az:i%2?-8:8,fov:42}:{x:m.x+.2,y:m.y+1.2,h:2.5,hv:8.4,el:5,az:i%2?-6:6,fov:48,fri:.8}})}
+      fra:()=>S.ud2?{...luft(22,21.6),h:1.5,hv:6.4,el:8,az:14,fov:44}:S.hos==='helt'?{...luft(22.2,21.8),h:1.5,hv:6.6,el:9,az:34,fov:44}:S.hos?{x:m.x,y:m.y,h:1.5,hv:5.8,el:8,az:i%2?-24:24,fov:42}:{x:m.x+.5,y:m.y+2.6,h:2.4,hv:10.5,el:10,az:i%2?-26:26,fov:48,fri:.8},
+      til:()=>S.ud2?{...luft(22,21.6),h:1.7,hv:9,el:13,az:4,fov:46}:S.hos==='helt'?{...luft(22.2,21.8),h:1.5,hv:5.4,el:6,az:20,fov:44}:S.hos?{x:m.x,y:m.y,h:1.5,hv:4.6,el:5,az:i%2?-8:8,fov:42}:{x:m.x+.2,y:m.y+1.2,h:2.5,hv:8.4,el:5,az:i%2?-6:6,fov:48,fri:.8}})}
   const min=Math.round((H.time||0)/60),tal=tr('Niveau {0}, {1} fældet, {2} minutter i dybet').replace('{0}',H.lvl).replace('{1}',fmt(H.kills||0)).replace('{2}',min);
-  klip.push({l:5.6,stor:1,start(){sted({a:'camp',ur:'nat'})},haard:1,udsyn:SLUTHIMMEL.nat,fra:()=>({x:22,y:21.6,h:1.7,hv:9,el:13,az:4,fov:46}),til:()=>({x:21,y:21.4,h:5.2,hv:21,el:9,az:0,fov:48}),navn:[SPILNAVN,tal],sig:['Historien er slut, men dybet er ikke.'],ord:esc(tr('Historien er slut, men dybet er ikke.'))});
+  klip.push({l:5.6,stor:1,start(){sted({a:'camp',ur:'nat'})},haard:1,udsyn:SLUTHIMMEL.nat,fra:()=>({...luft(22,21.6),h:1.7,hv:9,el:13,az:4,fov:46}),til:()=>({...luft(21,21.4),h:5.2,hv:21,el:9,az:0,fov:48}),navn:[SPILNAVN,tal],sig:['Historien er slut, men dybet er ikke.'],ord:esc(tr('Historien er slut, men dybet er ikke.'))});
   H.film.slut=1;persist();
   filmStart({klip,slut:1,sort:1,efter(){H.ur=ur0;go('camp',0);Object.assign(G.p,p0);persist();const s=G.slutTale;G.slutTale=null;if(s)tale(...s)}})}
 const chooseFilm=choose;choose=function(q,c){chooseFilm(q,c);if(q.id!==STORY[STORY.length-1].id||!filmTil()||H.film.slut)return;const s=['',q.valg.who,c[2]+'\nHistorien er slut, men dybet er ikke.',1];later(.5,()=>{if(G.area!=='camp')return;tales=[];telling();filmEpilog();G.slutTale=s},1)};
