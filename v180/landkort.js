@@ -133,7 +133,8 @@ function lkTegn(){const cv=$('landkort').querySelector('canvas');if(!cv)return;c
 
 /* ---------- Vinduet ---------- */
 const lkHint=s=>{const h=$('landkort').querySelector('.lkt');if(h)h.textContent=s||(G.mrk?'Tryk på mærket for at fjerne det':'Tryk på kortet for at sætte dit mærke')};
-function landkort(){show('landkort');const F=videNu()?kvFund(G.area):null,n=AREAS[G.area]?AREAS[G.area].n:G.F.n,under=F&&F.steder?`${F.set} af ${F.steder} steder fundet`:G.F&&G.F.n!==n?G.F.n:'',q=$('maal').hidden?'':$('qT').textContent;
+const lkFundne=()=>{const V=videNu();return V&&V.steder.length?`${V.steder.filter(s=>fundet().includes(s.id)).length} af ${V.steder.length} steder fundet`:''};
+function landkort(){const f=lkFundne();show('landkort');const n=AREAS[G.area]?AREAS[G.area].n:G.F.n,under=f?f:G.F&&G.F.n!==n?G.F.n:'',q=$('maal').hidden?'':$('qT').textContent;
   $('landkort').innerHTML=`<img src="kort_taage.webp" alt=""><canvas></canvas><div class="lkh"><h2>${esc(n)}</h2>${under?`<p>${esc(under)}</p>`:''}${q?`<h3 data-tr>${esc(q)}</h3><p data-tr>${esc($('qS').textContent)}</p>`:''}</div>
   ${H.laan?'':'<button class="btn alt lkv" data-do="verdenskort">Verdenskort</button>'}<p class="lkt" role="status"></p><button class="x lkm" data-do="findmig" aria-label="Find mig">${LKMIG}</button><button class="x" data-do="close" aria-label="Luk">✕</button>`;
   lkHint();lkFinger($('landkort').querySelector('canvas'));lkStart();lkTegn();lkKlar()}

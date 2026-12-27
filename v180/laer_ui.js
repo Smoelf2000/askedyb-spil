@@ -5,7 +5,7 @@ window.gaveVis=g=>{const b=$('gave'),n=++gaveNr;b.hidden=true;b.innerHTML=`${svg
   lysVaek();if(g.at){lysKnap=$(g.at);lysKnap.classList.add('nyknap')}setTimeout(()=>{if(n===gaveNr){b.hidden=true;lysVaek()}},6200)};
 /* er der ro til noget nyt? Ingen filmscene, gave, stedkort, klaret opgave eller samtale, og ingen er midt i en linje. haster: vent ikke på den, der taler */
 const synes=id=>!$(id).hidden;
-window.skaermRo=haster=>!FILM&&!samNu&&!tip&&!['gave','sted','klaret','hjem'].some(synes)&&(haster||!tales.length);
+window.skaermRo=haster=>!FILM&&!samNu&&!nivoNu()&&!tip&&!['gave','sted','klaret','hjem'].some(synes)&&(haster||!tales.length);
 /* beskeder, der kan vente: én ad gangen, når ingen kæmper, og siden er tom. Er der aldrig ro, kommer de alligevel */
 const venter=[],VENTB={laengst:25,flest:5};let ventT=0;
 window.beskedVent=(b,her)=>{if(venter.some(v=>v.b[0]===b[0]&&v.b[1]===b[1]))return;venter.push({b,her});if(venter.length>VENTB.flest)toast(...venter.shift().b)};

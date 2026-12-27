@@ -10,7 +10,6 @@ const TIPS=[
   {id:'krukke',t:()=>'Krukker, kasser og tønder kan smadres. Nogle gange ligger der lidt i dem',at:'hero',when:()=>seenTips().gaa&&!foesNear(7)&&!H.smashed&&nearPot(4),ev:'smash',time:7},
   {id:'drik',t:()=>'Du bløder. Drik en eliksir',at:'bPot',when:()=>G.p.hp<S.hp*.55&&H.pots>0,ev:'potion'},
   {id:'pil',t:()=>'Pilen på gulvet viser vejen, når der er roligt',at:'hero',when:()=>!foesNear(9)&&gd.p!==null&&H.kills>2,time:4},
-  {id:'taske',t:()=>'Du har fundet noget bedre. Tryk på dit billede for at tage det på',at:'port',when:()=>!foesNear(8)&&H.bag.some(better),ev:'open'},
   {id:'point',t:()=>'Du er steget et niveau. Tryk på dit billede, og vælg en evne',at:'port',when:()=>!foesNear(8)&&H.sp>0&&kan('evner'),ev:'open'},
   {id:'valg',t:()=>'En af dine evner kan nu virke på to måder. Tryk på dit billede, og vælg',at:'port',when:()=>!foesNear(8)&&C.sk.some(unset),ev:'open'},
   {id:'vejvalg',t:()=>H.vej||!vejeFor().length?'En af dine evner kan få begge sine former på én gang. Tryk på dit billede, og vælg den':'Du er klar til at vælge din vej. Tryk på dit billede, og se de to veje',at:'port',when:()=>!foesNear(8)&&vejTodo(),ev:'open'},
@@ -24,9 +23,9 @@ const TIPS=[
   {id:'lejr',t:()=>'Her er du i sikkerhed. Tal med folk på den store knap, og tag vejstenen ned igen',at:'bHit',when:()=>G.safe&&G.t>1,time:6}];
 /* de her er der brug for lige nu. Resten venter, til skærmen er stille, så en ny helt læser én ting ad gangen */
 const TIPNU=/^(gaa|slaa|evne|rul|drik)$/,TIPR={luft:5,hvil:45,nyt:2.5};let tipUr=0,tipHvil={};
-/* i stormen kun det, hånden skal bruge. I sandet også at rulle og drikke, og på vejen op det våben, man lige har fundet */
-const tipSted=q=>G.area!=='start'||(iStorm()?!(G.magt&&G.magt.fald)&&/^(gaa|slaa|evne)$/.test(q.id):TIPNU.test(q.id)||iVej()&&q.id==='taske');
-const tipKlar=q=>!(tipHvil[q.id]>tipUr)&&tipSted(q)&&(TIPNU.test(q.id)||!nyHelt()||G.t-tipT>TIPR.luft&&skaermRo(/^(taske|point|valg)$/.test(q.id)));   // det nye våben og det første point venter ikke på, at nogen har talt ud
+/* i stormen kun det, hånden skal bruge. I sandet også at rulle og drikke */
+const tipSted=q=>G.area!=='start'||(iStorm()?!(G.magt&&G.magt.fald)&&/^(gaa|slaa|evne)$/.test(q.id):TIPNU.test(q.id));
+const tipKlar=q=>!(tipHvil[q.id]>tipUr)&&tipSted(q)&&(TIPNU.test(q.id)||!nyHelt()||G.t-tipT>TIPR.luft&&skaermRo(/^(point|valg)$/.test(q.id)));   // det første point venter ikke på, at nogen har talt ud
 let tip=null,tipT=0,tipN=0,tipD=0,tipP=null;const seenTips=()=>DB.tips||(DB.tips={});
 const foesNear=d=>G.foes.some(e=>e.hp>0&&e.awake&&dist(e,G.p)<d);
 function endTip(ok){if(!tip)return;if(ok)seenTips()[tip.id]=1;tip=null;tipT=G.t;$('tip').hidden=true;$('ringTip').hidden=true}

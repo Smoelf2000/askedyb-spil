@@ -4,7 +4,7 @@
    3. Er spillet lukket imens, er kopien væk. Så husker H.hport stedet, og porten fører til den samme plet i landet eller til begyndelsen af den samme etage.
    Porten hjem gælder, til man har brugt den eller er gået et andet sted hen. Prøvebanen lukker den ikke.
    4. Bosser: portBoss() og portLeder() finder dem, man slås mod (boss, kæmpe, anfører, dusør, rival, revnens vogter), og bossRum() holder den også lukket i bossens rum, før kampen er begyndt. En port, der allerede står åben, falder sammen, når bossen vågner.
-   5. Ventetid: HPORT.vent sekunder fra det øjeblik, man er ude af lejren igen. H.portT er klokkeslættet, den er klar, så den tæller videre, når spillet er lukket, og kan ikke nulstilles. Turen tilbage fra lejren har aldrig ventetid.
+   5. Ventetid: HPORT.vent sekunder, fra porten åbnes, og forfra, når man er ude af lejren igen (portHvil). Så længe den tæller, kan der ikke åbnes en ny, men man kan altid gå gennem den, der står åben (portStaar). H.portT er klokkeslættet, den er klar, så den tæller videre, når spillet er lukket, og kan ikke nulstilles. Turen tilbage fra lejren har aldrig ventetid.
    Nyt, der skal tegnes eller hentes, når et sted bygges, skal også ske ved ev('enter') med G.retur=1, for her kommer der ingen ev('build'). Prøves i tools/t-portal.js. */
 const HPORT={c:[.25,.6,1],lc:0x4a9aff,tx:'#9fd0ff',ro:9,vent:180,herre:22,rum:13,lejr:[30.5,21.5],ude:['camp','start','bane','dag','doedsport','kaempe'],glemt:['hule','revne']};
 let rejse=null,portalKom=0;
@@ -15,26 +15,29 @@ const iKampMod=e=>e.hp>0&&e.awake&&!e.friend&&!e.gone,portBoss=()=>!!G.boss&&iKa
   portLeder=()=>G.foes.some(e=>(e.el===3||e.vogter||e.bounty||e.rival||e.sjael)&&iKampMod(e)&&dist(e,G.p)<HPORT.herre),
   rumAf=o=>G.room&&!G.land?G.room[(o.y|0)*N+(o.x|0)]:0,
   bossRum=()=>{const b=G.boss;return!!b&&b.hp>0&&(dist(b,G.p)<HPORT.rum||rumAf(b)>0&&rumAf(b)===rumAf(G.p))};
-function portalNej(){
+/* den port til lejren, der står åben her */
+const portStaar=()=>G.safe?null:(G.gates||[]).find(q=>q.hport)||null,portHvil=()=>{H.portT=Date.now()+HPORT.vent*1000;persist()};
+/* aaben: porten står her allerede, så ventetiden tæller ikke med */
+function portalNej(aaben){
   if(portBoss())return'Ikke midt i en kamp mod en boss';
   if(portLeder())return'Ikke midt i en kamp mod en leder';
   if(bossRum())return'Ikke så tæt på en boss';
   if(G.proev&&G.proev.l||G.hold)return'Ikke midt i en prøve';
   if(G.ritual&&G.ritual.paa)return'Ikke, mens ritualet er i gang';
   if(G.foes.some(e=>e.hp>0&&e.awake&&!e.passive&&!e.friend&&dist(e,G.p)<HPORT.ro))return'Ikke, mens der er fjender på dig';
-  const v=portVent();if(v)return'Klar igen om '+clock(v);
+  const v=aaben?0:portVent();if(v)return'Klar igen om '+clock(v);
   return''}
 /* porten stiller sig et par skridt fra helten, hvor der er plads */
-function portalAaben(){if(!portalKan()||G.p.dead)return false;const nej=portalNej();if(nej){toast('Portalen åbner sig ikke',nej,HPORT.tx);return false}
+function portalAaben(){if(!portalKan()||G.p.dead)return false;const nej=portalNej();if(nej){toast(portStaar()&&nej.startsWith('Klar')?'Portalen står allerede åben':'Portalen åbner sig ikke',nej,HPORT.tx);return false}
   const p=G.p,fri=c=>naa(c.x,c.y)&&walkable(p,c)&&![...G.gates,...G.chests,...G.npcs,...G.things].some(o=>!o.hport&&dist(o,c)<1.6);let c=null;
   for(const r of[2.3,1.9,2.8,1.5])for(let i=0;i<16&&!c;i++){const a=p.a+(i%2?1:-1)*Math.ceil(i/2)*TAU/16,q={x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r};if(fri(q))c=q}
   if(!c)c={x:p.x,y:p.y};G.gates=G.gates.filter(q=>!q.hport);G.gates.push({x:c.x,y:c.y,til:'camp',op:1,hport:1,klar:1,n:'Portal til lejren',c:HPORT.c});
-  ring(c.x,c.y,2,HPORT.c,HPORT.lc,6,.6);burst(c,16,[HPORT.tx,'#4a9aff'],2.2);SFX.rune();return true}
+  ring(c.x,c.y,2,HPORT.c,HPORT.lc,6,.6);burst(c,16,[HPORT.tx,'#4a9aff'],2.2);SFX.rune();portHvil();return true}
 /* af sted. x,y er stedet, man kommer tilbage til */
-function portalUd(x=G.p.x,y=G.p.y){const nej=portalNej();if(nej){toast('Portalen slipper dig ikke ind',nej,HPORT.tx);return false}
+function portalUd(x=G.p.x,y=G.p.y){const nej=portalNej(portStaar());if(nej){toast('Portalen slipper dig ikke ind',nej,HPORT.tx);return false}
   G.gates=G.gates.filter(q=>!q.hport);const{p,buffs,...s}=G;rejse={h:H,a:G.area,f:G.f,x,y,v:p.a,s};
   if(HPORT.glemt.includes(G.area))delete H.hport;else H.hport={a:G.area,f:G.f,x:Math.round(x*10)/10,y:Math.round(y*10)/10};
-  ankom=null;H.portUde=1;portalKom=1;SFX.swing();go('camp',0);portalKom=0;return true}
+  ankom=null;H.portUde=1;portHvil();portalKom=1;SFX.swing();go('camp',0);portalKom=0;return true}
 const rejseNu=()=>rejse&&rejse.h===H?rejse:null,
   hportNu=()=>{const r=rejseNu(),q=H.hport;if(r)return r;return q&&AREAS[q.a]&&!HPORT.ude.includes(q.a)&&!HPORT.glemt.includes(q.a)&&(q.a==='dyb'||(AREAS[q.a].floors||[])[q.f])?q:null};
 function portalHjem(){const r=rejseNu(),q=hportNu();if(!q)return false;SFX.swing();ankom=null;
@@ -52,7 +55,7 @@ HOOK.push(t=>{if(!H||H.laan)return;
   if(t==='build'&&G.area==='camp'){const q=hportNu();if(!q)return;const[x,y]=HPORT.lejr;G.gates.push({x,y,til:q.a,op:1,hport:1,n:'Tilbage til '+(G.land||q.a==='dyb'?AREAS[q.a].n:floorOf(q.a,q.f).n),c:HPORT.c});G.lights.push({x,y,r:4.5,i:1,c:'cold'});
     if(portalKom){const p=G.p;p.x=G.start.x=x-1;p.y=G.start.y=y+1.1;p.a=2.2}return}
   if(t==='tick'&&!G.safe){const q=G.gates.find(q=>q.hport);if(q&&portBoss()){G.gates=G.gates.filter(o=>o!==q);ring(q.x,q.y,1.6,HPORT.c,HPORT.lc,6,.5);toast('Portalen falder sammen','Ikke midt i en kamp mod en boss',HPORT.tx)}}
-  if(t==='enter'&&G.area!=='camp'&&G.area!=='bane'){rejse=null;delete H.hport;if(H.portUde){delete H.portUde;H.portT=Date.now()+HPORT.vent*1000;persist()}}});
+  if(t==='enter'&&G.area!=='camp'&&G.area!=='bane'){rejse=null;delete H.hport;if(H.portUde){delete H.portUde;portHvil()}}});
 
 /* ---------- Knappen ---------- */
 if(typeof KNAP!=='undefined'){$('hjemB').innerHTML=svg('portal')+'<b></b>';

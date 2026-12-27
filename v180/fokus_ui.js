@@ -17,7 +17,7 @@ function ruteLinje(c,P,farve='#ffd873',flag){const ude=q=>(q[0]/RUTEK.x)**2+(q[1
 const klarKoe=[];let klarNu=null;
 window.klaret=(q,r)=>{klarKoe.push([q,r]);if(!klarNu)klarNaeste()};
 const optaget=id=>!$(id).hidden&&+getComputedStyle($(id)).opacity>.02;   // stedets navn og gaverne står samme sted
-function klarNaeste(){const b=$('klaret');b.hidden=true;if(klarKoe.length&&(optaget('sted')||optaget('gave'))){klarNu=klarKoe[0];setTimeout(klarNaeste,300);return}const k=klarNu=klarKoe.shift();if(!k)return;const[q,r]=k,T=r.ting||[],navne=new Set(T.map(iname)),andet=r.filter(x=>!navne.has(x));
+function klarNaeste(){const b=$('klaret');b.hidden=true;if(klarKoe.length&&(nivoNu()||optaget('sted')||optaget('gave'))){klarNu=klarKoe[0];setTimeout(klarNaeste,300);return}const k=klarNu=klarKoe.shift();if(!k)return;const[q,r]=k,T=r.ting||[],navne=new Set(T.map(iname)),andet=r.filter(x=>!navne.has(x));
   b.innerHTML=`<i>${esc(tr('Opgaven er klaret'))}</i><b>${esc(tr(q.n))}</b><div>${T.map(i=>`<span class="kt" style="--q:${i.k==='gem'?stenC(i):QC[i.q]}"><img src="${img(i)}" alt="">${esc(tr(iname(i)))}</span>`).join('')}${andet.map(x=>`<span>${esc(tr(x[0].toUpperCase()+x.slice(1)))}</span>`).join('')}</div>`;
   void b.offsetWidth;b.hidden=false;friPlads(b);setTimeout(klarNaeste,klarKoe.length?3200:5200)}
 
@@ -31,5 +31,5 @@ const moreF=window.moreHook;window.moreHook=(b,d)=>{const q=Q[d.q];if(q&&/^(foel
 
 /* linjen ved hjemkomst (maerker.js). Den venter, til stedets navn, belønninger og beskeder i siden er væk, og er kun tekst uden boks */
 let hjemUr=0;
-window.hjemVis=O=>{const b=$('hjem');if(!O.length){clearTimeout(hjemUr);b.hidden=true;return true}if(optaget('sted')||optaget('gave')||optaget('klaret')||$('lines').children.length||samNu)return false;
+window.hjemVis=O=>{const b=$('hjem');if(!O.length){clearTimeout(hjemUr);b.hidden=true;return true}if(nivoNu()||optaget('sted')||optaget('gave')||optaget('klaret')||$('lines').children.length||samNu)return false;
   b.innerHTML=O.map(([k,s,t])=>`<span class="${k}"><b>${s}</b>${esc(tr(t))}</span>`).join('');b.hidden=true;void b.offsetWidth;b.hidden=false;friPlads(b);clearTimeout(hjemUr);hjemUr=setTimeout(()=>{b.hidden=true},TEGN.linje);return true};

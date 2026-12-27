@@ -52,8 +52,8 @@ const vedPorte=()=>iVej()&&G.gates.length>0&&!!G.gates[0].grad&&dist(GRADP,G.p)<
 const goalG=goal;goal=function(){goalG();if(!iVej()||!G.p)return;if(vedPorte()){G.goal=['De tre porte','Gå gennem Iron, Blood eller Bone'];G.markers=G.gates.map(q=>({x:q.x,y:q.y}))}else G.markers=[{x:GRADP.x,y:GRADP.y}]};
 HOOK.push((t,d)=>{if(!H||H.laan||!iVej())return;if(t==='build')G.porte=0;
   if(t!=='tick'||!G.p)return;const v=vedPorte();if(v!==!!G.vedP){G.vedP=v;goal()}
-  // Stemmen siger det i det sidste sving, så den er færdig, når man står foran dem
-  if(!G.porte&&(v||G.p.y<STILV.ord[0]&&G.p.x<STILV.ord[1])){G.porte=1;taleHer('Stemmen','stemme',GRADP.ord)}});
+  // Stemmen venter altid, til fortælleren har talt ud. Den siger det i det sidste sving, så den er færdig, når man står foran dem
+  if(!G.porte&&!tales.length&&(v||G.p.y<STILV.ord[0]&&G.p.x<STILV.ord[1])){G.porte=1;taleHer('Stemmen','stemme',GRADP.ord)}});
 /* Overgangen: helten trækkes ind, portalen blusser op, og skærmen fyldes af dens farve. Først bag den skiftes der til lejren, og så åbner farven sig igen */
 const GRADO={ind:.62};
 /* man vælger ved at gå gennem åbningen, uden at stå stille. Portalen er smal i dybden og så bred som buen, så den, der går forbi foran den, vælger ikke */

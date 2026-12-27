@@ -753,7 +753,6 @@ Din ultimative evne er fyldt op. Brug den, når der er mange|Your ultimate is fu
 Krukker, kasser og tønder kan smadres. Nogle gange ligger der lidt i dem|Jars, crates and barrels can be smashed. Sometimes there is a little something inside
 Du bløder. Drik en eliksir|You are bleeding. Drink a potion
 Pilen på gulvet viser vejen, når der er roligt|The arrow on the floor shows the way when it is quiet
-Du har fundet noget bedre. Tryk på dit billede for at tage det på|You found something better. Tap your portrait to put it on
 Du er steget et niveau. Tryk på dit billede, og vælg en evne|You have gained a level. Tap your portrait and pick a skill
 En af dine evner kan nu virke på to måder. Tryk på dit billede, og vælg|One of your skills can now work in two ways. Tap your portrait and pick
 Løb hen til kister og lysende altre for at bruge dem|Run up to chests and glowing altars to use them
@@ -858,6 +857,7 @@ Ny etage|New floor
 Drejer din skærm|Turn your screen
 {0} billeder/s, lavest {1}, {2}|{0} frames/s, lowest {1}, {2}
 +1 evnepoint|+1 skill point
++{0} evnepoint|+{0} skill points
 +1 eliksir|+1 potion
 -1 eliksir|-1 potion
 +{0} guld|+{0} gold
@@ -1915,7 +1915,6 @@ Niveauerne stopper ved {0}. Derefter giver erfaring mesterpoint, som aldrig hør
 {0} pr. point|{0} per point
 Giv et point|Spend a point
 Fordel pointene igen|Spend the points again
-Et mesterpoint venter under Karakter|A mastery point is waiting under Character
 Værnet holdt dig oppe|Your ward kept you standing
 En, der blev lagt i jorden og rejst igen. Den ved ikke, hvem den var.|One who was laid in the ground and raised again. It does not know who it was.
 Langsom og modig. Slå flere på én gang, så når den aldrig at løfte armen.|Slow and brave. Hit several at once and it never gets to raise its arm.
@@ -3098,7 +3097,6 @@ Helten bliver stærkere af sig selv, hver gang du stiger i niveau.|The hero grow
 Alle egenskabspoint er brugt|All attribute points are spent
 egenskabspoint|attribute points
 Tag alle point tilbage|Take all points back
-{0} egenskabspoint er fordelt for dig|{0} attribute points were spent for you
 +3 egenskabspoint|+3 attribute points
 evnepoint. Vælg en evne, der lyser|skill points. Pick a glowing skill
 Ingen evnepoint lige nu|No skill points right now
@@ -4331,6 +4329,7 @@ Ikke midt i en kamp mod en leder|Not in the middle of a fight with a leader
 Ikke så tæt på en boss|Not this close to a boss
 Klar igen om {0}|Ready again in {0}
 Portalen falder sammen|The portal collapses
+Portalen står allerede åben|The portal is already open
 Se den|See it
 Se dem|See them
 Se, hvad han kan gøre|See what he can do
@@ -4653,4 +4652,6 @@ Intet nyt endnu|Nothing new yet
 Ny ultimativ|New ultimate
 Begge former igen|Both forms again
 Denne helts to veje bliver lavet, når Askeheksen er prøvet.|This hero's two paths will be made once the Ash Witch has been tried.
-Helt|Hero`;
+Helt|Hero
+Udgave {0}|Version {0}
+Spillet er opdateret|The game has been updated`;

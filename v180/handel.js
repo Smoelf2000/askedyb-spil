@@ -7,7 +7,7 @@ const autoFordel=()=>H&&!H.selv&&!H.laan&&H.ap>0?fordel():0;
 /* alle point tilbage i hånden, så de kan sættes på en ny måde */
 function fordelOm(){const b=CLS[H.cls].base;for(const k in b){H.ap+=Math.max(0,H.at[k]-b[k]);H.at[k]=Math.min(H.at[k],b[k])}}
 /* en helt fra en ældre udgave kan have point liggende. De bliver sat, første gang man går ud i verden */
-HOOK.push(t=>{if(t!=='build'||!H||H.laan||!G.p)return;const n=autoFordel();if(!n)return;calc();G.p.hp=S.hp;G.p.mp=S.mp;toast('',n+' egenskabspoint er fordelt for dig','#ffd75e')});
+HOOK.push(t=>{if(t!=='build'||!H||H.laan||!G.p)return;const n=autoFordel();if(!n)return;calc();G.p.hp=S.hp;G.p.mp=S.mp});
 
 /* ---------- Skrammel ----------
    Alt, der ikke er bedre end det, helten eller svenden har på. Sæt, legendariske ting, ædelsten og alt, der er arbejdet på hos Brok, bliver liggende.

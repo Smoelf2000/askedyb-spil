@@ -4,6 +4,8 @@
    Prøves med tools/t-helte.js og node tools/forside.js 844 390 */
 const FORS={side:'front',id:null,besked:'',sikker:0,
   navne:['Ravn','Varg','Skygge','Torden','Bjarke','Sorte Ran','Embla','Hjalte','Ulfar','Sindre','Ravnild','Brage','Hedda','Halvdan','Signi','Grim','Tyra','Eldar','Rune','Svala','Kolga','Orm','Freki','Astrid','Hrafn','Ylving','Skjold','Vidar','Alva','Torne','Jernbid','Askild']};
+/* udgavens nummer: mappen i appen (vN), og på Claude-linket det, tools/link.py skriver ind. Står nederst på forsiden og nederst under Spil */
+const UDGAVE=window.UDGNR||(/\/v(\d+)[a-z]?\/$/.exec(document.baseURI)||[])[1]||'',udgTekst=()=>UDGAVE?'Udgave '+UDGAVE:'';
 let pickC='weaver',indst=0,skrivF=null;
 const klasseNavn=h=>CLS[h.cls].n;
 /* hvor langt helten er nået: det land, det næste kapitel ligger i */
@@ -51,7 +53,7 @@ const SIDER={
   front(){const har=!H.proeve;return`<h1 class="logo" data-tr>${SPILNAVN}</h1>
     <div class="fbund">${har?`<div class="fhelt"><b data-tr>${esc(heltNavn())}</b><p>${linjen(tilstand(H))}</p></div>`:''}
     <div class="fvalg">${har?`<button class="btn" id="play" data-f="spil">Fortsæt</button>`:`<button class="btn" id="play" data-f="ny">Ny helt</button>`}</div>
-    <div class="fmenu">${har?'<button data-f="ny">Ny helt</button><button data-f="helte">Mine helte</button>':'<button data-f="flyt">Flyt helte</button>'}<button data-f="indst">Indstillinger</button>${har||!FORS.fortryd?'':'<button data-f="fortryd">Fortryd sletningen</button>'}</div></div>${sprogValg()}`},
+    <div class="fmenu">${har?'<button data-f="ny">Ny helt</button><button data-f="helte">Mine helte</button>':'<button data-f="flyt">Flyt helte</button>'}<button data-f="indst">Indstillinger</button>${har||!FORS.fortryd?'':'<button data-f="fortryd">Fortryd sletningen</button>'}</div></div>${UDGAVE?`<small class="udg">${udgTekst()}</small>`:''}${sprogValg()}`},
   helte(){const L=FORS.liste,b=spalte();
     return`${fHoved('Mine helte')}<div class="fmin"><div class="fhelt"><b data-tr>${esc(heltNavn())}</b>${FORS.besked?`<p class="bes">${FORS.besked}</p>`:`<p>${linjen(tilstand(H))}</p>`}</div>
     <div class="fvalg"><button class="btn" data-f="spil">Fortsæt</button></div><div class="fmenu"><button data-f="omdoeb">${H.navn?'Skift navn':'Giv navn'}</button><button data-f="slet"${FORS.sikker?' class="fare"':''}>${FORS.sikker?'Slet helt? Tryk igen':'Slet'}</button>${FORS.fortryd?'<button data-f="fortryd">Fortryd</button>':''}</div></div>
