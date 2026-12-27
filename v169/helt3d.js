@@ -113,6 +113,8 @@ function figur(F){let venter=null,fuld=false,ikM=null,D=null,geo=null,bar=null,t
     /* henter figur, rustning og billeder én gang. Går det galt, kan der prøves igen */
     hent(){return venter||(venter=Promise.all([Promise.all([data()||script(f_+'.js'),rust()||script(r_)]).then(()=>Promise.all([pakUd(data(),[data()]),pakUd(rust(),Object.values(rust().l))])),I.loadT(f_+'.webp',1).then(lille),I.loadT(f_+'_n.webp').then(lille),I.loadT(f_+'_rm.webp'),LET.hent(F.id)]).then(([,a,b,c])=>{D=data();F.ru=rust();if(D.CH)X.CH=D.CH;F.egen=D.reg&&D.reg[4]>0;if(!geo){[geo,bar]=bygGeo(D,F.id);for(const k in F.ru.l)F.ru.l[k].let=LET.til(F.id+'.'+k,F.ru.l[k].ix)}tex=[a,b,c];X.klar=1},e=>{venter=null;throw e}))},
     flade:rim=>flade(rim,tex,F.lys,F),
+    /* hvor hånden er, når figuren står, som den er lavet (kig.js) */
+    haand(s){return D.p0['hand'+s]?X.binding(['hand'+s])[0].invert():null},
     /* skelettets bindinger: figuren er lavet med armene nede, spillets led med armene ud. A drejer hvert led på plads */
     binding(navne){const q=new T.Quaternion();return navne.map(n=>{const M=new T.Matrix4();if(D.p0[n]){M.makeRotationFromQuaternion(q.set(...D.A[n]));M.multiply(new T.Matrix4().makeTranslation(...D.p0[n].map(x=>-x)))}else{const k=n.slice(0,-1),i=+n.slice(-1),C=X.CH[k]||LOOK.CH[k]&&LOOK.CH[k].n,N=C&&C[i];if(N)M.makeTranslation(...N.map(x=>-x))}return M})},
     tag(f){const v=valg(H);if(f.grejK===v.key)return;f.grejK=v.key;if(f.gm){f.gm.geometry.dispose();f.g.remove(f.gm);f.gm=null}const u=f.mat.userData.u;toner(u.uReg.value,u.uKan.value,v);f.mesh.geometry=v.kappe?bar:geo;f.kappe=v.kappe||!!D.kappe;for(const c of f.ch)if(c.cape)c.ny=1;const g=grej(v);if(!g)return;

@@ -1,7 +1,8 @@
 /* Askedyb: smag på magten, og kæmpen i det fjerne.
    En ny helt begynder midt i en sandstorm som den, helten var: fuldt udstyr, fire stærke evner og døde fra alle sider. Efter et halvt minut tager Stemmen kræfterne, og helten vågner i sandet (start.js).
    Den stærke helt er kun lånt (H.laan): han gemmes aldrig, tæller ikke med i noget og taber intet. Den rigtige helt ligger i DB.heroes imens. H.intro er 1 før stormen og 2 efter. */
-const MAGT={lvl:24,rang:5,tag:27,slut:30.6,flest:17,skade:.12,ord:['Syv nætter ledte du efter mig. Nu står du her, uden en skramme.','Sikke mange kræfter. Dem tager jeg.'],
+// tag: kræfterne tages. synk: så længe efter synker helten sammen, og så længe tager det. oejne: så længe efter lukker øjnene sig. slut: stormen er forbi
+const MAGT={lvl:24,rang:5,tag:27,slut:30.6,synk:[.9,1.15],oejne:2.05,flest:17,skade:.12,ord:['Syv nætter ledte du efter mig. Nu står du her, uden en skramme.','Sikke mange kræfter. Dem tager jeg.'],
   sol:{amb:[.72,.62,.6],fog:[1.15,.9,.8],warm:1.1,maane:[1.2,.66,.4,.3],taage:.7,vaad:0,sne:0,lyn:0,ned:5,styrke:1}};
 const iStorm=()=>!!H&&!!H.laan&&G.area==='start'&&G.f===1;
 function stormHelt(k){
@@ -12,8 +13,6 @@ function storm(){persist();G.p=null;G.mode='load';stormHelt(H.cls);calc();go('st
 const lysM=window.lysNu;window.lysNu=dt=>G&&iStorm()?MAGT.sol:lysM(dt);
 const goalM=goal;goal=function(){if(iStorm()){G.goal=['Stormens hjerte','Fæld dem alle'];G.markers=[];return}return goalM()};
 function stormSlut(){const k=hid(H),c=H.cls,navn=H.navn;H=DB.heroes[k]&&!DB.heroes[k].laan?DB.heroes[k]:newHero(c);if(k!==c)H.id=k;if(navn)H.navn=navn;H.intro=2;DB.heroes[k]=H;tales=[];telling();calc();G.p=null;G.mode='load';go('start',0)}
-/* en sky af sand hen over hele skærmen, mens helten falder */
-function sandsky(v){let n=document.getElementById('sandsky');if(!n){if(!v)return;n=document.createElement('div');n.id='sandsky';document.body.appendChild(n)}n.classList.toggle('paa',!!v)}
 HOOK.push((t,d)=>{if(!H||!iStorm())return;const p=G.p;
   if(t==='build'){G.st=null;G.foes=[];G.gates=[];G.markers=[];G.exit=null;G.earth=new Float32Array(N*N).fill(1);klitSten();G.magt={t:0,n:0,vent:.2,fald:0,tunge:0};G.lights.push({...G.start,r:9,i:.8,c:'warm'});return}
   if(t==='enter'){H.ult=100;SFX.boom();shake=10;later(1.4,()=>taleHer('Stemmen','stemme',MAGT.ord[0]),1);return}
@@ -21,7 +20,9 @@ HOOK.push((t,d)=>{if(!H||!iStorm())return;const p=G.p;
   p.hp=Math.max(p.hp,S.hp*.6);p.mp=S.mp;for(const k in p.cds)p.cds[k]-=d;H.ult=Math.min(100,H.ult+d*6);
   if(M.fald){M.fald+=d;p.hp=Math.max(1,S.hp*(.6-M.fald*.17));
     for(let i=0;i<2;i++){const a=R()*TAU;G.fx.push({x:p.x+Math.cos(a)*.3,y:p.y+Math.sin(a)*.3,z:30,vx:Math.cos(a)*3-2,vy:Math.sin(a)*3-2,vz:240,l:.9,m:.9,c:pick(['#b58aff','#fff','#7a4ae0']),s:3})}
-    if(M.fald>1.5&&!M.sky){M.sky=1;sandsky(1)}if(M.t>=MAGT.slut)stormSlut();return}
+    // helten synker sammen og bliver liggende. Så falder øjnene i (vaagn.js)
+    held.hit=0;if(M.fald>MAGT.synk[0]){M.sted=M.sted||{x:p.x,y:p.y};p.x=M.sted.x;p.y=M.sted.y;p.ligger=clamp((M.fald-MAGT.synk[0])/MAGT.synk[1],0,1)}
+    if(M.fald>MAGT.oejne&&!M.lukket){M.lukket=1;if(window.VAAGN)VAAGN.luk()}if(M.t>=MAGT.slut)stormSlut();return}
   if(M.t>=MAGT.tag){M.fald=.01;held.hit=0;SFX.zap();shake=18;slo=1.1;G.shots=[];for(const e of G.foes)if(e.hp>0){e.stun=9;e.wind=0;e.tele=0}
     for(const r of[3,8])ring(p.x,p.y,r,[.28,.16,.55],0x8a4dff,1,.5+r*.08);taleHer('Stemmen','stemme',MAGT.ord[1],1);return}
   // de bliver ved med at komme op af sandet, hurtigere og hurtigere

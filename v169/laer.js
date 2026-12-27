@@ -50,8 +50,8 @@ function naesteGave(){return GAVER.find(g=>!H.aab[g.id]&&(!g.hjem||G.area==='cam
 const beginL=window.onBegin;window.onBegin=fresh=>{if(fresh){H.aab={};DB.tips=DB.tips&&DB.tips.off?{off:1}:{}}gaveT=LAER.ro-6;return beginL?beginL(fresh):false};
 /* sten og runer falder først, når man ved, hvad de er */
 const dropLa=drop;drop=function(o,it){const i=it.item;if(i&&i.k==='gem'&&H.aab&&!kan(isRune(i)?'runer':'sten'))it={gold:Math.round(12*(1+.6*H.lvl))};return dropLa(o,it)};
-/* Broks esse er kold, til man har brug for den */
-const talkL=window.talkTo;window.talkTo=u=>{if(u.id==='brok'&&!kan('smed')&&!u.quest){tale('Brok','brok','Essen er kold. Sluk et af de sorte lys derude, så tænder jeg den for dig.',1);return true}return talkL(u)};
+/* Broks esse er kold, til man har brug for den. Er gaven fortjent, men ikke nået frem, fordi skærmen har været optaget, tænder han den, når man taler med ham: historien går gennem ham (m5) og må aldrig vente på en besked */
+const talkL=window.talkTo;window.talkTo=u=>{const g=u.id==='brok'&&!kan('smed')&&GAVER.find(g=>g.id==='smed');if(g&&(H.lvl>=g.lv||g.naar())){H.aab.smed=1;ev('gave',g);persist()}if(u.id==='brok'&&!kan('smed')&&!u.quest){tale('Brok','brok','Essen er kold. Sluk et af de sorte lys derude, så tænder jeg den for dig.',1);return true}return talkL(u)};
 
 /* ---------- En evne læres under Evner i menuen ---------- */
 function laerEvne(id){const k=C.sk.find(s=>s.id===id);if(!k||!H.sp||H.lvl<TIER[k.t]||(H.sk[id]||0)>=RANK)return false;H.sp--;H.sk[id]=(H.sk[id]||0)+1;if(k.use&&H.sk[id]===1&&!H.slots.includes(id)){const i=H.slots.indexOf(null);if(i>=0)H.slots[i]=id}SFX.lvl();return true}

@@ -142,7 +142,8 @@ const hilsenBy=hilsen;hilsen=function(n){const s=H.byH,mig=n.id==='landsby'?n.n:
 
 /* ---------- Altid noget nyt ----------
    Én ting ad gangen ved bålet. ting: det, der står der, når det ikke er en person. enc bruger det og kalder nytSlut */
-const NYTM=['gave','#7dffb0'],NYTSTED=[19.6,26.9];
+/* det tredje led er det malede mærke (TEGNV i kig.js): gave er gratis, salg koster guld */
+const NYTM=['gave','#7dffb0','gave'],SALGM=['moent','#f2c14e','salg'],NYTSTED=[19.6,26.9];
 PPL.nyt={n:'Den rejsende',look:'weaver',tint:[.3,.42,.3,.8]};FAG.nyt=NYTM;LIVET.bliver.push('nyt');HILS.nyt=['Dér er du. Jeg har ventet på dig.','Et øjeblik. Det er dig, jeg skal tale med.'];
 const nytSlut=()=>{H.nyt=null;G.npcs=G.npcs.filter(n=>n.id!=='nyt');G.props=G.props.filter(p=>!p.nyt);G.fresh=2;fjernPlet('nyt');persist()};
 const NYHED={

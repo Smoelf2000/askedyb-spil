@@ -30,11 +30,13 @@ function smadr(i){const g=price(i),s=i.k==='gem'?0:SMEDJE.stoev[i.q]*(i.anc?2:1)
 const smedR=()=>(H.ch&&H.ch.m8==='brok'?.5:1)*(((H.valg||{}).fanger||[])[0]===2?.85:1)*(1-.1*bygT('smedje')),gc=n=>Math.round(n*smedR()*H.lvl);
 const upC=i=>{const u=i.up||0;return Math.round(smedR()*(30+i.lv*18)*Math.pow(1.75,Math.min(u,6))*Math.pow(1.35,Math.max(0,u-6))*(1+i.q*.35))},upS=i=>(i.up||0)>=SMEDJE.max?SMEDJE.op2.stoev*((i.up||0)-SMEDJE.max+1):0,soC=i=>150+i.lv*60;
 const upMax=()=>(H.lvl>=SMEDJE.op2.lv?SMEDJE.max2:SMEDJE.max)+(bygT('smedje')>2?1:0);
-const PRIS={ny:()=>[gc(SMEDJE.ny.guld),SMEDJE.ny.stoev],del:()=>[gc(SMEDJE.del.guld),SMEDJE.del.stoev],udtraek:()=>[gc(SMEDJE.udtraek.guld),0],indgraver:()=>[gc(SMEDJE.indgraver.guld),SMEDJE.indgraver.stoev],rune:()=>[gc(SMEDJE.rune.guld),0],tom:()=>[gc(SMEDJE.tom.guld),0],op:i=>H.byG?[0,0]:[upC(i),upS(i)],hul:i=>[soC(i),0]};
+const PRIS={flyt:(fra,til)=>{const F=SMEDJE.flyt;let g=0;for(let n=til.up||0;n<(fra.up||0);n++)g+=upC({...til,up:n});return[Math.max(F.mindst,Math.round(g*F.del*(1+Math.max(0,til.lv-fra.lv-F.gab)*F.pr)/10)*10),0]},ny:()=>[gc(SMEDJE.ny.guld),SMEDJE.ny.stoev],del:()=>[gc(SMEDJE.del.guld),SMEDJE.del.stoev],udtraek:()=>[gc(SMEDJE.udtraek.guld),0],indgraver:()=>[gc(SMEDJE.indgraver.guld),SMEDJE.indgraver.stoev],rune:()=>[gc(SMEDJE.rune.guld),0],tom:()=>[gc(SMEDJE.tom.guld),0],op:i=>H.byG?[0,0]:[upC(i),upS(i)],hul:i=>[soC(i),0]};
 const raad=(p,g=0)=>H.gold>=p[0]&&(H.stoev||0)>=p[1],betal=p=>{H.gold-=p[0];H.stoev=(H.stoev||0)-p[1]};
 /* hver handling giver tingen eller navnet tilbage, og null, hvis det ikke kan lade sig gøre */
 const SMED={
   op(i){const p=PRIS.op(i);if(!i||(i.up||0)>=upMax()||!raad(p))return null;betal(p);H.byG=0;i.up=(i.up||0)+1;ev('forge');return i},
+  /* de to ting bytter plusser: den nye får dem alle, og den gamle beholder dem, den nye havde. fu gør den gamle til noget, man kan sælge */
+  flyt(fra,til){if(!fra||!til||fra===til||fra.k!==til.k||!egen(til)||erLaast(fra)||(fra.up||0)<=(til.up||0))return null;const p=PRIS.flyt(fra,til),v=til.up||0;if(!raad(p))return null;betal(p);til.up=fra.up;fra.up=fra.fu=v;return til},
   hul(i){const p=PRIS.hul(i);if(!'wah'.includes(i.k)||(i.so||[]).length>1||!raad(p))return null;betal(p);(i.so=i.so||[]).push(null);return i},
   /* tager stenene ud igen, så de kan bruges et andet sted */
   tom(i){const p=PRIS.tom(),L=(i.so||[]).filter(Boolean);if(!L.length||!raad(p))return null;betal(p);for(const g of L)H.bag.push(isRune(g)?{k:'gem',ic:'tomb',g:g.g,t:0,q:2,lv:1}:{k:'gem',ic:'gem',g:g.g,t:g.t,q:1,lv:H.lvl});i.so=i.so.map(()=>null);return i},
@@ -49,3 +51,5 @@ const SMED={
   /* sætter begge runer til et runeord i på én gang */
   ord(i,o){if(!i||i.k!==o.k||(i.so||[]).length<2||ordI(i)===o||i.so.some(Boolean))return null;const L=o.r.map(g=>H.bag.findIndex(x=>x.k==='gem'&&x.g===g));if(L.some(x=>x<0))return null;for(const x of L.slice().sort((a,b)=>b-a))H.bag.splice(x,1);i.so=o.r.map(g=>({g,t:0}));return i}};
 const harRuner=o=>o.r.map(g=>H.bag.some(x=>x.k==='gem'&&x.g===g));
+/* hvad der kan flyttes plusser imellem på en plads: fra det, man har på, til noget i tasken, eller den anden vej. De to bedste, og kun når helten kan mærke det */
+function flytValg(k){const g=H.gear[k];if(!g)return[];const u=g.up||0,L=[];H.bag.forEach((i,n)=>{if(i.k!==g.k||!egen(i))return;const v=i.up||0;if(u===v)return;const nyt=u>v;if(erLaast(nyt?g:i))return;const c=compare(nyt?{...i,up:u}:{...g,up:v},k);if(c[0]+c[1]>.01)L.push({n,nyt,c,i,p:PRIS.flyt(nyt?g:i,nyt?i:g)})});return L.sort((a,b)=>b.c[0]+b.c[1]-a.c[0]-a.c[1]).slice(0,2)}
