@@ -23,7 +23,7 @@ function tegnQ(c,n,x,y,h,{a=1,gloed=1}={}){const t=tegnAf(n);if(!t)return;const 
 
 /* ---------- Over hovedet ----------
    I lejren står tegnet enten over personen eller i kanten (lejrMaal i lejrby.js), aldrig begge steder. Det må ikke gemme sig bag knapperne eller helten i hjørnet */
-const tegnSes=n=>{const f=UI,[x,y]=GFX.project(n.x,n.y,n.look==='imp'?1.3:2.25);return x>24*f&&x<W-24*f&&y>4*f&&y<HT-8*f&&!(x>W-215*f&&y>HT-200*f)&&!(x<235*f&&y<172*f)};
+const tegnSes=n=>{const f=UI,[x,y]=GFX.project(n.x,n.y,n.look==='imp'?1.3:2.25);return x>24*f&&x<W-24*f&&y>4*f&&y<HT-8*f&&!bagKnap(x,y)&&!(x<235*f&&y<172*f)};
 const tegnNaer=(d,[a,b])=>clamp((b-d)/(b-a),0,1);
 /* I lejren står der kun ét navn ad gangen: den nærmeste persons, og kun når man er tæt på. Navnet glider ind og ud (n.nv). Questmærker og fagmærker ses stadig langt fra, og hunden får kun navn, når man kan klø ham */
 let navnT=-1,navnHos=null;

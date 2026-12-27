@@ -201,9 +201,7 @@ function hitFoe(e,mul,fx=0,fy=0,o={}){
   e.hp-=d;G.dealt=(G.dealt||0)+d;e.awake=true;e.seenT=G.t;
   if(!o.dot){e.hurt=.12;const wt=(o.w??1)*(cr?1.4:1),w=(e.boss?.06:e.T.heavy?.35:1)*clamp(.3+wt*.45,.3,1.6);if(e.hp<=0){e.kx=fx*9*w;e.ky=fy*9*w}else if(!(e.steady>0)||wt>1.5){e.kx=fx*7*w;e.ky=fy*7*w}rock(e,wt);
     if(!o.ally){G.combo.n++;G.combo.t=BAL.combo.t;charge(BAL.ult.slag);if(G.combo.n>G.combo.best)G.combo.best=G.combo.n;ev('comboHit',G.combo.n);if(G.combo.n%50===0)SFX.combo()}
-    if(DB.opt.numbers||cr){ // mange små snit lige efter hinanden tælles sammen i ét tal
-      const l=(o.w??1)<.6&&!cr,n=G.txt.length;if(l&&e.tx&&e.tx.l>.5){e.tx.t=fmt(e.tx.sum+=d);e.tx.l=Math.min(1,e.tx.l+.15)}
-      else{const ul=!o.ally&&(o.art&&o.art.u||typeof artNu!=='undefined'&&artNu&&artNu.u);say(e,fmt(d),cr?'#ffe39a':ul?C.col:o.ally?'#a9d9c0':'#efe8dc',cr?ul?34:31:ul?23:17,e.boss?3.2:e.T.heavy?2.5:1.9,cr?'KRIT!':'');if(cr&&G.txt.length>n)G.txt[n].stor=1;if(l&&G.txt.length>n){e.tx=G.txt[n];e.tx.sum=d}}}burst(e,cr?9:4,e.T.gore,cr?3:2,55);if(!o.ally){const a=Math.atan2(p.y-e.y,p.x-e.x),m=cr?.22:.15;G.fx.push({stjerne:1,x:e.x+Math.cos(a)*e.T.r*.6,y:e.y+Math.sin(a)*e.T.r*.6,z:e.T.heavy||e.boss?1.35:1,l:m,m,s:cr?1.5:.85,a:G.t*37%3,c3:cr?[1,.78,.45]:C.fxc})}SFX.hit(cr,typeof ROESTER==='undefined'?0:ROESTER[e.k]);e.frz=wt>1.5||cr?.09:.045;if(cr)shake=Math.max(shake,5);
+    skadeTal(e,d,{cr,ul:!!(!o.ally&&(o.art&&o.art.u||typeof artNu!=='undefined'&&artNu&&artNu.u)),ally:!!o.ally,w:o.w??1});burst(e,cr?9:4,e.T.gore,cr?3:2,55);if(!o.ally){const a=Math.atan2(p.y-e.y,p.x-e.x),m=cr?.22:.15;G.fx.push({stjerne:1,x:e.x+Math.cos(a)*e.T.r*.6,y:e.y+Math.sin(a)*e.T.r*.6,z:e.T.heavy||e.boss?1.35:1,l:m,m,s:cr?1.5:.85,a:G.t*37%3,c3:cr?[1,.78,.45]:C.fxc})}SFX.hit(cr,typeof ROESTER==='undefined'?0:ROESTER[e.k]);e.frz=wt>1.5||cr?.09:.045;if(cr)shake=Math.max(shake,5);
     const b=(o.ally?0:S.burn/100)+(o.burn||0);if(b){e.burn=3;e.burnD=Math.max(e.burnD*.7,d*b/1.5)}
     if(o.slow)e.slow=Math.max(e.slow,e.boss?o.slow*.4:o.slow);if(o.stun&&!e.boss){e.stun=Math.max(e.stun,o.stun*(e.el||e.T.heavy?.5:1));e.wind=0;e.tele=0}
     if(!o.ally){if(S.leech)sug(Math.min(d*S.leech/100,S.hp*.05));
@@ -280,7 +278,7 @@ const mulOf=k=>k.mul*(1+.16*(rank(k.id)-1))*(G.p&&G.p.stor||1);
 const canAim=k=>!!k&&(!!k.sigt||k.use==='proj'&&!k.alle||/^(leap|charge|cone|rain)$/.test(k.use)||k.use==='zone'&&!!k.at||!!k.revne||!!k.kast&&!k.jagt);
 const aimLen=k=>k.range||(k.kast?k.kast:k.use==='cone'?k.r:k.use==='charge'?5:k.use==='proj'?7:6);
 /* hvor evnen lander. Et spring stopper før en mur og ender altid på fast grund */
-function aimAt(k,g){const p=G.p,c=Math.cos(g.a),s=Math.sin(g.a),R0=aimLen(k)*(k.use==='leap'?Math.max(.3,g.f):k.use==='rain'||k.at?Math.max(.15,g.f):1);let x=p.x,y=p.y;
+function aimAt(k,g){const p=G.p,c=Math.cos(g.a),s=Math.sin(g.a),R0=aimLen(k)*(k.use==='leap'?Math.max(.3,g.f):k.use==='rain'||k.use==='krystal'||k.at?Math.max(.15,g.f):1);let x=p.x,y=p.y;
   for(let d=.2;d<=R0;d+=.2){const u=p.x+c*d,v=p.y+s*d;if(at(u,v)===3||u<1||v<1||u>N-1||v>N-1)break;if(k.use!=='leap'||fits4(u,v)){x=u;y=v}}return{x,y,hp:0,T:{r:0},pt:1}}
 const fits4=(a,b)=>open(a-.28,b-.28)&&open(a+.28,b-.28)&&open(a-.28,b+.28)&&open(a+.28,b+.28);
 function useSkill(id,sigt){
@@ -395,7 +393,7 @@ let kant=()=>false,kantLig=()=>{};   // kanten ud mod dybet står i omgivelser.j
 let rolle=()=>false;   // fjendernes særlige opgaver står i fjender.js
 function think(e,dt){
   const p=G.p,T=e.T;e.hurt=Math.max(0,e.hurt-dt);if(e.steady>0)e.steady-=dt;if(e.rk>0)e.rk=Math.max(0,e.rk-dt*.9);if(e.sw>0)e.sw-=dt;e.cd-=dt;e.mv=0;if(e.born>0){e.born-=dt;return}
-  if(e.burn>0){e.burn-=dt;if((e.burnT=(e.burnT||0)-dt)<=0){e.burnT=.5;const d=e.burnD*.5;e.hp-=d;e.seenT=G.t;if(d>1&&DB.opt.numbers)say(e,fmt(d),'#ff9a4a',13,1.6);if(e.hp<=0){slay(e);return}}}
+  if(e.burn>0){e.burn-=dt;if((e.burnT=(e.burnT||0)-dt)<=0){e.burnT=.5;const d=e.burnD*.5;e.hp-=d;e.seenT=G.t;if(d>1)skadeTal(e,d,{brand:1});if(e.hp<=0){slay(e);return}}}
   const sl=(e.slow>0?.5:1)*(e.sang>0?ROLLE.sang.fart:1);e.slow=Math.max(0,e.slow-dt);
   if(Math.abs(e.kx)+Math.abs(e.ky)>.2){if(kant(e))return;step(e,e.kx*dt,e.ky*dt,T.r,T.fly);const k=Math.exp(-11*dt);e.kx*=k;e.ky*=k}
   if(e.frz>0){e.frz-=dt;return}if(e.stag>0){e.stag-=dt;e.wind=0;return}if(e.stun>0){e.stun-=dt;e.wind=0;return}if(p.dead||e.passive)return;if(e.awake&&rolle(e,dt))return;
