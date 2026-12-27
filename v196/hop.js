@@ -1,0 +1,86 @@
+/* DREADKNELL: MIDLERTIDIG testknap. Menu, Spil, "Test: hop til en verden". Lavet 26. december til afprøvning og skal væk igen.
+   FJERNES SÅDAN: slet hop.js og tools/t-hop.js, linjen med hop.js i index.html og linjerne under "hop.js" i en.js. Intet andet i spillet kender filen.
+   Man hopper med en prøvehelt (H.hop) på stedets niveau. Den rigtige helt ligger urørt i DB.heroes imens, og intet fra prøven gemmes. Den hedder Testhelt, så ingen tager den for sin egen (26. december lignede den en helt, der var rullet tilbage). Fundne vejsten og kort følger med fra hop til hop: ikke helten, kisten, udseendet eller andet i DB, kun indstillingerne. */
+const HOPT={over:7,udstyr:{w:3,h:2,a:2,g:2,b:2,m:2,r:2,r2:2},lande:['mark','lund','skov','mose','slagge','oerken','kyst','vindeby','vidde','tinder'],sidst:['dyb']};
+let hopKopi=null,hopUdoed=0,hopGrad=null;
+const iHop=()=>!!(H&&H.hop);
+
+/* ---------- Prøvehelten ---------- */
+const hopNiv=(a,f)=>a==='camp'?0:Math.min(MEST.top,((AREAS[a].floors||[])[f]||{lv:12}).lv+1);
+function hopHelt(a,f){const foer=iHop()?H:null;if(foer&&H.hopLv){if(hopGrad)H.grad=hopGrad;return H}   // testhelten fra niveauknappen (nederst) beholder sit niveau
+  const id=hid(H),egen=DB.heroes[id]&&JSON.parse(JSON.stringify(DB.heroes[id])),lv=hopNiv(a,f),cls=H.cls;
+  const brug=egen&&egen.lvl>=lv&&(a==='camp'||egen.lvl<=lv+HOPT.over);let h=brug?egen:newHero(cls);if(id!==cls)h.id=id;h.navn=tr('Testhelt');
+  h.hop=1;h.grad=hopGrad||(egen&&egen.grad)||'blood';for(const k of['intro','rolig','laan'])delete h[k];h.story=1;H=h;
+  if(!brug){
+    h.lvl=Math.max(1,lv||(egen?egen.lvl:1));h.sp=h.lvl-1;h.ap=3*(h.lvl-1);h.pots=8;h.gold=500;fordel();
+    // evnerne fordeles jævnt: først dem, man bruger, så resten
+    const L=CLS[cls].sk.filter(s=>!s.vej).sort((x,y)=>!!y.use-!!x.use);for(let r=1;r<=RANK;r++)for(const s of L)if(h.sp>0&&h.lvl>=TIER[s.t]&&(h.sk[s.id]||0)<r){h.sk[s.id]=(h.sk[s.id]||0)+1;h.sp--}
+    const U=L.filter(s=>s.use&&h.sk[s.id]).slice(0,3);h.slots=[0,1,2].map(i=>U[i]?U[i].id:null);for(const s of L)if(s.valg)h.mod[s.id]=0;
+    if(h.lvl>2)for(const k in HOPT.udstyr)h.gear[k]=makeItem(h.lvl,{k:k==='r2'?'r':k,q:HOPT.udstyr[k]})}
+  // historien er nået hertil, så målet på skærmen og portene passer til stedet
+  if(a!=='camp'){const s=SIDELANDE.find(s=>s.id===a||s.sted===a),l=s?s.fra:landAf(a);let i=STORY.findIndex(q=>q.a===a&&q.f>=f);if(i<0)i=STORY.findIndex(q=>landAf(q.a)===l&&q.a!=='camp');
+    for(const q of STORY.slice(0,Math.max(0,i))){h.q[q.id]={s:3,n:0};if(q.type==='boss'&&q.k)h.boss[q.k]=h.boss[q.k]||1}}
+  for(const k in AREAS)if(AREAS[k].floors&&k!=='start')h.open[k]=Math.max(h.open[k]||0,AREAS[k].floors.length||1);
+  if(foer){for(const k of['sted','set','fund','vk'])if(foer[k])h[k]={...h[k],...foer[k]};for(const k in foer)if(/^vid(_|$)/.test(k))h[k]=foer[k]}
+  return h}
+function hopTil(a,f=0){
+  if(!iHop()){persist();const{heroes,opt,...rest}=DB;hopKopi=JSON.stringify(rest)}
+  closeAll();hopHelt(a,f);tales=[];calc();G.p=null;G.mode='load';if(LAND[a])ankom='sten';go(a,f);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();toast('Du spiller med en testhelt','Den bliver ikke gemt','#ffb84d')}
+/* tilbage til den rigtige helt, præcis som den var */
+function hopSlut(){if(!iHop())return;const c=hid(H),k0=H.cls,rest=JSON.parse(hopKopi||'{}');for(const k in DB)if(k!=='heroes'&&k!=='opt')delete DB[k];Object.assign(DB,rest);hopKopi=null;tales=[];H=DB.heroes[c]||newHero(k0);calc();G.p=null;G.mode='load'}
+const hopGud=()=>{if(iHop())G.god=hopUdoed};
+HOOK.push(t=>{if(t==='enter')hopGud()});
+const goHop=go;go=function(a,f){const r=goHop(a,f);hopGud();return r};
+const persistH=persist;persist=function(){if(!iHop())return persistH();const rest=JSON.parse(hopKopi||'{}');store.put(SAVED,JSON.stringify({...rest,heroes:DB.heroes,opt:DB.opt}))};
+const titleH=title;title=function(){hopSlut();return titleH()};
+
+/* ---------- Vinduet ---------- */
+/* øverst alle landene, så man er af sted med to tryk, og derunder stederne under jorden, etage for etage */
+function hopVindue(){show('way');const g=hopGrad||(H.grad&&GRAD[H.grad]?H.grad:'blood'),knap=(a,f,n)=>`<button data-hop="${a},${f}">${n}</button>`;
+  const kort=a=>{const s=Object.keys(AREAS).filter(k=>AREAS[k].hjem===a&&!['hule','revne','kaempe','doedsport','dyb'].includes(k)&&AREAS[k].floors.length);
+    return`<article class="${a}"><h3>${AREAS[a].n}</h3>${s.map(k=>`<p>${AREAS[k].n}</p><div class="fl">${AREAS[k].floors.map((F,i)=>knap(k,i,i+1+'. '+F.n)).join('')}</div>`).join('')}</article>`};
+  $('way').innerHTML=`<div class="panel big">${head('Test: hop til en verden')}<div class="dif" role="group" aria-label="Sværhed">${Object.keys(GRAD).map(k=>`<button data-hopgrad="${k}" class="${k===g?'on':''}">${GRAD[k].n}</button>`).join('')}<button data-do="hopgud" class="${hopUdoed?'on':''}" aria-pressed="${!!hopUdoed}">Kan ikke dø</button>${iHop()?'<button data-do="hopslut">Tilbage til min helt</button>':''}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt på stedets niveau, og den bliver ikke gemt. Din egen helt venter uændret på forsiden.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPT.lande.map(a=>knap(a,0,`<b>${AREAS[a].n}</b><span>Niveau ${AREAS[a].floors[0].lv}</span>`)).join('')}</div>${HOPT.lande.map(kort).join('')}<article class="dyb"><h3>Andre steder</h3><div class="fl">${knap('camp',0,AREAS.camp.n)}${HOPT.sidst.map(a=>knap(a,0,AREAS[a].n)).join('')}</div></article></div></div>`}
+const optH=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hop">Test: hop til en verden</button>`+(optH?optH():'');
+const uiH=window.uiHook;window.uiHook=(b,d)=>{
+  if(d.hop){const[a,f]=d.hop.split(',');SFX.ui();hopTil(a,+f);return true}
+  if(d.hopgrad){SFX.ui();hopGrad=d.hopgrad;if(iHop())H.grad=hopGrad;hopVindue();return true}
+  if(d.do==='hop'){SFX.ui();hopVindue();return true}
+  if(d.do==='hopgud'){SFX.ui();hopUdoed=hopUdoed?0:1;hopGud();hopVindue();return true}
+  if(d.do==='hopslut'){closeAll();hopSlut();go('camp',0);return true}
+  return uiH?uiH(b,d):false};
+
+/* ---------- Test: spring til et niveau ----------
+   Lavet 27. december, så niveau 30 til 40 kan prøves (veje.js). Det er den samme prøvehelt som ovenfor, så den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+const HOPLV={niveau:[30,32,34,36,38,40],dif:1};
+let hopCls=null;
+function hopLevel(cls,lv){if(!iHop()){persist();const{heroes,opt,...rest}=DB;hopKopi=JSON.stringify(rest)}
+  const id=hid(H),foer=iHop()&&H.hopLv&&H.cls===cls?H:null;closeAll();
+  // en ny prøvehelt af den klasse på det niveau. Går man videre fra en, man lige har prøvet, følger vejen og valgene med
+  const h=newHero(cls);h.id=id;h.navn=tr('Testhelt');h.hop=1;h.hopLv=lv;h.grad=hopGrad||(H.grad&&GRAD[H.grad]?H.grad:'blood');h.story=1;H=h;h.lvl=lv;h.sp=lv-1+6;h.ap=3*(lv-1);h.pots=12;h.gold=50000;h.dif=HOPLV.dif;h.tier=2;fordel();
+  const L=CLS[cls].sk.filter(s=>!s.vej).sort((x,y)=>!!y.use-!!x.use);for(let r=1;r<=RANK;r++)for(const s of L)if(h.sp>0&&(h.sk[s.id]||0)<r){h.sk[s.id]=(h.sk[s.id]||0)+1;h.sp--}
+  h.slots=L.filter(s=>s.use).slice(0,3).map(s=>s.id);for(const s of L)if(s.valg)h.mod[s.id]=0;
+  if(foer){h.mod={...h.mod,...foer.mod};h.slots=[...foer.slots];h.vej=foer.vej;h.vejU=foer.vejU;h.beg=[...foer.beg||[]];if(lv<VEJT.evne)h.slots=h.slots.map(s=>CLS[cls].sk.some(q=>q.id===s&&q.vej)?null:s)}
+  for(const q of STORY)h.q[q.id]={s:3,n:0};for(const k in AREAS)if(AREAS[k].floors&&k!=='start')h.open[k]=AREAS[k].floors.length||1;for(const k of HOPT.lande)h.sted[k]=1;for(const k of['boss','demon','stemme','ysra'])if(FOES[k])h.boss[k]=1;h.film=Object.fromEntries(Object.keys(FOES).map(k=>[k,1]));
+  calc();const lvT=Math.max(30,lv-1);for(const k in HOPT.udstyr)h.gear[k]=makeItem(lvT,{k:k==='r2'?'r':k,q:HOPT.udstyr[k]});
+  tales=[];calc();vejGiv();calc();H.ult=100;G.p=null;G.mode='load';go('camp',0);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();toast('Testhelt på niveau '+lv,'Din egen helt venter uændret','#ffb84d')}
+function hopLvVindue(){show('way');const c=hopCls||(iHop()&&H.cls)||'witch';hopCls=c;
+  $('way').innerHTML=`<div class="panel big">${head('Test: spring til et niveau')}<div class="dif" role="group" aria-label="Helt">${Object.keys(CLS).map(k=>`<button data-hopcls="${k}" class="${k===c?'on':''}">${CLS[k].n}</button>`).join('')}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, og intet bliver gemt. Din egen helt venter uændret. Du kan hoppe op og ned, og testhelten husker sin vej og sine valg.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPLV.niveau.map(l=>`<button data-hoplv="${l}" class="${iHop()&&H.hopLv===l&&H.cls===c?'on':''}"><b>Niveau ${l}</b><span>${l===30?(VEJE[c]?'Vælg din vej':'Som før'):l===32?(VEJE[c]?'Vejens evne':'Intet nyt endnu'):l===34?'Begge former':l===36?(VEJE[c]?'Ny ultimativ':'Intet nyt endnu'):l===38?'Begge former igen':'Mesterpoint'}</span></button>`).join('')}</div>${VEJE[c]?'':'<p class="hint" style="grid-column:1/-1">Denne helts to veje bliver lavet, når Askeheksen er prøvet.</p>'}${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
+const optHL=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hoplv">Test: spring til et niveau</button>`+(optHL?optHL():'');
+const uiHL=window.uiHook;window.uiHook=(b,d)=>{
+  if(d.do==='hoplv'){SFX.ui();hopLvVindue();return true}
+  if(d.hopcls){SFX.ui();hopCls=d.hopcls;hopLvVindue();return true}
+  if(d.hoplv){SFX.ui();hopLevel(hopCls||'witch',+d.hoplv);return true}
+  return uiHL?uiHL(b,d):false};
+
+/* ---------- Test: ting til terningen ----------
+   Lavet 27. december, så alle opskrifter i den sorte terning (terning.js) kan prøves med det samme. Det er prøvehelten på niveau 30 igen, stillet ved terningen med de rigtige ting til hver opskrift i tasken.
+   Trykker man igen, bliver tasken fyldt op på ny, og det, prøvehelten har fundet ud af, huskes. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+function hopTernTing(){const lv=H.lvl,sten=(g,t=0)=>({k:'gem',ic:'gem',g,t,q:1,lv}),rune=g=>({k:'gem',ic:'tomb',g,t:0,q:2,lv:1}),I=(k,q,l=lv)=>makeItem(l,{k,q}),
+  U=UNI.filter(u=>!u.from&&u.lv<=lv-6&&fits(u)&&u.k!=='w'),navn=[...new Set(U.map(u=>u.n))],N=(n,l=lv)=>makeItem(l,{q:4,uni:navn[n]}),set=mineSaet()[0],del=Object.keys(SETS[set].p)[0],S3=()=>makeItem(lv,{q:3,set,k:del}),R_=Object.keys(RUNER),G_=Object.keys(GEMS);
+  return[...['h','h','h'].map(k=>I(k,1)),...['w','a','g','b','m'].map(k=>I(k,1)),...[...HEL].map(k=>I(k,2)),S3(),S3(),I('r',2),N(0,lv-6),I('m',1),I('m',2),S3(),N(1),N(2),N(2),N(3),N(4),N(5),
+    ...G_.map(g=>sten(g)),rune(R_[0]),rune(R_[0]),rune(R_[1]),sten(G_[0],1)]}
+function hopTern(){const cls=H.cls,tern=iHop()?H.tern:null;hopLevel(cls,30);if(tern)H.tern=tern;H.hemm.kort=[];H.bag=hopTernTing();calc();
+  const q=luft(...TERNR.sted);let b=null,m=99;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const x=(q.x+i|0)+.5,y=(q.y+j|0)+.5,d=Math.hypot(x-q.x,y-q.y-1);if(G.g[(y|0)*N+(x|0)]===1&&d<m){m=d;b={x,y}}}
+  if(b){G.p.x=b.x;G.p.y=b.y}toast('Ting til terningen','Du spiller med en testhelt','#ffb84d')}
+const optHT=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hoptern">Test: ting til terningen</button>`+(optHT?optHT():'');
+const uiHT=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hoptern'){SFX.ui();hopTern();return true}return uiHT?uiHT(b,d):false};
