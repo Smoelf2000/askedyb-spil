@@ -7,7 +7,7 @@
    Et nyt land: en linje i HLAND og ord til dets folk i HUSKORD. Ordene skal have engelsk i en.js og en stemme (husLinjer i fort_linjer.js finder dem selv). Prøves i tools/t-husker.js. */
 const HUSKT={naer:4.6,tur:2,mellem:14,art:{fra:150,del:.45},fald:3,
   vej:{fri:10,del:.7,ryd:/^(trae|trae2|sten|sten2|stub)$/,huse:5,hus:[3.5,9],luft:6,skridt:5,fart:1.5,ses:30},
-  frafald:{lv:4,liv:.3,vent:2.5,hjaelp:{taet:5,liv:.45,r:9,tid:60},bror:{efter:14,liv:1.5}}};
+  frafald:{lv:4,sted:[38,71],fri:12,vej:[3.5,8],liv:.3,vent:2.5,hjaelp:{taet:5,liv:.45,r:9,tid:60},bror:{efter:14,liv:1.5}}};
 /* landets herre, det fortælleren siger, første gang man ser det, og dem, der går på vejen */
 const HLAND={mark:{boss:'boss',hus:['hus_b','hus_a'],ord:'Der er lys i vinduerne på Gravmarken. Nogen er begyndt at kalde det hjem.',folk:['merete','terkel']}};
 Object.assign(PPL,{dagmar:{n:'Dagmar',look:'witch',tint:[.42,.4,.5,.75]},joar:{n:'Joar',look:'knight',tint:[.36,.4,.42,.75]},halfred:{n:'Halfred',look:'knight',tint:[.46,.24,.2,.8]},merete:{n:'Merete',look:'witch',tint:[.46,.34,.24,.75]},terkel:{n:'Terkel',look:'cult',tint:[.34,.36,.3,.75]}});
@@ -95,11 +95,20 @@ VALG.frafald={a:'',f:0,n:'Vagten, der gav op',ppl:'joar',kald:'Nok! Jeg smider s
   o:[{n:'Lad ham gå',s:'Han husker det',m:1,ord:'Så går jeg. Hvis det en dag ser sort ud for dig, så se dig over skulderen.',nu:'Du lod Joar gå.',siden:'Joar kom, da du var omringet, og kæmpede ved din side. Nu holder han øje med vejen på Gravmarken.'},
     {n:'Fæld ham',s:'Guld og hans udstyr',giv(){const c=G.valgsted;SFX.kill&&SFX.kill(1);for(const n of c.npc||[])burst(n,20,'#8a1c14',3.2,50);H.gold+=opgGuld(80);valgTing(()=>makeItem(H.lvl+1,{q:2}))},m:-1,ord:'Halfred. Sig det ikke til Halfred.',nu:'Du fældede Joar, efter at han havde smidt sværdet.',siden:'Hans bror Halfred ledte efter dig på Gravmarken og fandt dig.'}]};
 const BRORORD=['Joar havde en bror. Det skulle du have spurgt ham om.','Nu er der ingen tilbage, der leder efter nogen.'],JOARORD='Du lod mig gå. Så nu går jeg ikke!';
-function joarStil(){if(H.lvl<HUSKT.frafald.lv||(H.valg||{}).frafald||G.valgsted)return;const s=sted(7,{start:18});if(!s)return;const lv=G.lv;s.lv=G.lv=niveau(s,LANDPORT());try{const e=foe('vaern',s.x,s.y,{el:1,mods:[]});Object.assign(e,{lv:G.lv,name:'Joar, abbedens vagt',look:'ridder',frafald:1,hp:e.hp*1.3,max:e.max*1.3});if(G.hs)G.hs.push(s)}finally{G.lv=lv}ambushAt(s,3)}
+/* hans faste plads: tæt på hovedvejen, kort efter indgangen, så man ser ham fra vejen, men ikke går ind i ham. Landet er ikke helt ens hver gang, så det er det nærmeste gode felt */
+function joarPlads(){const Y=HUSKT.frafald,[X,Z]=Y.sted,op=[G.p,G.valgsted,G.way].filter(Boolean),taet=[...G.npcs,...G.things,...G.chests,...G.gates,...lfFaste()],L=[];
+  for(let y=Z-22;y<=Z+18;y++)for(let x=X-20;x<=X+22;x++){const c={x:x+.5,y:y+.5},v=G.vejAf?G.vejAf[y*N+x]:5;L.push([Math.hypot(x-X,y-Z)+(v<Y.vej[0]||v>Y.vej[1]?40:0),c])}
+  L.sort((a,b)=>a[0]-b[0]);const H_=G.props.filter(o=>!/^(rubble|grav|bones|sten2?|graes|candles|krukke|saek|toende|kors|lygte|braende)/.test(o.m));   // intet højt lige ved ham, så han ikke står bag et træ
+  for(const r of[2.8,0])for(const[,c]of L){if(r&&H_.some(o=>dist(o,c)<r)||op.some(o=>dist(o,c)<Y.fri)||taet.some(o=>dist(o,c)<5)||!naa(c.x,c.y)||!fri4(c.x,c.y,.6))continue;const q=frafaldPlads(c);if(q&&dist(q,c)<4)return c}return null}
+function joarStil(){if(H.lvl<HUSKT.frafald.lv||(H.valg||{}).frafald)return;const s=joarPlads()||sted(7,{start:18});if(!s)return;const lv=G.lv;
+  const b=[[1.6,-.6],[-1.6,-.6],[0,-1.7]].map(([x,y])=>({x:s.x+x,y:s.y+y})).find(q=>fri4(q.x,q.y));if(b){G.lamps.push({...b,s:1.3,h:1.2,lr:7,li:1.1});G.lights.push({...b,r:6.5,i:1.1,c:'warm'})}
+  s.lv=G.lv=niveau(s,LANDPORT());try{const e=foe('vaern',s.x,s.y,{el:1,mods:[]});Object.assign(e,{lv:G.lv,name:'Joar, abbedens vagt',look:'ridder',frafald:1,hp:e.hp*1.3,max:e.max*1.3});G.markers.push({x:e.x,y:e.y,e,navn:'Joar'});if(G.hs)G.hs.push(s)}finally{G.lv=lv}ambushAt(s,3)}
 /* pladsen til de to cirkler: så tæt på ham som muligt */
 function frafaldPlads(e){let b=null,m=99;for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){const c={x:(e.x|0)+i+.5,y:(e.y|0)+j+.5},d=dist(c,e);if(d>=m||!naa(c.x,c.y))continue;for(const a of[-Math.PI/4,0,Math.PI/2,Math.PI/4]){const C=[-1,1].map(s=>({x:c.x+Math.cos(a)*VREG.afstand*s,y:c.y+Math.sin(a)*VREG.afstand*s,f:0}));if(C.every(q=>[[0,0],[.6,0],[-.6,0],[0,.6],[0,-.6]].every(([u,v])=>open(q.x+u,q.y+v))&&walkable(c,q)&&!(G.gates||[]).some(g=>dist(g,q)<2))){m=d;b={...c,c:C};break}}}return b}
-function giverOp(e){const V=VALG.frafald,s=!G.valgsted&&frafaldPlads(e);e.hp=1;e.gav=1;e.gone=1;G.foes=G.foes.filter(x=>x!==e);burst(e,16,'#c9d4e6',2.4);SFX.item();if(!s)return;   // ingen plads: han løber, og man møder ham igen en anden gang
-  const n=npcAt('joar',s.x,s.y,'enc','Giver op');n.a=Math.atan2(G.p.y-s.y,G.p.x-s.x);n.enc=()=>tale(n.n,'joar',V.kald,1);G.valgsted={id:'frafald',V,...s,sagt:0,nej:-9,npc:[n]};G.joar=n;slo=Math.max(typeof slo==='undefined'?0:slo,.25)}
+function giverOp(e){const V=VALG.frafald,s=frafaldPlads(e);e.hp=1;e.gav=1;e.gone=1;G.foes=G.foes.filter(x=>x!==e);G.markers=(G.markers||[]).filter(m=>m.e!==e);burst(e,16,'#c9d4e6',2.4);SFX.item();if(!s)return;   // ingen plads: han løber, og man møder ham igen en anden gang
+  const n=npcAt('joar',s.x,s.y,'enc','Giver op');n.a=Math.atan2(G.p.y-s.y,G.p.x-s.x);n.enc=()=>tale(n.n,'joar',V.kald,1);G.valgGemt=G.valgsted&&!G.valgsted.slut?G.valgsted:null;G.valgsted={id:'frafald',V,...s,sagt:0,nej:-9,npc:[n]};G.joar=n;slo=Math.max(typeof slo==='undefined'?0:slo,.25)}
+/* står røverens valg der også, gælder det, man er tættest på */
+function valgSkift(){const a=G.valgsted,b=G.valgGemt;if(!b||a&&a.slut)return;if(!a){G.valgsted=b;G.valgGemt=null}else if(dist(b,G.p)<dist(a,G.p)-1){G.valgsted=b;G.valgGemt=a}}
 const slayHu=slay;slay=function(e){return e.frafald&&!e.gav?giverOp(e):slayHu(e)};
 /* lader man ham gå, løber han sin vej. Ellers er han væk med det samme */
 const valgTagHu=valgTag;valgTag=function(q,i){if(q.id!=='frafald')return valgTagHu(q,i);const n=q.npc[0];if(!i)q.npc=[];valgTagHu(q,i);if(i){q.npc=[];G.npcs=G.npcs.filter(x=>x!==n)}else{const p=G.p,L=[];for(let k=0;k<16;k++){const a=k/16*TAU,m={x:(n.x+Math.cos(a)*11|0)+.5,y:(n.y+Math.sin(a)*11|0)+.5};if(naa(m.x,m.y))L.push(m)}n.enc=null;n.flygt=L.sort((a,b)=>dist(b,p)-dist(a,p))[0]||{x:n.x,y:n.y};n.flT=5}G.frafNu=1};
@@ -111,7 +120,7 @@ function frafaldFoelge(d){const p=G.p,Y=HUSKT.frafald;if(G.frafNu||p.dead||!vNy(
 
 /* ---------- Alt sammen ---------- */
 HOOK.push((t,d)=>{if(!H||H.laan||!G)return;
-  if(t==='build'){G.husket=0;G.huskT=-99;G.dagmar=G.joar=null;G.frafNu=0;G.brorT=0;G.huse=null;if(!AREAS[G.area])return;
+  if(t==='build'){G.husket=0;G.huskT=-99;G.dagmar=G.joar=G.valgGemt=null;G.frafNu=0;G.brorT=0;G.huse=null;if(!AREAS[G.area])return;
     if(G.area==='camp'){if(huskH().dag&&herreFaldet('boss'))dagmarHjem();return}
     if(rolig())return;if(G.area==='kloster'&&G.F.boss&&huskH().dag===1&&!herreFaldet('boss'))dagmarRaad();
     if(G.land&&landFri())landByg(G.area);if(G.area==='mark')joarStil();return}
@@ -119,7 +128,7 @@ HOOK.push((t,d)=>{if(!H||H.laan||!G)return;
   if(t==='die'){if(G.area!=='bane'){const F=huskH().fald=huskH().fald||{};F[G.area]=(F[G.area]||0)+1}return}
   if(t!=='tick'||G.mode!=='play'||!G.p)return;
   for(const e of G.foes)if(e.frafald&&!e.gav&&e.hp>0&&e.hp<e.max*HUSKT.frafald.liv){giverOp(e);break}
-  const j=G.joar;if(j&&j.flygt){if((j.flT-=d)<0||dist(j,j.flygt)<.6){burst(j,8,'#c9d4e6',1.6);G.npcs=G.npcs.filter(n=>n!==j);G.joar=null}else hundGaa(j,j.flygt,5,d)}
+  valgSkift();const j=G.joar;if(j&&j.flygt){if((j.flT-=d)<0||dist(j,j.flygt)<.6){burst(j,8,'#c9d4e6',1.6);G.npcs=G.npcs.filter(n=>n!==j);G.joar=null}else hundGaa(j,j.flygt,5,d)}
   for(const n of G.npcs)if(n.vejg)vejgTik(n,d);
   if(!G.safe&&(H.valg||{}).frafald)frafaldFoelge(d);
   if(every('husk',.5)){if(G.land)huskGaaForbi();const n=G.dagmar;if(n&&!n.sagt&&dist(n,G.p)<3.2&&!vaagne(G.p,9).length){n.sagt=1;n.enc()}}

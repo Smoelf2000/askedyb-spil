@@ -11,6 +11,8 @@ const ARK={1:['sabre0','sabre1','sabre2','sword0', 'axe0','great0','staffh0','st
   e4:['ev_ildmoder','ult_ildmoder','ev_stormvinter','ult_stormvinter','ev_bladdanser','ult_bladdanser','ev_genganger','ult_genganger','ev_solridder','ult_solridder','ev_jernfaestning','ult_jernfaestning','ev_knoglekonge','ult_knoglekonge','ev_blodfyrste','ult_blodfyrste'],e5:['ev_skarpskytte','ult_skarpskytte','ev_flokfoerer','ult_flokfoerer','vej_ildmoder','vej_stormvinter','vej_bladdanser','vej_genganger','vej_solridder','vej_jernfaestning','vej_knoglekonge','vej_blodfyrste','vej_skarpskytte','vej_flokfoerer','begge','top40'],
   /* evnerne, der altid virker (kilder/ikoner/passive.json) */
   e6:['ev_sharp','ev_fast','ev_mark','ev_agile','ev_leech','ev_combo','ev_eye','ev_power','ev_rage','ev_brand','ev_iron','ev_vital','ev_thorn','ev_regen','ev_glow','ev_cast'],e7:['ev_cold','ev_well','ev_ward','ev_harvest','ev_hvaes','ev_marv','ev_rovblod','ev_haerf','ev_sjaele','ev_streng','ev_haandr','ev_letfod','ev_snild','ev_overlev','ev_kloer','ev_oerne'],
+  /* den store knap hos folk og ved ting, og de seks forvandlinger (kilder/ikoner/fag.json, FAGB i knapper.js) */
+  e8:['kn_moent','kn_hammer','kn_pot','kn_kiste','kn_map','kn_node','kn_byg','kn_hjul','kn_krog','kn_haand','kn_fgenf','kn_fkolos','kn_fmoder','kn_fkharn','kn_fmorvar','kn_fstemme'],
   3:['ild','is','jern','vind', 'torden','blod','nat','sol', 'sjael','potion','manadrik','coins', 'stoev','kort','bog','knebel'],
   /* de legendariske ting, i samme rækkefølge som teksterne i kilder/ikoner/legendariske.py */
   4:['Tusind nåle','Danserens fangarme','Den tredje hånd','Ligbålets glød','Tre brændte fingre','Vinterskridt','Ti nøgne fingre','Hjerteblod','Fire fjedre','Krybskyttens nøgle','Gravrøverens støvler','Stormens hove','Fanget torden','Den, der aldrig lander','Den ellevte klang','Tyvens sidste greb'],
@@ -36,7 +38,7 @@ function farve(n){if(!her(n))return null;if(farver[n])return farver[n];const[a,x
   const m=Math.max(...s,1),l=Math.min(...s);return farver[n]=`rgb(${s.map(v=>Math.round(((v-l*.7)/(m-l*.7||1))*235)).join()})`}
 /* arkets overflade, når billedet ligger på jorden */
 function arkflade(a,I){if(tex[a])return tex[a];const T=THREE,t=new T.Texture(B[a]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;return tex[a]=I.patch(new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.3,alphaTest:.45,roughness:.6,side:T.DoubleSide}),{})}
-/* de ark, der kan falde bytte fra (e1 til e7 er knapper og evner). forud.js lægger dem på grafikkortet i mørket, og gfx.js prøvetegner et stykke bytte fra hvert */
+/* de ark, der kan falde bytte fra (e1 til e8 er knapper og evner). forud.js lægger dem på grafikkortet i mørket, og gfx.js prøvetegner et stykke bytte fra hvert */
 const bytteark=()=>Object.keys(ARK).filter(a=>a[0]!=='e'&&B[a]);
 const billeder=I=>bytteark().map(a=>arkflade(a,I).map);
 let flade=null;const proever=I=>bytteark().map(a=>new THREE.Mesh(flade=flade||new THREE.PlaneGeometry(1,1),arkflade(a,I))).map(m=>(m.castShadow=true,m));

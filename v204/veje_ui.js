@@ -8,6 +8,8 @@ function vejTrin(){const v=vejAf(),V=vejeFor().length,b=H.beg||[],L=[];
   const f=i=>({l:VEJT.begge[i],n:'Begge former',b:b[i]?'ev_'+b[i]:'begge',ny:i<begMax()&&!b[i],s:'v'+VEJT.begge[i]});
   L.push(f(0));if(V)L.push({l:VEJT.ult,n:v?v.ult.n:'Egen ultimativ',b:v?'ult_'+v.id:'laas',s:v&&H.lvl>=VEJT.ult?'ult':'v36'});L.push(f(1),{l:MEST.top,n:'Mesterpoint',b:'top40',s:'v40'});return L}
 function vejRaekke(){if(H.lvl<VEJT.vis)return'';return`<div class="vejr" role="group" aria-label="Vejen til niveau 40">${vejTrin().map(q=>{const o=H.lvl>=q.l;return`<button data-sk="${q.s}" class="${o?'har':''}${q.ny&&o?' ny':''}${selSk===q.s?' sel':''}" aria-label="${q.n}">${vejBil(q.b)}<b>${q.l}</b></button>`}).join('')}</div>`}
+/* vejens egen evne står også sammen med forsvaret og den ultimative, så den er at finde, hvor man leder efter sine evner */
+function vejNode(){const v=vejAf();if(!v||H.lvl<VEJT.evne)return'';const r=H.sk[v.id]||0;return`<button class="node act has${selSk===v.id?' sel':''}${H.sp&&r<RANK?' kan':''}" data-sk="${v.id}" aria-label="${v.ev.n}">${vejBil('ev_'+v.id)}</button><small>Din vej</small>`}
 const vejAab=l=>H.lvl<l?`<p class="sub">Åbner på niveau ${l}</p>`:'';
 function vejDet(l){
   if(l===VEJT.vej)return vejSide();

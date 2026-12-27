@@ -59,10 +59,12 @@ function hopLevel(cls,lv){if(!iHop()){persist();const{heroes,opt,...rest}=DB;hop
   const h=newHero(cls);h.id=id;h.navn=tr('Testhelt');h.hop=1;h.hopLv=lv;h.grad=hopGrad||(H.grad&&GRAD[H.grad]?H.grad:'blood');h.story=1;H=h;h.lvl=lv;h.sp=lv-1+6;h.ap=3*(lv-1);h.pots=12;h.gold=50000;h.dif=HOPLV.dif;h.tier=2;fordel();
   const L=CLS[cls].sk.filter(s=>!s.vej).sort((x,y)=>!!y.use-!!x.use);for(let r=1;r<=RANK;r++)for(const s of L)if(h.sp>0&&(h.sk[s.id]||0)<r){h.sk[s.id]=(h.sk[s.id]||0)+1;h.sp--}
   h.slots=L.filter(s=>s.use).slice(0,3).map(s=>s.id);for(const s of L)if(s.valg)h.mod[s.id]=0;
-  if(foer){h.mod={...h.mod,...foer.mod};h.slots=[...foer.slots];h.vej=foer.vej;h.vejU=foer.vejU;h.beg=[...foer.beg||[]];if(lv<VEJT.evne)h.slots=h.slots.map(s=>CLS[cls].sk.some(q=>q.id===s&&q.vej)?null:s)}
+  if(foer){h.mod={...h.mod,...foer.mod};h.slots=[...foer.slots];h.vej=foer.vej;h.vejU=foer.vejU;h.beg=[...foer.beg||[]];h.vejLagt=foer.vejLagt;h.vejUlt=foer.vejUlt;h.vejFor=foer.vejFor;h.vejNy=[...foer.vejNy||[]];if(lv<VEJT.evne)h.slots=h.slots.map(s=>CLS[cls].sk.some(q=>q.id===s&&q.vej)?null:s)}
   for(const q of STORY)h.q[q.id]={s:3,n:0};for(const k in AREAS)if(AREAS[k].floors&&k!=='start')h.open[k]=AREAS[k].floors.length||1;for(const k of HOPT.lande)h.sted[k]=1;for(const k of['boss','demon','stemme','ysra'])if(FOES[k])h.boss[k]=1;h.film=Object.fromEntries(Object.keys(FOES).map(k=>[k,1]));
   calc();const lvT=Math.max(30,lv-1);for(const k in HOPT.udstyr)h.gear[k]=makeItem(lvT,{k:k==='r2'?'r':k,q:HOPT.udstyr[k]});
-  tales=[];calc();vejGiv();calc();H.ult=100;G.p=null;G.mode='load';go('camp',0);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();toast('Testhelt på niveau '+lv,'Din egen helt venter uændret','#ffb84d')}
+  tales=[];calc();vejGiv();calc();H.ult=100;G.p=null;G.mode='load';go('camp',0);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();toast('Testhelt på niveau '+lv,'Din egen helt venter uændret','#ffb84d');
+  // er vejen ikke valgt endnu, står man lige foran valget. Ellers siger linjen, hvad der er nyt på niveauet, som når man selv når det
+  if(vejeFor().length&&!H.vej){selSk='v30';menu('tree')}else vejBesked()}
 function hopLvVindue(){show('way');const c=hopCls||(iHop()&&H.cls)||'witch';hopCls=c;
   $('way').innerHTML=`<div class="panel big">${head('Test: spring til et niveau')}<div class="dif" role="group" aria-label="Helt">${Object.keys(CLS).map(k=>`<button data-hopcls="${k}" class="${k===c?'on':''}">${CLS[k].n}</button>`).join('')}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, og intet bliver gemt. Din egen helt venter uændret. Du kan hoppe op og ned, og testhelten husker sin vej og sine valg.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPLV.niveau.map(l=>`<button data-hoplv="${l}" class="${iHop()&&H.hopLv===l&&H.cls===c?'on':''}"><b>Niveau ${l}</b><span>${l===30?(VEJE[c]?'Vælg din vej':'Som før'):l===32?(VEJE[c]?'Vejens evne':'Intet nyt endnu'):l===34?'Begge former':l===36?(VEJE[c]?'Ny ultimativ':'Intet nyt endnu'):l===38?'Begge former igen':'Mesterpoint'}</span></button>`).join('')}</div>${VEJE[c]?'':'<p class="hint" style="grid-column:1/-1">Denne helts to veje bliver lavet, når Askeheksen er prøvet.</p>'}${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
 const optHL=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hoplv">Test: spring til et niveau</button>`+(optHL?optHL():'');
@@ -98,3 +100,13 @@ const uiHM=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopm'){SFX.ui();hopMVindue();return true}
   if(d.hopm){const[k,a]=d.hopm.split(',');SFX.ui();hopMonster(k,a);return true}
   return uiHM?uiHM(b,d):false};
+
+/* ---------- Test: verden, der husker dig ----------
+   Lavet 27. december til husker.js. Den ene knap stiller prøvehelten ved Joar på Gravmarken, før valget er taget, den anden viser Gravmarken, efter at abbeden er faldet. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+function hopHusk(efter){hopTil('kloster',AREAS.kloster.floors.length-1);const h=H,til=STORY.findIndex(q=>q.type==='boss'&&q.k==='boss');
+  h.valg={...h.valg};delete h.valg.frafald;h.husk={dag:1};h.boss={...h.boss};h.q={...h.q,n1:{s:3,n:0}};if(efter){h.boss.boss=1;for(const q of STORY.slice(0,til+1))h.q[q.id]={s:3,n:0}}else delete h.boss.boss;
+  G.p=null;G.mode='load';ankom='sten';go('mark',0);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();
+  const m=efter?(G.huse||[])[0]:G.foes.find(e=>e.frafald);let b=null,d0=99;if(m)for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++){const q={x:(m.x|0)+x+.5,y:(m.y|0)+y+.5},d=Math.abs(dist(q,m)-5)+(y<0?2:0);if(d<d0&&naa(q.x,q.y)&&fri4(q.x,q.y)&&(efter||walkable(m,q))){d0=d;b=q}}
+  if(b){G.p.x=b.x;G.p.y=b.y;G.p.a=Math.atan2(m.y-b.y,m.x-b.x)}toast(efter?'Gravmarken efter Morvar':'Joar står lige foran dig',efter?'Du spiller med en testhelt':'Slå ham næsten ned, og vælg så en af de to cirkler','#ffb84d')}
+const optHH=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopjoar">Test: mød Joar</button><button class="btn" data-do="hopefter">Test: Gravmarken efter Morvar</button>`+(optHH?optHH():'');
+const uiHH=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopjoar'||d.do==='hopefter'){SFX.ui();hopHusk(d.do==='hopefter');return true}return uiHH?uiHH(b,d):false};

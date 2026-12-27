@@ -5104,11 +5104,12 @@ Vejens ultimative evne|Your path's ultimate
 Mesterpoint|Mastery points
 To veje ligger foran dig|Two paths lie before you
 Vælg din under Evner|Choose yours under Skills
-Den ligger på en af dine knapper|It is on one of your buttons
+Den ligger på knappen, der lyser|It is on the glowing button
+Den ligger på knappen, der lyser, i stedet for {0}|It is on the glowing button, in place of {0}
+Den ligger på knappen, der lyser. Den gamle er stadig under Evner|It is on the glowing button. The old one is still under Skills
 Læg den på en knap under Evner|Put it on a button under Skills
 Begge former på én gang|Both forms at once
 Vælg en evne til det under Evner|Choose a skill for it under Skills
-Den gamle ligger der stadig under Evner|The old one is still there under Skills
 Du er nået til toppen|You have reached the top
 Fra nu af giver erfaring mesterpoint|From now on, experience gives mastery points
 Ny evne: {0}|New skill: {0}
@@ -5139,6 +5140,11 @@ Begge|Both
 Pointene gælder stadig, og der kommer flere efter niveau {0}|The points still count, and more come after level {0}
 Mesterskab {0}. Pointene gælder stadig, og der kommer flere efter niveau {1}.|Mastery {0}. The points still count, and more come after level {1}.
 Test: se de nye monstre|Test: see the new monsters
+Test: mød Joar|Test: meet Joar
+Test: Gravmarken efter Morvar|Test: the Grave Fields after Morvar
+Gravmarken efter Morvar|The Grave Fields after Morvar
+Joar står lige foran dig|Joar is right in front of you
+Slå ham næsten ned, og vælg så en af de to cirkler|Beat him almost down, then choose one of the two circles
 {0} står lige ved siden af dig|{0} is right beside you
 Du kan ikke dø, og intet bliver gemt|You cannot die, and nothing is saved
 Du spiller med en testhelt, der ikke kan dø, og intet bliver gemt. Din egen helt venter uændret.|You play a test hero that cannot die, and nothing is saved. Your own hero waits unchanged.
@@ -5342,4 +5348,7 @@ Alt|All
 Vis i tasken|Show in bag
 Rør skærmen|Touch the screen
 Der er ikke kommet noget nyt, siden du sidst så i tasken.|Nothing new has come in since you last looked in your bag.
-Du har ikke noget af den slags i tasken.|You have nothing of that kind in your bag.`;
+Du har ikke noget af den slags i tasken.|You have nothing of that kind in your bag.
+Dine fisk|Your fish
+Andre fisk|Other fish
+Ylva i lejren køber dem alle for {0} guld. De fylder ikke i tasken.|Ylva in camp buys them all for {0} gold. They take no room in your bag.`;

@@ -85,8 +85,15 @@ const blastVej=blast;blast=s=>{blastVej(s);if(s.lynb){const L=omkring(s,s.aoe+1)
 function begVaelg(id){const L=(H.beg=(H.beg||[]).filter(q=>C.sk.some(s=>s.id===q)).slice(0,begMax())),i=L.indexOf(id);if(i>=0){L.splice(i,1);return 0}if(!begMax())return 0;while(L.length>=begMax())L.shift();L.push(id);if(H.mod[id]===undefined)H.mod[id]=0;return 1}
 
 /* ---------- Vejen ---------- */
-/* evnen kommer af sig selv på niveau 32 og koster intet point. Er der en tom knap, lægger den sig dér */
-function vejGiv(){const v=vejAf();if(!v||H.lvl<VEJT.evne||H.sk[v.id])return false;H.sk[v.id]=1;const i=H.slots.indexOf(null);if(i>=0)H.slots[i]=v.id;return true}
+/* evnen kommer af sig selv på niveau 32 og koster intet point. Den lægger sig på en tom knap, og er der ingen, tager den den sidste, så man altid kan se og prøve det nye.
+   Det sker kun første gang (H.vejLagt), så den, der tager den af igen, får lov til det. H.vejFor er evnen, der måtte vige. Den ultimative på 36 tager også selv sin knap første gang (H.vejUlt).
+   H.vejNy er det nye, der ikke er brugt endnu. Knappen lyser, til man har prøvet den */
+function vejGiv(){const v=vejAf();if(!v||H.lvl<VEJT.evne)return false;const ny=!H.sk[v.id];if(ny)H.sk[v.id]=1;const N=H.vejNy=H.vejNy||[];
+  if(!H.vejLagt){H.vejLagt=1;H.vejFor=null;if(!H.slots.includes(v.id)){let i=H.slots.indexOf(null);if(i<0){i=2;H.vejFor=H.slots[2]}H.slots[i]=v.id;N.push('ev')}}
+  if(H.lvl>=VEJT.ult&&!H.vejUlt){H.vejUlt=1;H.vejU=1;H.form=null;N.push('ult')}
+  return ny}
+/* knap nummer i (0-2) eller 'ult' har noget nyt, der ikke er brugt endnu */
+const vejNyt=i=>!!(H&&H.vej&&H.vejNy&&(i==='ult'?H.vejNy.includes('ult')&&H.vejU!==0&&!H.form:H.slots[i]===H.vej&&H.vejNy.includes('ev')));
 const vejPris=()=>H.vej?H.lvl*VEJT.pris:0;
 /* vælger eller skifter vej. Points i den gamle vejs evne følger med over i den nye, og den nye lægger sig på den samme knap */
 function vejVaelg(id){if(H.lvl<VEJT.vej||id===H.vej||!vejeFor().some(v=>v.id===id))return false;const g=H.vej,pris=vejPris();if(g&&(!G.safe||H.gold<pris))return false;H.gold-=pris;H.vej=id;
@@ -98,8 +105,8 @@ const vejTodo=()=>!!(H&&(H.lvl>=VEJT.vej&&vejeFor().length&&!H.vej||(H.beg||[]).
 /* det næste, der venter: [niveau, navn]. Bruges af linjen med det næste mål */
 const vejKommer=lv=>lv===VEJT.vej&&vejeFor().length?'Vælg din vej':lv===VEJT.evne&&H.vej?'Vejens evne':VEJT.begge.includes(lv)?'Begge former':lv===VEJT.ult&&H.vej?'Vejens ultimative evne':lv===MEST.top?'Mesterpoint':'';
 /* et niveau, der åbner noget, siger det i én stille linje, når kampen er til det */
-function vejBesked(){const l=H.lvl,v=vejAf(),L=l===VEJT.vej&&vejeFor().length?['To veje ligger foran dig','Vælg din under Evner']:l===VEJT.evne&&v?['Ny evne: '+v.ev.n,H.slots.includes(v.id)?'Den ligger på en af dine knapper':'Læg den på en knap under Evner']:
-  VEJT.begge.includes(l)?['Begge former på én gang','Vælg en evne til det under Evner']:l===VEJT.ult&&v?['Ny ultimativ evne: '+v.ult.n,'Den gamle ligger der stadig under Evner']:l===MEST.top?['Du er nået til toppen','Fra nu af giver erfaring mesterpoint']:null;if(L)later(3,()=>besked(L[0],L[1],v?v.col:'#c79bff'),1)}
+function vejBesked(){const l=H.lvl,v=vejAf(),L=l===VEJT.vej&&vejeFor().length?['To veje ligger foran dig','Vælg din under Evner']:l===VEJT.evne&&v?['Ny evne: '+v.ev.n,H.slots.includes(v.id)?(H.vejFor&&C.sk.some(s=>s.id===H.vejFor)?'Den ligger på knappen, der lyser, i stedet for '+C.sk.find(s=>s.id===H.vejFor).n:'Den ligger på knappen, der lyser'):'Læg den på en knap under Evner']:
+  VEJT.begge.includes(l)?['Begge former på én gang','Vælg en evne til det under Evner']:l===VEJT.ult&&v?['Ny ultimativ evne: '+v.ult.n,'Den ligger på knappen, der lyser. Den gamle er stadig under Evner']:l===MEST.top?['Du er nået til toppen','Fra nu af giver erfaring mesterpoint']:null;if(L)later(3,()=>besked(L[0],L[1],v?v.col:'#c79bff'),1)}
 
 /* ---------- De faste kræfter ---------- */
 const gaveVej=window.giftStats;window.giftStats=()=>{const o=gaveVej(),v=H&&H.lvl>=VEJT.vej&&vejAf();if(v&&v.pas.s)o.push(v.pas.s);return o};
@@ -148,7 +155,8 @@ function fuglTid(z,p,d){const x0=z.x,y0=z.y;if(z.ud>0){z.ud-=d;if(!step(z,z.vx*d
 Object.assign(ARTER,{ildmoder:'ild',stormvinter:'lyn'});for(const id of['ildmoder','stormvinter'])artTil[id]={k:ARTER[id],id};
 Object.assign(ULTFOEL,{ildmoder:{k:'ild',l:8.1,sidst:8},stormvinter:{k:'lyn',l:8.1,sidst:8}});
 Object.assign(PROEVE.evne,{fugl:'raekke',krystal:'svaerm'});
-HOOK.push(t=>{if(t==='level'&&H&&!H.laan&&G.area!=='bane'){vejGiv();calc();vejBesked()}else if(t==='enter'&&H&&!H.laan)vejGiv()});
+HOOK.push((t,d)=>{if((t==='skill'&&H&&d===H.vej||t==='ult')&&H&&H.vejNy&&H.vejNy.length){const n=t==='ult'?'ult':'ev';H.vejNy=H.vejNy.filter(x=>x!==n)}
+  if(t==='level'&&H&&!H.laan&&G.area!=='bane'){vejGiv();calc();vejBesked()}else if(t==='enter'&&H&&!H.laan)vejGiv()});
 
 /* ---------- Det, man ser. Kortene bb står op, dd ligger på jorden ---------- */
 const livTegnV=window.livTegn;window.livTegn=(X,t)=>{if(livTegnV)livTegnV(X,t);const{bb,dd,part,light}=X,p=G.p;if(!p)return;
