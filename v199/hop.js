@@ -84,3 +84,17 @@ function hopTern(){const cls=H.cls,tern=iHop()?H.tern:null;hopLevel(cls,30);if(t
   if(b){G.p.x=b.x;G.p.y=b.y}toast('Ting til terningen','Du spiller med en testhelt','#ffb84d')}
 const optHT=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hoptern">Test: ting til terningen</button>`+(optHT?optHT():'');
 const uiHT=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hoptern'){SFX.ui();hopTern();return true}return uiHT?uiHT(b,d):false};
+
+/* ---------- Test: se de nye monstre ----------
+   Lavet 27. december. Fører prøvehelten hen til de figurer, der skal ses efter, med en lille flok lige ved siden af. En ny figur er en linje mere i HOPM: [fjende, land]. Væk sammen med resten af filen. */
+const HOPM=[['loevkryb','lund'],['mumie','oerken']],HOPN={antal:4,fra:4,til:6.5};
+/* pladserne: åbent gulv i en kreds om helten, som han kan gå lige hen til, og ikke oven i hinanden */
+function hopFlok(k){const p=G.p,L=[];for(let r=HOPN.fra;r<=HOPN.til;r+=.5)for(let i=0;i<20;i++){const q={x:p.x+Math.cos(i/20*TAU)*r,y:p.y+Math.sin(i/20*TAU)*r};if(L.length<HOPN.antal&&fri4(q.x,q.y)&&walkable(p,q)&&L.every(o=>dist(o,q)>1.3))L.push(q)}
+  for(const q of L)foe(k,q.x,q.y);return L.length}
+function hopMonster(k,a){hopUdoed=1;hopTil(a,0);hopFlok(k);toast(FOES[k].n+' står lige ved siden af dig','Du kan ikke dø, og intet bliver gemt','#ffb84d')}
+function hopMVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: se de nye monstre')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, der ikke kan dø, og intet bliver gemt. Din egen helt venter uændret.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPM.map(([k,a])=>`<button data-hopm="${k},${a}"><b>${FOES[k].n}</b><span>${AREAS[a].n}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
+const optHM=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopm">Test: se de nye monstre</button>`+(optHM?optHM():'');
+const uiHM=window.uiHook;window.uiHook=(b,d)=>{
+  if(d.do==='hopm'){SFX.ui();hopMVindue();return true}
+  if(d.hopm){const[k,a]=d.hopm.split(',');SFX.ui();hopMonster(k,a);return true}
+  return uiHM?uiHM(b,d):false};

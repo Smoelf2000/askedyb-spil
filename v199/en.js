@@ -762,6 +762,21 @@ Her er du i sikkerhed. Tal med folk på den store knap, og tag vejstenen ned ige
 Råd undervejs|Tips along the way
 Hjælp til styringen|Help with the controls
 Venstre tommel|Left thumb
+Højre tommel|Right thumb
+Tilpas knapper og joystick|Adjust buttons and joystick
+Træk i en knap for at flytte den. Tryk på en for at ændre dens størrelse.|Drag a button to move it. Tap one to change its size.
+Der er ikke plads til mere. Flyt en knap lidt væk først.|There is no room for more. Move a button away first.
+Alle knapper|All buttons
+Joystickets størrelse|Joystick size
+Følsomhed|Sensitivity
+Venstrehåndet|Left-handed
+Nulstil|Reset
+Fold sammen|Fold
+Slagknappen|Attack button
+Første evne|First skill
+Anden evne|Second skill
+Tredje evne|Third skill
+Den ultimative evne|The ultimate skill
 Træk for at løbe. Et lille træk får dig til at gå|Drag to run. A small drag makes you walk
 Stor knap|Big button
 Hold nede for at slå, eller tal med folk|Hold to strike, or talk to people
@@ -5121,6 +5136,10 @@ Flyttes hertil fra {0}.|Moves here from {0}.
 Begge|Both
 Pointene gælder stadig, og der kommer flere efter niveau {0}|The points still count, and more come after level {0}
 Mesterskab {0}. Pointene gælder stadig, og der kommer flere efter niveau {1}.|Mastery {0}. The points still count, and more come after level {1}.
+Test: se de nye monstre|Test: see the new monsters
+{0} står lige ved siden af dig|{0} is right beside you
+Du kan ikke dø, og intet bliver gemt|You cannot die, and nothing is saved
+Du spiller med en testhelt, der ikke kan dø, og intet bliver gemt. Din egen helt venter uændret.|You play a test hero that cannot die, and nothing is saved. Your own hero waits unchanged.
 Test: spring til et niveau|Test: jump to a level
 Testhelt på niveau {0}|Test hero at level {0}
 Test: ting til terningen|Test: items for the cube
@@ -5316,4 +5335,9 @@ Karusse|Crucian Carp
 Mudderål|Mud Eel
 Kæmpemalle|Giant Catfish
 Sælg {0} fisk for {1} guld|Sell {0} fish for {1} gold
-{0} fisk til Ylva for {1} guld|{0} fish for Ylva worth {1} gold`;
+{0} fisk til Ylva for {1} guld|{0} fish for Ylva worth {1} gold
+Alt|All
+Vis i tasken|Show in bag
+Rør skærmen|Touch the screen
+Der er ikke kommet noget nyt, siden du sidst så i tasken.|Nothing new has come in since you last looked in your bag.
+Du har ikke noget af den slags i tasken.|You have nothing of that kind in your bag.`;

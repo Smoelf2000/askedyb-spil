@@ -18,7 +18,7 @@ function lydnet(){
 }
 function audio(){
   if(AC){if(AC.state!=='running')AC.resume();return}
-  try{AC=new(window.AudioContext||window.webkitAudioContext)();lydnet();setInterval(()=>MUSIK.tik(),90)}catch(e){AC=null}
+  try{AC=new(window.AudioContext||window.webkitAudioContext)();lydnet();AC.addEventListener('statechange',()=>{if(AC.state==='interrupted'&&!document.hidden&&!G.safe)PAUSE.stop(1)});setInterval(()=>MUSIK.tik(),90)}catch(e){AC=null}
 }
 /* al styrke sættes her. glid: sekunder, skiftet tager */
 const talerNu=new Set();

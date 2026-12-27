@@ -280,7 +280,7 @@ const mulOf=k=>k.mul*(1+.16*(rank(k.id)-1))*(G.p&&G.p.stor||1);
 const canAim=k=>!!k&&(!!k.sigt||k.use==='proj'&&!k.alle||/^(leap|charge|cone|rain)$/.test(k.use)||k.use==='zone'&&!!k.at||!!k.revne||!!k.kast&&!k.jagt);
 const aimLen=k=>k.range||(k.kast?k.kast:k.use==='cone'?k.r:k.use==='charge'?5:k.use==='proj'?7:6);
 /* hvor evnen lander. Et spring stopper før en mur og ender altid på fast grund */
-function aimAt(k,g){const p=G.p,c=Math.cos(g.a),s=Math.sin(g.a),R0=aimLen(k)*(k.use==='leap'?Math.max(.3,g.f):k.use==='rain'||k.at?Math.max(.15,g.f):1);let x=p.x,y=p.y;
+function aimAt(k,g){const p=G.p,c=Math.cos(g.a),s=Math.sin(g.a),R0=aimLen(k)*(k.use==='leap'?Math.max(.3,g.f):k.use==='rain'||k.use==='krystal'||k.at?Math.max(.15,g.f):1);let x=p.x,y=p.y;
   for(let d=.2;d<=R0;d+=.2){const u=p.x+c*d,v=p.y+s*d;if(at(u,v)===3||u<1||v<1||u>N-1||v>N-1)break;if(k.use!=='leap'||fits4(u,v)){x=u;y=v}}return{x,y,hp:0,T:{r:0},pt:1}}
 const fits4=(a,b)=>open(a-.28,b-.28)&&open(a+.28,b-.28)&&open(a-.28,b+.28)&&open(a+.28,b+.28);
 function useSkill(id,sigt){

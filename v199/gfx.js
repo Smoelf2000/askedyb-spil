@@ -151,10 +151,14 @@ async function init(cv){
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     }`,`varying float vH;void main(){vU=position.xy;vC=iCol;vD=iDat;vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=(iDat.x<.5||(iDat.x>1.5&&iDat.x<2.5))?vec3(0.,1.,0.):vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);vec2 k=position.xy*iSc.xy;if(iDat.x>3.5){float c=cos(iSc.z),s=sin(iSc.z);k=vec2(k.x*c-k.y*s,k.x*s+k.y*c);}vec3 p=iPos+r*k.x+u*k.y;vH=p.y;p.y+=hojde(iPos.xz);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,T.AdditiveBlending,6);
-  // skiver på gulvet: 0 varsel, 1 chokbølge, 2 klingespor, 3 hvirvel, 4 portal, 5 aura-ring, 6 skygge-nova
+  // skiver på gulvet: 0 varsel, 1 chokbølge, 2 klingespor, 3 hvirvel, 4 portal, 5 aura-ring, 6 skygge-nova, 11 til 14 sigtet
   const DV=`uniform vec3 uHero;varying vec2 vF;void main(){vU=position.xy;vC=iCol;vD=iDat;float c=cos(iSc.z),s=sin(iSc.z);vec2 q=position.xy*iSc.x;vec3 p=iPos+vec3(q.x*c-q.y*s,iSc.y*position.x,q.x*s+q.y*c);vF=p.xz;if(uHk>0.)p.y+=hojde(p.xz)+.03;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);if(uHk>0.)gl_Position.z-=.0035*gl_Position.w;}`;
   dd=quads(220,`uniform sampler2D uD;varying vec2 vF;void main(){float d=length(vU),an=atan(vU.y,vU.x),t=vD.x,k=vD.w,a=0.;vec3 c=vC;if(d>1.&&t<7.5)discard;float n=ns(vU*.35+uT*.05),n2=ns(vec2(an*.16+vD.z,d*.5-uT*.2));
-    if(t>7.5){float f,e;if(t<8.5){float y=abs(vU.y)/vD.z;if(y>1.)discard;f=step((vU.x+1.)*.5,k);e=max(smoothstep(.72,.95,y),smoothstep(1.-.12*vD.z,1.-.03*vD.z,abs(vU.x)));}
+    if(t>10.5){float e;   // sigtet (raekke.js): 11 linje, 12 kegle, 13 cirkel, 14 så langt evnen når. k er halve længden eller radius i felter, så stregen er lige tynd på dem alle
+      if(t<11.5){float y=abs(vU.y)/vD.z,x=vU.x*.5+.5;if(y>1.)discard;e=(1.-y)*vD.z*k;a=(.08+.8*smoothstep(.1,.04,e))*smoothstep(0.,.08,x)*mix(1.,k>3.?.3:.75,x);}
+      else{if(d>1.)discard;e=(1.-d)*k;if(t<12.5){float w=abs(an)/vD.z;if(w>1.)discard;if(vD.z<3.1)e=min(e,(1.-w)*vD.z*d*k);a=(.08+.8*smoothstep(.1,.04,e))*mix(1.,k>4.?.3:1.,d);}
+        else if(t<13.5)a=.1+.9*smoothstep(.12,.05,e);else a=smoothstep(.08,.03,e)*(.45+.55*step(.5,fract(an*7.639)));}}
+    else if(t>7.5){float f,e;if(t<8.5){float y=abs(vU.y)/vD.z;if(y>1.)discard;f=step((vU.x+1.)*.5,k);e=max(smoothstep(.72,.95,y),smoothstep(1.-.12*vD.z,1.-.03*vD.z,abs(vU.x)));}
       else if(t<9.5){float w=abs(an)/vD.z;if(d>1.||w>1.)discard;f=step(d,k);e=max(smoothstep(.93,.97,d),smoothstep(1.-.045/max(d,.08)/vD.z,1.-.012/max(d,.08)/vD.z,w));}
       else{if(d>1.||d<vD.z)discard;f=step(d,mix(vD.z,1.,k));e=max(smoothstep(.95,.98,d),smoothstep(vD.z+.03,vD.z+.008,d));}
       a=.1+.2*f*(.5+.9*n)+e*.95;}
@@ -650,7 +654,7 @@ function frame(G,dt,o={}){
     dd.add(e.x,.05,e.y,e.ud?1.2:1.1,0,c,e.ud?5:4,(e.ud?.35:1.1)*k,e.x);bb.add(e.x,1.5,e.y,1.1,1.6,c,2,(e.ud?.16:.7)*k,3);if(!e.ud)bb.add(e.x,1.2,e.y,2.2,2.2,c,1,.3*k);if(Math.random()<.4*k)part.add(e.x+Math.random()*1.8-.9,Math.random()*2.6,e.y+Math.random()*1.8-.9,c,.08)}
   for(const e of G.allies||[]){const c=sync(e,t,dt);db.add(e.x,.012,e.y,.6,0,[0,0,0],1,.5);if(e.id==='svend')dd.add(e.x,.03,e.y,.5,0,[1,.75,.3],5,.35,2);else bb.add(e.x,.9,e.y,.9,.9,[.2,.9,.6],1,.25)}
   // her sigter man, mens man trækker i en evneknap
-  if(G.sigt&&!p.dead){const g=G.sigt,k=g.k,e=aimAt(k,g),c=[.75,.55,1],d=Math.hypot(e.x-p.x,e.y-p.y),n=Math.max(2,d*1.6|0);for(let i=1;i<n;i++)dd.add(p.x+(e.x-p.x)*i/n,.06,p.y+(e.y-p.y)*i/n,.13,0,c,4,.7,i);const r=k.use==='proj'?.45:k.use==='charge'?.6:k.use==='cone'?1:Math.min(2.6,k.r||1);dd.add(e.x,.06,e.y,r,0,PUR,5,.55,0)}
+  if(G.sigt&&!p.dead)raekkeTegn(dd);   // raekke.js
   p.pl=1;const fo=p.form,h0=fo&&chars.get(p);if(h0){h0.seen=t;h0.g.visible=false}const hc=sync(fo?formKrop(p,dt):p,t,dt);if(hc&&o.film&&o.film.udenHelt){hc.g.visible=false;hc.seen=t}else if(hc){hc.g.visible=true;const hcX=p.fxc||PUR;db.add(p.x,.012,p.y,.6,0,[0,0,0],1,.6);if(!p.sid)dd.add(p.x,.03,p.y,.62,0,hcX,5,.28,1);if(fo){dd.add(p.x,.04,p.y,1.15,0,hcX,4,.3,t*.2);bb.add(p.x,1,p.y,2.3,2.6,hcX,1,.22);light(p.x,1.5,p.y,fo.F.lc,5);if(Math.random()<.5)part.add(p.x+Math.random()*1.2-.6,Math.random()*1.9,p.y+Math.random()*1.2-.6,hcX,.12);if(fo.skal>0){dd.add(p.x,.5,p.y,1.35,0,hcX,7,1.1,t);bb.add(p.x,1,p.y,2.4,2.4,hcX,1,.5)}}
     for(const s of['R','L'])if(hc.w[s]&&/sabre|staffh|N_w/.test(hc.w[s].n)){hc.w[s].m.localToWorld(v.set(0,.12,.6));bb.add(v.x,v.y,v.z,.42,.42,hcX,1,.5)}
     if(p.atk>0&&p.swing){const q=clamp((1-p.atk/p.cdm)*2.6,0,1),d=p.n%2?1:-1;dd.add(p.x,p.big?.7:.95,p.y,(fo?p.raek:(C.atk.reach||1.85)*(p.big?1.2:1)),d*(p.big?.1:.28),hcX,2,p.big?1.12:.95,p.n*.37,q,p.a);if(d<0){}}
