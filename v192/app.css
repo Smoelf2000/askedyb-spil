@@ -8,7 +8,7 @@ body.rot.stor .screen:not(#landkort){--sl:calc(env(safe-area-inset-top)/var(--z)
 #hud{inset:var(--st) var(--sr) var(--sb) var(--sl)}
 #ringTip{translate:calc(-1*var(--sl)) calc(-1*var(--st))}
 #xp{left:calc(-1*var(--sl));right:calc(-1*var(--sr));bottom:calc(-1*var(--sb))}
-#feed{margin-left:var(--sl);margin-top:var(--st)}#menu:not([hidden])~#feed,#shop:not([hidden])~#feed,#kiste:not([hidden])~#feed,#smith:not([hidden])~#feed{margin:0}
+#feed{margin-left:var(--sl);margin-top:var(--st)}#menu:not([hidden])~#feed,#shop:not([hidden])~#feed,#kiste:not([hidden])~#feed,#smith:not([hidden])~#feed,#terning:not([hidden])~#feed{margin:0}
 .screen,.h4 .screen{padding:calc(4px + var(--st)) calc(6px + var(--sr)) calc(4px + var(--sb)) calc(6px + var(--sl))}
 #title,.h4 #title{padding:0;--px:calc(18px + max(var(--sl),var(--sr)));--py:calc(12px + max(var(--st),var(--sb)))}
 #film .u{padding-bottom:var(--sb)}.stor #film .o{padding-top:var(--st)}

@@ -39,6 +39,7 @@ const GAVER=[
   {id:'hjul',n:'Lykkehjulet',d:'Skæve Sune i lejren lader dig satse guld. Det er svært at vinde',ic:'hjul',at:'',lv:8,hjem:1},
   {id:'runer',n:'Runer',d:'To runer i det rigtige udstyr bliver til et ord. Spørg Brok',ic:'node',at:'',lv:9,naar:()=>H.boss.boss||harTing(i=>i.k==='gem'&&isRune(i)),giv(){if(!harTing(i=>i.k==='gem'&&isRune(i)))drop(G.p,{item:makeRune()})}},
   {id:'form',n:'Skikkelser',d:'Fæld nok af en slags, så kan du blive til den. Se under Evner',ic:'skull',at:'port',lv:10,naar:()=>Object.keys(SKIKK).some(harForm)},
+  {id:'terning',n:'Den sorte terning',d:'Læg gamle ting i den ved bålet i lejren, og prøv dig frem',ic:'terning',at:'',lv:10,hjem:1},
   {id:'kraft',n:'Broks bog',d:'Han kan flytte kraften fra en legendarisk ting til en anden',ic:'quest',at:'',lv:11,naar:()=>harTing(i=>i.q===4)&&H.lvl>5},
   {id:'ny',n:'Smed nyt',d:'Brok kan nu lave udstyr til dig fra bunden',ic:'hammer',at:'',lv:12},
   {id:'dag',n:'Dagens prøve',d:'Tove har tre etager til dig, og de er nye hver dag',ic:'map',at:'',lv:13}];

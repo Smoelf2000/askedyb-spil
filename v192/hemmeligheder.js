@@ -42,7 +42,9 @@ function gaadeTik(q,d){const p=G.p;for(const s of q.plader)if(s.t>0)s.t-=d;if(q.
   q.i=0;q.sagt=G.t-22;for(const o of q.plader)o.lyst=0;SFX.crack();shake=Math.max(shake,6);ring(q.x,q.y,3,[1,.2,.1],0xff4a2a,6,.5);toast('Forkert rækkefølge',q.fejl?'':'Stenen kalder på nogen','#ff9a7a');if(!q.fejl++)ambush(G.p,HEMM.gaade.vagt)}
 
 /* ---------- Skattekort ---------- */
-function faaKort(a){const h=hem();if(h.kort.length>=HEMM.kort.max)return;a=a||pick(LANDE.filter(k=>k==='mark'||(H.sted||{})[k]));h.kort.push(a);SFX.item();besked('Skattekort','Et kryds på '+AREAS[a].n,'#ffd75e');ev('hemmelig','kort')}
+/* lægger et kort i tasken uden at sige noget. Svaret er landet, eller null, når der ikke er plads til flere */
+function nytKort(a){const h=hem();if(h.kort.length>=HEMM.kort.max)return null;a=a||pick(LANDE.filter(k=>k==='mark'||(H.sted||{})[k]));h.kort.push(a);return a}
+function faaKort(a){a=nytKort(a);if(!a)return;SFX.item();besked('Skattekort','Et kryds på '+AREAS[a].n,'#ffd75e');ev('hemmelig','kort')}
 function gemSkat(a){const h=hem();if(!h.kort.includes(a))return;const c=sted(3.4,{start:13});if(!c)return;G.skat={x:c.x,y:c.y,t:0};G.hs.push(c);G.markers.push({x:c.x,y:c.y,skat:1});G.pots=G.pots.filter(o=>dist(o,c)>1.2)}
 function skatTik(q,d){const p=G.p;if(dist(q,p)<4&&!q.set){q.set=1;toast('Krydset er her','Bliv stående på det for at grave','#ffd75e')}
   if(dist(q,p)>.95||p.dead||!ro(q,6)){q.t=Math.max(0,q.t-d*2);return}if((q.s=(q.s||0)-d)<=0){q.s=.28;SFX.smash('saek');GFX.stoev(q.x,q.y,.5);burst(q,5,['#6a5a44','#3f3528'],2,10)}

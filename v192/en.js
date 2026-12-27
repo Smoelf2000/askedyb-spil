@@ -434,7 +434,7 @@ Overlevelse|Survival
 Forsvar|Defence
 Ultimativ|Ultimate
 Altid med|Always ready
-Du kan vælge én af de to fra rang {0}.|You can pick one of the two from rank {0}.
+Du kan vælge én af de to fra rang {0}. Tryk på dem for at se dem.|You can pick one of the two from rank {0}. Tap them to see them.
 Vælg én af de to. Du kan altid skifte.|Pick one of the two. You can always switch.
 Koster ikke mana. Ventetid {0} sek., kortere når du parerer|Costs no mana. Cooldown {0} s, shorter when you parry
 Fyldes, når du slår, dræber og parerer|Fills when you hit, kill and parry
@@ -443,6 +443,7 @@ Har sin egen knap og skal ikke læres|Has its own button and needs no learning
 {0} af {1}|{0} of {1}
 {0} mana, ventetid {1} sek.|{0} mana, cooldown {1} s
 {0} mana, ventetid {1} sek. Næste rang: {2} % skade|{0} mana, cooldown {1} s. Next rank: {2}% damage
+Næste rang: {0} % skade|Next rank: {0}% damage
 Virker altid.|Always active.
 Kræver niveau {0}|Requires level {0}
 Fuldt lært|Fully learned
@@ -3093,8 +3094,6 @@ så meget kan du tåle|is how much you can take
 stopper {0} % af skaden|stops {0}% of the damage
 {0} % af vejen til niveau {1}|{0}% of the way to level {1}
 {0} % af vejen til næste mesterpoint|{0}% of the way to the next mastery point
-Vis mere|Show more
-Vis mindre|Show less
 Fordel selv|Spend them myself
 Helten bliver stærkere af sig selv, hver gang du stiger i niveau.|The hero grows stronger automatically every time you level up.
 Alle egenskabspoint er brugt|All attribute points are spent
@@ -5134,6 +5133,16 @@ Denne helts to veje bliver lavet, når Askeheksen er prøvet.|This hero's two pa
 Helt|Hero
 Udgave {0}|Version {0}
 Spillet er opdateret|The game has been updated
+På nu, niveau {0}|Worn now, level {0}
+Ny, niveau {0}|New, level {0}
+I tasken, niveau {0}|In the bag, level {0}
+I kisten, niveau {0}|In the chest, level {0}
+På dig|On you
+Virker altid|Always active
+Ventetid {0} sek.|Cooldown {0} s
+Koster ikke mana. Ventetiden er kortere, når du parerer|Costs no mana. The cooldown is shorter when you parry
+Askevogterens|Ash Warden's
+Dybets hviskende|Deep Whisperer's
 Dagmar|Dagmar
 Joar|Joar
 Halfred|Halfred
@@ -5198,4 +5207,66 @@ Nu er der ingen tilbage, der leder efter nogen.|Now there is no one left looking
 Du lod mig gå. Så nu går jeg ikke!|You let me go. So now I'm not leaving!
 Joar, abbedens vagt|Joar, the Abbot's Guard
 Halfred, Joars bror|Halfred, Joar's Brother
-Joar kæmper ved din side|Joar fights by your side`;
+Joar kæmper ved din side|Joar fights by your side
+Den sorte terning|The Black Cube
+Læg gamle ting i den ved bålet i lejren, og prøv dig frem|Put old items in it by the fire in camp, and see what happens
+Læg noget i den|Put something in it
+Den er kold|It is cold
+Terningen er kold|The cube is cold
+Tre søskende|Three Siblings
+Tre søskende deler én plads på kroppen. Kun én går derfra, og hun er den stærkeste.|Three siblings share one place on the body. Only one walks away, and she is the strongest.
+Tre ting til samme plads bliver til én på dit niveau, som regel et trin bedre. Tre gule kan blive til noget legendarisk.|Three items for the same slot become one at your level, usually a step better. Three yellow ones can become something legendary.
+Fem blå|Five Blue
+Fem blå, som ingen vil have, ved tilsammen, hvor nogen har gravet.|Five blue ones nobody wants know, between them, where someone has been digging.
+Fem magiske ting bliver til et skattekort.|Five magic items become a treasure map.
+Du har allerede fem skattekort. Grav dem op først.|You already have five treasure maps. Dig them up first.
+Fem farver|Five Colours
+Rød, blå, gul, grøn og violet. Når de ligger sammen i mørket, begynder de at tale.|Red, blue, yellow, green and violet. When they lie together in the dark, they begin to speak.
+Én af hver af de fem ædelsten bliver til en rune.|One of each of the five gems becomes a rune.
+En hel kriger|A Whole Warrior
+Våben, hoved, krop, hænder og fødder, alle gule. Så rejser der sig én med et navn.|Weapon, head, body, hands and feet, all yellow. Then one rises that has a name.
+Et våben, en hjelm, en brynje, handsker og støvler, alle sjældne, bliver til en del af et sæt. Helst et, du er i gang med.|A weapon, a helmet, armour, gloves and boots, all rare, become a piece of a set. Preferably one you have started.
+Tvillinger|Twins
+To ens dele af det samme sæt. Den ene går ud for at finde den, der mangler.|Two of the same piece from the same set. One goes out to find the one that is missing.
+To ens dele fra et sæt bliver til en af de dele, du mangler.|Two of the same set piece become one of the pieces you are missing.
+Et hul mere|One More Socket
+To ens runer bider sig ind i det, Brok siger er for småt at bore i.|Two runes of a kind bite into what Brok says is too small to drill.
+En ring, et smykke, handsker eller støvler og to ens runer: tingen får et hul til en ædelsten eller en rune. Kun ét hul i hver.|A ring, an amulet, gloves or boots and two of the same rune: the item gets a socket for a gem or a rune. Only one socket each.
+En gammel ven|An Old Friend
+Du er vokset fra den. Giv den en rune og en sten uden revner, så følger den med dig igen.|You have outgrown it. Give it a rune and a stone without cracks, and it will walk with you again.
+En grøn eller orange ting, der er mindst tre niveauer bagud, en rune og en klar eller fejlfri ædelsten: tingen kommer op på dit niveau og beholder alt, der er arbejdet på den.|A green or orange item at least three levels behind, a rune and a clear or flawless gem: the item rises to your level and keeps all the work done on it.
+Regnbuen|The Rainbow
+Blå, gul, grøn og orange. Én af hver, og himlen åbner sig.|Blue, yellow, green and orange. One of each, and the sky opens.
+En magisk, en sjælden, en fra et sæt og en legendarisk ting bliver til en legendarisk ting, du ikke har.|A magic, a rare, a set and a legendary item become a legendary item you do not have.
+Samme navn|Same Name
+To med det samme navn. Den ene husker, hvem den var i gamle dage.|Two with the same name. One of them remembers who it was in the old days.
+To legendariske ting med samme navn bliver til én, der er ældgammel og en tredjedel stærkere. Den bedste af de to bliver.|Two legendary items with the same name become one that is ancient and a third stronger. The better of the two remains.
+De tre ældste|The Three Eldest
+Tre orange med hvert sit navn går ind. Én kommer ud, og den er ældre end dem alle.|Three orange ones, each with its own name, go in. One comes out, and it is older than them all.
+Tre forskellige legendariske ting bliver til en ældgammel, du ikke har.|Three different legendary items become an ancient one you do not have.
+Læg ting fra tasken i, og se, om den svarer.|Put in items from your bag, and see if it answers.
+Den venter på mere.|It is waiting for more.
+Kold. De her hører ikke sammen.|Cold. These do not belong together.
+Den bliver lun. Der mangler noget.|It is getting warm. Something is missing.
+Den brænder. Luk den.|It is burning. Close it.
+Den drejer|It is turning
+Tingene kommer ikke ud igen.|The items will not come out again.
+Luk terningen|Close the cube
+Tag ud|Take out
+Vis det nu|Show it now
+Læg noget nyt i|Put in something new
+Tag den på|Put it on
+Stenene, der sad i det gamle, ligger i din pung.|The stones from the old items are in your pouch.
+Tasken er tom. Ting, du har på, kan ikke lægges i.|Your bag is empty. Items you are wearing cannot be put in.
+Låst. Den kan ikke lægges i|Locked. It cannot be put in
+Tryk på en ting for at lægge den i.|Tap an item to put it in.
+Du mangler noget|Something is missing
+Læg i|Put in
+Kom igen, når du er på niveau {0}|Come back when you are level {0}
+Den rører på sig, men den venter, til du er på niveau {0}.|It stirs, but it is waiting until you are level {0}.
+Siden er stadig glat. Kom igen på niveau {0}.|This side is still smooth. Come back at level {0}.
+{0} er bedre end det, du har på.|{0} is better than what you are wearing.
+{0} er bedre end det, din svend har på.|{0} is better than what your companion is wearing.
+Ny opskrift, {0} af {1}|New recipe, {0} of {1}
+Gåder {0} af {1}|Riddles {0} of {1}
+Der er et kryds på {0}. Stil dig på krydset for at grave.|There is a cross on {0}. Stand on the cross to dig.`;
