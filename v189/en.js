@@ -860,6 +860,7 @@ Drejer din skærm|Turn your screen
 +1 evnepoint|+1 skill point
 +{0} evnepoint|+{0} skill points
 +1 eliksir|+1 potion
++2 eliksirer|+2 potions
 -1 eliksir|-1 potion
 +{0} guld|+{0} gold
 Kritisk|Critical
@@ -3091,6 +3092,7 @@ i hvert slag|with every hit
 så meget kan du tåle|is how much you can take
 stopper {0} % af skaden|stops {0}% of the damage
 {0} % af vejen til niveau {1}|{0}% of the way to level {1}
+{0} % af vejen til næste mesterpoint|{0}% of the way to the next mastery point
 Vis mere|Show more
 Vis mindre|Show less
 Fordel selv|Spend them myself
@@ -5131,4 +5133,69 @@ Begge former igen|Both forms again
 Denne helts to veje bliver lavet, når Askeheksen er prøvet.|This hero's two paths will be made once the Ash Witch has been tried.
 Helt|Hero
 Udgave {0}|Version {0}
-Spillet er opdateret|The game has been updated`;
+Spillet er opdateret|The game has been updated
+Dagmar|Dagmar
+Joar|Joar
+Halfred|Halfred
+Merete|Merete
+Terkel|Terkel
+Du bandt hende op|You untied her
+Giver op|Surrenders
+Holder øje med vejen|Watches the road
+På vej hjem|On the way home
+Der er lys i vinduerne på Gravmarken. Nogen er begyndt at kalde det hjem.|There is light in the windows of the Grave Fields. Someone has started calling it home.
+Abbeden er kommet i jorden. Jeg gravede selv, og jeg gravede dybt.|The abbot is in the ground. I dug it myself, and I dug it deep.
+De siger, at du gik ind i klostret alene. Jeg turde ikke engang gå hjem alene.|They say you walked into the monastery alone. I didn't even dare walk home alone.
+I nat sov jeg hele natten. Nu, hvor Morvar er væk, er klokken bare en klokke igen.|I slept all night. Now that Morvar is gone, the bell is just a bell again.
+Vandet er klart, efter at abbeden faldt. Jeg kan se fiskene. De kan også se mig.|The water has been clear since the abbot fell. I can see the fish. They can see me too.
+Fårene sover liggende nu. Det har de ikke gjort, så længe Morvar levede.|The sheep sleep lying down now. They never did that while Morvar lived.
+Da kæmpen væltede, sprang to af mine grave op. Jeg klager ikke. Jeg siger det bare.|When the giant went down, two of my graves popped open. I'm not complaining. I'm just saying.
+Kæmpen gik hen over min mark hvert efterår. I år kan jeg så noget.|The giant walked across my field every autumn. This year I can plant something.
+Var det dig, der var nede i Rugehulen? Der er ikke flere ben i mit net.|Was that you down in the Brood Cave? There are no more legs in my net.
+Der er ingen, der hvisker mere. Nu må jeg selv holde gang i samtalen.|Nobody whispers any more. Now I have to keep the conversation going myself.
+Jeg er begyndt på din grav tre gange nu. Hver gang rejser du dig. Bliv endelig ved med det.|I've started on your grave three times now. Every time, you get up again. Please keep doing that.
+Du er faldet det samme sted igen og igen. Det sted er ikke klogere end dig. Det er bare mere tålmodigt.|You have fallen in the same place again and again. That place is no wiser than you. It is only more patient.
+Du bliver ved med at falde det samme sted. Gå udenom, eller kom stærkere igen. Begge dele er i orden.|You keep falling in the same place. Go around it, or come back stronger. Either is fine.
+Jeg kan lugte røgen, før du når porten. Du er glad for ild.|I can smell the smoke before you reach the gate. You are fond of fire.
+Al den ild. Du skulle have været smed.|All that fire. You should have been a smith.
+Der var rim på sporet bag dig. Så ved jeg, hvem der har gået der.|There was frost on the trail behind you. That tells me who walked there.
+Mine tænger synger, når du går forbi. Hold de lyn uden for smedjen.|My tongs sing when you walk past. Keep that lightning out of the smithy.
+Din skygge kom ind ad porten før dig. Den har lettere trin, end du har.|Your shadow came through the gate before you did. It has a lighter step than you.
+Folk siger, at de døde følger efter dig. Bare de også betaler.|People say the dead follow you around. As long as they pay, too.
+Den klinge er slidt på begge sider. Du skærer hurtigere, end du tænker.|That blade is worn on both sides. You cut faster than you think.
+Jeg kan høre dig helt ude fra skoven. Det lyder, som om nogen vælter huse.|I can hear you all the way from the forest. It sounds like someone knocking down houses.
+Jeg fandt elleve af dine pile i dag. De ti sad, hvor de skulle.|I found eleven of your arrows today. Ten of them were where they should be.
+Der bliver varmt i mit ansigt, når du løfter hånden. Det er længe siden, jeg har mærket lys.|My face grows warm when you raise your hand. It has been a long time since I felt light.
+Du gav Morvar fred. Jeg har bedt for jer begge to.|You gave Morvar peace. I have prayed for you both.
+Du tog Morvars kraft. Jeg kan høre ham i dine skridt.|You took Morvar's power. I can hear him in your footsteps.
+En af Morvars vagter hilste på mig i dag. Han sagde, at du lod ham gå.|One of Morvar's guards greeted me today. He said you let him go.
+Der stod en mand ved porten i nat. Han spurgte, hvem der slog hans bror ihjel.|There was a man at the gate last night. He asked who killed his brother.
+Dagmar. Sådan hedder jeg. Husk det, for jeg husker dit ansigt.|Dagmar. That's my name. Remember it, because I will remember your face.
+Du bandt mig op. Nu er det min tur. Når ringen er rød, så gå ud af den. Når den er væk, så slå til. Og tag de her med.|You untied me. Now it's my turn. When the ring is red, step out of it. When it's gone, strike. And take these with you.
+Jeg nåede aldrig at sige ordentligt tak. Den her lå under stenen sammen med mig. Den er din.|I never got to thank you properly. This lay under the stone with me. It's yours.
+Jeg lå på den sten i to dage. Nu sover jeg på siden.|I lay on that stone for two days. Now I sleep on my side.
+Hvis du finder flere bundet derude, så send dem herhen. Jeg har suppe.|If you find more people tied up out there, send them here. I have soup.
+Jeg tæller dem, der kommer hjem. Du er altid nummer ét.|I count the ones who come home. You are always number one.
+Vi er på vej hjem. Jeg havde glemt, hvor kort der egentlig er.|We're on our way home. I had forgotten how short the walk really is.
+Se, der er lys i vinduet. Det er mit vindue.|Look, there's light in the window. That's my window.
+Jeg går på vejen om aftenen nu. Bare fordi jeg kan.|I walk the road in the evening now. Just because I can.
+Før løb vi her. Nu går vi. Det er dig, vi kan takke for det.|We used to run here. Now we walk. We have you to thank for that.
+Jeg holder øje med vejen. Det er ærligt arbejde.|I keep an eye on the road. It's honest work.
+Vi er lige nu. Men jeg bliver her alligevel.|We're even now. But I'm staying anyway.
+Vagten, der gav op|The guard who gave up
+Nok! Jeg smider sværdet. Jeg tog abbedens mønt, fordi min bror skulle have mad. Gør, hvad du vil.|Enough! I'm dropping the sword. I took the abbot's coin because my brother had to eat. Do what you want.
+Han husker det|He will remember
+Fæld ham|Strike him down
+Guld og hans udstyr|Gold and his gear
+Så går jeg. Hvis det en dag ser sort ud for dig, så se dig over skulderen.|Then I'll go. If things ever look dark for you, look over your shoulder.
+Du lod Joar gå.|You let Joar go.
+Joar kom, da du var omringet, og kæmpede ved din side. Nu holder han øje med vejen på Gravmarken.|Joar came when you were surrounded and fought by your side. Now he watches the road on the Grave Fields.
+Halfred. Sig det ikke til Halfred.|Halfred. Don't tell Halfred.
+Du fældede Joar, efter at han havde smidt sværdet.|You struck Joar down after he had dropped his sword.
+Hans bror Halfred ledte efter dig på Gravmarken og fandt dig.|His brother Halfred searched for you on the Grave Fields and found you.
+Joar havde en bror. Det skulle du have spurgt ham om.|Joar had a brother. You should have asked him about that.
+Nu er der ingen tilbage, der leder efter nogen.|Now there is no one left looking for anyone.
+Du lod mig gå. Så nu går jeg ikke!|You let me go. So now I'm not leaving!
+Joar, abbedens vagt|Joar, the Abbot's Guard
+Halfred, Joars bror|Halfred, Joar's Brother
+Joar kæmper ved din side|Joar fights by your side`;
