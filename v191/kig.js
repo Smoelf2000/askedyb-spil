@@ -22,7 +22,7 @@ function kigVaaben(X,h,n){const M=X.haand(h),m=M&&VAABEN.byg(n);if(!m)return nul
     const op=/stav|le|bue/.test(k),s=h==='L'?1:-1;m.quaternion.premultiply(new THREE.Quaternion().setFromUnitVectors(d.normalize(),new THREE.Vector3(s*(op?.1:.34),op?1:-.86,op?.12:.38).normalize()))}
   return m}
 const kigTing=(i,slot)=>{const u=kigBillede(i,slot),l=H.look||{},skjult=u&&i.k!=='w'&&l[i.k==='h'?'hoved':'dragt'];
-  return`<div class="kig"><div class="kigb" style="--q:${i.k==='gem'?stenC(i):QC[i.q]}"><img class="kigt" src="${img(i)}" alt="">${u?`<img class="kigh" src="${u}" alt=""><small>Sådan ser du ud med den</small>`:''}</div>${info(i,false,slot)}${skjult?'<p class="hint">Du har valgt et andet udseende under Karakter. Det skjuler den her, til du vælger det fra.</p>':''}</div>`};
+  return`<div class="kig"><div class="stil" style="--q:${i.k==='gem'?stenC(i):QC[i.q]}"><span class="bb"><img class="kigt" src="${img(i)}" alt=""></span><div><h3>${esc(iname(i))}</h3>${tingUnder(i)}</div>${u?`<span class="bb"><img class="kigh" src="${u}" alt=""><small>På dig</small></span>`:''}</div>${info(i,false,slot,1)}${skjult?'<p class="hint">Du har valgt et andet udseende under Karakter. Det skjuler den her, til du vælger det fra.</p>':''}</div>`};
 
 /* ---------- Det, en gæst har med ---------- */
 let udst=null;

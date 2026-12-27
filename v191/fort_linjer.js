@@ -9,7 +9,7 @@ const fortKey=(t,g)=>fortTal(g==='stemme'?'~'+t:FORTFOLK[g]?g+'|'+t:t);
 const FORTFOLK={edda:1,brok:1,aske:1,tove:1,ylva:1,ysra:1,morvar:1,kharn:1,lytter:1,asger:1,thyra:1,mads:1,noegle:1,sigrid:1,ib:1,vigga:1,kaare:1,odd:1,liv:1,grethe:1,sune:1,halvdan:1,signe:1,ulv:1};
 /* resten af lejren og dem, man møder på vejen, deles om elleve stemmer. Her står, hvem der har hvilken: med stort er det navnet på en, der ellers er 'landsby' eller 'nyt', med småt er det id'et.
    To, der står ved siden af hinanden, skal have hver sin stemme, og kvinder skal have en kvindes. Vips og Lærke er børn og har kun tekst */
-const LEJRSTEMME={};for(const[g,L]of Object.entries({lejr1:'Gerda Karla Dorte',lejr2:'Asta Alvilde solveig Inga',lejr3:'Esben ask Frode',lejr4:'Frej eskil Bjarke',lejr5:'torben holger Iver',lejr6:'Bodil agnes Yrsa',lejr7:'Samira Runa runa passager Gyda',lejr8:'Rasmus Bertel sylfest Hemming',lejr9:'Stig Poul vidar',lejr10:'traelle Ejnar Torkil',lejr11:'Ravna Maren hjordis trine Ase'})){FORTFOLK[g]=1;for(const k of L.split(' '))LEJRSTEMME[k]=g}
+const LEJRSTEMME={};for(const[g,L]of Object.entries({lejr1:'Gerda Karla Dorte',lejr2:'Asta Alvilde solveig Inga',lejr3:'Esben ask Frode',lejr4:'Frej eskil Bjarke',lejr5:'torben holger Iver joar halfred terkel',lejr6:'Bodil agnes Yrsa',lejr7:'Samira Runa runa passager Gyda',lejr8:'Rasmus Bertel sylfest Hemming',lejr9:'Stig Poul vidar',lejr10:'traelle Ejnar Torkil',lejr11:'Ravna Maren hjordis trine Ase dagmar merete'})){FORTFOLK[g]=1;for(const k of L.split(' '))LEJRSTEMME[k]=g}
 /* hvis stemme det er: k er id'et, navn er det, der står over personen */
 const fortRolle=(k,navn)=>k==='boss'?'morvar':k==='demon'?'kharn':LEJRSTEMME[k==='landsby'||k==='nyt'?navn:k]||k;
 /* dem med få linjer deler lydfiler, så der ikke bliver for mange af dem (højst 512 filer på Claude-linket) */
@@ -24,6 +24,7 @@ function fortLinjer(){const L=[],ind=(g,...a)=>{for(const t of a)for(const l of 
   for(const q of STORY)if(q.valg)ind('valg',...q.valg.o.map(c=>c[2]));
   for(const k in VALG){const V=VALG[k];if(V.ppl||V.egen)continue;ind('valg',V.kald);if(!V.folk)ind('valg',...V.o.map(o=>o.ord))}
   ind('valg',...FORTLOES);for(const q of SIDE)if(q.ch2)ind('valg',fundLinje(q),...q.ch2.map(c=>c[1]));
+  if(typeof HLAND!=='undefined')ind('valg',...Object.values(HLAND).map(l=>l.ord));
   ind('ridser',...RIDSER);ind('vaesen',...Object.values(SJAELDNE).map(s=>s.ord));ind('gaade',...GAADER.map(g=>g[0]));
   if(typeof SLUTORD!=='undefined'){for(const k in SLUTORD)ind('slut',...Object.values(SLUTORD[k]));ind('slut',...SLUTDOM)}
   ind('slut','Historien er slut, men dybet er ikke.');
@@ -72,6 +73,7 @@ function folkLinjer(kode){const L=[],set=new Set,ind=(k,hvor,...a)=>{k=fortRolle
   ind('solveig','lejren',VISE0);for(const k in DAGENS)ind(k,'lejren',DAGENS[k].tak);
   for(const k in LEJRSTEMME)ind(k,'lejren',...VSNAK[k]||[],...FOLKLOES[k]||[],...HILS[k]||[]);for(const k of['Rasmus','Asta','Ejnar'])ind(k,'lejren',...HILS.nyt);
   REDDET.forEach((n,i)=>ind(n[0],'lejren',...LANDSBY.filter((t,j)=>j%2===i%2)));
+  if(typeof huskLinjer!=='undefined')for(const[k,t]of huskLinjer())ind(k,'husker dig',t);
   for(const g of new Set(Object.values(LEJRSTEMME)))ind(g,'hilsner',...HILS.alle,...HILS.fald);
   const hold=L=>L.forEach((t,i)=>{for(const g of LEJRHOLD[i%2])ind(g,'lejren',t)});
   for(const k in BOSSORD)hold(k==='demon'?BOSSORD[k].slice(1):BOSSORD[k]);for(const k in HAENDT)hold(HAENDT[k]);for(const s of SNAKKE)if(!s.a)hold(s.l);

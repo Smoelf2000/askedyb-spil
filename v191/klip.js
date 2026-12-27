@@ -90,9 +90,10 @@ const KLIP=(()=>{
   const tegn=id=>[valgNr(id),H.sk[id]||0,S.sk].join();
   function aabn(id,v){nu={id,v:v??valgNr(id),her:tegn(id),o:null,p:null};if(erPas(id)){nu.p=passiv(id);nu.p.fro=7}nu.o=plan(id,nu.v);byg()}
   function luk(){if(!nu)return;nu=rum=null;GFX.klip.slip();if(cv&&cv.parentNode)cv.remove();size()}
+  let gik=0;
   const plads=()=>{const e=$('klip');return e&&!$('menu').hidden&&e.clientWidth>40?e:null};
   /* på en lav skærm ligger klippet ellers bag knappen nederst. Der er plads til lukkeknappen foroven */
-  function frem(e){const s=e.closest('.det'),r=s&&s.querySelector('.row'),v=s&&s.querySelector('.klipv,.klipt'),y=s?e.offsetTop-s.offsetTop:0;if(!s)return;
+  function frem(e){if(e.classList.contains('top'))return;const s=e.closest('.det'),r=s&&s.querySelector('.row'),v=s&&s.querySelector('.klipv,.klipt'),y=s?e.offsetTop-s.offsetTop:0;if(!s)return;
     if(!/auto|scroll/.test(getComputedStyle(s).overflowY))return e.scrollIntoView({block:'nearest'});if(y+e.offsetHeight+(v?v.offsetHeight+10:4)>s.clientHeight-(r?r.offsetHeight:0))s.scrollTop=y-46}
   /* oven på billedet: om evnen er med, liv og mana over helten, fjendernes liv og tallene fra slagene */
   function skilt(w,h,d){const P=nu.p,p=G.p,f=clamp(w/330,.8,1.5);cx.setTransform(d,0,0,d,0,0);cx.lineJoin='round';
@@ -116,11 +117,15 @@ const KLIP=(()=>{
     try{let lys=1;ind();try{GFX.klip.ind(G,THEMES.camp);try{if(dt>0)skridt(dt);const p=G.p,M=KLIPT.midt,f=nu.o.foelg||KLIPT.foelg;lys=Math.min(1,nu.t/KLIPT.ud,(nu.l-nu.t)/KLIPT.ud);
         GFX.frame(G,dt,{dry,zoom:KLIPT.zoom*(nu.p?KLIPT.naert:1)*slagZoom(dt),shake:roligt()||!DB.opt.shake?0:shake*.5,fx:M+(p.x-M)*f,fz:M+(p.y-M)*f})}finally{GFX.klip.ud()}}finally{ud()}
       if(!dry){cx.globalAlpha=1;cx.fillStyle='#0b0908';cx.fillRect(0,0,bw,bh);cx.globalAlpha=Math.max(0,lys);cx.drawImage(I.R.domElement,0,0,bw,bh);cx.globalAlpha=1;if(nu.p){ind();try{skilt(w,h,d)}finally{ud()}visTal()}}}
-    catch(f){console.error(f);luk();tegnRul();return false}   // går klippet i stykker, lukker det, og siden er som før
+    catch(f){console.error(f);gik=1;luk();tegnRul();return false}   // går klippet i stykker, lukker det, og siden er som før
     return true}
   /* det, evnesiden viser under beskrivelsen: en knap eller klippet selv, med de to valg, også før man har nået rangen */
-  function html(id){if(!nu)return`<button class="klipk" data-klip="ind"><i></i>Se den i brug</button>`;
+  /* top=[navn, linje]: klippet ligger øverst på evnens side med navnet på og går i gang af sig selv. De to valg står i kortene på siden og ikke her.
+     Vil man have ro på skærmen, eller gik klippet i stykker, er der en knap i stedet */
+  function html(id,top){const over=top?`<h3>${top[0]}</h3>${top[1]?`<p class="sub">${top[1]}</p>`:''}`:'';
+    if(!nu&&(!top||typeof calm!=='undefined'&&calm||gik))return over+`<button class="klipk" data-klip="ind"><i></i>Se den i brug</button>`;if(!nu)aabn(id);
     if(nu.id!==id)aabn(id);else if(nu.her!==tegn(id))aabn(id,valgNr(id)>=0?undefined:nu.v);
+    if(top)return`<div class="klip top" id="klip">${over}</div>${nu.p?talHtml():''}`;
     const k=evneK(id);return`<div class="klip" id="klip"><button data-klip="ud" aria-label="Luk klippet">✕</button></div>${nu.p?talHtml():''}${k&&k.valg?`<div class="klipv" role="group">${['Uden valg',...k.valg.map(v=>v.n),...(H.lvl>=VEJT.begge[0]?['Begge']:[])].map((n,i)=>`<button data-klip="${i}" class="${nu.v===i-1?'on':''}">${n}</button>`).join('')}</div>`:''}`}
   function tryk(q){SFX.ui();if(q==='ind')aabn(selSk);else if(q.startsWith('se:'))aabn(q.slice(3));else if(q==='ud')luk();else aabn(nu.id,+q-1);tegnRul()}
   const uiK=window.uiHook;window.uiHook=(b,d)=>{if(d.klip){tryk(d.klip);return true}return uiK?uiK(b,d):false};
