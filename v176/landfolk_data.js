@@ -1,0 +1,41 @@
+/* DREADKNELL: folkene ude i landene, hvad de siger, og hvad de har brug for. Reglerne og trinnene er forklaret i landfolk.js.
+   ved: omtrent hvor de bor, i landets felter. landfolk.js finder det nærmeste gode sted. ting: det, de har omkring sig, og hjem: det, der står, hvor man følger dem hen. [ting, dx, dy, størrelse, spærrer]
+   hej: det første, de siger, når man kommer forbi. ord: når de ikke har brug for noget. efter: når de har fået hjælp (med: den opgave, det handler om, når de ikke selv har en).
+   q: opgaven. t: hvad der er galt. ja og nej: svaret på dit svar. imens: mens man er i gang. d: tak. Belønningen r er aldrig kun guld.
+   Nye ord skal have en linje i en.js og en stemme (LANDSTEMME i fort_linjer.js). To i samme land må ikke have den samme stemme. */
+landFolk('mark',
+  {id:'oluf',n:'Oluf',look:'knight',ved:[57,62],ting:[['grav',-1.6,-1.2,1,1],['grav',.1,-2,1,1],['saek',1.7,-.8,.9],['candles',-.7,-1.5]],
+    hej:'Hov. Du trækker vejret. Det er der ikke mange her, der gør.',
+    ord:['Jeg har gravet her i fyrre år. De plejer at blive liggende.'],
+    efter:['Der er stille i jorden igen. Det er sådan, jeg kan lide den.','Tre sten denne gang. Og så satte jeg mig på dem.','Kom forbi en anden gang. Bare ikke for tidligt, hvis du forstår.'],
+    q:{id:'l_oluf',n:'Den tomme grav',t:'Jeg har gravet grave her i fyrre år, og i morges var en af dem tom.\nIngen har gravet den op. Den er skubbet op nedefra. Det var Sorte Anders, der lå i den, og ham var der ingen, der savnede.\nHans støvler har sat spor hele vejen. Vil du lægge ham ned igen?',
+      ja:'Godt. Følg støvlerne. Han trak altid på det venstre ben.',nej:'Det forstår jeg godt. Jeg bliver her og holder øje med de andre.',imens:'Sporene går den vej. Han kan ikke være nået langt med det ben.',
+      d:'Er det gjort? Så ruller jeg tre sten oven på ham. To var åbenbart ikke nok.',r:{item:it(2,'a')},
+      trin:[{k:'spor',ved:[78,71],go:'Følg støvlesporene fra den tomme grav',ord:'Dybe spor af støvler. Det ene ben slæber efter det andet.',slut:'Sporene holder op. Han står stille og venter på nogen.'},
+        {k:'jagt',her:1,f:'brute',navn:'Sorte Anders',mods:['staerk'],hp:1.5,go:'Læg Sorte Anders i jorden igen'}]}},
+  {id:'sidsel',n:'Sidsel',look:'witch',ved:[56,76],ting:[['saek',.9,-.6,.8]],hjem:[['telt',-1.8,-1.6,1.1,1],['baalsted',2.4,-1.3,.9,1],['krukke',-.4,-1.8,1],['saek',.6,-1.7,.9]],
+    hej:'Vent! Du har et sværd. Må jeg spørge dig om noget?',
+    ord:['Jeg går ikke længere alene. Ikke i mørke.'],
+    efter:['Bålet brænder hele natten nu. Så kan min bror se, hvor vi bor.','Jeg har lagt et sted til dig ved ilden. Det er dit, når du vil.','Min bror gik ind i skoven for tre dage siden. Han hedder Anton. Hvis du møder ham, så sig, at jeg er hjemme.'],
+    q:{id:'l_sidsel',n:'Vejen hjem',t:'Jeg har gået i ring siden i går. Vores plads ligger derovre, men der står nogen på stien, og de vender sig hver gang, jeg træder på en gren.\nJeg kan godt finde vej. Jeg tør bare ikke gå den alene. Vil du gå med mig hjem?',
+      ja:'Tak. Jeg går forrest. Bliv tæt på, ja?',nej:'Nej. Nej, det er klart. Så venter jeg, til der kommer en anden.',imens:'Er du klar? Jeg går, når du går.',
+      d:'Der er vores telt. Det står her endnu. Nu tænder jeg op, og så slukker jeg ikke igen. Tag dem her, de var min fars.',r:{item:it(2,'b'),pots:2},
+      trin:[{k:'foelg',ved:[13,75],go:'Følg Sidsel hjem',bag:[.4,.78],amb:3,bange:'Bag dig! Jeg bliver her!',snak:['Min far sagde altid, at man ikke skulle tælle gravene. Jeg er nået til nitten.','Hørte du det? Nej. Det var bare vinden. Sig, at det var vinden.','Der er røg! Nej, det er tåge. Men vi er tæt på nu.']}]}},
+  {id:'kirsten',n:'Kirsten',look:'witch',tint:[.3,.3,.42,.7],ved:[63,21],ting:[['klokke',-1.4,-1.2,.5,1],['candles',-.6,-1.5],['bench',1.6,-1,.9,1]],
+    hej:'Du der. Du har et ærligt ansigt. Det er sjældent her.',
+    ord:['Min mand ringede deroppe i tredive år. Nu er det mig, der hører efter.'],
+    efter:['Jeg ringer med den hver aften. Ét slag for ham og ét for dig.','Den, der lyver, ser altid på ens hænder. Husk det.','Jeppe kommer med fisk om søndagen nu. Jeg siger tak. Jeg tæller også mine skeer.'],
+    q:{id:'l_kirsten',n:'Den lille sølvklokke',t:'Min mand var klokker. Det eneste, jeg har efter ham, er en lille klokke af sølv, og i nat blev den stjålet.\nKun to har været her: Jeppe, der fisker, og Mogens, der har får. De siger begge to, at det var den anden.\nEn af dem lyver. Vil du finde ud af hvem?',
+      ja:'Jeppe bor nede ved dammen. Mogens går ved Hængetræet. Lyt efter det, de ikke siger.',nej:'Så sidder jeg her lidt endnu. Den, der har taget den, sover nok heller ikke.',imens:'Har du talt med dem begge to? Skynd dig ikke. En løgn bliver ringere af at vente.',
+      r:{sp:1},
+      trin:[{k:'hoer',go:'Hør, hvad Jeppe og Mogens siger',hvem:{jeppe:'Mig? Jeg har siddet ved dammen og fisket hele natten! Jeg fangede ni. Mogens gik forbi med noget under kappen. Noget, der klirrede.',mogens:'Et af mine lam var væk, så jeg gik rundt med lygten hele natten. Jeg kom forbi dammen ved midnat. Der sad ingen. Mere ved jeg ikke.'}},
+        {k:'find',ved:[[71,44]],m:'saek',s:1.2,lab:'Jeppes fiskegrej',go:'Se på Jeppes fiskegrej ved dammen',ord:['En fiskestang og et tomt net. Der er spindelvæv på snøren, og nettet er knastørt.']},
+        {k:'dom',go:'Fortæl Kirsten, hvem der lyver',t:'Du har set dem begge i øjnene nu. Hvem af dem lyver?',o:[
+          ['Jeppe lyver','Spindelvæv på snøren. Ni fisk, sagde han! Jeg gik derned, og han gav mig klokken, før jeg havde åbnet munden. Hør, hvor fint den synger.'],
+          ['Mogens lyver','Det sagde jeg til Mogens, og han gik uden et ord. Næste morgen lå klokken på mit trin, og den lugtede af fisk. Det var Jeppe. Men uden dig havde han aldrig fået dårlig samvittighed.']]}]}},
+  {id:'jeppe',n:'Jeppe',look:'cult',tint:[.3,.4,.42,.7],ved:[62,43],med:'l_kirsten',ting:[['toende',-1.3,-.9,.9,1],['krukke',1.2,-1.1,.9]],
+    ord:['Fiskene bider ikke. De er begyndt at kigge på mig i stedet.','Der er langt til bunden af den dam. Længere, end der burde være.'],
+    efter:['Jeg har sagt undskyld. To gange. Hun lod mig gøre det tre.','Nu fisker jeg faktisk. Det er meget sværere, end jeg troede.']},
+  {id:'mogens',n:'Mogens',look:'cult',tint:[.42,.36,.26,.7],ved:[31,27],med:'l_kirsten',ting:[['braende',-1.5,-1,.9,1],['lygte',1.4,-1.1,1,1]],
+    ord:['Jeg havde tolv får. Nu har jeg elleve og en, der ikke vil kigge på mig.','Hold dig fra træet derovre. Fårene gør, og de er klogere end os.'],
+    efter:['Lammet kom selv hjem. Det havde en klokke om halsen, som jeg ikke har givet det.','Jeg er ikke vred på Jeppe. Fårene er.']});
