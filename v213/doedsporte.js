@@ -71,14 +71,16 @@ const gaaDp=gaa;gaa=function(q){if(q.til!=='doedsport')return gaaDp(q);const a=G
   if(!H.laan&&!portFundet(a))(H.porte=H.porte||{})[a]={n:0,lv:0,s:[q.x,q.y]};aabnPort(a);gaaDp(q)};
 /* porten står samme sted hver gang, så man kan huske den og komme tilbage: lodtrækningen er fast, kun det, der hører til landet selv, ser den efter, og når porten er fundet, husker helten stedet (s) */
 function portPlads(a){const r=rng(seedOf('doedsport'+a)),V=G.vejAf,S_=window.VIDDER_?(VIDDER_()[a]||{steder:[]}).steder:[],fast=[...G.gates,G.way,...S_],h=portGemt(a).s;if(h&&naa(...h))return{x:h[0],y:h[1]};
+  const D=(LAND[a]||{}).doed;if(D&&G.naas)for(let m=0;m<=10;m++)for(let j=-m;j<=m;j++)for(let i=-m;i<=m;i++){if(Math.max(Math.abs(i),Math.abs(j))!==m)continue;const x=D[0]+i,y=D[1]+j;let fri=naa(x+.5,y+.5)&&!iVand(x,y);for(let v=-2;v<=2&&fri;v++)for(let u=-2;u<=2;u++)if(G.g[(y+v)*N+x+u]!==1){fri=false;break}if(fri)return{x:x+.5,y:y+.5}}   // et land med sin egen form siger selv hvor
+ 
   for(let l=DOEDSP.luft,n=0;n<2400;n++){if(n%600===599)l*=.75;const x=5+Math.floor(r()*(N-11)),y=5+Math.floor(r()*(N-11)),s={x:x+.5,y:y+.5};if(!naa(s.x,s.y)||V&&V[y*N+x]<VERDEN.fri.vej||iVand(s.x,s.y))continue;let fri=1;for(let v=-2;v<=2&&fri;v++)for(let u=-2;u<=2;u++)if(G.g[(y+v)*N+x+u]!==1){fri=0;break}
     if(fri&&!fast.some(q=>dist(q,s)<l*(q.ud?2:1))&&!lfFaste().some(q=>dist(q,s)<6))return s}return null}
 const portFundet=a=>!!(H.porte||{})[a];
 /* ligger først i rækken, så alt det, der skiftes ud hver gang (revner, huler, folk), finder plads uden om porten */
 HOOK.unshift((t,d)=>{if(!H||!G)return;
   if(t==='build'&&G.land&&PORTE[G.area]&&!rolig()){const a=G.area,c=portPlads(a),n=portTrin(a);if(!c)return;const D=PORTE[a];
-    G.gates.push({x:c.x,y:c.y,til:'doedsport',op:1,n:'Dødsport: '+D.sted,krav:portKrav(a),trin:n,lv:portKamp(a),c:DOEDSP.c});G.hs.push(c);G.lights.push({x:c.x,y:c.y,r:6,i:1.2,c:'lava'});
-    for(const s of[-1.5,1.5]){G.props.push({m:'obelisk',x:c.x+s,y:c.y-.4,r:0,s:.8});G.props.push({m:'candles',x:c.x+s*1.1,y:c.y+.7,r:s})}for(let i=0;i<4;i++)G.props.push({m:i%2?'bones':'rubble',x:c.x+Math.cos(i*1.7+.4)*1.7,y:c.y+Math.sin(i*1.7+.4)*1.3,r:i,s:.9});
+    G.gates.push({x:c.x,y:c.y,til:'doedsport',op:1,n:'Dødsport: '+D.sted,krav:portKrav(a),trin:n,lv:portKamp(a),c:DOEDSP.c});G.hs.push(c);
+    for(const[u,v]of[[1.5,-.9],[-.9,1.5]])G.props.push({m:'candles',x:c.x+u,y:c.y+v,r:u});G.props.push({m:'bones',x:c.x+1.5,y:c.y+.5,r:1,s:.9},{m:'bones',x:c.x-.2,y:c.y+1.7,r:3,s:.8});   // selve porten: nedting.js og nedgange.js
     G.pots=G.pots.filter(o=>dist(o,c)>2);G.foes=G.foes.filter(e=>dist(e,c)>5||e.boss||e.bounty);
     if(senest[a]==='doedsport'&&portNu){const s=taet({x:c.x,y:c.y+1.6},.8),p=G.p;p.x=G.start.x=s.x;p.y=G.start.y=s.y}return}
   if(t==='enter'&&G.area==='doedsport'&&portNu){const q=portNu;G.goal=[FOES[PORTE[q.a].k].n,'Fæld herren, eller gå op igen'];toast(PORTE[q.a].sted,'Trin '+q.trin+(q.regler.length?': '+q.regler.map(k=>RULES[k][0]).join(' og '):''),DOEDSP.tx);if(G.boss){const t=q.trin-1;G.boss.hp=G.boss.max*=DOEDSP.liv*(1+DOEDSP.trin.liv*t);G.boss.dmg*=DOEDSP.skade*(1+DOEDSP.trin.skade*t)}return}

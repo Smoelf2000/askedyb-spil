@@ -38,7 +38,8 @@ const VIDT={
       {k:'fange',n:'Tidevandspælen',ord:'Bundet til lavvande. Vandet stiger',byg:byg_(({kreds,til,lys})=>{kreds('post',7,4,1.5);til('Q_busk',3,-3,1.3);lys(2,-1,{cold:1});lys(-1.6,-1,{cold:1})})},
       {k:'hul',n:'Smuglerkløften',ord:'Tovet hænger der endnu',byg:byg_(({til})=>{til('sten',-3,-3,2.4);til('sten',2,-4,2.9);til('sten2',4,-1,2.4);til('post',-3,1,1.4);til('kasse',3,2,1.1)})},
       {k:'last',n:'Den strandede båd',ord:'Lasten er tør. Næsten',byg:byg_(({til,lys,bunke})=>{til('baad',-1,-1,1.35,1,.5);til('post',3,-1,1.3);lys(1.7,.6);bunke(2.4,2.4,6,['toende','kasse','saek'])})},
-      {k:'ro',n:'Muslingehaven',ord:'Havet kommer herop for at hvile',byg:byg_(({kreds,lys})=>{kreds(['Q_vifte','Q_busk'],8,4,1.5);lys(-1.2,-.6,{cold:1,lr:6});lys(2.2,-.6,{cold:1,lr:6})})}],
+      {k:'ro',n:'Muslingehaven',ord:'Havet kommer herop for at hvile',byg:byg_(({kreds,lys})=>{kreds(['Q_vifte','Q_busk'],8,4,1.5);lys(-1.2,-.6,{cold:1,lr:6});lys(2.2,-.6,{cold:1,lr:6})})},
+      {id:'vrag',k:'taarn',n:'Skibsvraget',ord:'Lasten nåede aldrig i land. Mandskabet gjorde',byg:byg_(({til,lys,bunke,kreds})=>{til('mast',-1,-2,.8,0,.6);for(let i=-2;i<=2;i++)til('Q_spant',i*2.1,-1.5,2.7-Math.abs(i)*.4,Math.abs(i)<2?-1:0,Math.PI/2);til('baad',4,4,.9,0,.7);kreds('bones',5,3.4,1.3,-1);lys(1.4,1.6);lys(-1.8,1.2,{cold:1});bunke(3.6,-.4,6,['toende','kasse'])})}],
     sidst(o){spredt(o,'Q_busk',20,{s:[.8,1.4]});spredt(o,'Q_vifte',9,{s:[.9,1.4]});spredt(o,['sten','sten2'],24,{s:[.9,1.7]});spredt(o,'post',9);spredt(o,'Q_spant',5,{gap:2,s:[1,1.4]});const V=G.vand;for(let i=0,t=0;V&&i<34&&t<900;t++){const x=ri(6,N-7),y=ri(6,N-7),k=y*N+x;if(!V[k]||o.g[k]!==1||G.vejAf[k]<4)continue;i++;const m=pick(['sten2','sten','Q_busk']);o.P(m,x+.5,y+.5,{s:rnd(.8,1.5),h:-.35});o.g[k]=2}}},
   vidde:{hoved:[[[3,22],[10,22],[24,32],[40,21],[54,13],[54,8]],[[40,21],[47,39],[56,33]]],tael:2.1,klip:[18,2.6,5],
     steder:[{k:'lejr',n:'Pelsjægernes lejr',ord:'Bålet brænder. Ingen fryser mere',byg:byg_(({til,baal,bunke})=>{til('telt',-3,-2,1.25,0,.8);til('telt',2,-3,1.25,0,2.4);til('telt',-3,2,1.1,0,-.3);baal();til('fane',3,2,1.2);bunke(3.4,-.6,5,['saek','kasse'])})},
@@ -97,13 +98,14 @@ Object.assign(VIDT,{
       {k:'ro',n:'Udsigten',ord:'Herfra kan man se alt det, man har gået',byg:byg_(({til,lys})=>{til('bench',0,-2,1.2);til('gran',-3,-3,1.5);til('gran',3,-3,1.3);til('statue',4,1,1.2,0,-1.5);lys(-1.6,-.6);lys(2.4,-.6)})}],
     sidst(o){const K=['krystal_l','krystal_b','krystal_r'];spredt(o,'gran',32,{s:[1,1.5]});spredt(o,K,18,{gap:1,s:[.8,1.4],lamp:{cold:1,skjult:1,lr:4.2,li:1}});spredt(o,['sten','sten2'],24,{s:[1,1.9]});spredt(o,'rubble',14,{soft:1});spredGraes(o,120)}}});
 /* klipperne får faste pladser af landets eget frø: aldrig på en hovedvej, ved en port eller et sted */
-function klipLaeg(L,S,[n,a,b]){const r=rng(L.fro*7+3),K=[],fast=[...L.ud,...L.porte,...L.plads.map(([x,y])=>({x,y})),{x:L.sten[0],y:L.sten[1]},...SEGL.filter(s=>LAND[s.a]===L)],vej=(x,y)=>{let m=99;for(const v of L.hoved)for(let i=1;i<v.length;i++){const[ax,ay]=v[i-1],[bx,by]=v[i],d=(bx-ax)**2+(by-ay)**2,t=clamp(((x-ax)*(bx-ax)+(y-ay)*(by-ay))/(d||1),0,1);m=Math.min(m,Math.hypot(ax+(bx-ax)*t-x,ay+(by-ay)*t-y))}return m};
-  for(let t=0;t<3000&&K.length<n;t++){const x=9+r()*78|0,y=9+r()*78|0,q=a+r()*(b-a);if(vej(x,y)<q+4||S.some(s=>Math.hypot(s.x-x,s.y-y)<q+7.5)||fast.some(s=>Math.hypot(s.x-x,s.y-y)<q+4.5)||(L.aaben.soe||[]).some(s=>Math.hypot(s[0]-x,s[1]-y)<s[2]+q+2)||K.some(k=>Math.hypot(k[0]-x,k[1]-y)<k[2]+q+4.5))continue;K.push([x,y,Math.round(q*10)/10])}return K}
-function vidLand(a){const D=VIDT[a],L=LAND[a],om=v=>v.map(VIDP),ens=(p,q)=>p.length===q.length&&p.every((c,i)=>c[0]===q[i][0]&&c[1]===q[i][1]);L.n=96;L.tael=D.tael;
+function klipLaeg(L,S,[n,a,b],F){const r=rng(L.fro*7+3),K=[],fast=[...L.ud,...L.porte,...L.plads.map(([x,y])=>({x,y})),{x:L.sten[0],y:L.sten[1]},...SEGL.filter(s=>LAND[s.a]===L)],vej=(x,y)=>{let m=99;for(const v of L.hoved)for(let i=1;i<v.length;i++){const[ax,ay]=v[i-1],[bx,by]=v[i],d=(bx-ax)**2+(by-ay)**2,t=clamp(((x-ax)*(bx-ax)+(y-ay)*(by-ay))/(d||1),0,1);m=Math.min(m,Math.hypot(ax+(bx-ax)*t-x,ay+(by-ay)*t-y))}return m};
+  for(let t=0;t<3000&&K.length<n;t++){const x=9+r()*(L.n-18)|0,y=9+r()*(L.n-18)|0,q=a+r()*(b-a);if(F&&F.kyst[y*F.n+x]<q+6||vej(x,y)<q+4||S.some(s=>Math.hypot(s.x-x,s.y-y)<q+7.5)||fast.some(s=>Math.hypot(s.x-x,s.y-y)<q+4.5)||(L.aaben.soe||[]).some(s=>Math.hypot(s[0]-x,s[1]-y)<s[2]+q+2)||K.some(k=>Math.hypot(k[0]-x,k[1]-y)<k[2]+q+4.5))continue;K.push([x,y,Math.round(q*10)/10])}return K}
+function vidLand(a){const D=VIDT[a],L=LAND[a],F=(window.UDEN_FORM?{}:FORMT)[a],om=v=>v.map(VIDP),ens=(p,q)=>p.length===q.length&&p.every((c,i)=>c[0]===q[i][0]&&c[1]===q[i][1]);L.n=96;L.tael=D.tael;
+  if(F){formLand(a,L);L.form=1}else{
   L.veje=[...D.hoved,...L.veje.filter((v,i)=>!(D.uden||[]).includes(i)&&!D.hoved.some(h=>ens(v,h)))].map(om);L.hoved=L.veje.slice(0,D.hoved.length);L.pletter=L.pletter.map(([x,y,r,e])=>[...VIDP([x,y]),r*1.5,e]);L.plads=om(L.plads);L.sten=VIDP(L.sten);
-  for(const q of[...L.ud,...L.porte]){q.x=VID(q.x);q.y=VID(q.y)}for(const s of SEGL)if(s.a===a){s.x=VID(s.x);s.y=VID(s.y)}
-  const P=VIDSTED[a]||[],S=D.steder.map((s,i)=>({id:s.k,...s,x:(P[i]||[0])[0],y:(P[i]||[0,0])[1],...(s.k==='last'||s.k==='ro'?{ro:1}:{})}));VIDDER[a]={steder:S};
-  const A=L.aaben;L.aaben={...A,r:D.r||44,flok:0,kister:3,soe:D.soe||(A.soe||[]).map(([x,y,r])=>[...VIDP([x,y]),r*1.4])};L.aaben.klip=klipLaeg(L,S,D.klip);if(L.bakke)L.bakke={...L.bakke,l:L.bakke.l*1.35};
+  for(const q of[...L.ud,...L.porte]){q.x=VID(q.x);q.y=VID(q.y)}for(const s of SEGL)if(s.a===a){s.x=VID(s.x);s.y=VID(s.y)}}
+  const P=F?F.steder.map(p=>fp(a,...p)):VIDSTED[a]||[],S=D.steder.map((s,i)=>({id:s.k,...s,x:(P[i]||[0])[0],y:(P[i]||[0,0])[1],...(s.k==='last'||s.k==='ro'?{ro:1}:{})}));VIDDER[a]={steder:S};
+  const A=L.aaben;L.aaben={...A,r:D.r||44,flok:0,kister:3,soe:D.soe||(A.soe||[]).map(([x,y,r])=>[...VIDP([x,y]),r*1.4])};L.aaben.klip=klipLaeg(L,S,F?F.klip:D.klip,F&&formAf(a));if(L.bakke)L.bakke={...L.bakke,l:L.bakke.l*1.35};
   const T=THEMES[a];if(D.tema){if(D.tema.amb)T.amb=T.amb.map(v=>v*D.tema.amb);if(D.tema.bund)T.bund=D.tema.bund}
   // en sti hen til hvert sted fra det nærmeste punkt på en vej
   for(const s of S){let b=null,m=99;for(const v of L.veje.slice())for(let i=1;i<v.length;i++)for(let t=0;t<=1;t+=.1){const x=v[i-1][0]+(v[i][0]-v[i-1][0])*t,y=v[i-1][1]+(v[i][1]-v[i-1][1])*t,d=Math.hypot(x-s.x,y-s.y);if(d<m){m=d;b=[Math.round(x),Math.round(y)]}}if(b&&m>5&&m<40&&!D.udenSti)L.veje.push([b,[Math.round(b[0]+(s.x-b[0])*(1-4/m)),Math.round(b[1]+(s.y-b[1])*(1-4/m))]])}
@@ -112,7 +114,6 @@ function vidLand(a){const D=VIDT[a],L=LAND[a],om=v=>v.map(VIDP),ens=(p,q)=>p.len
 const VIDSTED={
   skov:[[25,76],[66,70],[81,44],[23,14],[68,12],[13,46],[41,37]],
   slagge:[[15,73],[50,76],[82,67],[46,13],[74,39],[13,20],[43,43]],
-  kyst:[[20,76],[58,42],[78,21],[37,21],[83,82],[12,45],[53,74]],
   vidde:[[16,54],[40,83],[76,76],[54,54],[76,36],[12,20],[46,19]],
   lund:[[13,13],[54,19],[76,83],[50,69],[80,50],[27,38],[18,83]],
   mose:[[64,15],[59,59],[78,82],[82,42],[31,74],[33,13],[27,45]],

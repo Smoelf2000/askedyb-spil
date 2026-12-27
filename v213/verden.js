@@ -42,7 +42,7 @@ const landAf=a=>VEJ.includes(a)?a:AREAS[a]&&AREAS[a].hjem||'camp';
 /* ---------- Terrænet ---------- */
 /* hvor langt der er fra hvert felt til en hovedvej */
 function vejAfstand(D){const W=Math.SQRT2,til=(k,q,v)=>{if(D[q]+v<D[k])D[k]=D[q]+v};for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const k=y*N+x;til(k,k-1,1);til(k,k-N,1);til(k,k-N-1,W);til(k,k-N+1,W)}for(let y=N-2;y>0;y--)for(let x=N-2;x>0;x--){const k=y*N+x;til(k,k+1,1);til(k,k+N,1);til(k,k+N+1,W);til(k,k+N-1,W)}}
-const flokLuft=()=>G.vejAf?VERDEN.fri.flok:VERDEN.flok.afstand;   // på de vide lande er der mere luft mellem flokkene
+const flokLuft=()=>G.vejAf?Math.max(VERDEN.fri.flok,(LAND[G.area]||{}).luft||0):VERDEN.flok.afstand;   // på de vide lande er der mere luft mellem flokkene
 let ankom=null;const senest={},kort={};   // hvor man kommer fra, sidste indgang pr. område, og det kort, man har set i dag
 function land(a){
   const L=LAND[a],r0=R;base(a,0);const g=G.g=new Uint8Array(N*N),room=G.room=new Uint8Array(N*N),E=G.earth=new Float32Array(N*N),T=G.hgt=new Float32Array(N*N),res=new Uint8Array(N*N),pl=new Uint8Array(N*N);G.land=1;G.vand=null;G.bakke=landBakke(L);G.ruiner=G.uruin=0;G.gates=[];G.rooms=[];R=rng(L.fro);
@@ -75,19 +75,19 @@ function land(a){
     for(const q of L.porte){const{x,y}=q,A=AREAS[q.a];for(let j=-1;j<=3;j++)for(let i=-2;i<=2;i++){const k=(y+j)*N+x+i;if(j<2||Math.abs(i)<2){if(!g[k])g[k]=1;E[k]=0;res[k]=1}}
       const s=q.stor?1.6:1.2;P('arch',x+.5,y-.45,{r:0,s});for(const i of[-2,2]){g[(y-1)*N+x+i]=2;P(q.stor?'pillar':'stub',x+.5+i,y-.5,{r:0});g[y*N+x+i]=2;P('brazier',x+.5+i,y+.5,{r:0,s:.85});lamp(x+.5+i,y+.5,{cold:q.c[2]>.8&&q.c[0]<.4,vio:q.c[2]>.8&&q.c[0]>.4,li:1.1})}for(let i=-1;i<=1;i++)g[(y-1)*N+x+i]=3,T[(y-1)*N+x+i]=.2;
       G.gates.push({x:x+.5,y:y+.45,til:q.a,c:q.c,n:A.n,laas:laast(q.a)})}
-    for(const q of L.ud){const e={x:q.x+.5,y:q.y+.5,til:q.til,n:AREAS[q.til].n,ud:1,laas:laast(q.til),c:[.55,.75,1]};G.gates.push(e);const hor=q.x<5||q.x>N-6;for(const s of[-1,1]){const x=q.x+.5+(hor?(q.x<5?1.6:-1.6):s*1.55),y=q.y+.5+(hor?s*1.55:q.y<5?1.6:-1.6);P('brazier',x,y,{r:0,s:.7});lamp(x,y,{h:.8,s:.8,lr:6,li:1})}}
+    for(const q of L.ud){const e={x:q.x+.5,y:q.y+.5,til:q.til,n:AREAS[q.til].n,ud:1,laas:laast(q.til),c:[.55,.75,1]};G.gates.push(e);const hor=q.x<5||q.x>N-6,I=q.ind;e.ind=I;for(const s of[-1,1]){const x=q.x+.5+(I?I[0]*1.6-I[1]*s*1.55:hor?(q.x<5?1.6:-1.6):s*1.55),y=q.y+.5+(I?I[1]*1.6+I[0]*s*1.55:hor?s*1.55:q.y<5?1.6:-1.6);P('brazier',x,y,{r:0,s:.7});lamp(x,y,{h:.8,s:.8,lr:6,li:1})}}
     {const[x,y]=L.sten;take(x,y,2);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const k=(y+j)*N+x+i;g[k]=1;E[k]=0}G.way={x:x+.5,y:y+.5,a,paa:(H.sted||{})[a]};P('waystone',x+.5,y+.5,{r:0});G.lights.push({x:x+.5,y:y+.5,r:5,i:1,c:'cold'})}
     // ruinerne først, for de skal bruge mest plads. Før blev de sat sidst, og 17 af dem fandt aldrig et sted at stå
     {const ting={Z,put,house,jars,cell,lamp,P,take,clear,g,HOME},nej=()=>null;PYNT[a]({...ting,put:nej,jars:nej,cell:nej,P:nej,lamp:nej});PYNT[a]({...ting,house:nej})}
     for(const z of Z){put(z,'sten2',5,{soft:1,s:[.8,1.4]});put(z,'rubble',3,{soft:1});for(let i=0;i<z.e*42*M;i++){const c=cell(z,0,8);if(c&&E[c[1]*N+c[0]]>.35){const q=ri(1,3);for(let k=0;k<q;k++)P('graes',c[0]+rnd(.1,.9),c[1]+rnd(.1,.9),{s:rnd(.8,1.5)})}}jars(z,2,[2,4])}
     for(let k=0;k<N*N;k++)if(g[k]===1&&!room[k]&&R()<.03){const x=k%N+.5,y=(k/N|0)+.5;if(R()<.5)heap(x,y,ri(1,3),HOME);else{P('candles',x,y);lamp(x,y,{s:.3,h:.36,lr:3,li:.8})}}
-    G.naas=flood();
+    vandSpaer(g);G.naas=flood();
     G.plads=(L.plads||[]).map(([x,y])=>{let b=null,m=99;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const k=(y+j)*N+x+i,d=Math.hypot(i,j);if(d<m&&G.naas[k]&&[1,-1,N,-N].every(q=>g[k+q]===1)){m=d;b={x:x+i+.5,y:y+j+.5}}}return b}).filter(Boolean);
   }finally{R=r0}
   G.pots=G.pots.filter(o=>G.naas[(o.y|0)*N+(o.x|0)]&&!iVand(o.x,o.y)&&!G.plads.some(q=>dist(q,o)<1.2)&&!G.gates.some(q=>dist(q,o)<1.6)&&dist(G.way,o)>1.3);
   G.rooms=Z.map(z=>({x:Math.max(3,z.x-z.r*.75|0),y:Math.max(3,z.y-z.r*.75|0),w:z.r*1.5|0,h:z.r*1.5|0,cx:z.x,cy:z.y,z}));
   // hvor helten kommer ind
-  const fra=ankom||senest[a]||L.start;ankom=null;senest[a]=fra;const q=G.gates.find(q=>q.til===fra);let s;if(fra==='sten'||!q)s={x:G.way.x+.9,y:G.way.y+1.1};else s=q.ud?{x:q.x+(q.x<6?2.2:q.x>N-7?-2.2:0),y:q.y+(q.y<6?2.2:q.y>N-7?-2.2:0)}:{x:q.x,y:q.y+1.5};
+  const fra=ankom||senest[a]||L.start;ankom=null;senest[a]=fra;const q=G.gates.find(q=>q.til===fra);let s;if(fra==='sten'||!q)s={x:G.way.x+.9,y:G.way.y+1.1};else s=q.ind?{x:q.x+q.ind[0]*2.4,y:q.y+q.ind[1]*2.4}:q.ud?{x:q.x+(q.x<6?2.2:q.x>N-7?-2.2:0),y:q.y+(q.y<6?2.2:q.y>N-7?-2.2:0)}:{x:q.x,y:q.y+1.5};
   // står der noget lige inden for porten, så det nærmeste frie felt, man kan gå videre fra
   if(!open(s.x,s.y)&&q){let b=null,m=99;for(let y=(q.y|0)-5;y<=q.y+5;y++)for(let x=(q.x|0)-5;x<=q.x+5;x++){const e=dist(q,{x:x+.5,y:y+.5});if(e>1.9&&e<m&&open(x+.5,y+.5)&&G.naas[y*N+x]){m=e;b={x:x+.5,y:y+.5}}}if(b)s=b}
   if(!open(s.x,s.y))s={x:L.veje[0][0][0]+.5,y:L.veje[0][0][1]+.5};G.start=s;
@@ -104,7 +104,7 @@ function kryptMur(q){if(!window.GFX||!GFX.inner)return;const x=q.x|0,y=q.y|0,g=G
 /* ---------- Fjender, kister og hændelser: nye, hver gang man kommer ---------- */
 const naa=(x,y)=>(!G.land||!G.naas||G.naas[(y|0)*N+(x|0)]===1)&&open(x,y);   // lejren og etagerne har intet kort over, hvad der kan nås
 const niveau=(z,s)=>{const F=G.F,V=G.vejAf,t=V?clamp((dist(z,s)-10)/57*VERDEN.fri.port+V[(z.y|0)*N+(z.x|0)]/VERDEN.fri.langt*clamp((dist(z,s)-10)/14,0,1),0,1):clamp((dist(z,s)-8)/38,0,1);return F.lv+Math.round((F.til+(F.lv-AREAS[G.area].floors[0].lv)-F.lv)*t)};
-function sted(min,o={}){const V=!o.z&&G.vejAf;for(let t=0;t<(V?260:120);t++){let z=o.z||pick(G.rooms).z,x,y;if(V){x=ri(5,N-6)+.5;y=ri(5,N-6)+.5;if(V[(y|0)*N+(x|0)]<VERDEN.fri.vej)continue;z=G.rooms.reduce((b,q)=>dist(q.z,{x,y})-q.z.r<dist(b,{x,y})-b.r?q.z:b,G.rooms[0].z)}else{const a=R()*TAU,d=Math.sqrt(R())*z.r*(z.v||1);x=(z.x+Math.cos(a)*d|0)+.5;y=(z.y+Math.sin(a)*d|0)+.5}if(!naa(x,y)||[1,-1,N,-N].some(k=>G.g[(y|0)*N+(x|0)+k]!==1)||!o.vand&&iVand(x,y))continue;const s={x,y};if([...G.gates,G.way,...G.plads,...(o.fra||[]),...G.chests,...G.things,...G.npcs,...G.hs].some(q=>dist(q,s)<min)||dist(G.start,s)<(o.start||VERDEN.flok.start))continue;s.z=z;return s}return null}
+function sted(min,o={}){const V=!o.z&&G.vejAf;for(let t=0;t<(V?LAND[G.area].form?1100:260:120);t++){let z=o.z||pick(G.rooms).z,x,y;if(V){x=ri(5,N-6)+.5;y=ri(5,N-6)+.5;if(V[(y|0)*N+(x|0)]<VERDEN.fri.vej)continue;z=G.rooms.reduce((b,q)=>dist(q.z,{x,y})-q.z.r<dist(b,{x,y})-b.r?q.z:b,G.rooms[0].z)}else{const a=R()*TAU,d=Math.sqrt(R())*z.r*(z.v||1);x=(z.x+Math.cos(a)*d|0)+.5;y=(z.y+Math.sin(a)*d|0)+.5}if(!naa(x,y)||[1,-1,N,-N].some(k=>G.g[(y|0)*N+(x|0)+k]!==1)||!o.vand&&iVand(x,y))continue;const s={x,y};if([...G.gates,G.way,...G.plads,...(o.fra||[]),...G.chests,...G.things,...G.npcs,...G.hs].some(q=>dist(q,s)<min)||dist(G.start,s)<(o.start||VERDEN.flok.start))continue;s.z=z;return s}return null}
 const taet=(c,m)=>{for(let i=0;i<24;i++){const x=c.x+rnd(-m,m),y=c.y+rnd(-m,m);if(naa(x,y)&&walkable(c,{x,y}))return{x,y}}return{x:c.x,y:c.y}};
 function flokHer(c,o={}){const lv=G.lv;G.lv=c.lv=c.lv||niveau(c,LANDPORT());try{const n=G.foes.length;flok(c,o.mix||G.F.mix,m=>taet(c,3-m));c.foes=G.foes.slice(n);for(const e of c.foes)e.lv=G.lv}finally{G.lv=lv}}
 const LANDPORT=()=>{const L=LAND[G.area],q=L.ud[0];return{x:q.x,y:q.y}};
@@ -140,12 +140,12 @@ const rolleF=rolle;rolle=function(e,dt){if(e.k!=='tyv')return rolleF(e,dt);const
 
 /* de vejsten, en helt har været ved, før de vågnede af at komme på kortet. Kortet (H.set, marken.js) viser det sikkert: feltet med stenen er kun set, hvis helten har været tæt på.
    Kaldes fra mend i save.js. Et kort fra før landet blev vidt (H.vid under 2) passer ikke til stenens plads og springes over */
-function stenFraKort(h){for(const a in h.set||{}){const L=LAND[a];if(!L||!L.n||(h.sted||{})[a]||(h[a==='mark'?'vid':'vid_'+a]||0)<2)continue;const k=L.sten[1]*L.n+L.sten[0];
+function stenFraKort(h){for(const a in h.set||{}){const L=LAND[a];if(!L||!L.n||(h.sted||{})[a]||(h[a==='mark'?'vid':'vid_'+a]||0)<landUdg(a))continue;const k=L.sten[1]*L.n+L.sten[0];
   let b=0;try{b=atob(h.set[a]).charCodeAt(k>>3)>>(k&7)&1}catch(e){}if(b)(h.sted=h.sted||{})[a]=1}}
 /* Til og med v173 lå købmandens fund for dagen i samme felt som de fundne steder (H.fund), så stederne blev glemt, hver gang der kom et nyt. Nu har det sit eget felt (H.dagF),
    og en helt, det er sket for, får de steder igen, som hans gemte kort viser, at han har været ved */
 function fundFraKort(h){const f=h.fund;if(!f||typeof f!=='object'||f.d===undefined)return;h.dagF={d:f.d,n:f.n,k:f.k||0};const F=h.fund={};for(const a in VIDDER)if(Array.isArray(f[a]))F[a]=f[a];
-  for(const a in VIDDER){const s=(h.set||{})[a],n=LAND[a].n;if(!s||(h[a==='mark'?'vid':'vid_'+a]||0)<2)continue;let b;try{b=atob(s)}catch(e){continue}
+  for(const a in VIDDER){const s=(h.set||{})[a],n=LAND[a].n;if(!s||(h[a==='mark'?'vid':'vid_'+a]||0)<landUdg(a))continue;let b;try{b=atob(s)}catch(e){continue}
     const set=(x,y)=>{const k=y*n+x;return b.charCodeAt(k>>3)>>(k&7)&1};for(const q of VIDDER[a].steder){let j=0,m=0;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){m++;j+=set(q.x+x,q.y+y)?1:0}if(set(q.x,q.y)&&j>m*.7&&!(F[a]||[]).includes(q.id))(F[a]=F[a]||[]).push(q.id)}}}
 
 /* ---------- Porte og veje mellem områderne ----------
@@ -166,9 +166,9 @@ HOOK.push((t,d)=>{if(!H)return;
   if(t==='enter'){const a=G.area;if(!G.safe&&a!=='bane'&&a!=='dag'&&!G.land&&(H.open[a]||0)<G.f+1&&!AREAS[a].kort)H.open[a]=G.f+1;return}
   if(t!=='tick'||G.mode!=='play'||!G.p||G.p.dead)return;const p=G.p;
   if(portRet){const v=styrRet();if(v===null||Math.cos(v-portRet.v)<.5||G.area===portRet.til)portRet=null}
-  for(const q of G.gates||[]){const e=dist(q,p);if(q.skjult){if(e<4.6&&los(q,p)){q.skjult=0;kryptMur(q);ring(q.x,q.y,1.8,[.35,.9,.75],0x60ffd0,6,.6);SFX.item();toast('Du fandt en skjult hule',q.n,'#8fe8cf')}continue}if(!q.klar){if(e>VERDEN.klar&&!(portRet&&q.til===portRet.til))q.klar=1;continue}if(q.grad){if(!(p.ulT>0)&&gennemPort(q,p)){gaa(q);return}continue}if(e>=VERDEN.port||p.ulT>0){q.staa=0;continue}
+  for(const q of G.gates||[]){const e=dist(q,p);if(q.skjult){if(e<4.6&&los(q,p)){q.skjult=0;if(!q.ned)kryptMur(q);ring(q.x,q.y,1.8,[.35,.9,.75],0x60ffd0,6,.6);SFX.item();toast('Du fandt en skjult hule',q.n,'#8fe8cf')}continue}if(!q.klar){if(e>VERDEN.klar&&!(portRet&&q.til===portRet.til))q.klar=1;continue}if(q.grad){if(!(p.ulT>0)&&gennemPort(q,p)){gaa(q);return}continue}if(e>=(q.nedA?NEDT.port:VERDEN.port)||p.ulT>0){q.staa=0;continue}
     // op og revner kræver, at man bliver stående et øjeblik, så man ikke ryger ud midt i en kamp
-    if((q.op||q.til==='revne')&&(q.staa=(q.staa||0)+d)<VERDEN.staa){if(!q.lyst||G.t-q.lyst>1){q.lyst=G.t;ring(q.x,q.y,1.5,q.c||[.5,.3,1],0x8a5aff,5,VERDEN.staa)}continue}
+    if((q.op||q.til==='revne')&&(q.staa=(q.staa||0)+d)<VERDEN.staa){if(!q.lyst||G.t-q.lyst>1){q.lyst=G.t;ring(q.x,q.y,1.5,(portFarve(q)||q).jord||q.c||[.5,.3,1],0x8a5aff,5,VERDEN.staa)}continue}
     q.staa=0;gaa(q);return}
   if(!G.land)return;
   // stenen vågner, når den kommer på kortet, og ikke først helt henne ved den. Ellers står den på kortet som fundet, uden at man kan rejse til den

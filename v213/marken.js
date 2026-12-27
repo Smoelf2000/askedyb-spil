@@ -26,7 +26,7 @@ const VID=v=>v<4?v:v>=60?v+32:Math.round(v*1.5),VIDP=([x,y,...r])=>[VID(x),VID(y
   L.bakke={h:.8,l:19};
   Object.assign(THEMES.mark,{amb:[.21,.245,.3],fall:[.1,.3,.34],bund:{k:'hav',y:-.12,strand:1},klit:{h:.8,ting:[[['grav','kors'],3,.8,1.2],[['trae','trae2'],2.6,1.1,1.8],[['sten2','sten'],5,.9,1.9],[['graes'],13,.8,1.5],[['stub'],1.5,.8,1.2]]}})}
 /* en helt fra før landet blev større: de befriede steder flytter med, og det gamle kort passer ikke mere */
-const landM=land;land=function(a){const K=a==='mark'?'vid':'vid_'+a;if(VIDDER[a]&&H&&(H[K]||0)<2){const D=(H.ryddet||{})[a];for(const k in D||{})D[k]=VIDP(D[k]);if(H.set)delete H.set[a];delete kort[a];H[K]=2}return landM(a)};
+const landM=land;land=function(a){const K=a==='mark'?'vid':'vid_'+a;const U=landUdg(a);if(VIDDER[a]&&H&&(H[K]||0)<U){if(U>2)formFlyt(a);else{const D=(H.ryddet||{})[a];for(const k in D||{})D[k]=VIDP(D[k]);if(H.set)delete H.set[a];delete kort[a]}H[K]=U}return landM(a)};
 
 /* ---------- Det, der står fast ---------- */
 /* et pejlemærke spærrer de felter, det står på */
@@ -48,7 +48,7 @@ function maalPort(a){const m=typeof mainQ==='function'&&H?mainQ():null;if(!m)ret
 /* ild langs hovedvejene, skiftevis på hver side. Den brænder på den vej, der fører til det næste mål. Hovedvej 0 går gennem landet, og de andre går ud fra et af dens punkter */
 function vejIld(a,{P,lamp,g,take,clear},{ild='brazier',kold=0}={}){const L=LAND[a],V=L.hoved,til=maalPort(a),q=til&&[...L.porte.map(p=>({x:p.x,y:p.y,til:p.a})),...L.ud].find(p=>p.til===til),ende=v=>q?Math.hypot(v[v.length-1][0]-q.x,v[v.length-1][1]-q.y):99;
   let mod=0;V.forEach((v,n)=>{if(ende(v)<8&&ende(v)<ende(V[mod]))mod=n});const knæk=mod?V[0].findIndex(p=>p[0]===V[mod][0][0]&&p[1]===V[mod][0][1]):99;
-  V.forEach((v,n)=>{let l=0,side=1;for(let i=1;i<v.length;i++){const[ax,ay]=v[i-1],[bx,by]=v[i],d=Math.hypot(bx-ax,by-ay);for(let t=0;t<d;t+=.5){if((l+=.5)<7)continue;const X=ax+(bx-ax)*t/d,Y=ay+(by-ay)*t/d;let b=null,m=99;
+  V.forEach((v,n)=>{let l=0,side=1;for(let i=1;i<v.length;i++){const[ax,ay]=v[i-1],[bx,by]=v[i],d=Math.hypot(bx-ax,by-ay);for(let t=0;t<d;t+=.5){if((l+=.5)<7)continue;const X=ax+(bx-ax)*t/d,Y=ay+(by-ay)*t/d;let b=null,m=99;if(L.udg&&L.ud.some(q=>Math.hypot(q.x-X,q.y-Y)<11))continue; // porten har sine egne to fakler
       for(let j=-6;j<=6;j++)for(let k=-6;k<=6;k++){const x=(X|0)+k,y=(Y|0)+j,f=y*N+x,s=((x-X)*(by-ay)-(y-Y)*(bx-ax))*side;if(s<=0||!(G.vejAf[f]>=1&&G.vejAf[f]<=1.5)||!clear(x,y,0))continue;const e=Math.hypot(k,j);if(e<m){m=e;b=[x,y]}}
       if(!b)continue;l=0;side=-side;const[x,y]=b;P(ild,x+.5,y+.5,{r:0,s:ild==='krystal_b'?.75:1.2});g[y*N+x]=2;take(x,y,1);if(n===mod||!n&&i<=knæk)lamp(x+.5,y+.5,ild==='brazier'?{h:1.2,s:1.15,lr:7.5,li:.95}:{h:kold?.8:1.9,s:.5,lr:7.5,li:1.1,...(kold?{cold:1,skjult:1}:{})})}}})}
 /* klipperne har store sten på toppen, så man ser dem på afstand */
@@ -91,10 +91,11 @@ function stedFolk(s){const c={x:s.x+.5,y:s.y+.5},ro=rolig(),n=FUND.vagt[ro?0:1],
     else if(slags==='hul'){const p=fri(0,0),q={x:p.x,y:p.y,til:'hule',n:s.n,c:[.35,.8,.7],lv:c.lv,sted:s.id};G.gates.push(q);for(let i=0;i<n-1;i++)vagt(fri(i*4-2,3),let_())}
     const c2={...c,foes:G.foes.slice(f0),sted:s.id};for(const e of c2.foes)e.lv=c.lv;if(!s.ro)G.flokke.push(c2);G.hs.push(c)}finally{G.lv=lv;G.F=F0}}
 let iFjender=0;   // den afstand, der gælder, mens der bliver sat fjender ud. Kort, gåder og fremmede må gerne stå tættere på. Natfolket er to flokke ekstra og må også
-const natM=natfolk;natfolk=function(){iFjender=FUND.nat;try{return natM()}finally{iFjender=0}};
-const livM=liv;liv=function(a,Z,s){const V=VIDDER[a];if(!V)return livM(a,Z,s);iFjender=FUND.luft;try{livM(a,Z,s)}finally{iFjender=0}
+const landLuft=()=>(LAND[G.area]||{}).luft||FUND.luft,stedLuft=(s,l)=>s.ro&&LAND[G.area].form?Math.min(l,13):l;   // et land med sin egen form kan have mere luft (landform.js)
+const natM=natfolk;natfolk=function(){iFjender=FUND.nat+landLuft()-FUND.luft;try{return natM()}finally{iFjender=0}};
+const livM=liv;liv=function(a,Z,s){const V=VIDDER[a];if(!V)return livM(a,Z,s);iFjender=landLuft();try{livM(a,Z,s)}finally{iFjender=0}
   // ingen flok, kiste eller hændelse må stå oven i et af stederne
-  const taet=o=>V.steder.some(s=>Math.hypot(s.x+.5-o.x,s.y+.5-o.y)<FUND.luft),ud=G.flokke.filter(taet),bort=new Set(ud.flatMap(f=>f.foes||[]));G.flokke=G.flokke.filter(f=>!ud.includes(f));G.foes=G.foes.filter(e=>!bort.has(e));
+  const taet=o=>V.steder.some(s=>Math.hypot(s.x+.5-o.x,s.y+.5-o.y)<stedLuft(s,landLuft())),ud=G.flokke.filter(taet),bort=new Set(ud.flatMap(f=>f.foes||[]));G.flokke=G.flokke.filter(f=>!ud.includes(f));G.foes=G.foes.filter(e=>!bort.has(e));
   G.chests=G.chests.filter(c=>!taet(c));
   for(const s of V.steder)stedFolk(s);G.nFoes=G.foes.length;
   G.pots=G.pots.filter(o=>![...G.chests,...G.gates,...G.npcs].some(q=>dist(q,o)<1.2))};
@@ -102,7 +103,7 @@ const livM=liv;liv=function(a,Z,s){const V=VIDDER[a];if(!V)return livM(a,Z,s);iF
 const flokM=flokHer;flokHer=function(c,o){return c.sted?undefined:flokM(c,o)};
 
 /* intet andet tilfældigt flytter ind oven i et af stederne eller for tæt på dem, der allerede står der */
-const stedM=sted;sted=function(min,o={}){const V=!o.z&&videNu();if(!V)return stedM(min,o);const S=iFjender||8,F=iFjender?iFjender-1.5:4;for(let t=0;t<40;t++){const c=stedM(min,o);if(!c)return c;if(!V.steder.some(s=>Math.hypot(s.x+.5-c.x,s.y+.5-c.y)<S)&&!G.foes.some(e=>e.hp>0&&dist(e,c)<F))return c}return null};
+const stedM=sted;sted=function(min,o={}){const V=!o.z&&videNu();if(!V)return stedM(min,o);const S=iFjender||8,F=iFjender?iFjender-1.5:4;for(let t=0;t<40;t++){const c=stedM(min,o);if(!c)return c;if(!V.steder.some(s=>Math.hypot(s.x+.5-c.x,s.y+.5-c.y)<stedLuft(s,S))&&!G.foes.some(e=>e.hp>0&&dist(e,c)<F))return c}return null};
 
 /* ---------- At slippe væk ---------- */
 /* en almindelig fjende husker, hvor den stod. Er den kommet for langt hjemmefra, eller er helten langt væk, vender den om. Rammer man den, er den med igen */

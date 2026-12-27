@@ -39,6 +39,12 @@ window.LANDTING={lav({T,geo,kit,box,turned,V3,merge}){
 
   // fiskeri.js: stangen ligger langs z med grebet i nul, fisken har hovedet mod z, og flåddet står i vandet
   geo.fiskestang=kit([[new T.CylinderGeometry(.034,.044,.62,7).rotateX(Math.PI/2).translate(0,0,.12),[.3,.15,.07]],[new T.CylinderGeometry(.014,.034,2.05,6).rotateX(Math.PI/2).translate(0,0,1.4),[.62,.42,.2]],[new T.CylinderGeometry(.075,.075,.07,9).rotateZ(Math.PI/2).translate(0,-.08,.42),[.3,.29,.27],[110,200,0,0]],...[.9,1.6,2.35].map(z=>[new T.TorusGeometry(.028,.007,4,8).translate(0,-.03,z),[.34,.32,.28],[100,200,0,0]])]);
+  // dammen i lejren: en ring af sten om mørkt vand, med siv og åkander i kanten
+  {q=31;const P=[[new T.CylinderGeometry(2.32,2.32,.02,40).translate(0,.06,0),[.008,.05,.058],[95,0,0,0]],[new T.CylinderGeometry(2.36,2.36,.3,40,1,true).translate(0,.14,0),[.07,.075,.07]]];
+    for(let i=0;i<26;i++){const a=(i+r(-.12,.12))/26*Math.PI*2,h=r(.3,.4),s=r(.27,.31),v=r(.1,.15);P.push([box(.42,h,s*2,0,h/2-.02,0).rotateX(r(-.05,.05)).rotateY(r(-.09,.09)).translate(0,0,2.42).rotateY(a),[v,v*1.02,v*.96],[225,0,0,0]])}
+    for(let i=0;i<6;i++){const a=2.2+i*.13,R_=r(1.75,2.05),h=r(.6,1.05);P.push([new T.CylinderGeometry(.012,.02,h,4).rotateZ(r(-.12,.12)).translate(Math.cos(a)*R_,.15+h/2,Math.sin(a)*R_),[.09,.16,.05]],[new T.CylinderGeometry(.034,.034,.17,6).translate(Math.cos(a)*R_,.15+h,Math.sin(a)*R_),[.13,.07,.03]])}
+    for(const[x,z,s]of[[1.45,.75,.27],[1.05,1.3,.2],[1.7,.15,.17],[-1.35,1.2,.23]])P.push([new T.CylinderGeometry(s,s,.012,12,1,false,.3,5.7).rotateY(x*3).translate(x,.19,z),[.05,.15,.06],[120,0,0,0]]);
+    P.push([new T.ConeGeometry(.07,.09,7).rotateX(Math.PI).translate(1.45,.25,.75),[.62,.42,.5],[150,0,40,0]]);geo.fiskedam=kit(P)}
   geo.flaad=kit([[new T.SphereGeometry(.085,9,6),[.62,.05,.03],[90,0,40,0]],[new T.SphereGeometry(.087,9,3,0,TAU,Math.PI*.55,Math.PI*.45),[.6,.58,.5]],[new T.CylinderGeometry(.012,.012,.2,5).translate(0,.13,0),[.6,.58,.5]]]);
   geo.fisk=kit([[new T.SphereGeometry(.13,10,7).scale(.5,.85,1.9),[.24,.31,.32],[80,130,0,0]],[new T.SphereGeometry(.125,10,5).scale(.46,.62,1.8).translate(0,-.035,.01),[.5,.52,.46],[80,130,0,0]],[new T.ConeGeometry(.13,.2,4).scale(.18,1,1).rotateX(Math.PI/2).translate(0,0,-.3),[.17,.22,.22]],[new T.ConeGeometry(.07,.16,3).scale(.2,1,1).rotateX(-.7).translate(0,.12,-.02),[.17,.22,.22]],...[-1,1].map(s=>[new T.SphereGeometry(.02,5,4).translate(s*.05,.03,.17),[.02,.02,.02],[40,0,0,0]])]);
 

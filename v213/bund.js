@@ -18,12 +18,12 @@ Object.assign(THEMES.vidde,{klit:{h:.8,ting:[[['trae','trae2'],1.8,1,1.6],[['Q_k
 window.BUND=(()=>{
 'use strict';
 let I=null,m=null,flade=null;const M={};
-const HOVED=`uniform sampler2D uFx,uL,uD,uIs;uniform float uT,uFl,uDisS;uniform vec4 uDis;uniform vec3 uSol,uSolC,uFog,uHero,uFall,uWarm,uLava,uKerne;varying vec3 vW;float ns(vec2 p){return texture2D(uFx,p).b;}
+const HOVED=`uniform vec4 uHul[4];uniform sampler2D uFx,uL,uD,uIs;uniform float uT,uFl,uDisS;uniform vec4 uDis;uniform vec3 uSol,uSolC,uFog,uHero,uFall,uWarm,uLava,uKerne;varying vec3 vW;float ns(vec2 p){return texture2D(uFx,p).b;}
   float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
   uniform sampler2D uAfst;uniform float uStrand,uSand;float vade(){return texture2D(uAfst,(vW.xz+16.)/float(textureSize(uAfst,0).x)).g;}
   float langt(){return texture2D(uAfst,(vW.xz+16.)/float(textureSize(uAfst,0).x)).r*8.;} // felter til land
   float strand(){float d=langt();return smoothstep(1.6,.5,d)*smoothstep(.0,.45,d);}
-  vec3 lys(){vec2 u=vW.xz/64.;float inn=step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.);vec4 l=texture2D(uL,u);return(uWarm*l.r*l.r*uFl+vec3(.13,.42,1.)*l.g*l.g)*inn;}\n`;
+  vec3 lys(){vec2 u=vW.xz*6./float(textureSize(uL,0).x);float inn=step(0.,u.x)*step(u.x,1.)*step(0.,u.y)*step(u.y,1.);vec4 l=texture2D(uL,u);return(uWarm*l.r*l.r*uFl+vec3(.13,.42,1.)*l.g*l.g)*inn;}\n`;
 /* hver slags er en funktion, der giver farven. p er stedet, d er afstanden til helten */
 const F={
   hav:`vec2 a=p*.052+vec2(uT*.011,uT*.006),b=p*.121-vec2(uT*.013,-uT*.017);float e=.02,h=ns(a)*.62+ns(b)*.38,hx=ns(a+vec2(e,0.))*.62+ns(b+vec2(e*1.6,0.))*.38-h,hy=ns(a+vec2(0.,e))*.62+ns(b+vec2(0.,e*1.6))*.38-h;
@@ -37,7 +37,7 @@ const F={
   himmel:`float a=ns(p*.013+uT*.0012),b=ns(p*.034-uT*.0021+a*.16),t=smoothstep(.42,.9,a*.62+b*.48);c=mix(vec3(.006,.009,.03),vec3(.06,.055,.2),smoothstep(.2,.8,a))+uFall*vec3(.5,.42,.36)*t*t*.42+vec3(.5,.26,.3)*pow(t,5.)*.5;
     for(int i=0;i<3;i++){float f=1.+float(i)*.8;vec2 q=p*f*.8+float(i)*17.3,g=floor(q),u=fract(q)-.5;vec3 r=fract(sin(vec3(dot(g,vec2(127.1,311.7)),dot(g,vec2(269.5,183.3)),dot(g,vec2(419.2,371.9))))*43758.5);vec2 o=(r.xy-.5)*.7;float l=length(u-o),s=step(.84-float(i)*.05,r.z)*(.3+.7*r.x*r.y*2.);c+=mix(vec3(.7,.8,1.),vec3(1.,.85,.6),r.x)*s*(smoothstep(.055*f,.0,l)*1.3+smoothstep(.3,.0,l)*.05)*(.65+.35*sin(uT*(1.+r.y*2.)+r.x*40.))*(1.-t*.7);}`};
 function stof(k){if(M[k])return M[k];const T=THREE;return M[k]=new T.ShaderMaterial({uniforms:{...I.U,uIs:{value:null},uAfst:{value:null},uStrand:{value:0}},transparent:k==='hav',vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-  fragmentShader:HOVED+`void main(){vec2 p=vW.xz;float d=length(p-uHero.xz-vec2(-4.));vec3 c;float al=1.;{${F[k]}}c*=.25+.75*smoothstep(44.,8.,d);if(uDis.w>0.){float ds=length(vW-cameraPosition),td=1.-exp(-max(ds-uDisS,0.)*uDis.w*1.65);c=mix(c,uDis.rgb+uSolC*pow(max(dot(normalize(vW-cameraPosition),uSol),0.),10.)*.4,td);}gl_FragColor=vec4(min(max(c,0.),vec3(4.)),al);
+  fragmentShader:HOVED+`void main(){vec2 p=vW.xz;for(int i=0;i<4;i++){vec2 h=p-uHul[i].xy;if(abs(h.x-h.y)*.70711<uHul[i].z&&abs(h.x+h.y)*.70711<uHul[i].w)discard;}float d=length(p-uHero.xz-vec2(-4.));vec3 c;float al=1.;{${F[k]}}c*=.25+.75*smoothstep(44.,8.,d);if(uDis.w>0.){float ds=length(vW-cameraPosition),td=1.-exp(-max(ds-uDisS,0.)*uDis.w*1.65);c=mix(c,uDis.rgb+uSolC*pow(max(dot(normalize(vW-cameraPosition),uSol),0.),10.)*.4,td);}gl_FragColor=vec4(min(max(c,0.),vec3(4.)),al);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     }`})}

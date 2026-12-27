@@ -8,7 +8,7 @@ const LANDK={felt:8,skraa:.62,top:44,   // punkter på maleriet pr. halvt felt (
 const LKFARVE={
   mark:[[78,84,50],[112,100,60],[176,154,114],[112,88,62],[52,66,44]],camp:[[104,94,66],[128,112,76],[176,154,114],[104,84,62],[62,74,46]],
   skov:[[42,66,56],[62,82,60],[134,134,112],[70,78,66],[28,58,50]],slagge:[[74,54,46],[104,70,54],[146,116,98],[96,52,34],[56,42,38]],
-  kyst:[[116,122,96],[92,116,102],[184,170,132],[108,100,80],[70,98,72]],vidde:[[196,208,224],[164,182,206],[134,146,168],[104,124,156],[58,84,88]],
+  kyst:[[104,118,74],[88,112,84],[184,170,132],[108,100,80],[70,98,72]],vidde:[[196,208,224],[164,182,206],[134,146,168],[104,124,156],[58,84,88]],
   oerken:[[196,152,92],[214,174,112],[232,204,150],[146,98,56],[92,112,54]],sand:[[190,146,92],[208,168,110],[226,196,146],[140,94,56],[92,104,54]],
   lund:[[96,116,44],[140,134,54],[196,172,118],[112,86,52],[74,110,40]],mose:[[62,80,42],[84,92,48],[142,126,88],[66,62,40],[50,78,42]],
   tinder:[[128,128,148],[156,154,176],[186,180,186],[92,88,116],[62,84,82]],vindeby:[[104,104,104],[122,118,112],[168,156,138],[86,80,80],[66,88,66]],
@@ -31,7 +31,7 @@ const lkZ=()=>LANDK.felt*96/N,lkPt=(x,y,z=lkZ())=>[(x-y+N)*z,(x+y)*z*LANDK.skraa
 const lkLaerred=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const lkSum=()=>{let s=0;const g=G.g;for(let k=0;k<g.length;k++)if(g[k])s+=g[k]*(k%97+1);return s};   // en væg, der åbner sig, ændrer tallet
 /* maler hele stedet og giver plads til andet undervejs (yield) */
-function*lkMal(c){const X=c.getContext('2d'),w=c.width,h=c.height,z=lkZ(),sk=LANDK.skraa,g=G.g,vand=G.vand,V=G.vejAf,A=lkStoejLav(),T=G.theme,navn=Object.keys(THEMES).find(k=>THEMES[k]===T),[F,F2,FV,FK]=LKFARVE[navn]||LKFARVE[''],[U1,U2]=LKUND[(T.bund||{}).k||'']||LKUND[''],u=z/10;
+function*lkMal(c){const X=c.getContext('2d'),w=c.width,h=c.height,z=lkZ(),sk=LANDK.skraa,g=G.g,vand=G.vand,KY=(LAND[G.area]||{}).form&&formAf(G.area).kyst,SAND=[206,184,134],V=G.vejAf,A=lkStoejLav(),T=G.theme,navn=Object.keys(THEMES).find(k=>THEMES[k]===T),[F,F2,FV,FK]=LKFARVE[navn]||LKFARVE[''],[U1,U2]=LKUND[(T.bund||{}).k||'']||LKUND[''],u=z/10;
   // hvor langt der er til land, så kun det, man kan komme til at se, bliver malet
   const D=new Uint8Array(N*N).fill(9),K=[];for(let k=0;k<N*N;k++)if(g[k]){D[k]=0;K.push(k)}for(let i=0;i<K.length;i++){const k=K[i],d=D[k];if(d>5)continue;const x=k%N;for(const q of[x?k-1:-1,x<N-1?k+1:-1,k-N,k+N])if(q>=0&&q<N*N&&D[q]>d+1){D[q]=d+1;K.push(q)}}
   const st=(x,y)=>A[((y&255)<<8)|(x&255)],felt=(px,py)=>{const a=px/z-N,b=(py-LANDK.top)/(z*sk),x=(a+b)/2,y=(b-a)/2,q=(st(px*.8|0,py*1.3|0)-.5)*2.2,r=(st(py*1.3+90|0,px*.8+40|0)-.5)*2.2,i=Math.floor(x+q),j=Math.floor(y+r);return i<0||j<0||i>=N||j>=N?-1:j*N+i};
@@ -40,7 +40,7 @@ function*lkMal(c){const X=c.getContext('2d'),w=c.width,h=c.height,z=lkZ(),sk=LAN
     for(let y=0;y<n;y++){const py=y0+y;for(let px=0;px<w;px++){const k=felt(px,py);if(k<0||D[k]>6)continue;let r,s,b;const fin=A[((py*7&255)<<8)|(px*5&255)],bred=st(px>>1,py*.8|0);
       if(g[k]){if(vand&&vand[k]){const m=.8+bred*.45;r=30*m;s=104*m;b=116*m}
         else if(V&&V[k]===0){const m=.68+fin*.64;r=FV[0]*m;s=FV[1]*m;b=FV[2]*m}
-        else{const m=.66+fin*.44+st(px*2,py*3)*.24,t=bred*1.3-.15;r=(F[0]+(F2[0]-F[0])*t)*m;s=(F[1]+(F2[1]-F[1])*t)*m;b=(F[2]+(F2[2]-F[2])*t)*m;if(V&&V[k]<1.5){r+=14;s+=10;b+=4}}
+        else{const m=.66+fin*.44+st(px*2,py*3)*.24,t=bred*1.3-.15,e=KY?clamp(1.25-KY[k]/5.5,0,1):0,B_=(a,i)=>(a+(SAND[i]-a)*e)*m;r=B_(F[0]+(F2[0]-F[0])*t,0);s=B_(F[1]+(F2[1]-F[1])*t,1);b=B_(F[2]+(F2[2]-F[2])*t,2);if(V&&V[k]<1.5){r+=14;s+=10;b+=4}}
         const o=felt(px,py-3);if(o<0||!g[o]){r*=1.3;s*=1.27;b*=1.2}}
       else{let d=0;for(let t=3;t<=fald;t+=3){const o=felt(px,py-t);if(o>=0&&g[o]){d=t;break}}
         if(d){const m=(1-d/(fald*1.25))*(.6+fin*.7);r=FK[0]*m;s=FK[1]*m;b=FK[2]*m}
@@ -122,7 +122,7 @@ function lkTegn(){const cv=$('landkort').querySelector('canvas');if(!cv)return;c
   for(const s of window.stederPaaKort?stederPaaKort():[]){const[x,y]=S(s);if(s.f){const k=kendt.find(q=>q.x+.5===s.x&&q.y+.5===s.y);rude([x,y],4*f,'#ffe2a0','#1b1206');if(k)ord.push([3,k.n,x,y+17*f,'#f4e6c4'])}else{c.font=`700 ${19*f}px Grenze,Georgia,serif`;c.textAlign='center';c.lineWidth=4*f;c.strokeStyle='#000b';c.strokeText('?',x,y+6*f);c.fillStyle='#fff2cc';c.fillText('?',x,y+6*f)}}
   if(G.way&&(G.safe||set(G.way))){const[x,y]=S(G.way);rude([x,y],5*f,'#a978ff','#fff');ord.push([2,'Vejsten',x,y+19*f,'#dccaff'])}
   const port=([x,y],farve)=>{const r=5.6*f;c.fillStyle='#0b0908';c.strokeStyle=farve;c.lineWidth=2*f;c.beginPath();c.moveTo(x-r,y+r);c.lineTo(x-r,y-r*.3);c.arc(x,y-r*.3,r,Math.PI,0);c.lineTo(x+r,y+r);c.closePath();c.fill();c.stroke()};
-  for(const q of G.gates||[])if(!q.skjult&&set(q)){const P=S(q);port(P,q.ud?'#8fb8ff':'#ff9a5a');if(q.n)ord.push([q.ud?1:2,q.n,P[0],P[1]+19*f,q.ud?'#c4d8ff':'#ffc49a'])}
+  for(const q of G.gates||[])if(!q.skjult&&set(q)){const P=S(q);portMaerke(c,q,P[0],P[1],8*f);if(q.n)ord.push([q.ud?1:2,q.n,P[0],P[1]+19*f,(PORTF[portSlags(q)]||PORTF.ned).tx])}
   if(G.exit&&(set(G.exit)||G.reveal)){const P=S(G.exit);port(P,'#c79bff');ord.push([1,'Udgang',P[0],P[1]+19*f,'#dcc6ff'])}
   for(const n of G.npcs){if(n.skjult||n.tavs||!G.safe&&!set(n))continue;const[x,y]=S(n),t=tegnAf(n),B=fag(n);if(t)tegnQ(c,n,x,y-3*f,19*f,{gloed:0,a:t==='igang'?.85:1});else if(B)maerke(c,x,y,7.500*f,B);else{prik(x,y,2.2*f,'#efe8dc');continue}if(G.safe)ord.push([t?1:2.5,n.n,x,y+19*f,B?B[1]:'#efe8dc'])}
   for(const m of G.markers||[])if(!(R_&&dist(m,R_.m)<.5)&&(!m.e||m.e.hp>0)){const[x,y]=S(m);prik(x,y,3.2*f,iFokus(m)?'#ffd75e':'#ffd75ea0');if(m.navn)ord.push([1.5,m.navn,x,y+16*f,'#ffd75e'])}

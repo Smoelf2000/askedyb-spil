@@ -74,7 +74,7 @@ function camp(){
   /* Ildpladsen: bålet, bænkene, porten med fanerne, portklokken og vejviseren */
   P('baalsted',22,21);B(21,20,22,21);lamp(22,21,{s:2.3,h:.75,lr:10.5,li:1.5});P('bench',22,23.6,{r:Math.PI});P('bench',19.5,20.4,{r:PI2});P('bench',24.4,22.4,{r:-PI2-.5});P('braende',24.6,20.2,{r:.5});
   P('waystone',18.5,25);G.lights.push({x:18.5,y:25,r:4.5,i:1.1,c:'cold'});P('arch',23,15.6,{s:1.5});for(const x of[21,24]){P('brazier',x+.5,16.6,{s:.85});g[16*N+x]=2;lamp(x+.5,16.6,{lr:6,li:1})}if(byHar(1)){if(byTrin()<3){P('fane',20.4,16.5);P('fane',25.7,16.5)}}
-  P('klokkestol',27.2,17.2);B(26,17,27,17);lygte(25.2,17.4,Math.PI);fakkel(16.5,16);fakkel(18.7,16);P('tavle',17.6,16.7);B(16,16,18,16);P('vejviser',19.7,18.4);P('statue',27.6,22.2,{r:-2.2,s:byTrin()>4?1.5:1});B(27,22);
+  P(window.udenKlokke&&udenKlokke()?'klokkestol_tom':'klokkestol',27.2,17.2);B(26,17,27,17);lygte(25.2,17.4,Math.PI);fakkel(16.5,16);fakkel(18.7,16);P('tavle',17.6,16.7);B(16,16,18,16);P('vejviser',19.7,18.4);P('statue',27.6,22.2,{r:-2.2,s:byTrin()>4?1.5:1});B(27,22);
   P('kasse',15.6,17.5,{r:.3});P('toende',15.5,18.5,{s:.9});for(const[x,y]of[[15.6,28.3],[24.6,28.9],[27.8,25.6]])lys(x,y);P('graes',27.9,28.4);P('graes',17.8,29.3);
 
   /* Torvet: Ylvas bod ved indgangen, bageren, byens gamle hus og ønskebrønden */
@@ -112,7 +112,7 @@ function camp(){
 
   const npc=(id,n,look,tint,sub,act)=>{const[x,y,a]=L.staa[id];G.npcs.push({id,k:'npc',look,n,x,y,a,tint,sub,act,T:{r:.3},seed:x,walk:0,mv:0,lk:{wr:null,wl:null},wind:0,hurt:0})};
   npc('ylva','Ylva','witch',[.5,.42,.3,.75],'Købmand','shop');npc('brok','Brok','knight',[.5,.3,.2,.7],'Smed','smith');
-  G.way={x:18.5,y:25};G.start={x:21.6,y:24.6};player(21.6,24.6,-2);G.p.a=-2.2;ev('build');lejrLuft();
+  G.way={x:18.5,y:25};G.start={x:21.6,y:24.6};player(21.6,24.6,-2);G.p.a=-2.2;ev('build');lejrLuft();fiskDam();
 }
 
 /* ---------- Ting, man kan røre ved ---------- */

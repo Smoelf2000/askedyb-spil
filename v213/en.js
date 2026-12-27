@@ -3627,6 +3627,8 @@ Strandrøvernes lejr|The Wreckers' Camp
 De tændte falske blus. Nu venter de på dig|They lit false beacons. Now they wait for you
 Skibsribbene|The Ship's Ribs
 Et skib døde her. Noget andet flyttede ind|A ship died here. Something else moved in
+Skibsvraget|The Shipwreck
+Lasten nåede aldrig i land. Mandskabet gjorde|The cargo never made it ashore. The crew did
 Fyrpasserens tårn|The Lighthouse Keeper's Tower
 Lyset gik ud. Vagten gjorde ikke|The light went out. The guard did not
 Tidevandspælen|The Tide Stake
@@ -5129,6 +5131,12 @@ Begge|Both
 Pointene gælder stadig, og der kommer flere efter niveau {0}|The points still count, and more come after level {0}
 Mesterskab {0}. Pointene gælder stadig, og der kommer flere efter niveau {1}.|Mastery {0}. The points still count, and more come after level {1}.
 Test: se de nye monstre|Test: see the new monsters
+Test: se nedgangene|Test: see the entrances
+Krypt|Crypt
+Skjult krypt|Hidden crypt
+Trappe ned i vandet|Stairs into the water
+Hul i skibet|Hole in the ship
+Gå selv ind, hvis du vil se, hvor den fører hen|Walk in if you want to see where it leads
 Test: se slutningen|Test: watch the ending
 Mild slutning|Gentle ending
 Du hjalp alle, du mødte|You helped everyone you met
@@ -5141,6 +5149,8 @@ Eller vælg selv svarene herunder.|Or pick the answers yourself below.
 Se slutningen med mine valg|Watch the ending with my choices
 Tryk på en udgave for at se den. Du ser den med en testhelt, og intet bliver gemt. Din egen helt venter uændret.|Tap a version to watch it. You watch it with a test hero, and nothing is saved. Your own hero waits unchanged.
 Test: mød Joar|Test: meet Joar
+Test: den nye kyst|Test: the new coast
+Tryk på det lille kort for at se hele landet|Tap the small map to see the whole land
 Test: Gravmarken efter Morvar|Test: the Grave Fields after Morvar
 Gravmarken efter Morvar|The Grave Fields after Morvar
 Joar står lige foran dig|Joar is right in front of you
@@ -5369,4 +5379,9 @@ Træk en evne over på en af de tre knapper|Drag a skill onto one of the three b
 Træk den over på en af de tre knapper.|Drag it onto one of the three buttons.
 Den har sin egen knap|It has its own button
 Lær evnen først|Learn the skill first
-Den virker altid og skal ikke ligge på en knap|It is always active and needs no button`;
+Den virker altid og skal ikke ligge på en knap|It is always active and needs no button
+Den slap væk|It got away
+Rudskalle|Rudd
+Karpe|Carp
+Stør|Sturgeon
+Tilbage til evnerne|Back to skills`;
