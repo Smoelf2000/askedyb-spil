@@ -384,6 +384,7 @@ function update(dt){
   for(const c of G.chests)if(!c.open&&!c.laas&&dist(c,p)<1.15){c.open=1;SFX.chest();burst(c,18,'#f2d35c',2.5);spill(c,'kiste');ev('chest',c)}
   for(const s of G.shrines)if(!s.used&&dist(s,p)<1.1){s.used=1;const d=SHRINES[s.k];addBuff(s.k,30,d[2],'sun');toast(d[0],d[1],'#9fc9ff');SFX.lvl();ring(p.x,p.y,3,[.4,.6,1],0x4aa8ff,1,.6);ev('shrine')}
   G.use=null;if(G.safe){let b=1.5;for(const n of G.npcs){const d=dist(n,p);if(d<b){b=d;G.use=n}if(d<3&&!n.hund&&!(n.mv>.05))n.a=Math.atan2(p.y-n.y,p.x-n.x)}if(G.way&&dist(G.way,p)<1.5&&dist(G.way,p)<b)G.use={way:1,n:'Vejstenen',sub:'Vælg, hvor du vil hen'};if(G.pletter)pletBrug()}else{for(const n of G.npcs)if(dist(n,p)<1.5&&n.act)G.use=n;if(!G.use&&G.way&&dist(G.way,p)<1.6&&!G.foes.some(e=>e.awake&&dist(e,p)<8))G.use={way:1,n:'Vejstenen',sub:'Rejs til et andet sted'}}
+  if(G.fiskS&&(!G.use||p.fisk))fiskBrug();   // fiskeri.js
   if(G.exit&&!p.dead){if(G.exit.wait>0)G.exit.wait-=dt;else if(dist(G.exit,p)<.75)leave()}
   for(const f of G.fx){f.l-=dt;if(f.ring||f.bolt||f.stjerne||f.lyn)continue;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=330*dt;if(f.z<0){f.z=0;f.vx*=.5;f.vy*=.5;f.vz=0}}G.fx=G.fx.filter(f=>f.l>0);
   for(const t of G.txt){t.l-=dt*1.15;t.z+=dt*(.5+t.l*1.2)}G.txt=G.txt.filter(t=>t.l>0);

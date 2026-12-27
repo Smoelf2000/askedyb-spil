@@ -465,7 +465,7 @@ body.film #hud #mapK{pointer-events:none}#landkort:not([hidden])~#feed{visibilit
 /* de samme tal uden og med en evne, der altid virker. Den kamp, der kører lige nu, står lyst */
 .klipt{flex:none;width:100%;border-collapse:collapse;margin-top:6px;font-size:var(--t2);line-height:1.2;color:#c4bcb2}.klipt td,.klipt th{padding:4px 6px;text-align:right;font-weight:600;white-space:nowrap}.klipt td:first-child{text-align:left;white-space:normal;padding-left:0}.klipt tr+tr{border-top:1px solid #2e2820}.klipt th{color:var(--dim)}.klipt td:last-child{color:#c9a4ff}.klipt[data-med="0"] :is(td,th):nth-child(2),.klipt[data-med="1"] :is(td,th):nth-child(3){background:#2b251d;color:#fff}
 /* overflødige sæt og legendariske ting hos Ylva, og plusser, der flyttes hos Brok */
-.sv1.ovr{background:#4fdc7a22;box-shadow:0 0 0 2px #4fdc7a22}.skram.ovf{margin-top:2px}
+.sv1.ovr{background:#4fdc7a22;box-shadow:0 0 0 2px #4fdc7a22}.skram.ovf{margin-top:2px}.skram+.skram{margin-top:8px}
 .it.fl::after{content:'';position:absolute;left:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#ffd75e;box-shadow:0 0 6px #ffb84a}
 .flh{margin:10px 0 4px;color:#ffd75e;font-size:var(--t3)}.fly{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 10px;align-items:center;margin-bottom:8px;padding:8px;background:#0006;border:1px solid #6b5535}.fly img{width:44px;height:44px;object-fit:contain}.fly span b{font-size:var(--t3)}.fly small{display:block;font-size:var(--t2)}.fly .cmp{grid-column:1/-1;margin:2px 0}.fly .btn{grid-column:1/-1;min-height:44px}
 
@@ -533,6 +533,9 @@ body.film #hud #mapK{pointer-events:none}#landkort:not([hidden])~#feed{visibilit
 #kiste .det{display:flex;flex-direction:column}#kiste .det>.row{position:sticky;bottom:0;margin-top:auto;padding:8px 0 0;background:linear-gradient(#0d0b0a00,#0d0b0a 9px);box-shadow:0 12px #0d0b0a}#kiste .det>.row .btn{flex:1}
 .w7 .det .mod h3{font-size:var(--t1);hyphens:auto;overflow-wrap:anywhere}.w7 .karh{gap:2px 8px}.w6 .karh{flex-wrap:wrap}
 .w7 .at b{font-size:var(--t2)}
+
+/* der er bid (fiskeri.js) */
+#bHit.bid{animation:bid .28s ease-in-out infinite alternate}@keyframes bid{to{transform:scale(1.14);filter:brightness(1.5) drop-shadow(0 0 12px #ffd75e)}}@media(prefers-reduced-motion:reduce){#bHit.bid{animation:none;filter:brightness(1.5) drop-shadow(0 0 12px #ffd75e)}}
 /* Builds: tre kort ved siden af hinanden. På en lav skærm er alt lidt mindre, så knapperne kan ses uden at rulle */
 .body.builds{grid-template-columns:minmax(0,1fr)}.blds{display:flex;flex-direction:column}.bldg{flex:1 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-right:44px}.ude .bldg{padding-right:0}
 .bld{display:flex;flex-direction:column;gap:7px;min-width:0;padding:9px;border:1px solid #2c261e;border-radius:8px;background:#14110e}.bld.brug{border-color:#a88448;background:#1d1811}.bld h3{font-size:var(--t4);line-height:1.1}.bld p{margin:0;line-height:1.2}.bld .bt{display:grid;grid-template-columns:repeat(4,minmax(0,46px));gap:4px}.bld .it.vaek{border:1px dashed #b98b3e}.bld .it img{max-width:100%;max-height:100%}
@@ -541,3 +544,16 @@ body.film #hud #mapK{pointer-events:none}#landkort:not([hidden])~#feed{visibilit
 .h4 .bld{gap:5px;padding:7px}.h4 .bld .bt{grid-template-columns:repeat(4,minmax(0,38px))}.h4 .be{width:32px;height:32px}.h4 .bld .btn{min-height:42px}.h4 .bld .row .btn{min-height:38px}
 #menu .panel.big>nav.syv{gap:1px}#menu .panel.big>nav.syv button[data-tab]{min-height:38px;gap:1px}#menu nav.syv button[data-tab] svg{flex:none}#menu nav.syv .tal{position:absolute;top:1px;right:12px;min-width:19px;height:19px;padding:0 4px;font-size:var(--t2);line-height:19px}
 .port .bldg{grid-template-columns:minmax(0,1fr);padding-right:0}
+/* ---------- Vinduer åbner og lukker ens (vindue i ui.js) ----------
+   translate og ikke transform, for på en tablet er vinduerne forstørret med transform */
+.screen:where(:not(#title,.sam)){animation:vindind .16s cubic-bezier(.2,.7,.3,1)}@keyframes vindind{from{opacity:0;translate:0 10px}}
+.screen.lukker[hidden]{display:flex!important;pointer-events:none;animation:vindud .12s ease-in forwards}.screen.lukker *{pointer-events:none!important}@keyframes vindud{to{opacity:0;translate:0 6px}}
+@media(prefers-reduced-motion:reduce){.screen:where(:not(#title,.sam)){animation:none}}
+/* filtrene øverst i tasken bliver stående, når man ruller */
+.tasf{position:sticky;top:-10px;z-index:2;display:flex;gap:4px;margin:-10px -2px 0;padding:6px 2px;background:linear-gradient(#0d0b0a calc(100% - 6px),#0d0b0a00);order:-2}.h4 .tasf{top:-8px;margin-top:-8px}
+.w65 .tasf{display:grid;grid-template-columns:auto auto}.tasf button{flex:1 1 auto;min-width:36px;min-height:36px;padding:0 4px;border-radius:6px;background:#1a1612;color:#a89d8b;font-size:var(--t2);font-weight:600;line-height:1}.tasf button.on{background:#3a2d17;color:#f0cb85}
+/* roen efter en afbrydelse (pause.js) */
+#ro{position:absolute;left:50%;top:calc(17*var(--vh));z-index:3;width:calc(76px*var(--s));height:calc(76px*var(--s));margin-left:calc(-38px*var(--s));display:grid;place-items:center;pointer-events:none;text-shadow:0 1px 4px #000,0 0 10px #000}
+#ro svg{position:absolute;inset:0;width:100%;height:100%}#ro circle{fill:none;stroke:#0a0b11a6;stroke-width:6}#ro .f{stroke:#f6bd45;stroke-width:3.5;stroke-dasharray:100 100;transform:rotate(-90deg);transform-origin:36px 36px}#ro circle:first-child{fill:#0a0b1166}
+#ro b{position:relative;font-size:calc(var(--t6)*var(--s));line-height:1;color:#ffe9bd}#ro span{display:none;position:absolute;top:calc(100% + 4px*var(--s));white-space:nowrap;font-size:calc(var(--t3)*var(--s));font-weight:600;color:#f3ead8}#ro.roer span{display:block}
+#ro.roer .f{animation:roer 1.2s ease-in-out infinite alternate}@keyframes roer{to{opacity:.35}}@media(prefers-reduced-motion:reduce){#ro.roer .f{animation:none}}

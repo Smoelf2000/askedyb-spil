@@ -71,3 +71,30 @@ const uiHL=window.uiHook;window.uiHook=(b,d)=>{
   if(d.hopcls){SFX.ui();hopCls=d.hopcls;hopLvVindue();return true}
   if(d.hoplv){SFX.ui();hopLevel(hopCls||'witch',+d.hoplv);return true}
   return uiHL?uiHL(b,d):false};
+
+/* ---------- Test: ting til terningen ----------
+   Lavet 27. december, så alle opskrifter i den sorte terning (terning.js) kan prøves med det samme. Det er prøvehelten på niveau 30 igen, stillet ved terningen med de rigtige ting til hver opskrift i tasken.
+   Trykker man igen, bliver tasken fyldt op på ny, og det, prøvehelten har fundet ud af, huskes. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+function hopTernTing(){const lv=H.lvl,sten=(g,t=0)=>({k:'gem',ic:'gem',g,t,q:1,lv}),rune=g=>({k:'gem',ic:'tomb',g,t:0,q:2,lv:1}),I=(k,q,l=lv)=>makeItem(l,{k,q}),
+  U=UNI.filter(u=>!u.from&&u.lv<=lv-6&&fits(u)&&u.k!=='w'),navn=[...new Set(U.map(u=>u.n))],N=(n,l=lv)=>makeItem(l,{q:4,uni:navn[n]}),set=mineSaet()[0],del=Object.keys(SETS[set].p)[0],S3=()=>makeItem(lv,{q:3,set,k:del}),R_=Object.keys(RUNER),G_=Object.keys(GEMS);
+  return[...['h','h','h'].map(k=>I(k,1)),...['w','a','g','b','m'].map(k=>I(k,1)),...[...HEL].map(k=>I(k,2)),S3(),S3(),I('r',2),N(0,lv-6),I('m',1),I('m',2),S3(),N(1),N(2),N(2),N(3),N(4),N(5),
+    ...G_.map(g=>sten(g)),rune(R_[0]),rune(R_[0]),rune(R_[1]),sten(G_[0],1)]}
+function hopTern(){const cls=H.cls,tern=iHop()?H.tern:null;hopLevel(cls,30);if(tern)H.tern=tern;H.hemm.kort=[];H.bag=hopTernTing();calc();
+  const q=luft(...TERNR.sted);let b=null,m=99;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const x=(q.x+i|0)+.5,y=(q.y+j|0)+.5,d=Math.hypot(x-q.x,y-q.y-1);if(G.g[(y|0)*N+(x|0)]===1&&d<m){m=d;b={x,y}}}
+  if(b){G.p.x=b.x;G.p.y=b.y}toast('Ting til terningen','Du spiller med en testhelt','#ffb84d')}
+const optHT=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hoptern">Test: ting til terningen</button>`+(optHT?optHT():'');
+const uiHT=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hoptern'){SFX.ui();hopTern();return true}return uiHT?uiHT(b,d):false};
+
+/* ---------- Test: se de nye monstre ----------
+   Lavet 27. december. Fører prøvehelten hen til de figurer, der skal ses efter, med en lille flok lige ved siden af. En ny figur er en linje mere i HOPM: [fjende, land]. Væk sammen med resten af filen. */
+const HOPM=[['loevkryb','lund'],['mumie','oerken']],HOPN={antal:4,fra:4,til:6.5};
+/* pladserne: åbent gulv i en kreds om helten, som han kan gå lige hen til, og ikke oven i hinanden */
+function hopFlok(k){const p=G.p,L=[];for(let r=HOPN.fra;r<=HOPN.til;r+=.5)for(let i=0;i<20;i++){const q={x:p.x+Math.cos(i/20*TAU)*r,y:p.y+Math.sin(i/20*TAU)*r};if(L.length<HOPN.antal&&fri4(q.x,q.y)&&walkable(p,q)&&L.every(o=>dist(o,q)>1.3))L.push(q)}
+  for(const q of L)foe(k,q.x,q.y);return L.length}
+function hopMonster(k,a){hopUdoed=1;hopTil(a,0);hopFlok(k);toast(FOES[k].n+' står lige ved siden af dig','Du kan ikke dø, og intet bliver gemt','#ffb84d')}
+function hopMVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: se de nye monstre')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, der ikke kan dø, og intet bliver gemt. Din egen helt venter uændret.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPM.map(([k,a])=>`<button data-hopm="${k},${a}"><b>${FOES[k].n}</b><span>${AREAS[a].n}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
+const optHM=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopm">Test: se de nye monstre</button>`+(optHM?optHM():'');
+const uiHM=window.uiHook;window.uiHook=(b,d)=>{
+  if(d.do==='hopm'){SFX.ui();hopMVindue();return true}
+  if(d.hopm){const[k,a]=d.hopm.split(',');SFX.ui();hopMonster(k,a);return true}
+  return uiHM?uiHM(b,d):false};

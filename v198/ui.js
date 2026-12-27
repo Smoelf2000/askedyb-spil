@@ -55,7 +55,7 @@ function hud(){
   const fo=p.form,un=ultNu(),uo=H.lvl>=un.lv||G.free,uk=fo?Math.ceil(fo.t/fo.m*100):uo?G.free?100:Math.floor(H.ult||0):-1;set('ult',H.cls+ultIkon()+uk+(un.form||''),()=>{const b=$('s3'),u=un;b.style.setProperty('--u',Math.max(0,uk)/100);b.classList.toggle('full',uk>=100&&!fo);b.classList.toggle('iform',!!fo);b.classList.toggle('empty',uk<0);b.setAttribute('aria-label',u.n)});set('ulti',H.cls+ultIkon()+(uo?1:0)+(un.form||'')+(fo?1:0),()=>{KNAP.saet('s3',!uo?KNAP.maleri('laas'):un.form?[KNAP.tegn(un.ic,KNAP.hex(un.c)),KNAP.hex(un.c)]:KNAP.maleri(ultIkon(),un.ic));KNAP.saet('bGuard',KNAP.maleri('vaern_'+H.cls,GUARD[H.cls].ic,'#5a86ff'));$('bGuard').setAttribute('aria-label',GUARD[H.cls].n)});
   for(let i=0;i<3;i++){const id=fo?fo.k+i:H.slots[i],k=fo?fo.F.ev[i]:id&&SK(id);set('sl'+i,id||'',v=>{const b=$('s'+i);KNAP.saet('s'+i,KNAP.maleri(k,k&&k.ic,fo&&KNAP.hex(fo.F.c)));b.classList.toggle('empty',!k);b.setAttribute('aria-label',k?k.n:'Tom plads')});if(k)cd('s'+i,fo?fo.cds[i]:p.cds[id]||0,!fo&&p.cdMax&&p.cdMax[id]||k.cd,!fo&&p.mp<k.cost)}
   const u=G.use;set('use',u?u.n+u.sub:'',v=>{$('bHit').classList.toggle('talk',!!v);delete last.slag});
-  const w=H.gear.w;set('slag',u?'t'+u.id:fo?'f'+fo.k:H.cls+(w?w.n+w.ic+w.q+w.lv:''),()=>KNAP.saet('bHit',KNAP.slag(u&&(FAG[u.id]||['hand'])[0],fo)));
+  const w=H.gear.w;set('slag',u?'t'+u.id:fo?'f'+fo.k:H.cls+(w?w.n+w.ic+w.q+w.lv:''),()=>KNAP.saet('bHit',KNAP.slag(u&&(u.ic||(FAG[u.id]||['hand'])[0]),fo)));
   const b=G.boss&&G.boss.awake&&G.boss;set('boss',b?Math.ceil(b.hp):0,v=>{$('boss').hidden=!v;if(v){$('bossN').textContent=b.name||b.T.n;const f=bossDef(b).faser.slice(1).map(q=>`<b style="left:${q.ned*100}%"></b>`).join('');if($('bossB').parentNode.dataset.f!==f){$('bossB').parentNode.dataset.f=f;$('bossB').parentNode.querySelectorAll('b').forEach(x=>x.remove());$('bossB').insertAdjacentHTML('afterend',f)}$('bossB').style.width=v/b.max*100+'%'}});
   const c=G.combo;set('combo',c.n>=5?c.n:0,v=>{$('combo').hidden=!v;if(v){$('comboN').textContent='x'+v;$('combo').classList.remove('pop');void $('combo').offsetWidth;$('combo').classList.add('pop')}});if(c.n>=5)$('comboT').style.transform=`scaleX(${clamp(c.t/BAL.combo.t,0,1)})`;
   if(window.livHud)livHud(set);
@@ -149,7 +149,7 @@ function overlay(){
   for(const q of G.gates||[]){const d=dist(q,p);if(q.grad&&G.mode==='play'){gradTekst(q,text,f,W);continue}if(q.skjult||d>6.5||G.mode!=='play')continue;const[x,y]=GFX.project(q.x,q.y,q.ud||q.op||q.til==='hule'?1.9:3.1);if(!on(x,y))continue;const lv=AREAS[q.til].floors&&q.til!=='camp'?floorOf(q.til,0).lv:0,l=q.lv||lv;const v=navn(q.n,x,y,18,'#efe8dc',clamp((6.5-d)*.8,0,1),700,l?32:18);if(l&&v!==null)text(q.laas?'Låst':(q.krav?'Kræver niveau '+q.krav:'Niveau '+l),x,v+15*f,q.krav?15:13,(q.krav?q.krav>H.lvl:l>H.lvl+3)?'#ff8a6a':q.krav?'#9fe0a8':'#b9c2d0',clamp((6.5-d)*.8,0,1),600)}
   for(const t of G.txt){const[x,y]=GFX.project(t.x,t.y,t.z);const k=1-t.l,z=t.s*(t.stor?k<.16?1.85-k*5.300:1:k<.12?1.700-k*5.800:1);text(t.t,x,y,z,t.c,Math.min(1,t.l*3));if(t.sub)text(t.sub,x,y+17*f,16,'#ff9a3a',Math.min(1,t.l*3))}
   if(window.tegnOrd)tegnOrd(X,f,W,HT);
-  if(G.mode!=='play')return;
+  if(!spiller())return;
   if(window.slagLag){const[x,y]=GFX.project(p.x,p.y,1);slagLag(X,W,HT,x,y)}
   fareKant(livFare());if(p.hurt>0){const v=X.createRadialGradient(W/2,HT/2,Math.min(W,HT)*.4,W/2,HT/2,Math.max(W,HT)*.62);v.addColorStop(0,'#c4000000');v.addColorStop(1,`rgba(190,10,30,.5)`);X.fillStyle=v;X.fillRect(0,0,W,HT)}
   if(touch||joy.id!==null){const a=joy.id!==null,r=52*f,x=a?joy.x:92*f,y=a?joy.y:HT-90*f;X.globalAlpha=a?.9:.5;X.lineWidth=1.500*f;X.strokeStyle='#8f98a8';X.fillStyle='#0b0d1466';X.beginPath();X.arc(x,y,r*1.220,0,TAU);X.fill();X.stroke();X.strokeStyle='#8f98a866';X.beginPath();X.arc(x,y,r*.82,0,TAU);X.stroke();X.fillStyle='#9aa3b4';for(let i=0;i<4;i++){X.save();X.translate(x,y);X.rotate(i*Math.PI/2);X.beginPath();X.moveTo(r*1.100,0);X.lineTo(r*.96,-6*f);X.lineTo(r*.96,6*f);X.fill();X.restore()}
@@ -167,8 +167,14 @@ const SCR=['title','menu','way','shop','smith','end','talk','kiste','hjul','tern
 /* er der plads ved siden af kameraet (telefoner med hul eller hak), står krydset derude, så det ikke dækker noget. Ellers står det inde i hjørnet, og siderne går uden om det */
 function kantX(){document.body.classList.toggle('ude',STOR===1&&(parseFloat(getComputedStyle($('menu')).paddingRight)||0)>=42)}
 addEventListener('resize',()=>setTimeout(kantX,0));
-function show(id){samSlut();kantX();$('feed').style.cssText='';for(const s of SCR)if($(s))$(s).hidden=s!==id;$('hud').hidden=id==='title'||G.mode==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release(id!=='title')}
-function closeAll(){samSlut();for(const s of SCR)if($(s))$(s).hidden=true;$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release(1)}
+/* Alle vinduer åbner og lukker ens (.screen i style.css). `hidden` skifter med det samme, og kun billedet er lidt om at følge med: et vindue, der åbner, kan bruges fra første øjeblik, og et, der lukker (.lukker), tager ingen tryk, så de går lige igennem til spillet. Samtaler og forsiden er ikke vinduer og er ude af det */
+const BLIDT={ud:120,fane:140};
+function vindue(s,vis){const e=$(s);if(!e)return;clearTimeout(e.lukT);const ud=!vis&&!e.hidden&&!calm&&s!=='title'&&!e.classList.contains('sam');e.classList.toggle('lukker',ud);if(ud)e.lukT=setTimeout(()=>e.classList.remove('lukker'),BLIDT.ud);e.hidden=!vis}
+/* en anden fane i det samme vindue: kun indholdet toner frem */
+const faneBlidt=v=>{const b=!calm&&v.querySelector('.body');if(b&&b.animate)b.animate({opacity:[.15,1],translate:['0 5px','0 0']},{duration:BLIDT.fane,easing:'ease-out'})};
+document.addEventListener('animationend',e=>{if(e.animationName==='vindind')beskedPlads()});
+function show(id){if(id!=='menu')taskeLuk();for(const s of SCR)vindue(s,s===id);samSlut();kantX();$('feed').style.cssText='';$('hud').hidden=id==='title'||G.mode==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release(id!=='title')}
+function closeAll(){taskeLuk();for(const s of SCR)vindue(s,false);samSlut();$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release(1)}
 const head=(t,x='',f='')=>`<header${f?' class="medf"':''}>${f?`<span class="hface"><img src="${portrait(f)}" alt=""></span>`:''}<h2>${t}</h2>${x}<button class="x" data-do="close" aria-label="Luk">✕</button></header>`;
 const cell=(it,id,sel,ph='')=>`<button class="it${it?it.k==='gem'?' sten t'+(it.t||0)+(isRune(it)?' runest':''):' q'+it.q:''}${sel?' sel':''}${it?'':' none'}${it&&it.anc?' anc':''}" data-i="${id}" style="${it?'--q:'+(it.k==='gem'?stenC(it):QC[it.q]):''}" aria-label="${it?esc(iname(it)):ph||'Tom plads'}">${it?`<img src="${img(it)}" alt="">${it.up?`<b>+${it.up}</b>`:''}${it.laas?svg('laas','lk'):it.bid&&!Object.values(H.gear).includes(it)&&iBuild(it)?svg('builds','lk'):''}${it.so&&it.so.length?`<span class="so">${it.so.map(g=>`<i class="${isRune(g)?'ru':''}" style="${g?'background:'+stenC(g):''}"></i>`).join('')}</span>`:''}${typeof id==='number'?better(it)?'<u>▲</u>':svBedre(it)?'<u class="sv">▲</u>':'':''}`:`<span class="ph">${ph}</span>`}</button>`;
 const val=(k,v)=>`${v>0?'+':v<0?'−':''}${String(Math.abs(v)).replace('.',',')} ${LAB[k]||k}`.replace(' % ',' % ').replace(/(\d) % /,'$1 % ');
@@ -191,8 +197,17 @@ function info(it,worn,slot,uh){
 let tab='gear',optFane='spil',sel=null,selSk=null;
 /* tasken åbner med det bedste først, og den bedste nye ting er allerede valgt */
 const rankIt=i=>(i.k==='gem'?-1e4:0)+(better(i)?1e4:0)+score(i);
-function best(){const n=H.bag.findIndex(better);sel=n>=0?n:null}
-function menu(t){if($('menu').hidden){smidt=[];buildFoer=null}tab=t||tab;$('lines').textContent='';if(tab==='gear'){H.bag.sort((a,b)=>rankIt(b)-rankIt(a));best()}if(tab==='tree'){const u=C.sk.find(unset);if(u)selSk=u.id;else if(!H.sp&&vejTodo())selSk='v'+(vejeFor().length&&!H.vej?VEJT.vej:VEJT.begge[Math.min((H.beg||[]).length,1)])}show('menu');draw()}
+/* Filtrene i tasken: de viser færre ting, og knapperne under tasken gælder kun det, man kan se. "Nyt" er det, der er kommet, siden man sidst lukkede tasken (i.kendt). Det er kun et filter og giver aldrig et mærke.
+   De kommer først, når der er så meget i tasken, at de er til nytte, og bliver stående, til menuen lukkes */
+const TASKEF={alt:['Alt',()=>true],vaaben:['Våben',i=>i.k==='w'],rust:['Rustning',i=>'hagb'.includes(i.k)&&i.k.length===1],nyt:['Nyt',i=>!i.kendt]},TASKEF_FRA=8;
+let taF='alt',taVis=0;const iFilter=i=>!!i&&TASKEF[taF][1](i);
+const setAlt=()=>{for(const i of[...H.bag,...Object.values(H.gear)])if(i)i.kendt=1};
+/* en helt fra før filtrene har ikke lutter nye ting */
+HOOK.push(t=>{if(t==='enter'&&H&&!H.tasSet){setAlt();H.tasSet=1}});
+const taskeLuk=()=>{if($('menu').hidden||!taVis)return;setAlt();taVis=0;taF='alt'};
+const taskeFilter=()=>taVis>1?`<div class="tasf" role="group" aria-label="Vis i tasken">${Object.entries(TASKEF).map(([k,[n]])=>`<button data-tasf="${k}" class="${taF===k?'on':''}" aria-pressed="${taF===k}">${n}</button>`).join('')}</div>`:'';
+function best(){const n=H.bag.findIndex(i=>iFilter(i)&&better(i));sel=n>=0?n:null}
+function menu(t){if($('menu').hidden){smidt=[];buildFoer=null}tab=t||tab;$('lines').textContent='';if(tab==='gear'){H.bag.sort((a,b)=>rankIt(b)-rankIt(a));taVis=Math.max(taVis,H.bag.length>=TASKEF_FRA?2:1);best()}if(tab==='tree'){const u=C.sk.find(unset);if(u)selSk=u.id;else if(!H.sp&&vejTodo())selSk='v'+(vejeFor().length&&!H.vej?VEJT.vej:VEJT.begge[Math.min((H.beg||[]).length,1)])}show('menu');draw()}
 function draw(){
   const T=[['gear','bag','Udstyr'],['tree','tree','Evner'],['builds','builds','Builds'],['char','man','Karakter'],...(window.svendTab&&H.svende&&Object.keys(H.svende).length?[['svend','twin','Svend']]:[]),...(window.questTab?[['quest','quest','Opgaver']]:[]),['opt','gear','Spil']].filter(x=>faneKan(x[0]));
   const body={gear:gearTab,tree:treeTab,builds:buildTab,char:()=>window.mesterTab(charTab,window.udTab),quest:()=>window.questTab(),opt:optTab,svend:()=>window.svendTab()}[tab]();setTimeout(billeder,0);
@@ -205,10 +220,11 @@ const laastOrd=it=>it.laas?'Låst':'I et build',laasKnap=it=>kan('smed')||erLaas
 function laasTryk(it){if(!it)return;if(!it.laas&&iBuild(it)){SFX.ui();toast('','Den hører til et af dine builds');return}const l=laasSkift(it);SFX.ui();toast('',l?'Låst. Den kan ikke sælges eller smadres':'Låst op')}
 function gearTab(){
   const it=typeof sel==='string'?H.gear[sel]:H.bag[sel],worn=typeof sel==='string',g=(k)=>cell(H.gear[k],k,sel===k,SLOTS[k]);
-  let d;if(!it)d=`<p class="hint udenom">Tryk på en ting for at se den. Grøn pil betyder, at den er bedre end det, du har på.</p>`;
+  const V=H.bag.map((x,i)=>i).filter(i=>iFilter(H.bag[i])),vis=V.map(i=>H.bag[i]);
+  let d;if(!it)d=!V.length&&taF!=='alt'?`<p class="hint udenom">${taF==='nyt'?'Der er ikke kommet noget nyt, siden du sidst så i tasken.':'Du har ikke noget af den slags i tasken.'}</p>`:`<p class="hint udenom">Tryk på en ting for at se den. Grøn pil betyder, at den er bedre end det, du har på.</p>`;
   else if(it.k==='gem'){const fits=Object.entries(H.gear).filter(([,x])=>x&&x.so&&x.so.includes(null));d=info(it)+`<div class="row">${fits.map(([k,x])=>`<button class="btn" data-gem="${k}">Sæt i ${esc(SLOTS[k].toLowerCase())}</button>`).join('')||'<p>Du har ingen tomme huller i dit udstyr.</p>'}${smadrKnap(it)}</div>`}
   else d=(worn?info(it,1):modHinanden(it))+(!worn&&medPlus(it)?`<p class="ny">Brok kan flytte +${H.gear[slotFor(it)].up} over på den. Så er den bedre end det, du har på.</p>`:'')+`<div class="row act2">${worn?`<button class="btn alt" data-do="off">Tag af</button>`:`<button class="btn" data-do="wear" ${egen(it)?'':'disabled'}>${egen(it)?'Tag på':'Til en anden klasse'}</button>${smadrKnap(it)}`}${worn?laasKnap(it):''}</div>`;
-  return`<section class="doll"><div class="slots">${g('h')}${g('m')}${g('w')}<img class="fig" src="${figure(H.cls)}" alt="">${g('a')}${g('g')}${g('b')}${g('r')}${g('r2')}<p class="sub">Taske ${iTasken()} af ${BAL.bag}<br>${mynt('coins')}${fmt(H.gold)} guld ${mynt('stoev')}${fmt(H.stoev||0)} jernstøv</p></div></section><section class="bagg"><div class="grid">${Array.from({length:Math.max(30,Math.ceil((H.bag.length+1)/6)*6)},(_,i)=>cell(H.bag[i],i,sel===i)).join('')}</div><div class="row${smidt.length?' smr':''}">${smadrLinje()}<button class="btn alt" data-do="best" ${H.bag.some(better)?'':'disabled'}>Tag det bedste på</button><button class="btn alt" data-do="junk" ${H.bag.some(junk)?'':'disabled'}>Smadr det ringere<small>giver intet</small></button></div>${window.vaksRaekke?vaksRaekke():''}</section><section class="det">${d}</section>`;
+  return`<section class="doll"><div class="slots">${g('h')}${g('m')}${g('w')}<img class="fig" src="${figure(H.cls)}" alt="">${g('a')}${g('g')}${g('b')}${g('r')}${g('r2')}<p class="sub">Taske ${iTasken()} af ${BAL.bag}<br>${mynt('coins')}${fmt(H.gold)} guld ${mynt('stoev')}${fmt(H.stoev||0)} jernstøv${fiskTekst()}</p></div></section><section class="bagg">${taskeFilter()}<div class="grid">${Array.from({length:Math.max(30,Math.ceil((V.length+1)/6)*6)},(_,n)=>{const i=V[n]??H.bag.length+n;return cell(H.bag[i],i,sel===i)}).join('')}</div><div class="row${smidt.length?' smr':''}">${smadrLinje()}<button class="btn alt" data-do="best" ${vis.some(better)?'':'disabled'}>Tag det bedste på</button><button class="btn alt" data-do="junk" ${vis.some(junk)?'':'disabled'}>Smadr det ringere<small>giver intet</small></button></div>${window.vaksRaekke?vaksRaekke():''}</section><section class="det">${d}</section>`;
 }
 const kd=(k,r)=>{const m=k.mul*(1+.16*(r-1));let s=k.d;if(k.mul)s+=` ${Math.round(m*100)} % af din skade${k.use==='spin'||k.use==='zone'?' flere gange i sekundet':''}.`;return s};
 /* en evne, hvor man endnu ikke har valgt, hvordan den skal virke */
@@ -256,6 +272,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.closest('#hud')||b.closest('#title'))return;const d=b.dataset;audio();
   if(d.do==='close')return back();if(d.tab){SFX.ui();sel=null;return menu(d.tab)}
   if(window.uiHook&&window.uiHook(b,d))return;if(!b.closest('#menu'))return;
+  if(d.tasf){SFX.ui();taF=d.tasf;best();return draw()}
   if(d.i!==undefined){SFX.ui();const v=/^\d+$/.test(d.i)?+d.i:d.i,x=typeof v==='number'?H.bag[v]:H.gear[v];sel=x&&sel!==v?v:null;return draw()}
   if(d.gem){const g=H.bag[sel],it=H.gear[d.gem];it.so[it.so.indexOf(null)]={g:g.g,t:g.t};H.bag.splice(sel,1);sel=d.gem;SFX.forge();calc();return draw()}
   if(d.sk){SFX.ui();selSk=d.sk;formSel=null;return draw()}if(d.valg!==undefined){if((H.sk[selSk]||0)<VALGRANG){SFX.ui();if(window.KLIP)KLIP.aabn(selSk,+d.valg);return tegnRul()}   /* endnu ikke til at vælge: vis den i klippet */
@@ -267,14 +284,16 @@ document.addEventListener('click',e=>{
   if(a==='maal')return maalStart();
   if(a==='wear'){wear(sel);best()}else if(a==='off'){if(iTasken()<BAL.bag&&sel!=='w'){H.bag.push(H.gear[sel]);delete H.gear[sel];sel=null}else toast('','Du kan ikke gå uden våben')}
   else if(a==='laas')laasTryk(typeof sel==='string'?H.gear[sel]:H.bag[sel]);
-  else if(a==='sell'){if(erLaast(H.bag[sel]))return;smid([H.bag[sel]])}else if(a==='junk')smid(H.bag.filter(junk));
+  else if(a==='sell'){if(erLaast(H.bag[sel]))return;smid([H.bag[sel]])}else if(a==='junk')smid(H.bag.filter(i=>iFilter(i)&&junk(i)));
   else if(a==='hent'){if(fortryd(smidt.at(-1))){smidt.pop();SFX.item()}else toast('','Tasken er fuld');sel=null}
-  else if(a==='best'){let n=0;for(let k=0;k<12;k++){const i=H.bag.findIndex(better);if(i<0)break;wear(i);n++}sel=null;toast('',n?'Du har taget '+n+(n===1?' ting på':' ting på'):'Du har allerede det bedste på')}
+  else if(a==='best'){let n=0;for(let k=0;k<12;k++){const i=H.bag.findIndex(i=>iFilter(i)&&better(i));if(i<0)break;wear(i);n++}sel=null;toast('',n?'Du har taget '+n+(n===1?' ting på':' ting på'):'Du har allerede det bedste på')}
   else if(a==='learn'){laerEvne(selSk||C.sk[0].id)}
   else if(a==='respec'){const c=H.lvl*40;if(H.gold<c)toast('','Du mangler guld');else{H.gold-=c;const f=C.sk.find(s=>s.use).id;H.sp+=Object.values(H.sk).reduce((a,b)=>a+b,0)-1;H.sk={[f]:1};H.slots=[f,null,null];vejIgen();selSk=f}}
   else if(a==='selv'||a==='omfordel'){if(a==='selv'){H.selv=H.selv?0:1;if(autoFordel())SFX.lvl();else SFX.ui()}else{fordelOm();SFX.ui()}calc();persist();return tegnRul()}else if(a==='camp'){closeAll();if(!G.safe&&portBoss()){toast('Du kan ikke rejse hjem nu','Ikke midt i en kamp mod en boss',HPORT.tx);return}if(!portalKan()||portalNej(portStaar())||!portalUd())go('camp',0);return}else if(a==='title'){persist();title();return}else return;
   calc();persist();if(!$('menu').hidden)draw();
 });
+let faneV=null;document.addEventListener('click',e=>{const b=e.target.closest('nav button,.faner button'),v=b&&!b.matches('.x')&&b.closest('.screen');faneV=v&&!v.hidden&&!b.classList.contains('on')?v:null},true);
+document.addEventListener('click',()=>{const v=faneV;faneV=null;if(v&&!v.hidden)faneBlidt(v)});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.opt;if(k){DB.opt[k]=+e.target.value;if(k==='lys')lysstyrke();else volume();persist()}});
 const lysstyrke=()=>GFX.lys(.6+.8*(DB.opt.lys??.5));
 function autoStat(){fordel();SFX.lvl()}
@@ -316,13 +335,15 @@ for(const[id,k]of[['bHit','hit'],['s0','s0'],['s1','s1'],['s2','s2'],['s3','s3']
   if(/^s[0-2]/.test(k)){b.addEventListener('pointermove',pegMove);b.addEventListener('pointerup',pegUp);b.addEventListener('pointercancel',pegOff)}
   for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>{b.classList.remove('on');if(!one)held[k]=0})}
 $('port').onclick=()=>{audio();SFX.ui();menu(nyFane()||tab)};$('maal').onclick=()=>{audio();SFX.ui();if(!skiftFokus())menu('quest')};
-cv.addEventListener('pointerdown',e=>{if(G.mode!=='play')return;audio();if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e);if(e.button===2){press('s0');return}if(G.use){const[x,y]=GFX.pick(gx(e),gy(e)),u=G.use.way?G.way:G.use;if(Math.hypot(x-u.x,y-u.y)<1.6&&interact())return}mouse.on=1}else{taleTryk={id:e.pointerId,x:gx(e),y:gy(e),t:e.timeStamp};if(joy.id===null||gx(e)<W*.5)joyStart(e)}try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+/* spiller: der kan styres. Også i roen efter en afbrydelse (pause.js), så fingrene ligger klar, når det går i gang */
+const spiller=()=>G.mode==='play'||PAUSE.til;
+cv.addEventListener('pointerdown',e=>{if(!spiller())return;audio();if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e);if(e.button===2){press('s0');return}if(G.use){const[x,y]=GFX.pick(gx(e),gy(e)),u=G.use.way?G.way:G.use;if(Math.hypot(x-u.x,y-u.y)<1.6&&interact())return}mouse.on=1}else{taleTryk={id:e.pointerId,x:gx(e),y:gy(e),t:e.timeStamp};if(joy.id===null||gx(e)<W*.5)joyStart(e)}try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 /* Styrepinden må aldrig hænge: en ny finger til venstre tager altid over, og en finger, der stadig ligger der efter en samtale eller et vindue, får pinden igen */
 /* Ordene nederst ligger dér, hvor tommelen er. En finger går lige igennem dem til styrepinden, og kun et kort tryk, der bliver på stedet, springer til næste linje */
 let taleTryk=null;const taleSe=e=>{const q=taleTryk;if(!q||q.id!==e.pointerId)return;taleTryk=null;const n=$('tale');if(e.type!=='pointerup'||n.hidden||G.mode!=='play'||e.timeStamp-q.t>220||Math.hypot(gx(e)-q.x,gy(e)-q.y)>8)return;const b=grect(n);if(q.x>b.left&&q.x<b.right&&q.y>b.top&&q.y<b.bottom)n.click()};
 const joySlip=()=>{joy.id=null;joy.dx=joy.dy=0};
 function joyStart(e){joy.id=joy.sidst=e.pointerId;joy.dx=joy.dy=0;joy.x=clamp(gx(e),62*UI,W-62*UI);joy.y=clamp(gy(e),62*UI,HT-62*UI);jmove(e)}
-function jmove(e){if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e)}else if(joy.id===null&&e.buttons&&G.mode==='play'&&(e.pointerId===joy.sidst||gx(e)<W*.5)){if(e.pointerId!==joy.sidst)return joyStart(e);joy.id=e.pointerId}if(e.pointerId!==joy.id)return;const r=40*UI,dx=(gx(e)-joy.x)/r,dy=(gy(e)-joy.y)/r,l=Math.hypot(dx,dy),m=Math.max(1,l);if(l>1.05){joy.x+=(dx-dx/l*1.05)*r;joy.y+=(dy-dy/l*1.05)*r}joy.dx=l<.14?0:dx/m;joy.dy=l<.14?0:dy/m} // midten følger tommelen, så en vending kun er en lille bevægelse
+function jmove(e){if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e)}else if(joy.id===null&&e.buttons&&spiller()&&(e.pointerId===joy.sidst||gx(e)<W*.5)){if(e.pointerId!==joy.sidst)return joyStart(e);joy.id=e.pointerId}if(e.pointerId!==joy.id)return;const r=40*UI,dx=(gx(e)-joy.x)/r,dy=(gy(e)-joy.y)/r,l=Math.hypot(dx,dy),m=Math.max(1,l);if(l>1.05){joy.x+=(dx-dx/l*1.05)*r;joy.y+=(dy-dy/l*1.05)*r}joy.dx=l<.14?0:dx/m;joy.dy=l<.14?0:dy/m} // midten følger tommelen, så en vending kun er en lille bevægelse
 cv.addEventListener('pointermove',jmove);for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{taleSe(e);mouse.on=0;if(e.button===2)held.s0=0;if(e.pointerId===joy.id)joySlip();if(e.pointerId===joy.sidst)joy.sidst=null});
 /* Telefonens egen liste over fingre er facit: ligger der ingen finger på banen eller på en knap, slippes den, også når beskeden om det løftede tryk er gået tabt */
 function fingre(e){const t=[...e.touches];if(joy.id!==null&&!t.some(q=>q.target===cv))joySlip();
@@ -332,10 +353,10 @@ for(const n of['touchstart','touchmove','touchend'])document.addEventListener(n,
 for(const n of['gesturestart','dblclick','contextmenu'])document.addEventListener(n,e=>e.preventDefault());
 const KEY={' ':'hit',j:'hit',1:'s0',2:'s1',3:'s2',4:'s3',k:'s0',l:'s1',r:'s3',Shift:'dash',q:'pot',f:'guard'};
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
-  if(k==='Escape'){if(samNu)return closeAll();if(G.mode==='play')menu('opt');else if(G.mode==='pause')back();return}if(G.mode!=='play'||samNu&&k!==' '&&!/^(arrow|[wasd]$)/i.test(k))return;if(k==='i'||k==='b')return menu('gear');if(k==='t')return menu('tree');if(k==='c')return menu('char');if(k==='e'||k==='Enter'){if(interact())return}
+  if(k==='Escape'){if(samNu)return closeAll();if(G.mode==='play')menu('opt');else if(G.mode==='pause')back();return}if(!spiller()||samNu&&k!==' '&&!/^(arrow|[wasd]$)/i.test(k))return;if(k==='i'||k==='b')return menu('gear');if(k==='t')return menu('tree');if(k==='c')return menu('char');if(k==='e'||k==='Enter'){if(interact())return}
   if(k===' '||k.startsWith('Arrow'))e.preventDefault();if(KEY[k]){if(KEY[k]==='hit'&&G.use&&!e.repeat&&interact())return;if(!e.repeat)press(KEY[k]);else if(!/dash|pot|guard|s3/.test(KEY[k]))held[KEY[k]]=1}else held[k]=1});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;held[KEY[k]||k]=0});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){release();if(G.mode==='play')menu('opt');persist();if(AC)AC.suspend()}else if(AC)AC.resume()});for(const n of['pageshow','orientationchange'])addEventListener(n,release);addEventListener('pagehide',()=>persist());   // slås op hver gang: filer, der kommer efter, lægger sig uden om persist
+document.addEventListener('visibilitychange',()=>{if(document.hidden){release();PAUSE.stop();persist();if(AC)AC.suspend()}else if(AC)AC.resume()});for(const n of['pageshow','orientationchange'])addEventListener(n,release);addEventListener('pagehide',()=>persist());   // slås op hver gang: filer, der kommer efter, lægger sig uden om persist
 
 /* ---------- Løkken ---------- */
 let maxD=2;
@@ -366,7 +387,7 @@ lay();
 function size(){if(skrivF)return;lay();DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=HT*DPR;GFX.size(W,HT,Math.min(devicePixelRatio||1,alene.til?Math.max(maxD,alene.d):maxD))}
 let prev=0,manual=false,zm=1,bx=0,bz=0;
 function tick(dt,dry){
-  shake=Math.max(0,shake-dt*34);
+  shake=Math.max(0,shake-dt*34);PAUSE.tik(dt);
   if(G.mode==='play'){if(stop>0)stop-=dt;else{const k=slo>0?.35:1;slo-=dt;update(dt*k)}if(G.mode==='play'||G.mode==='end')hud()}else if(G.mode!=='pause')G.t+=dt;
   if(window.FORUD&&FORUD.sort)return;   // man er lige gået et andet sted hen: billedet er mørkt, og resten laver FORUD.trin
   if(G.mode==='title'){if(G.p)SKUE.tegn(dt,FORS.side,dry);overlay();if(SKUE.klar&&!dry)FORUD.lejr();return}   // skue.js

@@ -5121,8 +5121,14 @@ Flyttes hertil fra {0}.|Moves here from {0}.
 Begge|Both
 Pointene gælder stadig, og der kommer flere efter niveau {0}|The points still count, and more come after level {0}
 Mesterskab {0}. Pointene gælder stadig, og der kommer flere efter niveau {1}.|Mastery {0}. The points still count, and more come after level {1}.
+Test: se de nye monstre|Test: see the new monsters
+{0} står lige ved siden af dig|{0} is right beside you
+Du kan ikke dø, og intet bliver gemt|You cannot die, and nothing is saved
+Du spiller med en testhelt, der ikke kan dø, og intet bliver gemt. Din egen helt venter uændret.|You play a test hero that cannot die, and nothing is saved. Your own hero waits unchanged.
 Test: spring til et niveau|Test: jump to a level
 Testhelt på niveau {0}|Test hero at level {0}
+Test: ting til terningen|Test: items for the cube
+Ting til terningen|Items for the cube
 Din egen helt venter uændret|Your own hero waits unchanged
 Du spiller med en testhelt, og intet bliver gemt. Din egen helt venter uændret. Du kan hoppe op og ned, og testhelten husker sin vej og sine valg.|You play a test hero, and nothing is saved. Your own hero waits unchanged. You can jump up and down, and the test hero remembers its path and its choices.
 Som før|As before
@@ -5291,4 +5297,32 @@ Siden er stadig glat. Kom igen på niveau {0}.|This side is still smooth. Come b
 {0} er bedre end det, din svend har på.|{0} is better than what your companion is wearing.
 Ny opskrift, {0} af {1}|New recipe, {0} of {1}
 Gåder {0} af {1}|Riddles {0} of {1}
-Der er et kryds på {0}. Stil dig på krydset for at grave.|There is a cross on {0}. Stand on the cross to dig.`;
+Der er et kryds på {0}. Stil dig på krydset for at grave.|There is a cross on {0}. Stand on the cross to dig.
+Fiskested|Fishing Spot
+Fisk her|Fish here
+Træk op!|Reel in!
+Skalle|Roach
+Aborre|Perch
+Gedde|Pike
+Suder|Tench
+Ål|Eel
+Malle|Catfish
+Sild|Herring
+Torsk|Cod
+Havkat|Wolffish
+Sandkarpe|Sand Carp
+Solaborre|Sun Perch
+Oasemalle|Oasis Catfish
+Løje|Bleak
+Ørred|Trout
+Laks|Salmon
+Karusse|Crucian Carp
+Mudderål|Mud Eel
+Kæmpemalle|Giant Catfish
+Sælg {0} fisk for {1} guld|Sell {0} fish for {1} gold
+{0} fisk til Ylva for {1} guld|{0} fish for Ylva worth {1} gold
+Alt|All
+Vis i tasken|Show in bag
+Rør skærmen|Touch the screen
+Der er ikke kommet noget nyt, siden du sidst så i tasken.|Nothing new has come in since you last looked in your bag.
+Du har ikke noget af den slags i tasken.|You have nothing of that kind in your bag.`;

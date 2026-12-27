@@ -157,6 +157,7 @@ class Helt extends Figur{
     this.lean+=((p.mv>.7&&!p.atk?.13:0)-this.lean)*(1-Math.exp(-dt*12));
     this.pose({mv:p.mv,legY:ly,bag,takt:p.mv>.7?TAL.takt:1.35,more:(Q,P)=>{
       if(k.stav)stavPose(Q,this,dt,p.guard>0?1:0);if(k.bue&&this.aim>.01&&!this.act){for(const[n,x,y,z]of BUE(this.sl,this.slip>0?1:0))setQ(T1,n,x,y,z);mix(Q,T1,this.aim,BUEM)}
+      if(p.fisk&&!this.act){for(const[n,x,y,z]of FISKEP)setQ(T1,n,x,y,z);mix(Q,T1,1,ARMM)}
       if(spin){for(const[n,x,y,z]of SPIN)setQ(T1,n,x,y,z);mix(Q,T1,1,ARMM)}
       if(p.guard>0){if(k.vaern){sample(k.vaern,.4,T1,TP);mix(Q,T1,1,ARMM)}else if(!k.stav&&!k.bue){for(const[n,x,y,z]of VAERN)setQ(T1,n,x,y,z);mix(Q,T1,1,ARMM)}}
       // figuren er bygget smal om hals og hætte: ryggen rettes op, så ansigtet ses under hætten. Armene bliver, hvor de er
@@ -164,6 +165,7 @@ class Helt extends Figur{
       if(p.sid)sidPose(Q,P,this);
       if(this.lean>.005||p.roll){q3.setFromEuler(eul.set(this.lean,0,(this.roll||0)*.9));for(let j=0;j<NJ;j++)if(!/foot|toe|shin/.test(J[j]))pre(Q,j,q3)}}},dt);
     this.bn.root.rotation.y=spin?this.spinA:0;this.cloth(dt,true);
+    if(p.fisk||this.fi)for(const s in this.w)if(this.w[s]&&this.w[s].m)this.w[s].m.visible=!p.fisk;this.fi=!!p.fisk;if(p.fisk){pA.setFromMatrixPosition(this.bn.handR.matrixWorld);p.fisk.haand=[pA.x,pA.y,pA.z]}   // stangen (fiskeri.js) i stedet for våbnet
     const a=this.act,sl=a&&/_a\d|h_jump/.test(a.n),sv=sl&&a.t<a.d*.62&&(p.big||this.haand(p)==='LR')?'LR':sl&&a.t<a.d*.62?this.haand(p):'';
     for(const s in this.spor){const w=this.w[s],l=this.K.kl||[.3,.95];if(!w)continue;pA.set(0,0,l[0]).applyMatrix4(w.m.matrixWorld);pB.set(-.02,0,l[1]).applyMatrix4(w.m.matrixWorld);this.spor[s].step(!p.dead&&(spin||sv.includes(s)),pA,pB,dt)}
   }
@@ -173,6 +175,7 @@ const SID=[['hips',-.05,0,0],['legL',-1.42,.2,0],['legR',-1.5,-.24,0],['shinL',.
   SIDA=[['shoL',.2,0,0],['shoR',.2,0,0],['armL',-.35,0,-1.12],['armR',-.35,0,1.12],['foreL',-1.15,0,-.95],['foreR',-1.15,0,.95],['handL',.35,-.2,-.9],['handR',.35,.2,.9]];
 function sidPose(Q,P,f){const v=Math.sin(f.t*1.1)*.018;for(const[n,x,y,z]of SID)setQ(Q,n,x+(/sp|neck/.test(n)?v:0),y+(n==='head'?Math.sin(f.t*.31)*.16:0),z);for(const[n,x,y,z]of SIDA)if(!f.k.stav||!/R$/.test(n))setQ(Q,n,x+v,y,z);P[0]=0;P[1]=-.5;P[2]=0}
 const SPIN=[['shoR',0,0,-.1],['shoL',0,0,.1],['armR',0,.25,.12],['armL',0,-.25,-.12],['foreR',0,.1,.1],['foreL',0,-.1,-.1],['handR',0,-1.2,.05],['handL',0,1.2,-.05]];
+const FISKEP=[['shoR',0,.1,0],['shoL',0,-.1,0],['armR',.35,.5,1.0],['armL',-.35,-.5,-1.0],['foreR',0,1.5,.35],['foreL',0,-1.75,-.35],['handR',0,1.6,0],['handL',0,-1.8,0]];   // begge hænder om fiskestangen
 const VAERN=[['shoR',0,0,0],['shoL',0,0,0],['armR',0,1.15,.35],['armL',0,-1.15,-.35],['foreR',-.6,2.1,0],['foreL',-.6,-2.1,0],['handR',-1.2,1.1,.5],['handL',-1.2,-1.1,-.5]];
 /* ---------- Monstre ---------- */
 const FJENDE={
