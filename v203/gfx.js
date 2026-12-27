@@ -170,11 +170,12 @@ async function init(cv){
     else if(t<5.5){a=smoothstep(.09,0.,abs(d-.88))*(.7+.6*n2)+smoothstep(.4,.9,d)*.12;}
     else if(t>6.5){float s=an+d*2.4-uT*3.2+vD.z*6.;float q=ns(vec2(s*.3183,d*.8-uT*.1));float r=smoothstep(.05,0.,abs(d-.86+(q-.5)*.26));float g=smoothstep(.3,.95,.5+.5*sin(s*2.));a=r*g*(.25+q*1.2);}
     else {float w=.3*(1.-k)+.05;a=(smoothstep(w,0.,abs(d-k*.9))*(1.2*n2+.4)+smoothstep(max(k,.04),0.,d)*.25)*(1.-k)*2.;}
-    if(t>7.5||t<.5)a*=smoothstep(.35,.65,texture2D(uD,vF/(float(textureSize(uD,0).x)/6.)).z);
-    gl_FragColor=vec4(c*c*mix(1.,.62,uNy)*a*vD.y+c*mix(0.,.18,uNy)*a*vD.y,1.);if(uNy<.5)gl_FragColor=vec4(c*a*vD.y,1.);
+    float m=t>7.5||t<.5?smoothstep(.35,.65,texture2D(uD,vF/(float(textureSize(uD,0).x)/6.)).z):1.,fare=(t>7.5||t<.5)?step(.9,vC.r)*step(max(vC.g,vC.b),.2):0.;
+    // fare er rød i alle lande: jorden under feltet bliver mørkere, så farven også ses på sne, sand og glød (overblik.js)
+    a*=m;gl_FragColor=vec4(c*c*.62*a*vD.y+c*.18*a*vD.y,0.);if(fare>.5)gl_FragColor=vec4(vec3(1.,.05,.035)*a*vD.y,m*vD.y*min(.46+a*.75,.96));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
-    }`,DV,T.AdditiveBlending,4,1);
+    }`,DV,T.CustomBlending,4,1);dd.me.material.blendSrc=T.OneFactor;dd.me.material.blendDst=T.OneMinusSrcAlphaFactor;
   db=quads(170,`void main(){float d=length(vU);float n=ns(vU*.22+vD.z)*.7+ns(vU*.6+vD.z*3.)*.5;float a=smoothstep(.62,.42,d*.85+n*.55-.12);if(vD.x>.5)a=smoothstep(1.,.1,d)*.75;if(vD.x>1.5){float an=atan(vU.y,vU.x),s=an+d*2.4-uT*3.2+vD.z*6.,q=ns(vec2(s*.3183,d*.8-uT*.1));a=smoothstep(.3,.02,abs(d-.76+(q-.5)*.3))*smoothstep(.05,.8,.5+.5*sin(s*2.+.5))*(.35+q);}gl_FragColor=vec4(vC*(.6+n*.6),a*vD.y);
     #include <colorspace_fragment>
     }`,DV,T.NormalBlending,2,1);
@@ -313,12 +314,12 @@ function nyeZoner(z,t,light){const q=Math.min(1,z.l*4),ind=Math.min(1,(z.m-z.l)*
   else if(z.fk){const is=z.fk.frost,m=z.fk.miner,n=m?5:8,R0=m?.24:.42,on=z.klar<G.t;for(let i=0;i<n;i++){const a=i/n*TAU;torn(z.x+Math.cos(a)*R0,.02,z.y+Math.sin(a)*R0,m?.24:.36,a,.75,is?JERNIS:STAAL,.85)}bb.add(z.x,.15,z.y,.3,.3,z.c,1,on?.7+.3*Math.sin(t*(m?22:5)):.2);if(m)bb.add(z.x,.2,z.y,.16,.16,ORG,1,1)}
   else if(z.pilfald){const h=Math.max(0,z.l-.02)*26,c=z.c;bb.add(z.x+h*.12,.35+h,z.y,.75,.045,[1,.95,.85],4,1.7,0,0,Math.PI/2-.12);bb.add(z.x+h*.12,.5+h,z.y,1.1,.12,c,4,.9,0,0,Math.PI/2-.12)}}
 /* bossernes særlige angreb (saerslag.js): det, der bevæger sig på banen */
-function saerZone(z,t,light){const c=z.c||PUR,R_=[1,.12,.08],klar=z.t>=z.klar,k=z.klar?Math.min(1,z.t/z.klar):1,ild=(x,y,s,a=1,cc=c)=>bb.add(x,s*.75,y,s*.6,s*1.15,cc,0,a,x*3+y);
+function saerZone(z,t,light){const c=z.c||PUR,R_=FAREC,klar=z.t>=z.klar,k=z.klar?Math.min(1,z.t/z.klar):1,ild=(x,y,s,a=1,cc=c)=>bb.add(x,s*.75,y,s*.6,s*1.15,cc,0,a,x*3+y);
   switch(z.tegn){
   case'klokke':{const n=stykke(z,'klokke',t,.8),h=klar?0:Math.pow(1-k,1.6)*13;n.g.position.set(z.x,h,z.y);n.g.rotation.z=klar?Math.sin((z.t-z.klar)*9)*.16*Math.exp(-(z.t-z.klar)*1.4):0;db.add(z.x,.02,z.y,1.2,0,[0,0,0],1,.35+.6*k);if(klar){light(z.x,1.6,z.y,z.lc,7);bb.add(z.x,.9,z.y,2.4,2.2,c,1,.35)}break}
   case'kaede':{const n=Math.max(10,Math.round(z.r*(klar?10:7))),al=klar?1:.35+.35*k;for(let i=0;i<n;i++){const a=z.a+i/n*TAU,x=Math.cos(a-z.a)*z.r,y=Math.sin(a-z.a)*z.r;if(x>0&&Math.abs(y)<z.hul)continue;const X=z.x+Math.cos(a)*z.r,Y=z.y+Math.sin(a)*z.r;if(klar){ild(X,Y,1.05,1);if(i%2===0)dd.add(X,.05,Y,.5,0,R_,4,1,i)}else dd.add(X,.05,Y,.34,0,R_,4,al,i)}
     for(let i=0;i<3;i++){const q=z.r+.1+i*.55+(t*1.6%.55);dd.add(z.x+Math.cos(z.a)*q,.06,z.y+Math.sin(z.a)*q,.46-i*.06,0,[.35,.8,1],4,1.5,i)}light(z.x,1.2,z.y,z.lc,klar?6:2);break}
-  case'skygge':{const s=z.r*(z.l<2?1.35:1);db.add(z.x,.03,z.y,s*1.5,0,[0,0,0],1,1);db.add(z.x,.035,z.y,s,0,[0,0,0],1,1);dd.add(z.x,.05,z.y,s,0,c,4,.55,t);break}
+  case'skygge':{const s=z.r*(z.l<2?1.35:1);db.add(z.x,.03,z.y,s*1.5,0,[0,0,0],1,1);db.add(z.x,.035,z.y,s,0,[0,0,0],1,1);dd.add(z.x,.05,z.y,s,0,R_,0,.75,t,1);break}
   case'krone':{if(z.vej)z.vej.forEach((q,i)=>{if(i/z.vej.length>=(z.t-z.klar)/(z.m-z.klar))dd.add(q[0],.05,q[1],.4,0,R_,4,klar?.55:.3+.6*k,i)});const y=klar?.85:2.2-k*.6;for(let i=0;i<8;i++){const a=i/8*TAU+t*(klar?13:3);torn(z.x+Math.cos(a)*.52,y,z.y+Math.sin(a)*.52,.5,a+Math.PI/2,.12,[1.5,1.05,.35],2.4)}bb.add(z.x,y+.1,z.y,1.7,1.1,c,1,.6);dd.add(z.x,.06,z.y,z.r,0,R_,4,klar?1:.2,t);light(z.x,1.4,z.y,z.lc,6);break}
   case'hjul':for(let i=0;i<z.n2;i++){const a=z.a+i*TAU/z.n2,C=Math.cos(a),S_=Math.sin(a);dd.add(z.x+C*z.r/2,.05,z.y+S_*z.r/2,z.r/2,0,R_,8,klar?1:.7,z.b/(z.r/2),klar?.85:k*.8,a);if(klar)for(let q=1;q<z.r;q+=.62){const x=z.x+C*q,y=z.y+S_*q;ild(x,y,.8+.18*Math.sin(t*9+q*2),1)}else if(Math.random()<.5){const q=Math.random()*z.r;part.add(z.x+C*q,Math.random()*.6,z.y+S_*q,c,.09)}if(klar)light(z.x+C*4,1.2,z.y+S_*4,z.lc,5)}break;
   case'rod':for(const q of z.spor){const u=Math.min(1,(z.t-q[2])*5)*Math.min(1,Math.max(0,1.7-(z.t-q[2]))*2.4);for(const s of[-1,1])torn(q[0]+Math.sin(q[2]*31)*.14*s,-.1,q[1]+Math.cos(q[2]*27)*.14*s,.95*u,q[2]*17+s,.45,[.42,.3,.16],1.9)}for(let i=0;i<5;i++){const a=i/5*TAU+t*3;torn(z.x+Math.cos(a)*.3,-.1,z.y+Math.sin(a)*.3,1.25,a,.35,[.5,.36,.18],2.2)}dd.add(z.x,.05,z.y,z.r+.2,0,R_,4,1,t);bb.add(z.x,.5,z.y,1.1,1,c,1,.5);light(z.x,1,z.y,z.lc,4);break;
@@ -627,17 +628,17 @@ function frame(G,dt,o={}){
     if(e.forb>0){const v=t*2+e.seed;dd.add(e.x,.05,e.y,(e.T.r+.35)*s,0,[.6,1,.3],5,.75,e.seed);bb.add(e.x+Math.cos(v)*.25,1.9*s,e.y+Math.sin(v)*.25,.2,.32,[.6,1,.3],0,.8,e.seed)}if(e.maerk>0){dd.add(e.x,.06,e.y,(e.T.r+.4)*s,0,[.35,.8,1],4,1,t);bb.add(e.x,2.1*s,e.y,.3,.3,[.35,.8,1],5,.9,0,0,t*2)}
     if(e.slow>0)bb.add(e.x,.7*s,e.y,.9*s,.9*s,[.2,.6,1],1,.5);if(e.poi>0)bb.add(e.x,.7*s,e.y,.9*s,.9*s,[.2,1,.3],1,.35);if(e.burn>0)bb.add(e.x,.8*s,e.y,.35*s,.7*s,ORG,0,.9,e.seed);
     db.add(e.x,.012,e.y,(e.T.r+.2)*1.15*s,0,[0,0,0],1,.55);
-    if(e.wind>0&&e.tele)dd.add(e.x,.05,e.y,e.tele,0,[1,.12,.08],0,1,e.seed,1-e.wind/e.wm);}
+    if(e.wind>0&&e.tele)dd.add(e.x,.05,e.y,e.tele,0,FAREC,0,1,e.seed,1-e.wind/e.wm);}
   for(const z of G.zones||[]){if(z.lever){saerZone(z,t,light);continue}if(z.ribben||z.krans||z.haender||z.fk||z.pilfald)nyeZoner(z,t,light);if(z.hv){const q=Math.min(1,z.l*4),c=z.c||PUR,s=1+Math.sin(t*9)*.04;dd.add(z.x,.12,z.y,z.r*s,0,c,3,.7*q,0);dd.add(z.x,.75,z.y,z.r*.82,.12,c,3,.5*q,.5,0,1.5);dd.add(z.x,1.35,z.y,z.r*.55,.2,c,3,.34*q,1,0,2);bb.add(z.x,.8,z.y,z.r*.9,1.1,c,0,.28*q,t);light(z.x,1,z.y,z.lc||0x8a4dff,4*q);continue}
     if(z.kug){const q=Math.min(1,z.l*3),c=z.c,s=z.kug*(1+Math.sin(t*13+z.x)*.05),y=.55+z.kug*.5;dd.add(z.x,.06,z.y,z.kug*1.7,0,c,0,.55*q,0);bb.add(z.x,y,z.y,s*1.5,s*1.5,c,1,1.1*q);bb.add(z.x,y,z.y,s*.95,s*.95,c,3,1.25*q,t*2.2);bb.add(z.x,y,z.y,s*.55,s*.55,[1,.95,.82],1,1.3*q);
       if(z.lyn)for(let i=0;i<3;i++){const v=t*7+i*2.1+Math.sin(t*23+i)*1.4;bb.add(z.x+Math.cos(v)*s*.8,y+Math.sin(v*1.7)*s*.6,z.y+Math.sin(v)*s*.8,.5,.5,[.6,.85,1],5,1.1*q,0,0,v)}
       else for(let i=1;i<4;i++)bb.add(z.x-(z.vx||0)*.09*i,y+i*.12,z.y-(z.vy||0)*.09*i,s*(1-i*.2),s*(1.15-i*.18),c,2,.6*q,t+i);
       light(z.x,1,z.y,hexL(c),(z.rul?11:6)*q);continue}
-    if(z.type==='tele'){const k=1-z.l/z.m,r=[1,.12,.08],al=z.svag&&z.l>z.svag?.28:z.tynd?.45:1;
+    if(z.type==='tele'){if(z.ro){dd.add(z.x,.05,z.y,z.r,0,z.c||PUR,4,.8,z.x);continue}const k=1-z.l/z.m,r=FAREC,al=z.svag&&z.l>z.svag?.28:z.tynd?.45:1;
       if(z.form==='linje')dd.add(z.x+Math.cos(z.a)*z.r/2,.05,z.y+Math.sin(z.a)*z.r/2,z.r/2,0,r,8,al,z.b/(z.r/2),k,z.a);
       else if(z.form==='kegle')dd.add(z.x,.05,z.y,z.r,0,r,9,al,z.v,k,z.a);else if(z.form==='ring')dd.add(z.x,.05,z.y,z.r,0,r,10,al,z.ri/z.r,k);
       else if(z.form==='sikker'){dd.add(z.x,.05,z.y,z.r,0,r,0,.55,z.x,k);for(const h of z.hul){db.add(h.x,.05,h.y,h.r*1.15,0,[0,0,0],1,1);dd.add(h.x,.07,h.y,h.r,0,[.35,.8,1],5,1.6,0);dd.add(h.x,.07,h.y,h.r,0,[.35,.8,1],4,.9,h.x);bb.add(h.x,1.6,h.y,.9,1.8,[.35,.8,1],2,1.1,h.x);light(h.x,1.4,h.y,0x7ad0ff,7)}}
-      else dd.add(z.x,.05,z.y,z.r,0,r,0,1,z.x,k)}else dd.add(z.x,.05,z.y,z.r,0,z.c||PUR,z.d??4,Math.min(1,z.l*2)*(z.a||.8),z.x,0);if(z.fire)for(let i=0;i<z.fire;i++){const a=i*2.4+z.x,q=z.r*.8*Math.sqrt((i+.5)/z.fire);bb.add(z.x+Math.cos(a)*q,.5,z.y+Math.sin(a)*q,.3,.6,z.c||ORG,0,Math.min(1,z.l*2),i)}}
+      else dd.add(z.x,.05,z.y,z.r,0,r,0,1,z.x,k)}else if(fareZone(z)){const q=Math.min(1,z.l*3);dd.add(z.x,.05,z.y,z.r,0,FAREC,0,z.boble?1:q,z.x,z.boble?1-z.l/z.m:1);if(!z.fire){bb.add(z.x,.3,z.y,z.r*.8,.5,z.c||PUR,1,.3*q);if(Math.random()<.35)part.add(z.x+(Math.random()-.5)*z.r*1.3,Math.random()*.7,z.y+(Math.random()-.5)*z.r*1.3,z.c||PUR,.09)}}else dd.add(z.x,.05,z.y,z.r,0,z.c||PUR,z.d??4,Math.min(1,z.l*2)*(z.a||.8),z.x,0);if(z.fire)for(let i=0;i<z.fire;i++){const a=i*2.4+z.x,q=z.r*.8*Math.sqrt((i+.5)/z.fire);bb.add(z.x+Math.cos(a)*q,.5,z.y+Math.sin(a)*q,.3,.6,z.c||ORG,0,Math.min(1,z.l*2),i)}}
   for(const e of G.corpses)if(!e.kz)sync(e,t,dt);
   kaempe(G,t,dt,light);vandrer(G,t);
   for(const n of G.npcs||[]){sync(n,t,dt);db.add(n.x,.012,n.y,.6,0,[0,0,0],1,.55)}for(const n of G.hoens||[]){sync(n,t,dt);db.add(n.x,.012,n.y,.24,0,[0,0,0],1,.5)}

@@ -801,6 +801,8 @@ Taske og evner|Bag and skills
 Sådan spiller du|How to play
 Rødt på gulvet|Red on the floor
 Flyt dig, før cirklen er fuld|Move before the circle is full
+Kors og krone|Cross and crown
+Fjender med kors hjælper de andre. Krone er en leder|Enemies with a cross help the others. A crown is a leader
 Lyssøjler|Pillars of light
 Bytte. Gul er sjælden, grøn er sæt, orange er unik|Loot. Yellow is rare, green is set, orange is unique
 Pil på gulvet|Arrow on the floor
@@ -5102,11 +5104,12 @@ Vejens ultimative evne|Your path's ultimate
 Mesterpoint|Mastery points
 To veje ligger foran dig|Two paths lie before you
 Vælg din under Evner|Choose yours under Skills
-Den ligger på en af dine knapper|It is on one of your buttons
+Den ligger på knappen, der lyser|It is on the glowing button
+Den ligger på knappen, der lyser, i stedet for {0}|It is on the glowing button, in place of {0}
+Den ligger på knappen, der lyser. Den gamle er stadig under Evner|It is on the glowing button. The old one is still under Skills
 Læg den på en knap under Evner|Put it on a button under Skills
 Begge former på én gang|Both forms at once
 Vælg en evne til det under Evner|Choose a skill for it under Skills
-Den gamle ligger der stadig under Evner|The old one is still there under Skills
 Du er nået til toppen|You have reached the top
 Fra nu af giver erfaring mesterpoint|From now on, experience gives mastery points
 Ny evne: {0}|New skill: {0}
@@ -5340,4 +5343,7 @@ Alt|All
 Vis i tasken|Show in bag
 Rør skærmen|Touch the screen
 Der er ikke kommet noget nyt, siden du sidst så i tasken.|Nothing new has come in since you last looked in your bag.
-Du har ikke noget af den slags i tasken.|You have nothing of that kind in your bag.`;
+Du har ikke noget af den slags i tasken.|You have nothing of that kind in your bag.
+Dine fisk|Your fish
+Andre fisk|Other fish
+Ylva i lejren køber dem alle for {0} guld. De fylder ikke i tasken.|Ylva in camp buys them all for {0} gold. They take no room in your bag.`;

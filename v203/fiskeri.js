@@ -1,9 +1,9 @@
 /* DREADKNELL: fiskeri. Ved vandet i landene står der fiskestænger, man kan bruge, så længe man har lyst. Fiskene sælges hos Ylva for lidt guld, og meget, meget sjældent bider noget helt andet.
    Valgt 27-12-2026: hold det enkelt. Ingen måltider, ingen opskrifter, ingen beskeder, og intet i procenten for landet.
-   Sådan går det: slagknappen kaster snøren ud (kast), man venter (vent), flåddet går under (bid), og et tryk trækker op (op). Så ryger snøren ud igen af sig selv.
+   Sådan går det: slagknappen kaster snøren ud (kast), man venter (vent), flåddet går under (bid), og et tryk trækker op (op). Så er man færdig, og stangen står i jorden igen: et nyt kast begynder først, når man selv trykker.
    Intet kan mislykkes: trykker man for tidligt, bliver fisken lidt væk, og trykker man for sent, kommer der en ny. Går man væk, eller kommer der en fjende, er man færdig.
    FISKR    alle tal. FISK er fiskene i hvert land: lille, mellem og stor. Et land er med, når det står i FISK og har vand (G.vand). Et nyt land med vand skal have en linje her og engelsk i en.js.
-   G.fiskS  stederne i landet, altid de samme. G.p.fisk er fiskeriet lige nu. H.net {n, g} er fangsten: hvor mange, og hvad Ylva giver for dem.
+   G.fiskS  stederne i landet, altid de samme. G.p.fisk er fiskeriet lige nu. H.net {n, g, a} er fangsten: hvor mange, hvad Ylva giver for dem, og hvor mange af hver slags (a mangler hos dem fra før v201). Fiskene har deres egen plads forrest i tasken og fylder ikke noget.
    Prøves i tools/t-fiskeri.js og med rigtige fingre i node tools/fiskeri.js 852 393. */
 const FISKR={antal:3,luft:15,fri:4,ryd:7,naer:1.35,ud:2.3,   // steder i hvert land, felter imellem dem, felter til porte og andet, felter uden fjender, hvor tæt man skal stå, og hvor langt ude flåddet ligger
   kast:.55,vent:[1.8,5],bid:1.25,op:.75,tidligt:1.3,fjende:8,  // sekunder. tidligt: så længe bliver fisken væk, når man trækker for tidligt
@@ -45,8 +45,8 @@ function fiskTryk(){const p=G.p,F=p.fisk;if(!F)return;if(F.f==='vent')F.t=Math.m
 /* den legendariske ting ligger på jorden foran helten og bliver samlet op som alt andet, så en fuld taske ikke koster noget */
 function fiskSkat(){const k=R()<FISKR.vaaben?'w':null;let i=k&&makeItem(H.lvl+1,{q:4,k});if(!i||i.q<4)i=makeItem(H.lvl+1,{q:4});return i}
 function fiskOp(){const p=G.p,F=p.fisk;if(F.skat){drop(p,{item:fiskSkat()});tael('fiskeskat');persist()}
-  else{const g=FISKR.pris(H.lvl,F.str),n=H.net=net();n.n++;n.g+=g;say(p,FISK[G.area][F.str],FISKR.str[F.str][2],17,2.1);SFX.item();tael('fisk')}
-  F.skat=0;fiskFase('kast',FISKR.kast);SFX.swing()}
+  else{const g=FISKR.pris(H.lvl,F.str),n=H.net=net(),navn=FISK[G.area][F.str];n.n++;n.g+=g;n.a=n.a||{};n.a[navn]=(n.a[navn]||0)+1;say(p,navn,FISKR.str[F.str][2],17,2.1);SFX.item();tael('fisk')}
+  p.fisk=null}
 function fiskTik(d){const p=G.p,F=p.fisk;if(!F)return;if(p.dead||p.mv>.05||p.mdir!=null||p.dash>0||p.hurt>0||p.atk>0||p.cast>0||p.guard>0||p.ulT>0||p.form||p.push||dist(F.s,p)>FISKR.naer+.4||fiskFarligt()){p.fisk=null;return}
   p.a=F.s.a;if((F.t-=d)>0)return;
   if(F.f==='kast'){SFX.plask(.5);fiskFase('vent',rnd(...FISKR.vent))}
@@ -56,6 +56,16 @@ function fiskTik(d){const p=G.p,F=p.fisk;if(!F)return;if(p.dead||p.mv>.05||p.mdi
 /* Ylva køber det hele på én gang */
 function saelgFisk(){const n=net();if(!n.n)return 0;H.gold+=n.g;delete H.net;return n.g}
 const fiskTekst=()=>{const n=net();return n.n?`<br>${n.n} fisk til Ylva for ${fmt(n.g)} guld`:''};
+
+/* ---------- Fiskene i tasken ---------- */
+/* ryg og bug for hver slags. Tegningen er den samme, så en ny fisk kun skal have to farver her */
+const FISKF={Skalle:['#5f7f8c','#dfe6e0'],Aborre:['#5d7a34','#e0cf86'],Gedde:['#4c6430','#cfd09a'],Suder:['#4a5626','#b9a552'],'Ål':['#3a3d34','#a9a588'],Malle:['#474a52','#b5afa6'],Sild:['#3f7296','#e6eef0'],Torsk:['#7c6a42','#e2d9bc'],Havkat:['#4f5f78','#a9b4c2'],Sandkarpe:['#a87b3c','#f0dca4'],Solaborre:['#c4622a','#f6cf6c'],Oasemalle:['#2f6f68','#c8d8b4'],'Løje':['#7d9aa8','#f0f4f2'],'Ørred':['#7a6236','#e9b48e'],Laks:['#51708a','#f0b3a0'],Karusse:['#8a6a26','#e8c25e'],'Mudderål':['#4b3a28','#9d8560'],'Kæmpemalle':['#33404a','#98a39c']};
+const fiskBil={},fiskBillede=n=>fiskBil[n]=fiskBil[n]||(([r,b])=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${r}"/><stop offset=".45" stop-color="${r}"/><stop offset=".8" stop-color="${b}"/></linearGradient><radialGradient id="s" cx=".4" cy=".2" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g transform="rotate(-28 32 32)" stroke="#120f0c" stroke-width="1.6" stroke-linejoin="round"><path d="M47 32 61 20q-4 12 0 24z" fill="${r}"/><path d="M22 23q8-11 19-4l-1 6z" fill="${r}"/><path d="M27 41q5 9 12 6l-2-8z" fill="${r}"/><path d="M3 33Q12 19 28 20q14 1 22 12-8 12-22 13Q12 45 3 33z" fill="url(#k)"/><path d="M3 33Q12 19 28 20q14 1 22 12-8 12-22 13Q12 45 3 33z" fill="url(#s)" stroke="none"/><path d="M17 23q5 10 0 20M4 34q4 2 7 1" fill="none" stroke-width="1.2" stroke-opacity=".7"/><path d="M24 27q3 3 0 6m6-7q3 3 0 6m6-5q3 3 0 6m-9 0q3 3 0 6m6-6q3 3 0 6m6-6q2 2 0 5" fill="none" stroke="${b}" stroke-width="1" stroke-opacity=".6"/><path d="M20 34q7 1 8 6-7 1-8-6z" fill="${r}" stroke-width="1"/><circle cx="11" cy="30" r="2.6" fill="#f2dc8c" stroke-width="1"/><circle cx="11" cy="30" r="1.1" fill="#120f0c" stroke="none"/></g></svg>`))(FISKF[n]||FISKF.Skalle);
+const fiskSlags=()=>Object.entries(net().a||{}).sort((a,b)=>b[1]-a[1]);
+/* pladsen forrest i tasken, og det, der står ved siden af, når den er valgt */
+const fiskPlads=valgt=>{const n=net();return n.n?`<button class="it fiskp${valgt?' sel':''}" data-i="fisk" style="--q:#5fb3c4" aria-label="Dine fisk"><img src="${fiskBillede((fiskSlags()[0]||[])[0])}" alt=""><b>${n.n}</b></button>`:''};
+const fiskInfo=()=>{const n=net(),L=fiskSlags(),rest=n.n-L.reduce((s,q)=>s+q[1],0);if(rest>0)L.push(['Andre fisk',rest]);
+  return`<h3>Dine fisk</h3><ul class="fiskl">${L.map(([k,v])=>`<li><img src="${fiskBillede(k)}" alt=""><span>${k}</span><b>${v}</b></li>`).join('')}</ul><p class="hint">Ylva i lejren køber dem alle for ${fmt(n.g)} guld. De fylder ikke i tasken.</p>`};
 
 HOOK.push((t,d)=>{if(!H||!G)return;
   if(t==='build'){G.fiskS=null;if(udSted()&&!rolig())fiskByg();return}
