@@ -110,7 +110,7 @@ nyeOpgaver({id:'v5',who:'brok',open:'mose',n:'Tønderne fra kroen',t:'Der lå en
 const BOBLE={tid:[1.1,2.2],vokser:1.5,r:1.35,sky:2.6,skade:.045};let bobT=2;
 HOOK.push((t,d)=>{if(t==='build'){bobT=3;return}if(t!=='tick'||G.mode!=='play'||!G.land||!G.theme.bobler||!G.vand||!G.p||G.p.dead)return;const p=G.p;
   for(const z of G.zones)if(z.boble&&z.l<=.05&&!z.brast){z.brast=1;SFX.smash('saek');ring(z.x,z.y,z.r*1.2,[.55,1,.15],0xa8ff3a,1,.4);burst(z,12,['#b8ff4a','#5a7a1a'],3,22);const s={x:z.x,y:z.y,r:BOBLE.r,l:BOBLE.sky,m:BOBLE.sky,c:[.4,.85,.12],d:5};
-      G.zones.push({...s,tick:.25,dmg:S.hp*BOBLE.skade},{...s,own:1,tick:.3,mul:.3,st:{w:.1},giftsky:1})}
+      G.zones.push({...s,tick:.25,dmg:S.hp*BOBLE.skade},{...s,own:1,a:.2,tick:.3,mul:.3,st:{w:.1},giftsky:1})}
   if((bobT-=d)>0)return;bobT=rnd(...BOBLE.tid);for(let i=0;i<9;i++){const a=R()*TAU,q=rnd(1.5,7),x=p.x+Math.cos(a)*q,y=p.y+Math.sin(a)*q;if(!iVand(x,y)||G.g[(y|0)*N+(x|0)]!==1||G.zones.some(z=>dist(z,{x,y})<2.4))continue;G.zones.push({x,y,r:BOBLE.r*.8,l:BOBLE.vokser,m:BOBLE.vokser,tick:99,dmg:0,c:[.5,.8,.15],d:5,boble:1});break}});
 
 /* ---------- Krystaltinderne: afsatser og stier langs klippen, broer over skyerne og en syngende grotte (niveau 25 til 27, syd for Hvidvidden) ---------- */

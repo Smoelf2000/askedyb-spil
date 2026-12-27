@@ -84,7 +84,7 @@ const NYE={
     fan(p,p.a,1+(S.pw.has('extra')?1:0),k,m,{pil:2,cc:c,lc,st:{w:2.6},l:.7,ved(f,s){if(S.pw.has('lanse')&&++n<8)s.mul*=1.25;if(k.lynpil){chain(f,k.lynpil,m*.4,LYNC,{w:.5});SFX.zap()}}});return 1},
   regn(p,k,m,e,st,c,lc,man,r){p.cast=.4;SFX.swing(1,1);const t=e?{x:e.x,y:e.y}:{x:p.x+Math.cos(p.a)*3,y:p.y+Math.sin(p.a)*3},s={w:.8,burn:k.burn},n=(k.medfoelg||k.num)+Math.floor((r-1)*1.5);if(S.pw.has('stjernehimmel'))addBuff('Stjernehimmel',4.5,{as:40},'wind');
     for(let i=0;i<n;i++)om(k.delay+i*(k.medfoelg?.118:k.every),()=>{const o=k.medfoelg?p:t,ar=k.medfoelg?4:k.area,L=i%2?[]:omkring(o,ar+.6),f=L.length?pick(L):null,a=R()*TAU,q=Math.sqrt(R())*ar;pilNed(f?f.x:o.x+Math.cos(a)*q,f?f.y:o.y+Math.sin(a)*q,k.r,m,s,k.brand)});return 1},
-  faelde(p,k,m,e,st,c,lc,man){p.cast=.2;SFX.item();const t=e&&dist(e,p)<6?e:{x:p.x+Math.cos(p.a)*1.6,y:p.y+Math.sin(p.a)*1.6},n=(k.miner||1)*(S.pw.has('faeldeflok')?k.miner?2:3:1);
+  faelde(p,k,m,e,st,c,lc,man){p.cast=.2;SFX.item();const t=e&&dist(e,p)<6.3?e:{x:p.x+Math.cos(p.a)*1.6,y:p.y+Math.sin(p.a)*1.6},n=(k.miner||1)*(S.pw.has('faeldeflok')?k.miner?2:3:1);
     for(let i=0;i<n;i++){const a=i*TAU/Math.max(1,n-1)+p.a+1.2,q=i?1.4:0;laegFaelde({x:t.x+Math.cos(a)*q,y:t.y+Math.sin(a)*q},k,m,k.miner?{l:k.dur+i*.12}:{})}return 1},
   spring(p,k,m,e,st,c,lc,man,r){const f=sigteMaal(8);if(f)aim(f);const n=k.cnt+Math.floor((r-1)/2);
     if(k.lagt){const q=SK('faelde');laegFaelde(p,q.miner?{...q,miner:0,dur:12,r:1.9}:q,q.mul*(1+.16*Math.max(0,rank('faelde')-1)))}

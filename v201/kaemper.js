@@ -71,7 +71,7 @@ function hovedNed(e,t){const h=e.kz.hoved;if(h.mode!=='op'){h.tb=clamp(kzP().b*.
 
 /* ---------- Kæmpens tanker og lemmer ---------- */
 const thinkK=think;think=function(e,dt){if(e.del)return delTik(e,dt);if(!e.kz)return thinkK(e,dt);kzTik(e,dt)};
-const braend=(e,dt)=>{if(e.burn>0){e.burn-=dt;if((e.burnT=(e.burnT||0)-dt)<=0){e.burnT=.5;const d=e.burnD*.5;e.seenT=G.t;hitTal(e,d);if(d>1&&DB.opt.numbers)say(e,fmt(d),'#ff9a4a',13,1.6)}}};
+const braend=(e,dt)=>{if(e.burn>0){e.burn-=dt;if((e.burnT=(e.burnT||0)-dt)<=0){e.burnT=.5;const d=e.burnD*.5;e.seenT=G.t;hitTal(e,d);if(d>1)skadeTal(e,d,{brand:1})}}};
 const hitTal=(e,d)=>{e.hp-=d;if(e.del){const q=e.ejer;q.hp=Math.max(q.max*.05,q.hp-d)}if(e.hp<=0)slay(e)};
 function delTik(e,dt){e.hurt=Math.max(0,e.hurt-dt);e.slow=e.stun=e.stag=e.wind=e.kx=e.ky=0;e.frz=0;if(e.hp>0)braend(e,dt)}
 function kzTik(e,dt){const K=e.kz,L=KAEMPER.regler,p=G.p;e.hurt=Math.max(0,e.hurt-dt);e.stun=e.kx=e.ky=e.slow=e.frz=0;e.a=Math.PI/4;K.t+=dt;

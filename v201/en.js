@@ -762,6 +762,21 @@ Her er du i sikkerhed. Tal med folk på den store knap, og tag vejstenen ned ige
 Råd undervejs|Tips along the way
 Hjælp til styringen|Help with the controls
 Venstre tommel|Left thumb
+Højre tommel|Right thumb
+Tilpas knapper og joystick|Adjust buttons and joystick
+Træk i en knap for at flytte den. Tryk på en for at ændre dens størrelse.|Drag a button to move it. Tap one to change its size.
+Der er ikke plads til mere. Flyt en knap lidt væk først.|There is no room for more. Move a button away first.
+Alle knapper|All buttons
+Joystickets størrelse|Joystick size
+Følsomhed|Sensitivity
+Venstrehåndet|Left-handed
+Nulstil|Reset
+Fold sammen|Fold
+Slagknappen|Attack button
+Første evne|First skill
+Anden evne|Second skill
+Tredje evne|Third skill
+Den ultimative evne|The ultimate skill
 Træk for at løbe. Et lille træk får dig til at gå|Drag to run. A small drag makes you walk
 Stor knap|Big button
 Hold nede for at slå, eller tal med folk|Hold to strike, or talk to people
@@ -786,6 +801,8 @@ Taske og evner|Bag and skills
 Sådan spiller du|How to play
 Rødt på gulvet|Red on the floor
 Flyt dig, før cirklen er fuld|Move before the circle is full
+Kors og krone|Cross and crown
+Fjender med kors hjælper de andre. Krone er en leder|Enemies with a cross help the others. A crown is a leader
 Lyssøjler|Pillars of light
 Bytte. Gul er sjælden, grøn er sæt, orange er unik|Loot. Yellow is rare, green is set, orange is unique
 Pil på gulvet|Arrow on the floor
@@ -5325,4 +5342,7 @@ Alt|All
 Vis i tasken|Show in bag
 Rør skærmen|Touch the screen
 Der er ikke kommet noget nyt, siden du sidst så i tasken.|Nothing new has come in since you last looked in your bag.
-Du har ikke noget af den slags i tasken.|You have nothing of that kind in your bag.`;
+Du har ikke noget af den slags i tasken.|You have nothing of that kind in your bag.
+Dine fisk|Your fish
+Andre fisk|Other fish
+Ylva i lejren køber dem alle for {0} guld. De fylder ikke i tasken.|Ylva in camp buys them all for {0} gold. They take no room in your bag.`;
