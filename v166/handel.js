@@ -13,7 +13,26 @@ HOOK.push(t=>{if(t!=='build'||!H||H.laan||!G.p)return;const n=autoFordel();if(!n
    Alt, der ikke er bedre end det, helten eller svenden har på. Sæt, legendariske ting, ædelsten og alt, der er arbejdet på hos Brok, bliver liggende.
    Det, spilleren selv har låst (i.laas), bliver aldrig solgt, smadret, byttet eller ofret. Alt nyt, der tager ting fra tasken for altid, skal spørge erLaast(i) */
 const erLaast=i=>!!(i&&i.laas),laasSkift=i=>{if(!i)return false;if(i.laas)delete i.laas;else i.laas=1;return erLaast(i)};
-const junk=i=>!erLaast(i)&&i.k!=='gem'&&i.q<3&&(i.up||0)<=(i.fu||0)&&!i.pw2&&!(i.so||[]).some(Boolean)&&!better(i)&&!svBedre(i);
+const junk=i=>!erLaast(i)&&i.k!=='gem'&&i.q<3&&(i.up||0)<=(i.fu||0)&&!i.pw2&&!(i.so||[]).some(Boolean)&&!better(i)&&!svBedre(i)&&!medPlus(i);
+/* en ting i tasken, der bliver bedre end den, helten har på, hvis Brok flytter plusserne over på den. Kun den bedste til hver plads tæller */
+const plusScore=i=>{const g=i.k!=='gem'&&egen(i)&&H.gear[slotFor(i)];return g&&!erLaast(g)&&(g.up||0)>(i.up||0)?score({...i,up:g.up})/score(g):0};
+const medPlus=i=>{if(!kan('smed'))return false;const v=plusScore(i);return v>1.05&&!H.bag.some(x=>x!==i&&x.k===i.k&&plusScore(x)>v)};
+/* følgesvenden har kun brug for den bedste ting til hver plads */
+const svEneste=i=>svBedre(i)&&!H.bag.some(x=>x!==i&&x.k===i.k&&svBedre(x)&&svScore(x)>svScore(i));
+/* Sæt og legendariske ting, man ikke har brug for. Det her bliver i tasken: alt, der er bedre, låst eller arbejdet på, den bedste ting med en kraft, der hverken står i Broks bog eller sidder i ens udstyr, og én af hver del til et sæt, man har noget af på, eller har fire forskellige dele til (gamle dele, ti niveauer bagud, tæller ikke) */
+function overflod(){const paa=Object.values(H.gear).filter(Boolean),L=H.bag.filter(i=>i.k!=='gem'&&i.q>2),beh=i=>erLaast(i)||(i.up||0)>(i.fu||0)||i.pw2||(i.so||[]).some(Boolean)||better(i)||svEneste(i)||medPlus(i),
+    fast=L.filter(beh),kraft=new Set([...(H.kraft||[]),...[...paa,...fast].flatMap(i=>[i.pw,i.pw2])]),del=new Set([...paa,...fast].filter(i=>i.set).map(i=>i.set+i.k)),nok={},ud=[];
+  for(const i of[...paa,...L])if(i.set)(nok[i.set]=nok[i.set]||new Set()).add(i.k);
+  for(const i of L.filter(i=>!fast.includes(i)).sort((a,b)=>score(b)-score(a))){
+    if(i.pw&&!kraft.has(i.pw)){kraft.add(i.pw);continue}
+    if(i.set&&(nok[i.set].size>3||paa.some(x=>x.set===i.set))&&i.lv>H.lvl-10&&!del.has(i.set+i.k)){del.add(i.set+i.k);continue}
+    ud.push(i)}
+  return ud}
+const vaerdi=L=>L.reduce((o,i)=>{o.n++;o.g+=price(i);o.s+=SMEDJE.stoev[i.q]*(i.anc?2:1);return o},{n:0,g:0,s:0});
+/* sælger en liste fra tasken. Svaret kan gives til fortryd, så længe man er i vinduet */
+function saelgListe(L){const r={...vaerdi(L),L};L=new Set(L);H.bag=H.bag.filter(i=>!L.has(i));H.gold+=r.g;H.stoev=(H.stoev||0)+r.s;return r}
+const kanFortryd=r=>!!r&&r.n>0&&H.gold>=r.g&&(H.stoev||0)>=r.s&&iTasken()+r.n<=BAL.bag;
+function fortryd(r){if(!kanFortryd(r))return false;H.gold-=r.g;H.stoev-=r.s;H.bag.push(...r.L);return true}
 const skrammel=()=>H.bag.filter(junk).reduce((o,i)=>{o.n++;o.g+=price(i);o.s+=SMEDJE.stoev[i.q]*(i.anc?2:1);return o},{n:0,g:0,s:0});
 function saelgSkrammel(){let g=0,s=0,n=0;H.bag=H.bag.filter(i=>{if(!junk(i))return true;const[a,b]=smadr(i);g+=a;s+=b;n++;return false});return{n,g,s}}
 

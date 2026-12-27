@@ -118,8 +118,13 @@ const thinkM=think;think=function(e,dt){const S=FUND.slip;if(!G.vejAf||e.boss||e
 /* ---------- At finde og at huske ---------- */
 const pejl=()=>{const F=fundet();G.pejl=videNu().steder.filter(s=>!F.includes(s.id)).map(s=>({x:s.x+.5,y:s.y+.5}))};
 const setPak=a=>{let s='';for(let i=0;i<a.length;i+=8){let b=0;for(let j=0;j<8;j++)b|=a[i+j]?1<<j:0;s+=String.fromCharCode(b)}return btoa(s)},setUd=t=>{const a=new Uint8Array(N*N),s=atob(t);for(let i=0;i<s.length*8&&i<a.length;i++)a[i]=s.charCodeAt(i>>3)>>(i&7)&1;return a};
+/* Det, man har set, hænger altid sammen med en vej ind i landet eller vejstenen. Løse pletter er rester af en fejl til og med v159 og ryddes væk, når et gemt kort hentes */
+function setRyd(S){const b=new Uint8Array(N*N),q=[],til=k=>{if(k>=0&&k<N*N&&S[k]&&!b[k]){b[k]=1;q.push(k)}};
+  for(const o of[...G.gates.filter(g=>g.ud),G.way])if(o)for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const x=(o.x|0)+i,y=(o.y|0)+j;if(x>=0&&y>=0&&x<N&&y<N)til(y*N+x)}
+  for(let i=0;i<q.length;i++){const x=q[i]%N;for(let n=-2;n<=2;n++)for(let m=-2;m<=2;m++)if(x+m>=0&&x+m<N)til(q[i]+n*N+m)}
+  return b}
 HOOK.push((t,d)=>{const V=H&&!H.laan&&videNu();if(!V)return;const a=G.area;
-  if(t==='build'){let s=null;try{s=(H.set||{})[a]&&setUd(H.set[a])}catch(e){}G.seen=kort[a]=s||new Uint8Array(N*N);G.setT=0;pejl();return}
+  if(t==='build'){let s=null;try{s=(H.set||{})[a]&&setRyd(setUd(H.set[a]))}catch(e){}G.seen=kort[a]=s||new Uint8Array(N*N);G.setT=0;pejl();return}
   if(t==='chest'&&d.god){const lv=(d.lv||G.lv)+1;drop(d,{item:makeItem(lv,{q:R()<.25?3:2})});for(let i=0;i<3;i++)drop(d,{gold:Math.round(rnd(4,8)*(1+.5*lv))});return}
   if(t!=='tick'||!G.p||G.p.dead)return;
   if((G.setT=(G.setT||0)+d)>2){G.setT=0;(H.set=H.set||{})[a]=setPak(G.seen)}

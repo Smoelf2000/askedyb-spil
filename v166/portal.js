@@ -3,15 +3,26 @@
    2. Stedet lægges til side, som det er (rejse.s er en flad kopi af G; base() laver nye lister hver gang, så kopien bliver ikke rørt i lejren). Døde fjender er stadig døde, og det, der ligger på jorden, ligger der endnu.
    3. Er spillet lukket imens, er kopien væk. Så husker H.hport stedet, og porten fører til den samme plet i landet eller til begyndelsen af den samme etage.
    Porten hjem gælder, til man har brugt den eller er gået et andet sted hen. Prøvebanen lukker den ikke.
+   4. Bosser: portBoss() og portLeder() finder dem, man slås mod (boss, kæmpe, anfører, dusør, rival, revnens vogter), og bossRum() holder den også lukket i bossens rum, før kampen er begyndt. En port, der allerede står åben, falder sammen, når bossen vågner.
+   5. Ventetid: HPORT.vent sekunder fra det øjeblik, man er ude af lejren igen. H.portT er klokkeslættet, den er klar, så den tæller videre, når spillet er lukket, og kan ikke nulstilles. Turen tilbage fra lejren har aldrig ventetid.
    Nyt, der skal tegnes eller hentes, når et sted bygges, skal også ske ved ev('enter') med G.retur=1, for her kommer der ingen ev('build'). Prøves i tools/t-portal.js. */
-const HPORT={c:[.25,.6,1],lc:0x4a9aff,tx:'#9fd0ff',ro:9,lejr:[30.5,21.5],ude:['camp','start','bane','dag','doedsport','kaempe'],glemt:['hule','revne']};
+const HPORT={c:[.25,.6,1],lc:0x4a9aff,tx:'#9fd0ff',ro:9,vent:180,herre:22,rum:13,lejr:[30.5,21.5],ude:['camp','start','bane','dag','doedsport','kaempe'],glemt:['hule','revne']};
 let rejse=null,portalKom=0;
 const portalKan=()=>!!H&&!H.laan&&!!G.p&&!G.safe&&!HPORT.ude.includes(G.area)&&!rolig()&&kan('portal');
-function portalNej(){const b=G.boss;
-  if(b&&b.awake&&b.hp>0)return'Ikke midt i en kamp mod en boss';
+/* sekunder, til den er klar. Aldrig mere end hele ventetiden, heller ikke hvis telefonens ur er stillet tilbage */
+const portVent=()=>{if(!H||!H.portT)return 0;const nu=Date.now(),s=Math.ceil((H.portT-nu)/1000);if(s<=0){delete H.portT;return 0}if(s>HPORT.vent){H.portT=nu+HPORT.vent*1000;return HPORT.vent}return s};
+const iKampMod=e=>e.hp>0&&e.awake&&!e.friend&&!e.gone,portBoss=()=>!!G.boss&&iKampMod(G.boss)||G.foes.some(e=>e.boss&&iKampMod(e)),
+  portLeder=()=>G.foes.some(e=>(e.el===3||e.vogter||e.bounty||e.rival||e.sjael)&&iKampMod(e)&&dist(e,G.p)<HPORT.herre),
+  rumAf=o=>G.room&&!G.land?G.room[(o.y|0)*N+(o.x|0)]:0,
+  bossRum=()=>{const b=G.boss;return!!b&&b.hp>0&&(dist(b,G.p)<HPORT.rum||rumAf(b)>0&&rumAf(b)===rumAf(G.p))};
+function portalNej(){
+  if(portBoss())return'Ikke midt i en kamp mod en boss';
+  if(portLeder())return'Ikke midt i en kamp mod en leder';
+  if(bossRum())return'Ikke så tæt på en boss';
   if(G.proev&&G.proev.l||G.hold)return'Ikke midt i en prøve';
   if(G.ritual&&G.ritual.paa)return'Ikke, mens ritualet er i gang';
   if(G.foes.some(e=>e.hp>0&&e.awake&&!e.passive&&!e.friend&&dist(e,G.p)<HPORT.ro))return'Ikke, mens der er fjender på dig';
+  const v=portVent();if(v)return'Klar igen om '+clock(v);
   return''}
 /* porten stiller sig et par skridt fra helten, hvor der er plads */
 function portalAaben(){if(!portalKan()||G.p.dead)return false;const nej=portalNej();if(nej){toast('Portalen åbner sig ikke',nej,HPORT.tx);return false}
@@ -23,7 +34,7 @@ function portalAaben(){if(!portalKan()||G.p.dead)return false;const nej=portalNe
 function portalUd(x=G.p.x,y=G.p.y){const nej=portalNej();if(nej){toast('Portalen slipper dig ikke ind',nej,HPORT.tx);return false}
   G.gates=G.gates.filter(q=>!q.hport);const{p,buffs,...s}=G;rejse={h:H,a:G.area,f:G.f,x,y,v:p.a,s};
   if(HPORT.glemt.includes(G.area))delete H.hport;else H.hport={a:G.area,f:G.f,x:Math.round(x*10)/10,y:Math.round(y*10)/10};
-  ankom=null;portalKom=1;SFX.swing();go('camp',0);portalKom=0;return true}
+  ankom=null;H.portUde=1;portalKom=1;SFX.swing();go('camp',0);portalKom=0;return true}
 const rejseNu=()=>rejse&&rejse.h===H?rejse:null,
   hportNu=()=>{const r=rejseNu(),q=H.hport;if(r)return r;return q&&AREAS[q.a]&&!HPORT.ude.includes(q.a)&&!HPORT.glemt.includes(q.a)&&(q.a==='dyb'||(AREAS[q.a].floors||[])[q.f])?q:null};
 function portalHjem(){const r=rejseNu(),q=hportNu();if(!q)return false;SFX.swing();ankom=null;
@@ -40,9 +51,13 @@ const gaaPt=gaa;gaa=function(q){if(!q.hport)return gaaPt(q);if(G.area==='camp')p
 HOOK.push(t=>{if(!H||H.laan)return;
   if(t==='build'&&G.area==='camp'){const q=hportNu();if(!q)return;const[x,y]=HPORT.lejr;G.gates.push({x,y,til:q.a,op:1,hport:1,n:'Tilbage til '+(G.land||q.a==='dyb'?AREAS[q.a].n:floorOf(q.a,q.f).n),c:HPORT.c});G.lights.push({x,y,r:4.5,i:1,c:'cold'});
     if(portalKom){const p=G.p;p.x=G.start.x=x-1;p.y=G.start.y=y+1.1;p.a=2.2}return}
-  if(t==='enter'&&G.area!=='camp'&&G.area!=='bane'){rejse=null;delete H.hport}});
+  if(t==='tick'&&!G.safe){const q=G.gates.find(q=>q.hport);if(q&&portBoss()){G.gates=G.gates.filter(o=>o!==q);ring(q.x,q.y,1.6,HPORT.c,HPORT.lc,6,.5);toast('Portalen falder sammen','Ikke midt i en kamp mod en boss',HPORT.tx)}}
+  if(t==='enter'&&G.area!=='camp'&&G.area!=='bane'){rejse=null;delete H.hport;if(H.portUde){delete H.portUde;H.portT=Date.now()+HPORT.vent*1000;persist()}}});
 
 /* ---------- Knappen ---------- */
-if(typeof KNAP!=='undefined'){$('hjemB').innerHTML=svg('portal');
+if(typeof KNAP!=='undefined'){$('hjemB').innerHTML=svg('portal')+'<b></b>';
   $('hjemB').onclick=()=>{audio();if(!portalAaben())SFX.ui()};
-  const hudP=hud;hud=function(){hudP();set('hjemB',portalKan()?every('hjemNej',.3)||last.hjemB===undefined||last.hjemB===0?portalNej()?1:2:last.hjemB:0,v=>{$('hjemB').hidden=!v;$('hjemB').classList.toggle('nej',v===1)})}}
+  // 0 skjult (også i en bosskamp, hvor bossens liv står på samme sted), 1 lukket lige nu, 2 klar, ellers den tid, der er igen
+  let knapV=0;const hudP=hud;hud=function(){hudP();if(!portalKan()||portBoss())knapV=0;else{const v=portVent();knapV=v?clock(v):portalNej()?1:2}
+    set('hjemB',knapV,v=>{const b=$('hjemB'),t=typeof v==='string';b.hidden=!v;b.classList.toggle('nej',v===1||t);b.classList.toggle('vent',t);b.lastChild.textContent=t?v:''});
+    if(typeof knapV==='string')set('hjemP',Math.round(portVent()/HPORT.vent*100),v=>$('hjemB').style.setProperty('--v',v+'%'))}}

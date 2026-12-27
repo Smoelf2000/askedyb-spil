@@ -302,7 +302,8 @@ function hands(dt){
 }
 const held={},joy={id:null,x:0,y:0,dx:0,dy:0},mouse={on:0,x:0,y:0};
 function update(dt){
-  const p=G.p;G.t+=dt;H.time+=dt;ev('tick',dt);if(G.mode!=='play')return;if(G.acts.length)runActs(dt);for(const k of['cd','dashCd','potCd','guardCd','ulT','hurt','atk','cast'])p[k]=Math.max(0,p[k]-dt);for(const k in p.cds)p.cds[k]=Math.max(0,p.cds[k]-dt);
+  const p=G.p;G.t+=dt;H.time+=dt;ev('tick',dt);if(G.mode!=='play'||G.p!==p)return;if(G.acts.length){runActs(dt);if(G.p!==p)return}   // gik helten gennem en port, er resten af billedet det nye steds. p er stadig den gamle helt, der stod ved porten
+  for(const k of['cd','dashCd','potCd','guardCd','ulT','hurt','atk','cast'])p[k]=Math.max(0,p[k]-dt);for(const k in p.cds)p.cds[k]=Math.max(0,p.cds[k]-dt);
   if(G.buffs&&G.buffs.length){const n=G.buffs.length;for(const b of G.buffs)b.l-=dt;G.buffs=G.buffs.filter(b=>b.l>0);if(G.buffs.length!==n)calc()}
   if(G.combo.n&&(G.combo.t-=dt)<=0){ev('combo',G.combo.n);G.combo.n=0}
   if(!p.dead){p.mp=Math.min(S.mp,p.mp+S.mreg*dt);p.hp=Math.min(S.hp,p.hp+S.reg*dt*(G.safe?20:1))}

@@ -4293,6 +4293,12 @@ Portalen åbner sig ikke|The portal will not open
 Portalen slipper dig ikke ind|The portal will not let you in
 Portal til lejren|Portal to camp
 Ikke midt i en kamp mod en boss|Not in the middle of a boss fight
+Ikke midt i en kamp mod en leder|Not in the middle of a fight with a leader
+Ikke så tæt på en boss|Not this close to a boss
+Klar igen om {0}|Ready again in {0}
+Portalen falder sammen|The portal collapses
+Du kan ikke rejse hjem nu|You cannot travel home now
+Portalen hviler. Rejser du hjem nu, kommer du ikke tilbage til samme sted.|The portal is resting. If you travel home now, you will not return to the same spot.
 Ikke midt i en prøve|Not in the middle of a trial
 Ikke, mens ritualet er i gang|Not while the ritual is going on
 Ikke, mens der er fjender på dig|Not while enemies are on you
@@ -4387,4 +4393,15 @@ Brug en vejsten for at rejse|Use a waystone to travel
 Dit bytte fra sidst er samlet op|Your loot from last time is picked up
 {0} ting|{0} items
 Telefonen er fuld|The phone is full
-Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Your hero cannot be saved. Delete something on the phone, and open the game again`;
+Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Your hero cannot be saved. Delete something on the phone, and open the game again
+Sælg 1 overflødig ting for {0} guld|Sell 1 spare item for {0} gold
+Sælg {0} overflødige ting for {1} guld|Sell {0} spare items for {1} gold
+Sæt og legendariske ting, du ikke har brug for. Nye kræfter og sæt, du samler på, bliver i tasken.|Sets and legendary items you do not need. New powers and sets you are collecting stay in your bag.
+Fortryd salget|Undo the sale
+Salget er fortrudt|The sale is undone
+Flyt plusser|Move pluses
+Flyt, og tag den på for {0} guld|Move, and wear it for {0} gold
+Flyt til det, du har på, for {0} guld|Move to what you are wearing for {0} gold
+De to ting bytter plusser. Bagefter kan du sælge den gamle.|The two items swap pluses. Then you can sell the old one.
+Plusserne er flyttet|The pluses are moved
+Brok kan flytte +{0} over på den. Så er den bedre end det, du har på.|Brok can move +{0} onto it. Then it is better than what you are wearing.`;

@@ -279,7 +279,7 @@ const RUNEORD=[
   {n:'Vinterens mur',k:'a',r:['is','jern'],s:{arm:60,hpp:12},pw:'freeze'},{n:'Kødets ed',k:'a',r:['blod','jern'],s:{hp:120,reg:6},pw:'vaegter'},{n:'Skyggegang',k:'a',r:['nat','vind'],s:{dodge:10,ms:10},pw:'firedash'},{n:'Daggry',k:'a',r:['sjael','sol'],s:{hpp:20,sk:1,mreg:8},pw:'phoenix'},
   {n:'Dæmonens blik',k:'h',r:['ild','nat'],s:{ed:30,crit:8},pw:'lygte'},{n:'Rasende kald',k:'h',r:['blod','torden'],s:{as:15,leech:3},pw:'last'},{n:'Klart hoved',k:'h',r:['is','sjael'],s:{cdr:14,mp:70},pw:'tidslomme'}];
 /* smedjen: jernstøv for ting, der smadres (efter sjældenhed), og hvad arbejdet koster. guld ganges med niveauet */
-const SMEDJE={stoev:[1,2,6,20,30],max:9,max2:15,op2:{lv:15,stoev:6},udtraek:{guld:60},indgraver:{guld:220,stoev:25},ny:{guld:95,stoev:12,uni:.12,saet:.14},del:{guld:260,stoev:40},rune:{guld:40},tom:{guld:25}};
+const SMEDJE={stoev:[1,2,6,20,30],max:9,max2:15,op2:{lv:15,stoev:6},udtraek:{guld:60},indgraver:{guld:220,stoev:25},ny:{guld:95,stoev:12,uni:.12,saet:.14},del:{guld:260,stoev:40},rune:{guld:40},tom:{guld:25},flyt:{del:.1,gab:10,pr:.3,mindst:50}};   // flyt: del af prisen for selv at forstærke den nye ting, og så meget mere for hvert niveau over gab, den gamle ting er bagud
 const POWSK={dolkedans:'spin',sprak:'knives',springnova:'leap',novatraek:'nova',evig:'twin',stormbrag:'storm',
   treslag:'bash',braglob:'charge',soejleslag:'quake',ligbaal:'holy',klarraab:'cry',velsignet:'pillar',tresol:'ball',stjerneregn:'meteor',askegave:'ashes',isblomst:'ice',uvejr:'chain',vintergreb:'prison',knoglekonge:'raise',
   spydben:'spyd',ligkor:'lig',benrust:'ribben',blodrus:'draen',evigband:'forband',haerfoerer:'haer',pilehop:'multi',lanse:'gennem',stjernehimmel:'regn',faeldeflok:'faelde',luftpile:'spring',trefang:'falk'};
