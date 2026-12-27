@@ -1,5 +1,8 @@
 DREADKNELL bruger arbejde fra andre. Tak til dem.
 
+Licensen CC BY 4.0, som nævnes herunder, står på https://creativecommons.org/licenses/by/4.0/
+Licensen CC0 (frit at bruge) står på https://creativecommons.org/publicdomain/zero/1.0/
+
 Heltenes våben (CC BY 4.0, gjort lettere):
   "Curved Assassin Daggers - Blued Thorn Pair" af Pigcraft
   https://sketchfab.com/3d-models/curved-assassin-daggers-blued-thorn-pair-396892ffcff747db9d8d891f2adc125c
@@ -14,12 +17,12 @@ Heltenes våben (CC BY 4.0, gjort lettere):
   "Medieval Longsword - Battle-Ready Fantasy Weapon" af NicholasDeStefano
   https://sketchfab.com/3d-models/medieval-longsword-battle-ready-fantasy-weapon-90eb329cd2fe4cb4b13ce79055826766
 
-Falken og hjelmen på en af kæmperne (begge af Pigcraft, CC BY 4.0, gjort lettere):
+Falken og hjelmen på en af kæmperne (begge af Pigcraft, CC BY 4.0, gjort lettere, og falken har fået skelet og ny stilling):
   "Fallen Paladin in Corrupted Black Plate Armor"
   https://sketchfab.com/3d-models/fallen-paladin-in-corrupted-black-plate-armor-df3056caff7e4f079bd4eec0fa9bcd54
   "Night Falcon, Dark Fantasy Amber-Eyed Bird"
   https://sketchfab.com/3d-models/night-falcon-dark-fantasy-amber-eyed-bird-c855f7fdb1b6403681409691ee118db8
-  https://creativecommons.org/licenses/by/4.0/
+
 Monstre, folk og ting (alle CC BY 4.0, gjort lettere, og de levende har fået skelet; nogle er malet om og bygget sammen til nye figurer):
   "Less Poly Boney Dark Spider Demon Evil Faceless" af Pigcraft
   https://sketchfab.com/3d-models/less-poly-boney-dark-spider-demon-evil-faceless-b52491e11c3e461fb9634e0b7ee51eb5
@@ -59,6 +62,7 @@ Monstre, folk og ting (alle CC BY 4.0, gjort lettere, og de levende har fået sk
   https://sketchfab.com/3d-models/weathered-stone-crypt-entrance-9595297ceeb8487c847e6dba9f875d95
   "Runic Treasure Chest - Iron Bound" af Pigcraft
   https://sketchfab.com/3d-models/runic-treasure-chest-iron-bound-d57648971877449ea0d74ffff95b98ae
+
 Bevægelser: Quaternius, Universal Animation Library (CC0), https://quaternius.com
 Bevægelser: KayKit (CC0), https://kaylousberg.com
 3D: three.js (MIT), teksten står herunder
@@ -69,7 +73,7 @@ Resten af spillet er ikke frigivet til andres brug.
 ---------------- three.js ----------------
 The MIT License
 
-Copyright © 2010-2026 three.js authors
+Copyright © 2010-2023 three.js authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -278,4 +282,4 @@ Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
   "War on Water" af yd, https://opengameart.org/content/war-on-water-tracks
   "When the Shadows Gather" af Tsorthan Grove, https://opengameart.org/content/when-the-shadows-gather
 
-Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, bosserne og de fleste monstre og folk er lavet til spillet med Meshy.
+Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, bosserne og de fleste monstre og folk og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner er lavet til spillet med Google Gemini.
