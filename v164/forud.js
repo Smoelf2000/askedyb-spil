@@ -38,7 +38,7 @@ window.FORUD=(()=>{
   function skridt(){if(!sort)return 0;if(G.mode!=='play'&&G.mode!=='pause'){slut();return 0}
     if(til!==G.area+'/'+G.f){til=foer=G.area+'/'+G.f;sort={t:nu(),trin:0}}
     if(sort.trin===0){GFX.frame(G,0,{dry:1});slip();sort.trin=1;return 1}   // banen bygges
-    if(sort.trin===1){if(!klarNu())return 1;sort.L=[...VERDEN3D.billeder(G.theme),...TING.billeder(),...M3.billeder()];sort.trin=2}
+    if(sort.trin===1){if(!klarNu())return 1;sort.L=[...VERDEN3D.billeder(G.theme),...TING.billeder(),...M3.billeder(),...IKON.billeder(GFX.inner)];sort.trin=2}
     if(sort.trin===2){const t=nu();while(sort.L.length&&nu()-t<FORUDR.bid)op(sort.L.pop());if(sort.L.length)return 1;sort.trin=3;return 1}
     if(sort.trin===3){GFX.frame(G,0,{varm:proever()});sort.trin=4;return 1}
     if(sort.trin===4){GFX.frame(G,0,{});if(G.mode==='play')hud();sort.trin=5;return 1}   // prøverne er væk igen, og portræt og knapper er tegnet

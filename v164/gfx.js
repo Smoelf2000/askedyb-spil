@@ -689,13 +689,15 @@ function pick(sx,sy){v.set(sx/W*2-1,1-sy/H*2,.5).unproject(cam).sub(cam.position
 const tegn=p=>{EFTER.roed(p.dead?.2:clamp(.34-p.hp/(S.hp||1),0,.34)*.7);EFTER.tegn(scene,cam,Ql)};
 /* Første billede efter start, og når grafikken skifter, tegner alt det, der ellers først dukker op midt i kampen. Så er alle beregninger på grafikkortet klar på forhånd */
 /* én af hver figur, stedet kan vise, stilles et øjeblik ved helten, mens billedet er mørkt (forud.js). Så ligger deres former, billeder og programmer klar, før kampen */
-function proeveFigurer(L,t){varmNu=1;const ud=[];for(const e of L){const q={...e,x:hx,y:hz,born:0,usyn:0,dead:0,fald:0,vip:null};friNu=1;try{if(sync(q,t,0))ud.push(q)}catch(f){console.warn('forud',f.message)}}
+function proeveFigurer(L,t){varmNu=1;varmGr();const ud=[];for(const e of L){const q={...e,x:hx,y:hz,born:0,usyn:0,dead:0,fald:0,vip:null};friNu=1;try{if(sync(q,t,0))ud.push(q)}catch(f){console.warn('forud',f.message)}}
   skygge({x:hx,y:hz,seed:1,k:'skel',look:'skel',T:FOES.skel},t);
-  if(varmG){for(const m of varmG.children.slice(1))varmG.remove(m);for(const k in TING.FIG){const F=TING.FIG[k];if(F.geo&&TING.klarTil(G)&&TING.iBrug(k)){const m=new T.Mesh(F.geo,F.mat);m.castShadow=true;m.scale.setScalar(.001);varmG.add(m)}}
-    for(const l of[{gold:1},{pot:1},{item:{k:'w',ic:'sabre',q:0,lv:1}},{item:{k:'r',ic:'ring',q:0,lv:1}}]){const m=IKON.ting(l,GFX.inner);if(m){m.scale.setScalar(.001);varmG.add(m)}}for(const m of varmG.children)m.position.set(0,.05,0)}
+  for(const m of varmG.children.slice(1))varmG.remove(m);
+  for(const k in TING.FIG){const F=TING.FIG[k];if(F.geo&&TING.klarTil(G)&&TING.iBrug(k)){const m=new T.Mesh(F.geo,F.mat);m.castShadow=true;m.scale.setScalar(.001);varmG.add(m)}}
+  // bytte fra hvert ark, ellers hakker det, første gang en kiste åbner
+  for(const m of IKON.proever(GFX.inner)){m.scale.setScalar(.001);varmG.add(m)}for(const m of varmG.children)m.position.set(0,.05,0);
   return ud}
-let varmNu=1,varmG=null;function varm(){
-  if(!varmG){varmG=new T.Group();const m=new T.Mesh(decode('coins'),charMat([.4,.4,.5]));m.scale.setScalar(.001);varmG.add(m);varmG.visible=false;m.position.set(0,-3,0);scene.add(varmG);LOOK.varm()}
+let varmNu=1,varmG=null;function varmGr(){if(varmG)return;varmG=new T.Group();const m=new T.Mesh(decode('coins'),charMat([.4,.4,.5]));m.scale.setScalar(.001);varmG.add(m);varmG.visible=false;m.position.set(0,-3,0);scene.add(varmG);LOOK.varm()}
+function varm(){varmGr();if(shM)shM.count=Math.max(1,shM.count);   // skårene fra krukker og kasser er også med
   if(!nedb)nedboer();if(!toM)torneNet();
   const V=[];varmG.position.set(hx,0,hz);scene.traverse(o=>{if(!o.visible&&!o.isLight){o.visible=true;V.push(o)}});return V}
 /* små billeder til portræt og inventar */

@@ -146,8 +146,8 @@ function guide(f){const p=G.p;if(G.safe)return;if(G.t>gd.t||gd.t-G.t>1){gd.t=G.t
 
 /* ---------- Menuer ---------- */
 const SCR=['title','menu','way','shop','smith','end','talk','kiste','hjul','landkort'];
-function show(id){samSlut();for(const s of SCR)if($(s))$(s).hidden=s!==id;$('hud').hidden=id==='title'||G.mode==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release()}
-function closeAll(){samSlut();for(const s of SCR)if($(s))$(s).hidden=true;$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release()}
+function show(id){samSlut();for(const s of SCR)if($(s))$(s).hidden=s!==id;$('hud').hidden=id==='title'||G.mode==='title';if(id&&id!=='title'&&G.mode==='play')G.mode='pause';release(id!=='title')}
+function closeAll(){samSlut();for(const s of SCR)if($(s))$(s).hidden=true;$('hud').hidden=false;if(G.mode==='pause')G.mode='play';last={};release(1)}
 const head=(t,x='')=>`<header><h2>${t}</h2>${x}<button class="x" data-do="close" aria-label="Luk">✕</button></header>`;
 const cell=(it,id,sel,ph='')=>`<button class="it${it?it.k==='gem'?' sten t'+(it.t||0)+(isRune(it)?' runest':''):' q'+it.q:''}${sel?' sel':''}${it?'':' none'}${it&&it.anc?' anc':''}" data-i="${id}" style="${it?'--q:'+(it.k==='gem'?stenC(it):QC[it.q]):''}" aria-label="${it?esc(iname(it)):ph||'Tom plads'}">${it?`<img src="${img(it)}" alt="">${it.up?`<b>+${it.up}</b>`:''}${it.laas?svg('laas','lk'):''}${it.so&&it.so.length?`<span class="so">${it.so.map(g=>`<i class="${isRune(g)?'ru':''}" style="${g?'background:'+stenC(g):''}"></i>`).join('')}</span>`:''}${typeof id==='number'?better(it)?'<u>▲</u>':svBedre(it)?'<u class="sv">▲</u>':'':''}`:`<span class="ph">${ph}</span>`}</button>`;
 const val=(k,v)=>`${v>0?'+':v<0?'−':''}${String(Math.abs(v)).replace('.',',')} ${LAB[k]||k}`.replace(' % ',' % ').replace(/(\d) % /,'$1 % ');
@@ -260,7 +260,8 @@ function interact(){if(samNu){samVidere();return true}const u=G.use;if(!u)return
 function died(){if(window.faldVagt&&faldVagt())return;if(G.area==='bane'){const p=G.p;p.dead=0;p.hp=S.hp;p.mp=S.mp;G.foes=[];G.shots=[];G.zones=[];G.boss=null;toast('Du faldt','Du er på benene igen');music('kloster');return}G.mode='end';const lost=Math.round(H.gold*.1);H.gold-=lost;persist();show('end');$('end').innerHTML=`<div class="panel"><h2>Du faldt</h2><p>${lost?`Dybet tog ${fmt(lost)} guld. `:''}Dit udstyr og dit niveau beholder du.</p>${doedKort()}<dl><dt>Sted</dt><dd>${esc(G.F.n)}</dd><dt>Niveau</dt><dd>${H.lvl}</dd><dt>Længste rus</dt><dd>x${G.combo.best}</dd></dl><div class="row"><button class="btn" data-do="again">Prøv igen</button><button class="btn alt" data-do="camp">Tilbage til lejren</button></div></div>`}
 
 /* ---------- Styring ---------- */
-function release(){pegOff();mem=null;for(const k in held)held[k]=0;joy.id=null;joy.dx=joy.dy=0;mouse.on=0;document.querySelectorAll('.act.on').forEach(b=>b.classList.remove('on'))}
+/* pind: fingeren ligger der stadig (et vindue, en samtale eller et nyt sted), så helten løber videre uden at stoppe. Løftes den, siger pointerup og fingre() til */
+function release(pind){pegOff();mem=null;for(const k in held)held[k]=0;if(pind!==1&&pind!==true)joySlip();mouse.on=0;document.querySelectorAll('.act.on').forEach(b=>b.classList.remove('on'))}
 /* Evneknapper: et kort tryk slår til den nærmeste, hold nede for at blive ved, og træk for selv at sigte. Evnen kommer, når man slipper */
 let peg=null;const pegOff=()=>{if(peg){clearTimeout(peg.w);peg=null}G.sigt=null};
 function pegMove(e){if(!peg||e.pointerId!==peg.id)return;const dx=gx(e)-peg.x,dy=gy(e)-peg.y,d=Math.hypot(dx,dy)/UI;if(d<16&&!peg.on)return;
@@ -274,12 +275,14 @@ for(const[id,k]of[['bHit','hit'],['s0','s0'],['s1','s1'],['s2','s2'],['s3','s3']
   if(/^s[0-2]/.test(k)){b.addEventListener('pointermove',pegMove);b.addEventListener('pointerup',pegUp);b.addEventListener('pointercancel',pegOff)}
   for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>{b.classList.remove('on');if(!one)held[k]=0})}
 $('port').onclick=()=>{audio();SFX.ui();menu(nyFane()||tab)};$('maal').onclick=()=>{audio();SFX.ui();if(!skiftFokus())menu('quest')};
-cv.addEventListener('pointerdown',e=>{if(G.mode!=='play')return;audio();if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e);if(e.button===2){held.s0=1;return}if(G.use){const[x,y]=GFX.pick(gx(e),gy(e)),u=G.use.way?G.way:G.use;if(Math.hypot(x-u.x,y-u.y)<1.6&&interact())return}mouse.on=1}else if(joy.id===null||gx(e)<W*.5)joyStart(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointerdown',e=>{if(G.mode!=='play')return;audio();if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e);if(e.button===2){held.s0=1;return}if(G.use){const[x,y]=GFX.pick(gx(e),gy(e)),u=G.use.way?G.way:G.use;if(Math.hypot(x-u.x,y-u.y)<1.6&&interact())return}mouse.on=1}else{taleTryk={id:e.pointerId,x:gx(e),y:gy(e),t:e.timeStamp};if(joy.id===null||gx(e)<W*.5)joyStart(e)}try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 /* Styrepinden må aldrig hænge: en ny finger til venstre tager altid over, og en finger, der stadig ligger der efter en samtale eller et vindue, får pinden igen */
+/* Ordene nederst ligger dér, hvor tommelen er. En finger går lige igennem dem til styrepinden, og kun et kort tryk, der bliver på stedet, springer til næste linje */
+let taleTryk=null;const taleSe=e=>{const q=taleTryk;if(!q||q.id!==e.pointerId)return;taleTryk=null;const n=$('tale');if(e.type!=='pointerup'||n.hidden||G.mode!=='play'||e.timeStamp-q.t>220||Math.hypot(gx(e)-q.x,gy(e)-q.y)>8)return;const b=grect(n);if(q.x>b.left&&q.x<b.right&&q.y>b.top&&q.y<b.bottom)n.click()};
 const joySlip=()=>{joy.id=null;joy.dx=joy.dy=0};
-function joyStart(e){joy.id=e.pointerId;joy.dx=joy.dy=0;joy.x=clamp(gx(e),62*UI,W-62*UI);joy.y=clamp(gy(e),62*UI,HT-62*UI);jmove(e)}
-function jmove(e){if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e)}else if(joy.id===null&&e.buttons&&G.mode==='play'&&gx(e)<W*.5)return joyStart(e);if(e.pointerId!==joy.id)return;const r=40*UI,dx=(gx(e)-joy.x)/r,dy=(gy(e)-joy.y)/r,l=Math.hypot(dx,dy),m=Math.max(1,l);if(l>1.05){joy.x+=(dx-dx/l*1.05)*r;joy.y+=(dy-dy/l*1.05)*r}joy.dx=l<.14?0:dx/m;joy.dy=l<.14?0:dy/m} // midten følger tommelen, så en vending kun er en lille bevægelse
-cv.addEventListener('pointermove',jmove);for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{mouse.on=0;if(e.button===2)held.s0=0;if(e.pointerId===joy.id)joySlip()});
+function joyStart(e){joy.id=joy.sidst=e.pointerId;joy.dx=joy.dy=0;joy.x=clamp(gx(e),62*UI,W-62*UI);joy.y=clamp(gy(e),62*UI,HT-62*UI);jmove(e)}
+function jmove(e){if(e.pointerType==='mouse'){mouse.x=gx(e);mouse.y=gy(e)}else if(joy.id===null&&e.buttons&&G.mode==='play'&&(e.pointerId===joy.sidst||gx(e)<W*.5)){if(e.pointerId!==joy.sidst)return joyStart(e);joy.id=e.pointerId}if(e.pointerId!==joy.id)return;const r=40*UI,dx=(gx(e)-joy.x)/r,dy=(gy(e)-joy.y)/r,l=Math.hypot(dx,dy),m=Math.max(1,l);if(l>1.05){joy.x+=(dx-dx/l*1.05)*r;joy.y+=(dy-dy/l*1.05)*r}joy.dx=l<.14?0:dx/m;joy.dy=l<.14?0:dy/m} // midten følger tommelen, så en vending kun er en lille bevægelse
+cv.addEventListener('pointermove',jmove);for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{taleSe(e);mouse.on=0;if(e.button===2)held.s0=0;if(e.pointerId===joy.id)joySlip();if(e.pointerId===joy.sidst)joy.sidst=null});
 /* Telefonens egen liste over fingre er facit: ligger der ingen finger på banen eller på en knap, slippes den, også når beskeden om det løftede tryk er gået tabt */
 function fingre(e){const t=[...e.touches];if(joy.id!==null&&!t.some(q=>q.target===cv))joySlip();
   for(const[b,k]of PADS)if(b.classList.contains('on')&&!t.some(q=>b.contains(q.target))){b.classList.remove('on');held[k]=0;if(peg&&peg.k===k)pegOff()}}

@@ -24,10 +24,11 @@ const goalR=goal;goal=function(){if(iVej()){const q=G.gates[0];G.goal=['Vejen ti
   if(roEdda()){const n=roEdda();G.goal=['Askeporten','Hør, hvad Edda vil dig'];G.markers=[{x:n.x,y:n.y}];return}
   goalR();const m=storyOn()&&mainQ();if(m&&G.goal&&G.goal[0]===m.n&&HVORFOR[m.id])G.goal=[G.goal[0],G.goal[1],HVORFOR[m.id]]};
 
-/* ---------- Den stille vej: tre små møder, og midtvejs ser man klostret ---------- */
+/* ---------- Den stille vej: fire små møder, og et stykke inde ser man klostret ---------- */
+/* Vejen snor sig, så den er lang nok til, at fortælleren og Stemmen kan tale ud, også når man går lige på (tools/vejtid.js måler det, og tools/t-rolig.js holder øje) */
 AREAS.start.floors.push({n:'Vejen til Askeporten',lv:1,rooms:3,mix:['skel','imp']});
 PLAN.start.push({rum:[
-  {n:'Bag den gamle port',x:26,y:48,k:[
+  {n:'Bag den gamle port',x:51,y:47,k:[
    '   ......',
    ' .........',
    '...........',
@@ -35,7 +36,7 @@ PLAN.start.push({rum:[
    '.....@.....',
    ' .........',
    '  .......']},
-  {n:'Udsigten',x:19,y:27,k:[
+  {n:'Udsigten',x:22,y:45,k:[
    '       ........',
    '    ............',
    '  ..............o',
@@ -45,6 +46,49 @@ PLAN.start.push({rum:[
    ' ................',
    '  .....k........',
    '     .........']},
+  {n:'Læsiden',x:4,y:40,k:[
+   '  .....',
+   ' ........',
+   '..........',
+   '.........',
+   '..........',
+   '..........',
+   ' ..........',
+   '  .........',
+   '   .......',
+   '     ....']},
+  {n:'Den sunkne mur',x:4,y:28,k:[
+   '   ......',
+   ' .........',
+   '...........',
+   '..........',
+   '..........',
+   ' .........',
+   '  .......']},
+  {n:'Midt i klitterne',x:26,y:28,k:[
+   '    ......',
+   '  ..........',
+   ' ...........',
+   '.............',
+   '.............',
+   ' ............',
+   '   ........']},
+  {n:'Vejens knæk',x:49,y:27,k:[
+   '   .....',
+   ' ........',
+   '..........',
+   '..........',
+   '..........',
+   ' .........',
+   '   ......']},
+  {n:'Det sidste sving',x:48,y:15,k:[
+   '   .....',
+   ' ........',
+   '..........',
+   '..........',
+   '..........',
+   ' .........',
+   '   ......']},
   // pladsen med de tre portaler: Iron, Blood og Bone (grad.js)
   {n:'De tre porte',x:24,y:4,k:[
    '    .......',
@@ -61,29 +105,34 @@ PLAN.start.push({rum:[
    '  ...........',
    '   .........',
    '    .......']}],
-  bro:[[29,35,4,14],[29,15,4,13]]});
+  bro:[[38,49,8,4],[45,48,7,4],[13,46,6,4],[18,48,7,4],[7,34,4,8],[13,30,8,4],[19,31,9,4],[37,30,7,4],[42,29,9,4],[53,21,4,7],[43,15,7,4],[40,16,4,7],[34,20,8,4],[29,16,6,7]]});
+/* midten af vejen, fra start til pladsen: her ligger de gamle sten, og her står der en gang imellem noget ved siden af */
+const STILM=[[56,51],[41,51],[31,50],[17,49],[9,45],[9,33],[16,32],[23,33],[32,31],[44,31],[54,31],[55,24],[53,18],[44,17],[41,21],[34,21.5],[31.5,18.5],[31.5,11]];
+/* vis: her ser man klostret (x). ord: her siger Stemmen sit om portene, så den er færdig, når man når dem (y og x) */
+const STILV={vis:38,ord:[25,56]};
 const UDSIGT={tid:7.6,ned:5.6};   // hvor længe man ser, og hvornår kameraet går op igen
 const lysR=window.lysNu;window.lysNu=dt=>G&&H&&iVej()?ROLIG.sol:lysR?lysR(dt):null;
 function vejStil(){
   const g=G.g,E=G.earth=new Float32Array(N*N).fill(1),P=(m,x,y,o={})=>G.props.push({m,x,y,r:R()*6,...o}),lys=(x,y)=>{P('brazier',x,y,{r:0,s:.75});g[(y|0)*N+(x|0)]=2;G.lamps.push({x,y,h:.85,s:.7,lr:3,li:.3});G.lights.push({x,y,r:4.5,i:.3,c:'warm'})};
-  for(let y=8;y<53;y++)for(let x=29;x<33;x++)if(R()<.36+(53-y)*.012)E[y*N+x]=.05+R()*.3;   // mere og mere brolægning, jo tættere man kommer på folk
-  G.foes=[];G.chests=[];G.gates=[];for(const[x,y]of gradPlads())lys(x,y);lys(28.5,19.5);
-  for(const[m,x,y,s,r]of[['stub',27.5,44.5,1,0],['pillar',35.5,42.5,1,.1],['statue',36.500,35,1.2,-.7],['stub',26,20.5,1.1,0],['pillar',36.5,22.5,1,0],['kors',21.5,37.5,1.3,.1],['grav',23.2,37.8,1.2,0],['grav',37.8,17.5,1.2,.1]])P(m,x,y,{s,r,klit:1});
-  klitSten();for(const[x,y]of[[24.5,44],[38.5,28],[23.5,14.5],[40.5,12.5]])P(R()<.5?'trae':'trae2',x,y,{s:rnd(.75,.95),klit:1});
-  heap(35,52,3,JUNK.start);heap(34.2,28.8,3,JUNK.start);heap(37.2,12.8,3,JUNK.start);
-  for(const[k,x,y]of[['skel',31,43.5],['skel',30.3,24],['imp',31.7,23],['skel',30,20.5],['imp',31.8,20]]){const e=foe(k,x,y);e.hp=e.max*=ROLIG.liv;e.dmg*=ROLIG.skade}
-  G.vej={sted:G.plads&&G.plads[0]||{x:23.5,y:31.5}};goal()}
+  // mere og mere brolægning, jo tættere man kommer på folk
+  STILM.forEach(([bx,by],i)=>{if(!i)return;const[ax,ay]=STILM[i-1],l=Math.hypot(bx-ax,by-ay);for(let q=0;q<l;q+=.5)for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const x=ax+(bx-ax)*q/l+a|0,y=ay+(by-ay)*q/l+b|0;if(Math.hypot(a,b)<2.2&&R()<.09+i*.012)E[y*N+x]=.05+R()*.3}});
+  G.foes=[];G.chests=[];G.gates=[];for(const[x,y]of gradPlads())lys(x,y);lys(28.5,23.5);lys(52.5,15.5);
+  for(const[m,x,y,s,r]of[['stub',47.5,46.5,1,0],['pillar',41.5,54.500,1,.1],['statue',40.5,46.5,1.2,-.7],['stub',14.5,45.5,1.1,0],['pillar',5.5,37.5,1,0],['kors',24.5,55.5,1.3,.1],['grav',26.2,55.8,1.2,0],['stub',20.5,29.5,1.1,.2],['pillar',22.5,36.5,1,0],['statue',40.5,28.2,1.2,-.7],['stub',46.500,35.2,1,0],['pillar',51.500,24.5,1,.1],['grav',58.5,24.8,1.2,.1],['pillar',45.5,20.5,1,0],['kors',39,18.4,1.3,.1],['stub',36.5,25,1.1,0]])P(m,x,y,{s,r,klit:1});
+  klitSten();klitSten([46,60],[13,56]);klitSten([3,14],[26,56]);for(const[x,y]of[[45.5,55],[17.5,43.5],[25.5,27.5],[47.5,27],[23.5,14.5],[40.5,12.5]])P(R()<.5?'trae':'trae2',x,y,{s:rnd(.75,.95),klit:1});
+  heap(60,49,3,JUNK.start);heap(5.5,43,3,JUNK.start);heap(37,33,3,JUNK.start);heap(57,17.5,3,JUNK.start);heap(37.2,12.8,3,JUNK.start);
+  for(const[k,x,y]of[['skel',44,51],['skel',9,42.5],['imp',8,41.5],['skel',31.5,32],['imp',33,31],['skel',33.5,33],['skel',54.5,24.5],['imp',55.5,23.500]]){const e=foe(k,x,y);e.hp=e.max*=ROLIG.liv;e.dmg*=ROLIG.skade}
+  G.vej={sted:G.plads&&G.plads[0]||{x:26.5,y:49.5}};goal()}
 /* klostret i det fjerne er malet (film_kloster.webp) og står i udsynet (udsyn.js), med sit tomme klokketårn */
 let udsigtVej=function(){G.udsigt={t:0,kig:0,x:G.p.x,y:G.p.y};SFX.vindstoed&&SFX.vindstoed();later(.5,()=>taleHer('','',STARTT.oppe,1),1)};   // film.js gør det til en scene
 HOOK.push((t,d)=>{if(!H||H.laan)return;
   if(t==='build')G.vej=G.udsigt=null;if(!iVej())return;
   if(t==='build'){vejStil();UDSYN.hent();return}
-  if(t==='enter'){later(1.2,()=>taleHer('Stemmen','stemme','Gå bare. Jeg ved, hvor vejen ender.'),1);return}
+  if(t==='enter'){later(.5,()=>taleHer('Stemmen','stemme','Gå bare. Jeg ved, hvor vejen ender.'),1);return}
   if(t!=='tick'||!G.vej)return;const p=G.p,V=G.vej;
-  if(!V.set&&p.y<34.5&&p.y>27&&!p.atk&&!G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<7)){V.set=1;udsigtVej()}
+  if(!V.set&&p.x<STILV.vis&&p.y>44&&!p.atk&&!G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<7)){V.set=1;udsigtVej()}
   // går man bare forbi, hører man det alligevel
-  if(!V.set&&p.y<26){V.set=1;later(.3,()=>taleHer('','',STARTT.oppe))}
-  const U=G.udsigt;if(U&&!U.film){U.t+=d;if(p.atk>0||p.y<25.5||G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<6))U.afbrudt=1;const vil=U.t<UDSIGT.ned&&!U.afbrudt?1:0;U.kig+=clamp(vil-U.kig,-d*(U.afbrudt?2.2:.75),d*.75);if(U.t>1&&U.kig<=0)G.udsigt=null}});
+  if(!V.set&&p.y<41){V.set=1;later(.3,()=>taleHer('','',STARTT.oppe))}
+  const U=G.udsigt;if(U&&!U.film){U.t+=d;if(p.atk>0||p.y<41||G.foes.some(e=>e.hp>0&&e.awake&&dist(e,p)<6))U.afbrudt=1;const vil=U.t<UDSIGT.ned&&!U.afbrudt?1:0;U.kig+=clamp(vil-U.kig,-d*(U.afbrudt?2.2:.75),d*.75);if(U.t>1&&U.kig<=0)G.udsigt=null}});
 const gaaR=gaa;gaa=function(q){
   if(iVej()){delete H.intro;ankom='mark';SFX.swing();go('camp',0);return}
   if(rolig()&&iMark()&&q.ro){if(!q.sagt||G.t-q.sagt>8){q.sagt=G.t;q.til==='kloster'?toast('Døren giver sig ikke','Den ser dig gennem de sorte lys. Sluk dem først'):toast('Vejen er spærret','Den åbner sig, når de sorte lys er slukket')}return}

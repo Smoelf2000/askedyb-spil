@@ -42,10 +42,11 @@ HOOK.push((t,e)=>{if(!H||!G.p)return;
   if(t==='kill'&&(e.T.heavy||e.el&&e.el!==2)){tungt(e,1.15,e.x-G.p.x,e.y-G.p.y)}
   if(t==='boss')vib([40,50,40,50,90]);if(t==='hurt'&&G.p.hp<S.hp*.35)vib(22);if(t==='die')vib([60,40,120]);if(t==='parry'&&e)vib(16)});
 
-const dropL=drop;drop=function(o,it){const n=G.loot.length;dropL(o,it);const l=G.loot[n];if(l&&l.item&&l.item.k!=='gem'&&l.q>=3&&!udenFor())stort(l)};
-function stort(l){const top=l.q>=4;l.stor=top?2:1;l.hex=parseInt(l.c.slice(1),16);const c=[(l.hex>>16)/255,(l.hex>>8&255)/255,(l.hex&255)/255];ring(l.x,l.y,top?3.2:1.8,c,l.hex,1,top?.7:.45);
+const dropL=drop;drop=function(o,it){const n=G.loot.length;dropL(o,it);const l=G.loot[n];if(l&&l.item&&l.item.k!=='gem'&&l.q>=3&&!udenFor())stort(l,!!o.T)};
+/* kampen må holde vejret, når en fjende taber noget stort (drab). Kister, krukker og gaver må aldrig stoppe helten: man løber videre, mens de åbner */
+function stort(l,drab){const top=l.q>=4;l.stor=top?2:1;l.hex=parseInt(l.c.slice(1),16);const c=[(l.hex>>16)/255,(l.hex>>8&255)/255,(l.hex&255)/255];ring(l.x,l.y,top?3.2:1.8,c,l.hex,1,top?.7:.45);
   if(!top)return;say(l,'Legendarisk',l.c,25,3.3);burst(l,26,[l.c,'#fff3d0'],3.6,40);if(!every('fund',LIVT.fund.hver))return;
-  stop=Math.max(stop,LIVT.fund.stop);slo=Math.max(slo,LIVT.fund.slo);if(!roligt())shake=Math.max(shake,8);vib([24,50,60])}
+  if(drab){stop=Math.max(stop,LIVT.fund.stop);slo=Math.max(slo,LIVT.fund.slo)}if(!roligt())shake=Math.max(shake,8);vib([24,50,60])}
 
 /* ---------- 3: drabsserier ---------- */
 Object.assign(LOOT,{serie1:[{gold:[4,9,.7]},{p:.4,pot:1}],serie2:[{n:2,gold:[4,9,.7]},{p:.3,item:{luck:2}},{p:.15,gem:0}],serie3:[{n:3,gold:[4,9,.7]},{q:[.4,2],item:{luck:2}},{p:.15,rune:1}],serie4:[{n:4,gold:[5,10,.8]},{q:[.2,3,2],item:{luck:2.2},lv:1},{gem:1},{p:.3,rune:1}]});

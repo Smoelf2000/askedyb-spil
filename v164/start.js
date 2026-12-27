@@ -62,7 +62,7 @@ PLAN.start=[{rum:[
 const baseS=base;base=function(a,f){baseS(a,f);G.st=null};
 const iStart=()=>G.area==='start'&&!G.f;
 /* sandet over det hele, lidt af den gamle vej, der stikker frem, og sten og rester i kanten af klitterne */
-function klitSten(){const g=G.g,P=(m,x,y,o={})=>G.props.push({m,x,y,r:R()*6,...o});for(let i=0;i<240;i++){const x=rnd(12,46),y=rnd(3,54),k=(y|0)*N+(x|0);if(g[k])continue;let n=0;for(let b=-2;b<3;b++)for(let a=-2;a<3;a++)if(g[k+b*N+a])n++;if(n>7||x+y>76&&n)continue;P(pick(n?['sten2','sten2','rubble','bones']:['sten','sten2','sten2']),x,y,{s:rnd(.7,n?1.2:1.7),klit:1})}}
+function klitSten(X=[12,46],Y=[3,54]){const g=G.g,P=(m,x,y,o={})=>G.props.push({m,x,y,r:R()*6,...o});for(let i=0;i<240;i++){const x=rnd(...X),y=rnd(...Y),k=(y|0)*N+(x|0);if(g[k])continue;let n=0;for(let b=-2;b<3;b++)for(let a=-2;a<3;a++)if(g[k+b*N+a])n++;if(n>7||x+y>76&&n&&X[0]===12)continue;P(pick(n?['sten2','sten2','rubble','bones']:['sten','sten2','sten2']),x,y,{s:rnd(.7,n?1.2:1.7),klit:1})}}
 function pynt(){const g=G.g,E=G.earth=new Float32Array(N*N).fill(1),P=(m,x,y,o={})=>G.props.push({m,x,y,r:R()*6,...o});
   for(let y=9;y<46;y++)for(let x=27;x<32;x++)if(R()<.42)E[y*N+x]=.05+R()*.3;
   P('arch',29.5,8.6,{r:0,s:1.5});for(const[m,x,y,s,r]of[['stub',21,44.5,1,0],['statue',37.5,38,1.2,-.7],['pillar',20,36,1,0],['pillar',38.5,30,.9,.1],['stub',19.5,24,1.1,0],['statue',17,16,1.4,.5],['stub',40,20,1.1,0],['pillar',40.500,13,1,0]])P(m,x,y,{s,r,klit:1});
@@ -74,7 +74,8 @@ function startStil(){const X=G.start,lv=1,sk=(k,x,y,o={})=>{const e=foe(k,x,y,o)
   pynt();
   // muren mellem helten og de andre. Bag den står der en
   for(const[x,y]of STARTT.vaegge){const celler=[-1,0,1].map(i=>[(x|0)+i,y|0]);for(const[i,j]of celler)G.g[j*N+i]=2;G.omg.vaelt.push({k:'mur',mur:true,x,y,a:Math.PI/2,celler,liv:OMGIV.mur.liv,f:0,t:0,r:0});G.pots=G.pots.filter(o=>dist(o,{x,y})>2)}
-  heap(26.6,45,3,JUNK.start);
+  G.pots=G.pots.filter(o=>dist(o,G.start)>2.4);   // der skal være plads til at ligge ned (vaagn.js)
+  heap(27.3,45,3,JUNK.start);
   G.st={trin:0,en:sk('skel',29.5,31.5),flok:[['skel',27,15],['skel',32,14.5],['imp',28.4,13],['imp',30.8,12.6],['imp',29.6,14]].map(q=>sk(...q))};
   G.chests=[{x:32.5,y:11.5,open:0,r:0}];G.markers=[];startMaal()}
 /* målet og pilen følger med: først muren, så trappen */
@@ -84,7 +85,7 @@ const gaaS=gaa;gaa=function(q){if(!iStart())return gaaS(q);if(G.st.flok.some(e=>
   H.intro=3;H.rolig=1;SFX.swing();go('start',2)}   // videre ad den stille vej (rolig.js);
 HOOK.push((t,d)=>{if(!H||!iStart())return;const s=G.st;
   if(t==='build'){startStil();return}
-  if(t==='enter'){sandsky(0);shake=12;SFX.crack();burst(G.p,20,['#8d8478','#5a544c'],2.6,30);GFX.stoev(G.p.x,G.p.y,1);later(.5,()=>taleHer('Stemmen','stemme',STARTT.ord[0]),1);return}
+  if(t==='enter'){const v=window.VAAGN&&VAAGN.start();later(.5,()=>taleHer('Stemmen','stemme',STARTT.ord[0]),1);if(v)return;shake=12;SFX.crack();burst(G.p,20,['#8d8478','#5a544c'],2.6,30);GFX.stoev(G.p.x,G.p.y,1);return}
   if(!s)return;
   if(t==='vælter'&&!s.trin){s.trin=1;startMaal();return}
   if(t==='kill'&&d===s.en){later(.7,()=>kaempeGaar(),1);return}

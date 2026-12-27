@@ -29,10 +29,15 @@ function bil(n){if(!her(n))return null;if(url[n])return url[n];const[a,x,y]=PLAD
 const farver={};
 function farve(n){if(!her(n))return null;if(farver[n])return farver[n];const[a,x,y]=PLADS[n],c=document.createElement('canvas');c.width=c.height=8;const X=c.getContext('2d');X.drawImage(B[a],x*S+24,y*S+24,S-48,S-48,0,0,8,8);const d=X.getImageData(0,0,8,8).data,s=[0,0,0];for(let i=0;i<d.length;i++)if(i%4<3)s[i%4]+=d[i];
   const m=Math.max(...s,1),l=Math.min(...s);return farver[n]=`rgb(${s.map(v=>Math.round(((v-l*.7)/(m-l*.7||1))*235)).join()})`}
+/* arkets overflade, når billedet ligger på jorden */
+function arkflade(a,I){if(tex[a])return tex[a];const T=THREE,t=new T.Texture(B[a]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;return tex[a]=I.patch(new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.3,alphaTest:.45,roughness:.6,side:T.DoubleSide}),{})}
+/* de ark, der kan falde bytte fra (e1 til e3 er knapper). forud.js lægger dem på grafikkortet i mørket, og gfx.js prøvetegner et stykke bytte fra hvert */
+const bytteark=()=>Object.keys(ARK).filter(a=>a[0]!=='e'&&B[a]);
+const billeder=I=>bytteark().map(a=>arkflade(a,I).map);
+let flade=null;const proever=I=>bytteark().map(a=>new THREE.Mesh(flade=flade||new THREE.PlaneGeometry(1,1),arkflade(a,I))).map(m=>(m.castShadow=true,m));
 /* på jorden ligger billedet som en flad ting, der hælder lidt mod kameraet */
 function ting(l,I){const it=l.item,n=her(l.gold?'coins':l.pot?'potion':navn(it));if(!n)return null;const T=THREE,[a,x,y]=PLADS[n];
   if(!geo[n]){const g=geo[n]=new T.PlaneGeometry(1,1),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,(x+u.getX(i))/N,1-(y+1-u.getY(i))/N)}
-  if(!tex[a]){const t=new T.Texture(B[a]);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;tex[a]=I.patch(new T.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.3,alphaTest:.45,roughness:.6,side:T.DoubleSide}),{})}
-  const m=new T.Mesh(geo[n],tex[a]);m.rotation.order='YXZ';m.scale.setScalar(!it?.65:it.k==='w'?1.6:it.k==='gem'?.6:/[mr]/.test(it.k)?.75:1.2);m.castShadow=true;return m}
+  const m=new T.Mesh(geo[n],arkflade(a,I));m.rotation.order='YXZ';m.scale.setScalar(!it?.65:it.k==='w'?1.6:it.k==='gem'?.6:/[mr]/.test(it.k)?.75:1.2);m.castShadow=true;return m}
 for(const a in ARK){const i=new Image();i.onload=()=>{B[a]=i;if(IKON.nyt)IKON.nyt()};i.src=`ikoner_${a}.webp`}
-return{ARK,PLADS,trin,navn,til,bil,farve,ting,nyt:null}})();
+return{ARK,PLADS,trin,navn,til,bil,farve,ting,billeder,proever,nyt:null}})();

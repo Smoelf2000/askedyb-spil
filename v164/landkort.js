@@ -95,13 +95,13 @@ const lkMigSelv=()=>{[lkU.x,lkU.y]=lkPt(G.p.x,G.p.y);lkU.k=Math.max(lkU.k,LANDK.
 
 /* ---------- Heltens eget mærke ---------- */
 let mrkD=null,mrkG=null,mrkK='',mrkV=null,mrkT=-99;
-function mrkSaet(m){G.mrk=m;mrkK='';if(videNu()&&!H.laan){if(m)H.mrk={a:G.area,x:m.x,y:m.y};else delete H.mrk;persist()}}
+function mrkSaet(m){G.mrk=m;mrkK='';if(videNu()&&!H.laan){if(m){H.mrk={a:G.area,x:m.x,y:m.y};(H.set=H.set||{})[G.area]=setPak(G.seen)}else delete H.mrk;persist()}}
 /* vejen til mærket, regnet højst to gange i sekundet, mens man går */
 function mrkRute(){const m=G.mrk;if(!m||!G.p)return null;const k=m.x+','+m.y;if(k===mrkK&&mrkG===G.g&&G.t>=mrkT&&G.t-mrkT<.5)return mrkV;if(k!==mrkK||mrkG!==G.g)mrkD=ruteFelt(m);mrkK=k;mrkG=G.g;mrkT=G.t;return mrkV=ruteVej(mrkD,m)}
 /* feltet, et tryk rammer: det nærmeste sted, man har set og kan gå hen til. Ellers grunden til, at det ikke går */
 function mrkFelt(x,y){const D=ruteFelt(G.p),i0=Math.floor(x),j0=Math.floor(y),r=Math.ceil(LANDK.fang);let b=null,bd=LANDK.fang,set=false;for(let j=j0-r;j<=j0+r;j++)for(let i=i0-r;i<=i0+r;i++){if(i<0||j<0||i>=N||j>=N)continue;const k=j*N+i,d=Math.hypot(i+.5-x,j+.5-y);if(!G.seen[k]||!G.g[k]||d>=LANDK.fang)continue;set=true;if(G.g[k]===1&&D[k]>=0&&d<bd){bd=d;b={x:i+.5,y:j+.5}}}
   return b||(set?'vej':'set')}
-HOOK.push(t=>{if(t==='build')G.mrk=null;else if(t==='enter'){const m=H&&H.mrk;G.mrk=m&&m.a===G.area&&videNu()&&!H.laan&&G.g[(m.y|0)*N+(m.x|0)]===1?{x:m.x,y:m.y}:null}else if(t==='tick'&&G.mrk&&G.p&&!G.p.dead&&dist(G.mrk,G.p)<LANDK.frem){mrkSaet(null);SFX.item()}});
+HOOK.push(t=>{if(t==='build')G.mrk=null;else if(t==='enter'){const m=H&&H.mrk;G.mrk=m&&m.a===G.area&&videNu()&&!H.laan&&G.g[(m.y|0)*N+(m.x|0)]===1&&G.seen[(m.y|0)*N+(m.x|0)]?{x:m.x,y:m.y}:null}else if(t==='tick'&&G.mrk&&G.p&&!G.p.dead&&dist(G.mrk,G.p)<LANDK.frem){mrkSaet(null);SFX.item()}});
 function lkFlag(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.lineJoin=c.lineCap='round';c.fillStyle='#0008';c.beginPath();c.ellipse(0,0,6,2.6,0,0,TAU);c.fill();for(const[f,w]of[['#0b1410',5],['#eafff6',2]]){c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.moveTo(0,0);c.lineTo(0,-25);c.stroke()}c.beginPath();c.moveTo(1,-25);c.lineTo(18,-19.5);c.lineTo(1,-13.500);c.closePath();c.strokeStyle='#0b1410';c.lineWidth=3;c.stroke();c.fillStyle='#4fdca6';c.fill();c.restore()}
 window.mrkMini=(c,o)=>{const m=G.mrk;if(!m)return;const v=mrkRute()||[G.p,m];ruteLinje(c,v.map(q=>o(q.x,q.y)),LANDK.groen,(x,y)=>lkFlag(c,x,y,1.15))};
 

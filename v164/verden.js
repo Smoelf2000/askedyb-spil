@@ -146,11 +146,13 @@ function stenFraKort(h){for(const a in h.set||{}){const L=LAND[a];if(!L||!L.n||(
 /* ---------- Porte og veje mellem områderne ----------
    LAAS: hvad der er lukket til at begynde med, og hvem der åbner det (game.js sætter H.open, når bossen falder) */
 const LAAS={hjerte:{k:'demon',t:['Porten er låst','Kharn Smeltefyrste bærer nøglen']},kyst:{k:'stemme',t:['Vejen er skyllet væk','Vandet trækker sig først, når Stemmen i dybet er tavs']},vidde:{k:'ysra',t:['Vejen ligger under vand','Den dukker op, når Dronning Ysra er faldet']}},laast=a=>!!LAAS[a]&&!(H.open[LAAS[a].som||a]>0);
+/* helten løber videre, når man kommer frem med fingeren på pinden. Så længe den holdes i samme retning, er porten tilbage lukket, ellers kan man løbe i ring mellem to lande */
+let portRet=null;const styrRet=()=>Math.hypot(joy.dx,joy.dy)>.1?Math.atan2(joy.dy,joy.dx):null;
 function gaa(q){if(q.lukket)return;const fra=G.area;
   if(q.laas&&laast(q.til)){if(!q.sagt||G.t-q.sagt>8){q.sagt=G.t;toast(...LAAS[q.til].t)}return}
   if(q.til==='hule'){AREAS.hule.hjem=fra;AREAS.hule.theme=THEMES[fra]?fra:'dyb';AREAS.hule.n=AREAS.hule.floors[0].n=q.n;Object.assign(AREAS.hule.floors[0],{lv:q.lv-(dif().lv||0),mix:AREAS[fra].floors[0].mix});senest.hule={x:q.x,y:q.y}}
   if(q.til==='revne'){if(!aabnRevne(q,fra))return}
-  SFX.chest&&SFX.swing();ankom=fra==='hule'||AREAS[fra]&&!LAND[fra]&&fra!=='camp'?fra:fra;go(q.til,0)}
+  SFX.chest&&SFX.swing();ankom=fra==='hule'||AREAS[fra]&&!LAND[fra]&&fra!=='camp'?fra:fra;const v=styrRet();portRet=v===null?null:{v,til:fra};go(q.til,0)}
 HOOK.push((t,d)=>{if(!H)return;
   if(t==='build'){if(G.area==='camp'){G.gates=[{x:23,y:12.4,til:'mark',ud:1,n:'Gravmarken',c:[.55,.75,1]}];if(ankom==='mark'){ankom=null;const p=G.p;p.x=G.start.x=23;p.y=G.start.y=15.6;p.a=1.4}else if(ankom==='bane'){const p=G.p;p.x=G.start.x=LEJRBY.bane[0]-.9;p.y=G.start.y=LEJRBY.bane[1]+1.2;p.a=2}ankom=null;return}
     if(!G.land){G.gates=G.area==='bane'?[{...BANEUD,til:'camp',op:1,n:'Tilbage til lejren',c:[1,.72,.3]}]:[];   // buen i muren på prøvebanen er vejen hjem
@@ -158,7 +160,8 @@ HOOK.push((t,d)=>{if(!H)return;
       if(G.area==='hule')skat()}return}
   if(t==='enter'){const a=G.area;if(!G.safe&&a!=='bane'&&a!=='dag'&&!G.land&&(H.open[a]||0)<G.f+1&&!AREAS[a].kort)H.open[a]=G.f+1;return}
   if(t!=='tick'||G.mode!=='play'||!G.p||G.p.dead)return;const p=G.p;
-  for(const q of G.gates||[]){const e=dist(q,p);if(q.skjult){if(e<4.6&&los(q,p)){q.skjult=0;kryptMur(q);ring(q.x,q.y,1.8,[.35,.9,.75],0x60ffd0,6,.6);SFX.item();toast('Du fandt en skjult hule',q.n,'#8fe8cf')}continue}if(!q.klar){if(e>VERDEN.klar)q.klar=1;continue}if(q.grad){if(!(p.ulT>0)&&gennemPort(q,p)){gaa(q);return}continue}if(e>=VERDEN.port||p.ulT>0){q.staa=0;continue}
+  if(portRet){const v=styrRet();if(v===null||Math.cos(v-portRet.v)<.5||G.area===portRet.til)portRet=null}
+  for(const q of G.gates||[]){const e=dist(q,p);if(q.skjult){if(e<4.6&&los(q,p)){q.skjult=0;kryptMur(q);ring(q.x,q.y,1.8,[.35,.9,.75],0x60ffd0,6,.6);SFX.item();toast('Du fandt en skjult hule',q.n,'#8fe8cf')}continue}if(!q.klar){if(e>VERDEN.klar&&!(portRet&&q.til===portRet.til))q.klar=1;continue}if(q.grad){if(!(p.ulT>0)&&gennemPort(q,p)){gaa(q);return}continue}if(e>=VERDEN.port||p.ulT>0){q.staa=0;continue}
     // op og revner kræver, at man bliver stående et øjeblik, så man ikke ryger ud midt i en kamp
     if((q.op||q.til==='revne')&&(q.staa=(q.staa||0)+d)<VERDEN.staa){if(!q.lyst||G.t-q.lyst>1){q.lyst=G.t;ring(q.x,q.y,1.5,q.c||[.5,.3,1],0x8a5aff,5,VERDEN.staa)}continue}
     q.staa=0;gaa(q);return}

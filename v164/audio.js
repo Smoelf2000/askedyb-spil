@@ -1,12 +1,12 @@
 /* DREADKNELL: lydkanalerne og effekterne. Alt er optagede lyde. Musik, omgivelser og stemmer ligger i musik.js. */
 'use strict';
-let AC=null,busS,busM,busA,busV,verb,verbG,verbUd,effUd,lydUd;
+let AC=null,busS,busM,busA,busV,verb,verbG,verbUd,effUd,lydUd,lydLoft;
 /* EFFEKT: effekterne ned til det halve af det, de er afstemt til i STYRKE. DAEMP: så meget er der tilbage af resten, mens en stemme taler */
 const EFFEKT=.5,DAEMP={s:.32,m:.3,o:.4};
 /* kanalerne: effekterne og deres rum har én kompressor, musik og omgivelser en anden og stemmerne en tredje. Ellers trykker et stort slag stemmen ned */
 function lydnet(){
   const cmp=AC.createDynamicsCompressor();cmp.threshold.value=-16;cmp.ratio.value=5;lydUd=AC.createGain();lydUd.gain.value=.8;
-  const loft=AC.createDynamicsCompressor();loft.threshold.value=-4;loft.knee.value=0;loft.ratio.value=20;loft.attack.value=.001;loft.release.value=.08;lydUd.connect(loft);loft.connect(AC.destination);   // stemme og slag til sammen må ikke skratte. Loftet løfter selv 2 dB, derfor .8
+  const loft=lydLoft=AC.createDynamicsCompressor();loft.threshold.value=-4;loft.knee.value=0;loft.ratio.value=20;loft.attack.value=.001;loft.release.value=.08;lydUd.connect(loft);loft.connect(AC.destination);   // stemme og slag til sammen må ikke skratte. Loftet løfter selv 2 dB, derfor .8
   cmp.connect(lydUd);
   const cS=AC.createDynamicsCompressor();cS.threshold.value=-16;cS.ratio.value=5;effUd=AC.createGain();effUd.gain.value=EFFEKT;cS.connect(effUd);effUd.connect(lydUd);
   const cV=AC.createDynamicsCompressor();cV.threshold.value=-20;cV.ratio.value=4;cV.attack.value=.005;cV.connect(lydUd);busV=AC.createGain();busV.connect(cV);

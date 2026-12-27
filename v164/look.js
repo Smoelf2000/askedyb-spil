@@ -143,7 +143,9 @@ class Helt extends Figur{
   styr(p,t,dt){
     const k=this.k,key=this.K.h3.noegle()+VAABEN.navn(H.gear.w)+VAABEN.skjold().q;if(key!==this.dk){this.dk=key;this.K.h3.tag(this);this.vaaben(p)}
     const R=BAL.ram;
-    if(p.dead){if(!this.doed){this.doed=1;this.play('h_die',1.15,{hold:1,fuld:1})}}else{if(this.doed){this.doed=0;this.stop()}
+    // helten ligger i sandet eller er på vej op eller ned: p.ligger er 1, når den ligger (vaagn.js)
+    if(p.ligger!=null){if(!this.lig){this.lig=1;this.play('h_die',1,{hold:1,fuld:1,ind:.05,map:()=>p.ligger??0});if(p.ligger>=1)this.sk=1}}   // ligger den der fra begyndelsen, er der ingen stilling at glide fra
+    else if(p.dead){if(!this.doed){this.doed=1;this.play('h_die',1.15,{hold:1,fuld:1})}}else{if(this.lig){this.lig=0;this.stop()}if(this.doed){this.doed=0;this.stop()}
       if(p.dash>0&&!(this.pd>0)){this.play(p.charge?'h_dash':p.hopB?'h_jump':'h_roll',p.charge?.34:p.hopB?.36:TAL.rul,{fuld:1,ind:.03})}
       else if(p.n!==this.pn&&p.atk>0&&k.a.length){const c=p.big?2:p.n%2,[n,i]=k.a[c],l=p.big?1.35:1.25;this.play(n,p.cdm*l,{map:slagMap(R/l,i),ind:.035})}
       else if(p.cast>0&&this.pc<=0&&!k.bue)this.play(p.cast<.28&&!k.stav?'h_throw':'h_cast',Math.max(.34,p.cast*1.5),{map:slagMap(.12,.4),ind:.04});
