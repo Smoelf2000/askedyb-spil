@@ -2919,8 +2919,6 @@ Indtalte stemmer|Recorded voices
 Stemmer|Voices
 Din helt, fortælleren, folkene i lejren og de store fjender taler engelsk. Teksten på skærmen følger spillets sprog.|Your hero, the narrator, the people in camp and the great enemies speak English. The text on screen follows the game's language.
 Telefonens egen stemme læser, mens du spiller.|Your phone's own voice reads while you play.
-Telefonen har ingen engelsk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no English voice. You can get one in the phone's settings.
-Telefonen har ingen dansk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no Danish voice. You can get one in the phone's settings.
 Sæt dig. Jeg fortæller, mens du slås.|Sit down. I will tell the story while you fight.
 Udmattet!|Worn out!
 Flyt helte|Move heroes
@@ -3818,7 +3816,7 @@ En god sten vil gerne ses. En dårlig vil gerne sælges.|A good stone wants to b
 Luften er tyk hernede. Som suppe.|The air is thick down here. Like soup.
 Slædefører fra Hvidvidden|Sled driver from the White Waste
 Fenrisungen tog mine hunde. Du tog den. Så er du også min flok.|The Fenris cub took my dogs. You took it. So you are my pack too.
-Vaks er en god hund. For varm, men god.|Vaks is a good dog. Too warm, but good.
+Vaks er en god hund. For varm, men god.|Rusty is a good dog. Too warm, but good.
 Kalder I det her kulde?|You call this cold?
 Jeg har hængt slæden op. Det er første gang.|I have hung up the sled. That is a first.
 Stjernekigger fra Stjernetårnet|Stargazer from the Star Tower
@@ -3906,8 +3904,8 @@ En pakke til dig|A parcel for you
 Der ligger en pakke ved bålet|There is a parcel by the fire
 På sedlen står der: "Fra os alle sammen."|The note says: "From all of us."
 Et hul i jorden|A hole in the ground
-Vaks har gravet noget op|Vaks has dug something up
-Der er tandmærker på. Vaks ser meget stolt ud.|There are tooth marks on it. Vaks looks very proud.
+Vaks har gravet noget op|Rusty has dug something up
+Der er tandmærker på. Vaks ser meget stolt ud.|There are tooth marks on it. Rusty looks very proud.
 Brændet er tørt|The firewood is dry
 Broks esse er rødglødende|Brok's forge is red hot
 Essen har aldrig været varmere. Næste forstærkning får du for ingenting. Skynd dig.|The forge has never been hotter. Your next strengthening is free. Hurry.
@@ -5988,6 +5986,20 @@ Ravnen er tilbage|The raven is back
 Den begynder forfra på dag 1|It starts over at day 1
 Hold for at gå hurtigere|Hold to speed up
 Hurtigt »|Fast »
+Stemmerne er på engelsk.|The voices are in English.
+Sproget kunne ikke hentes|The language could not be fetched
+Prøv igen med net|Try again when you are online
+Meld en fejl i teksten|Report a mistake in the text
+Der står|It says
+Der burde stå|It should say
+Beskeden er kopieret|The message is copied
+Sæt den ind, hvor du vil skrive|Paste it where you want to write
+Beskeden kunne ikke deles|The message could not be shared
+Skriv fejlen ned, og prøv igen|Write the mistake down and try again
+Telefonen har ingen stemme på det sprog. Den kan hentes i telefonens indstillinger.|The phone has no voice in this language. It can be downloaded in the phone's settings.
+en almindelig ting|a common item
+en magisk ting|a magic item
+en unik ting|a unique item
 Lejren følger døgnet hos dig|The camp follows your time of day
 Hvil til det bliver lyst ude i landene|Rest until it gets light out in the lands
 Hvil til det bliver nat ude i landene|Rest until nightfall out in the lands

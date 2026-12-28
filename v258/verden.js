@@ -81,7 +81,7 @@ function land(a){
     {const ting={Z,put,house,jars,cell,lamp,P,take,clear,g,HOME},nej=()=>null;PYNT[a]({...ting,put:nej,jars:nej,cell:nej,P:nej,lamp:nej});PYNT[a]({...ting,house:nej})}
     for(const z of Z){put(z,'sten2',5,{soft:1,s:[.8,1.4]});put(z,'rubble',3,{soft:1});for(let i=0;i<z.e*42*M;i++){const c=cell(z,0,8);if(c&&E[c[1]*N+c[0]]>.35){const q=ri(1,3);for(let k=0;k<q;k++)P('graes',c[0]+rnd(.1,.9),c[1]+rnd(.1,.9),{s:rnd(.8,1.5)})}}jars(z,2,[2,4])}
     for(let k=0;k<N*N;k++)if(g[k]===1&&!room[k]&&R()<.03){const x=k%N+.5,y=(k/N|0)+.5;if(R()<.5)heap(x,y,ri(1,3),HOME);else{P('candles',x,y);lamp(x,y,{s:.3,h:.36,lr:3,li:.8})}}
-    vandSpaer(g);G.naas=flood();
+    vandSpaer(g);G.naas=flood();lommer(g);
     G.plads=(L.plads||[]).map(([x,y])=>{let b=null,m=99;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const k=(y+j)*N+x+i,d=Math.hypot(i,j);if(d<m&&G.naas[k]&&[1,-1,N,-N].every(q=>g[k+q]===1)){m=d;b={x:x+i+.5,y:y+j+.5}}}return b}).filter(Boolean);
   }finally{R=r0}
   G.pots=G.pots.filter(o=>G.naas[(o.y|0)*N+(o.x|0)]&&!iVand(o.x,o.y)&&!G.plads.some(q=>dist(q,o)<1.2)&&!G.gates.some(q=>dist(q,o)<1.6)&&dist(G.way,o)>1.3);
@@ -102,6 +102,13 @@ const PYNT={
 /* gravindgangen, der rejser sig bag en fundet hule, er i vejen, men kun hvis der er fri plads hele vejen rundt om den */
 function kryptMur(q){if(!window.GFX||!GFX.inner)return;const x=q.x|0,y=q.y|0,g=G.g;for(let j=-3;j<=0;j++)for(let i=-2;i<=2;i++)if(g[(y+j)*N+x+i]!==1)return;if([G.p,...G.foes,...G.allies||[]].some(e=>Math.abs(e.x-q.x)<2&&e.y>y-2.6&&e.y<y+.4))return;for(let j=-2;j<0;j++)for(let i=-1;i<=1;i++)g[(y+j)*N+x+i]=2}
 /* ---------- Fjender, kister og hændelser: nye, hver gang man kommer ---------- */
+/* et lille stykke jord midt i vandet eller klippen, som ingen kan gå hen til, bliver til vand eller klippe. Ellers kunne et spring ende dér, og så var der ingen vej tilbage.
+   En plet inde mellem træer og sten bliver stående, for dem går helten rundt om */
+function lommer(g){for(let k=N;k<N*N-N;k++){if(g[k]!==1||G.naas[k])continue;const L=[k],S=new Set(L);let ting=0,vand=0;for(let i=0;i<L.length&&i<40;i++)for(const d of[1,-1,N,-N]){const q=L[i]+d,v=g[q];if(v===1&&!S.has(q)){S.add(q);L.push(q)}else if(v===2)ting=1;else if(v===4)vand=1}
+  if(ting||L.length>=40)continue;for(const q of L){g[q]=vand?4:0;if(vand&&G.vand)G.vand[q]=1}}}
+/* det samme for et hak inde i en klynge huse. Først når alt står, kan man se, hvad helten kan gå rundt om */
+HOOK.push(t=>{if(t!=='enter'||!G.land||!G.naas||G.retur)return;const g=G.g,R_=runde(),S=new Uint8Array(N*N),L=[(G.p.y|0)*N+(G.p.x|0)];S[L[0]]=1;for(const k of L)for(const d of[1,-1,N,-N]){const q=k+d;if(!S[q]&&(g[q]===1||g[q]===2&&R_.has(q))){S[q]=1;L.push(q)}}
+  if(L.length>N)for(let k=N;k<N*N-N;k++)if(g[k]===1&&!S[k]&&!G.naas[k])g[k]=2});
 const naa=(x,y)=>(!G.land||!G.naas||G.naas[(y|0)*N+(x|0)]===1)&&open(x,y);   // lejren og etagerne har intet kort over, hvad der kan nås
 const niveau=(z,s)=>{const F=G.F,V=G.vejAf,t=V?clamp((dist(z,s)-10)/57*VERDEN.fri.port+V[(z.y|0)*N+(z.x|0)]/VERDEN.fri.langt*clamp((dist(z,s)-10)/14,0,1),0,1):clamp((dist(z,s)-8)/38,0,1);return F.lv+Math.round((F.til+(F.lv-AREAS[G.area].floors[0].lv)-F.lv)*t)};
 function sted(min,o={}){const V=!o.z&&G.vejAf;for(let t=0;t<(V?LAND[G.area].form?1100:260:120);t++){let z=o.z||pick(G.rooms).z,x,y;if(V){x=ri(5,N-6)+.5;y=ri(5,N-6)+.5;if(V[(y|0)*N+(x|0)]<VERDEN.fri.vej)continue;z=G.rooms.reduce((b,q)=>dist(q.z,{x,y})-q.z.r<dist(b,{x,y})-b.r?q.z:b,G.rooms[0].z)}else{const a=R()*TAU,d=Math.sqrt(R())*z.r*(z.v||1);x=(z.x+Math.cos(a)*d|0)+.5;y=(z.y+Math.sin(a)*d|0)+.5}if(!naa(x,y)||[1,-1,N,-N].some(k=>G.g[(y|0)*N+(x|0)+k]!==1)||!o.vand&&iVand(x,y))continue;const s={x,y};if([...G.gates,G.way,...G.plads,...(o.fra||[]),...G.chests,...G.things,...G.npcs,...G.hs].some(q=>dist(q,s)<min)||dist(G.start,s)<(o.start||VERDEN.flok.start))continue;s.z=z;return s}return null}
