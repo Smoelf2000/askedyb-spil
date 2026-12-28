@@ -1,14 +1,16 @@
 /* DREADKNELL: se en evne, før man vælger den. Et lille klip på evnesiden viser helten bruge evnen på nogle fjender, med spillets egne regler og figurer, så det altid passer til evnen, som den er lige nu.
-   Klippet åbner aldrig sig selv: man trykker på "Se den i brug", og det lukker med menuen. Imens tegnes verden bag menuen ikke, så siden bliver lettere og ikke tungere.
+   Klippet går kun i gang af sig selv, når det er nyt (vis): de første KLIPT.selv gange, evnen åbnes, og én gang igen, når den får et nyt valg. Ellers står der et stille billede med en afspil-knap. Det spiller én gang og ender på det stille billede.
+   Klippet lukker med menuen. Imens tegnes verden bag menuen ikke, og det stille billede tegnes kun, til det står færdigt, så siden bliver lettere og ikke tungere.
    Rummet: klippet har sin egen G, H og S og alt det andet, kampen husker. ind() bytter det ind og ud() bytter det ud igen inden for det samme kald, så helten, stedet og det gemte aldrig mærker noget. Kun kampens egne lyttere (kampHook) hører med.
    Evner, der altid virker, vises som den samme kamp to gange, uden og med evnen (KLIPPAS), med tallene i en lille tabel (KLIPTAL). Skikkelserne vises med form:<navn>, og en vejs faste kraft med pas:<vej>; hvordan dens kamp er, står i pas.klip i VEJE.
    En ny evne skal ikke skrives ind her, medmindre den kræver noget særligt i SCENE. Prøves af tools/t-klip.js og, i en rigtig browser, af tools/klip.js */
-const KLIPT={foer:.55,ud:.3,naer:2.3,fjern:4.3,foelg:.3,zoom:1.2,naert:1.12,kampe:14,min:3.2,max:9.6,midt:32};
-/* det særlige ved en evne: d er afstanden til fjenderne, l hvor længe scenen varer, lig hvor mange faldne der ligger der, slaa om helten slår bagefter, fyld om der kommer flere fjender, og igen hvornår evnen bruges igen, raekke om fjenderne står bag hinanden, foelg hvor meget kameraet går med helten, start hvornår evnen bruges, og mat hvor meget af deres liv de har */
+const KLIPT={foer:.55,ud:.3,naer:2.3,fjern:4.3,foelg:.3,zoom:1.2,naert:1.12,stor:.72,kampe:14,min:3.2,max:9.6,midt:32,selv:2,byg:12,stil:.8};
+/* det særlige ved en evne: d er afstanden til fjenderne, l hvor længe scenen varer, lig hvor mange faldne der ligger der, slaa om helten slår bagefter, fyld om der kommer flere fjender, og igen hvornår evnen bruges igen, raekke om fjenderne står bag hinanden, foelg hvor meget kameraet går med helten, start hvornår evnen bruges, mat hvor meget af deres liv de har, og stil hvilket øjeblik det stille billede viser */
 const SCENE={
   storm:{l:4.6},leap:{d:4.2,igen:[1.5,2.4]},nova:{l:3.4},twin:{slaa:1,l:6,fyld:1},charge:{d:3.6,foelg:.75},cry:{slaa:1,l:5.5,fyld:1},holy:{slaa:1,l:5.5,fyld:1},
   prison:{d:3.6,l:6.4},raise:{l:6.5,d:4,fyld:1},haer:{l:6.5,d:4,fyld:1,lig:3},lig:{lig:3,l:3.6,mat:.6},gennem:{raekke:1,l:3.4,mat:.7},spyd:{raekke:1,mat:.8},forband:{l:5,slaa:1},haand:{l:6.2},ribben:{l:5},
   faelde:{d:6.6,l:5.2,gaa:1.5,start:.15},spring:{d:2.1,l:3.4,foelg:.75},falk:{l:4.4},jagt:{slaa:1,l:6,fyld:1},regn:{l:4.4},guard:{d:2,l:4.6,gaa:1.3,hug:1},ult:{d:3.2,l:5.4,n:7,rundt:1,mat:.8},form:{d:2.8,l:8.6,foelg:.85,n:7,rundt:1,mat:2.4,fyld:1}};
+for(const[t,L]of[[.65,'chain leap draen multi gennem spring spyd'],[.95,'forband falk'],[1.15,'guard ult pillar ashes spin storm twin holy'],[1.5,'meteor regn'],[2,'haer form']])for(const q of L.split(' '))(SCENE[q]=SCENE[q]||{}).stil=t;
 Object.assign(SCENE,{ildmoder:{d:4.4,l:4},stormvinter:{d:3.8,l:4.2},solridder:{d:3.6,l:4.2},jernfaestning:{d:1.9,l:5.6,rundt:1,fyld:1},bladdanser:{d:2.2,l:6.2,rundt:1,fyld:1},genganger:{d:3.6,l:6.5,fyld:1},knoglekonge:{d:3.8,l:6.5,fyld:1},blodfyrste:{raekke:1,d:2.2,l:3.6},skarpskytte:{raekke:1,d:4.4,l:3.6,mat:.8},flokfoerer:{d:4.2,l:4}});for(const v in VEJE)for(const q of VEJE[v])SCENE['ult:'+q.id]={d:3,l:Math.min(9.6,q.ult.dur+1.6),n:7,rundt:1,mat:v==='witch'?1.6:3.5,fyld:1};
 const KLIPSAER={miner:{d:3,gaa:1},krans:{d:2.2,l:5.5,fyld:1,rundt:1},sole:{d:2.4,l:5.5,fyld:1,rundt:1},follow:{d:2.6},kuglelyn:{l:5},sol:{l:4.6},skaar:{rundt:1},alle:{rundt:1,d:2.8},rund:{rundt:1},medfoelg:{d:3,rundt:1,l:5.2,fyld:1},runde:{d:2.3,rundt:1,l:5.5,fyld:1},efter:{l:4},revne:{raekke:1,rundt:0,d:2.6,l:4.4,mat:.8},bane:{raekke:1,d:2}};
 
@@ -63,7 +65,7 @@ const KLIP=(()=>{
     if(nu.p){const P=nu.p;p.hp=S.hp*(P.fra||1);p.mp=P.mana?Math.min(S.mp,SK(P.brug).cost+S.mp-P.s0.mp):S.mp*(P.fra||1);if(P.mana)P.tal=p.mp;nu.tur=[];if(P.slaar)for(const e of G.foes)e.steady=99;if(P.slags==='evne')for(const e of G.foes)e.spd*=.35}}
   /* ét skridt af scenen. Som i spillet selv, også de korte stop og den langsomme tid i de hårde slag */
   /* terningerne kan give en kamp, der ikke ligner. Derfor prøves nogle stykker uden billede, og den, der kommer nærmest det rigtige forhold mellem uden og med, bliver vist, hver gang */
-  function find(m){const P=nu.p;let b=null;for(P.fro=1;P.fro<=KLIPT.kampe;P.fro++){nu.t=0;P.res=[null,null];P.rest=0;scene();for(let i=0;i<2*nu.o.l*62&&P.res[1]==null;i++)skridt(1/60);const f=P.taget?(P.res[0]||0)/Math.max(1,P.res[1]||0):(P.res[1]||0)/Math.max(1,P.res[0]||0),v=m?Math.abs(Math.log(Math.max(.01,f)/m)):f>=1.04?0:2-f;if(!b||v<b[0])b=[v,P.fro];if(v<.06)break}P.fro=b[1];P.res=[null,null];P.rest=0;nu.t=0}
+  function find(m){const P=nu.p;let b=null;for(P.fro=1;P.fro<=KLIPT.kampe;P.fro++){nu.t=0;P.res=[null,null];P.rest=0;scene();for(let i=0;i<2*nu.o.l*62&&P.res[1]==null;i++)skridt(1/60);const f=P.taget?(P.res[0]||0)/Math.max(1,P.res[1]||0):(P.res[1]||0)/Math.max(1,P.res[0]||0),v=m?Math.abs(Math.log(Math.max(.01,f)/m)):f>=1.04?0:2-f;if(!b||v<b[0])b=[v,P.fro,P.res];if(v<.06)break}P.fro=b[1];P.fundet=b[2];P.res=[null,null];P.rest=0;nu.t=0}
   function skridt(dt){if(!nu.p)return skridtEn(dt);
     // hele skridt af samme længde, så de to kampe er ens på alle telefoner
     const P=nu.p,q=1/60;P.rest=Math.min(.1,(P.rest||0)+dt);while(P.rest>=q){P.rest-=q;const n=G.corpses.length,p=G.p,h0=p.hp,F=[...G.foes].map(e=>[e,e.hp]);skridtEn(q);if(nu.t<q*1.5)continue;
@@ -71,7 +73,7 @@ const KLIP=(()=>{
       // kampen skal kunne ses til ende: er livet lavt, holder fjenderne sig tilbage
       if(P.slaar&&p.hp<S.hp*.2)for(const e of G.foes){e.cd=Math.max(e.cd,2);if(!(e.wind>0))e.wind=0}}}
   function pasGoer(){const P=nu.p,p=G.p;if(nu.t<.45||nu.t>nu.l-.5)return;if(P.brug){if(!((p.cds[P.brug]||0)>0)&&!(p.cast>0)&&(P.slags!=='ven'||!P.trin)){const k=SK(P.brug);if(P.slags==='evne'&&!P.V&&p.mp<k.cost)return;if(P.V||P.slags==='ven')p.mp=S.mp;if(useSkill(P.brug)!==false&&(p.cds[P.brug]||0)>0){P.trin=1;if(P.slags==='evne'&&!P.V&&!P.mana)P.tal++}}}}
-  function skridtEn(dt){const p=G.p,o=nu.o;nu.t+=dt;shake=Math.max(0,shake-dt*34);if(nu.t>=nu.l){scene();if(nu.p)return}
+  function skridtEn(dt){const p=G.p,o=nu.o;nu.t+=dt;shake=Math.max(0,shake-dt*34);if(nu.t>=nu.l){nu.gang++;scene();if(nu.p)return}
     if(nu.p)pasGoer();
     else if(p.form){if(nu.t>nu.naeste){const i=nu.fe%3;if(formEvne(i)!==false){nu.fe++;nu.naeste=nu.t+1.9}}else formSlag()}
     else if(nu.id==='guard'){if(G.foes.some(e=>e.wind>0&&e.wind<.13&&dist(e,p)<2.2))guard()}
@@ -84,13 +86,24 @@ const KLIP=(()=>{
   const ro=()=>({shake:0,stop:0,slo:0,biteT:-9,mem:[],rundC:null,lowT:0,artNu:null,ligNu:null,dolkNu:0,dsh:0,slagL:[],slagN:0,slagT:0,holdt:0,kritT:-9,bidT:-9,sprN:0,sprT:0,ultNuT:null,zoomK:0,zoomU:0,moerk:0,glimt:0}),FRO=()=>[{},{skyts:0,ro:0,ny:0,faa:0,faaT:-9,evne:0},{},{id:null,x:0,y:0,dx:0,dy:0},{on:0,x:0,y:0}];
   function byg(){rum={r:{...hent(),G:{mode:'play',t:0,buffs:[],rules:null},H:helt(nu.id,nu.v),...ro(),R:Math.random},
       f:FRO()};
-    ind();try{calc();if(nu.p){const P=nu.p,s1=stil(1);kritisk();const d1=dps();P.smax={hp:Math.max(1,s1.hp),mp:Math.max(1,s1.mp)};P.s0=stil(0);P.L=P.keys.map(k=>[KLIPTAL[k][0],KLIPTAL[k][1](P.s0),KLIPTAL[k][1](s1),KLIPTAL[k][2]||'']).concat(P.ekstra||[]);kritisk();find(P.slags==='slag'&&P.k&&!P.k.p.combo?d1/dps():0)}scene()}finally{ud()}}
+    ind();try{calc();if(nu.p){const P=nu.p,s1=stil(1);kritisk();const d1=dps();P.smax={hp:Math.max(1,s1.hp),mp:Math.max(1,s1.mp)};P.s0=stil(0);P.L=P.keys.map(k=>[KLIPTAL[k][0],KLIPTAL[k][1](P.s0),KLIPTAL[k][1](s1),KLIPTAL[k][2]||'']).concat(P.ekstra||[]);kritisk();find(P.slags==='slag'&&P.k&&!P.k.p.combo?d1/dps():0)}scene();nu.gang=0}finally{ud()}}
   const valgNr=id=>{const k=evneK(id),v=valgt(k);return begge(k)?2:v?k.valg.indexOf(v):-1};
   /* vælger eller lærer man noget, mens klippet kører, begynder det forfra med det nye */
   const tegn=id=>[valgNr(id),H.sk[id]||0,S.sk].join();
-  function aabn(id,v){nu={id,v:v??valgNr(id),her:tegn(id),o:null,p:null};if(erPas(id)){nu.p=passiv(id);nu.p.fro=7}nu.o=plan(id,nu.v);byg()}
+  function aabn(id,v){nu={id,v:v??valgNr(id),valg:valgNr(id),her:tegn(id),gang:0,stil:0,o:null,p:null};if(erPas(id)){nu.p=passiv(id);nu.p.fro=7}nu.o=plan(id,nu.v);const f=SKIKK[formK(id)];if(f&&window.M3&&M3.ogsaa)M3.ogsaa([f.look]);byg()}
+  let gik=0;let roNu=null;const stille=()=>roNu??(typeof calm!=='undefined'&&calm);
+  /* evnen åbnes: er klippet nyt for spilleren, spiller det, ellers står det stille. DB.klipset husker, hvor tit hver evne er åbnet, og hvilke valg der er vist.
+     Den, der har bedt telefonen om ro på skærmen, får altid det stille billede først */
+  function vis(id){const v=valgNr(id),k=(formK(id)?'':H.cls+':')+id,m=DB.klipset=DB.klipset||{},ny=!stille()&&((m[k]||0)<KLIPT.selv||v>=0&&!m[k+'.'+v]);
+    if(ny){m[k]=Math.min(KLIPT.selv,(m[k]||0)+1);if(v>=0)m[k+'.'+v]=1;persist()}aabn(id);if(!ny)nu.stil=1}
+  /* skikkelserne er store, så kameraet står længere væk */
+  const taet=()=>KLIPT.zoom*(nu.p?KLIPT.naert:formK(nu.id)?KLIPT.stor:1);
+  const filer=()=>Object.keys(M3.klar).length+(HELT3D.til(H.cls)?.5:0);
+  /* kameraet går lidt med helten */
+  const kam=()=>{const p=G.p,M=KLIPT.midt,f=nu.o.foelg||KLIPT.foelg;return{fx:M+(p.x-M)*f,fz:M+(p.y-M)*f}};
+  /* det stille billede: scenen køres frem til et godt øjeblik uden at blive tegnet. For en evne, der altid virker, er det kampen med evnen */
+  function stilBillede(){const P=nu.p;nu.t=0;if(P){P.med=0;nu.t=1e-6}scene();const til=nu.o.stil||(P?2:KLIPT.stil),q=1/30;while(nu.t<til){skridt(q);GFX.frame(G,q,{dry:1,zoom:taet(),shake:0,...kam()})}if(P)P.res=P.fundet;nu.stil=2;nu.bil=0;nu.ind=0}
   function luk(){if(!nu)return;nu=rum=null;GFX.klip.slip();if(cv&&cv.parentNode)cv.remove();size()}
-  let gik=0;
   const plads=()=>{const e=$('klip');return e&&!$('menu').hidden&&e.clientWidth>40?e:null};
   /* på en lav skærm ligger klippet ellers bag knappen nederst. Der er plads til lukkeknappen foroven */
   function frem(e){if(e.classList.contains('top'))return;const s=e.closest('.det'),r=s&&s.querySelector('.row'),v=s&&s.querySelector('.klipv,.klipt'),y=s?e.offsetTop-s.offsetTop:0;if(!s)return;
@@ -105,31 +118,37 @@ const KLIP=(()=>{
     cx.textAlign='left';ord(tr(P.med?'Med evnen':'Uden evnen'),9,22*f,17*f,P.med?'#c9a4ff':'#efe8dc');cx.setTransform(1,0,0,1,0,0)}
   /* tallene under klippet. Kun det, der har ændret sig, skrives */
   const talT=v=>v>=100?fmt(Math.round(v)):String(Math.round(v*10)/10).replace('.',',');
-  function visTal(){const P=nu.p,e=$('klipt');if(!e)return;const c=P.med?[P.res[0],P.tal]:[P.tal,P.res[1]];for(const i of[0,1]){const b=e.querySelector(`[data-k="${i}"]`),t=c[i]==null?'…':talT(c[i]);if(b&&b.textContent!==t)b.textContent=t}
+  function visTal(){const P=nu.p,e=$('klipt');if(!e)return;const c=nu.stil?P.fundet:P.med?[P.res[0],P.tal]:[P.tal,P.res[1]];for(const i of[0,1]){const b=e.querySelector(`[data-k="${i}"]`),t=c[i]==null?'…':talT(c[i]);if(b&&b.textContent!==t)b.textContent=t}
     if(+e.dataset.med!==P.med){e.dataset.med=P.med}}
   const talHtml=()=>{const P=nu.p;return`<table class="klipt" id="klipt" data-med="${P.med}"><tr><th></th><th>Uden</th><th>${P.V?'Med':'Rang '+RANK}</th></tr>${P.L.map(([n,a,b,e])=>`<tr><td>${n}</td><td>${talT(a)}${e&&' '+e}</td><td>${talT(b)}${e&&' '+e}</td></tr>`).join('')}<tr><td>${P.m}</td><td data-k="0">…</td><td data-k="1">…</td></tr></table>`};
   /* ét billede. Giver true, når klippet har tegnet, så verden bag menuen kan springes over */
   function tik(dt,dry){if(!nu)return false;const e=plads();if(!e||G.mode==='title'){luk();return false}
     const w=e.clientWidth,h=e.clientHeight,d=Math.min(2,devicePixelRatio||1),I=GFX.inner;
-    if(!cv){cv=document.createElement('canvas');cx=cv.getContext('2d')}if(cv.parentNode!==e){e.prepend(cv);frem(e)}
-    if(I.W!==w||I.H!==h||I.dpr!==d)GFX.size(w,h,d);
+    if(!cv){cv=document.createElement('canvas');cx=cv.getContext('2d')}if(cv.parentNode!==e){e.prepend(cv);frem(e)}e.classList.toggle('staar',!!nu.stil);
+    if(I.W!==w||I.H!==h||I.dpr!==d){GFX.size(w,h,d);if(nu.stil>1)nu.stil=2}
+    const fig=filer(),nye=nu.fig!=null&&nu.fig!==fig;nu.fig=fig;if(nu.stil===3&&!nye)return true;if(nu.stil&&nye)nu.stil=1;   // det stille billede står der allerede. Kommer der en ny figur, laves det igen, så skyggen fra ventetiden er væk
     const bw=Math.round(w*d),bh=Math.round(h*d);if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
-    try{let lys=1;ind();try{GFX.klip.ind(G,THEMES.camp);try{if(dt>0)skridt(dt);const p=G.p,M=KLIPT.midt,f=nu.o.foelg||KLIPT.foelg;lys=Math.min(1,nu.t/KLIPT.ud,(nu.l-nu.t)/KLIPT.ud);
-        GFX.frame(G,dt,{dry,zoom:KLIPT.zoom*(nu.p?KLIPT.naert:1)*slagZoom(dt),shake:roligt()||!DB.opt.shake?0:shake*.5,fx:M+(p.x-M)*f,fz:M+(p.y-M)*f})}finally{GFX.klip.ud()}}finally{ud()}
-      if(!dry){cx.globalAlpha=1;cx.fillStyle='#0b0908';cx.fillRect(0,0,bw,bh);cx.globalAlpha=Math.max(0,lys);cx.drawImage(I.R.domElement,0,0,bw,bh);cx.globalAlpha=1;if(nu.p){ind();try{skilt(w,h,d)}finally{ud()}visTal()}}}
+    try{let lys=1;ind();try{GFX.klip.ind(G,THEMES.camp);try{if(nye)for(const e of[...G.foes,...G.allies,...G.corpses,...G.p.form?[G.p.form.e]:[]])GFX.drop(e);
+        if(!nu.stil&&dt>0){skridt(dt);if(nu.gang>=(nu.p?2:1)){nu.stil=1;nu.efter=1}}if(nu.stil===1)stilBillede();const st=nu.stil;lys=st?nu.efter&&!stille()?Math.min(1,(nu.ind+=dt)/KLIPT.ud):1:Math.min(1,nu.t/KLIPT.ud,(nu.l-nu.t)/KLIPT.ud);
+        GFX.frame(G,st?0:dt,{dry,zoom:taet()*(st?1:slagZoom(dt)),shake:st||roligt()||!DB.opt.shake?0:shake*.5,...kam()})}finally{GFX.klip.ud()}}finally{ud()}
+      if(!dry){cx.globalAlpha=1;cx.fillStyle='#0b0908';cx.fillRect(0,0,bw,bh);cx.globalAlpha=Math.max(0,lys);cx.drawImage(I.R.domElement,0,0,bw,bh);cx.globalAlpha=1;if(nu.p){ind();try{skilt(w,h,d)}finally{ud()}visTal()}
+        // figurerne bygges over nogle billeder, og filerne kan være på vej, så billedet tegnes, til alt er med
+        if(nu.stil&&++nu.bil>=KLIPT.byg&&lys>=1&&!M3.venter)nu.stil=3}}
     catch(f){console.error(f);gik=1;luk();tegnRul();return false}   // går klippet i stykker, lukker det, og siden er som før
     return true}
   /* det, evnesiden viser under beskrivelsen: en knap eller klippet selv, med de to valg, også før man har nået rangen */
   /* top=[navn, linje]: klippet ligger øverst på evnens side med navnet på og går i gang af sig selv. De to valg står i kortene på siden og ikke her.
-     Vil man have ro på skærmen, eller gik klippet i stykker, er der en knap i stedet */
+     På vejens side ligger klippet inde i en knap, og så har det ikke sin egen (top[2]). Gik klippet i stykker, er der en knap i stedet */
   function html(id,top){const over=top?`<h3>${top[0]}</h3>${top[1]?`<p class="sub">${top[1]}</p>`:''}`:'';
-    if(!nu&&(!top||typeof calm!=='undefined'&&calm||gik))return over+`<button class="klipk" data-klip="ind"><i></i>Se den i brug</button>`;if(!nu)aabn(id);
-    if(nu.id!==id)aabn(id);else if(nu.her!==tegn(id))aabn(id,valgNr(id)>=0?undefined:nu.v);
-    if(top)return`<div class="klip top" id="klip">${over}</div>${nu.p?talHtml():''}`;
+    if(!nu&&(!top||gik))return over+`<button class="klipk" data-klip="ind"><i></i>Se den i brug</button>`;
+    // et nyt valg vises. En ny rang ser ens ud, så den vækker ikke et stille billede
+    if(!nu||nu.id!==id||nu.valg!==valgNr(id))vis(id);else if(nu.her!==tegn(id)){if(nu.stil)nu.her=tegn(id);else aabn(id,valgNr(id)>=0?undefined:nu.v)}
+    if(top)return`<div class="klip top${nu.stil?' staar':''}" id="klip">${over}${top[2]?'':'<button class="klips" data-klip="spil" aria-label="Afspil klippet"><i></i></button>'}</div>${nu.p?talHtml():''}`;
     const k=evneK(id);return`<div class="klip" id="klip"><button data-klip="ud" aria-label="Luk klippet">✕</button></div>${nu.p?talHtml():''}${k&&k.valg?`<div class="klipv" role="group">${['Uden valg',...k.valg.map(v=>v.n),...(H.lvl>=VEJT.begge[0]?['Begge']:[])].map((n,i)=>`<button data-klip="${i}" class="${nu.v===i-1?'on':''}">${n}</button>`).join('')}</div>`:''}`}
-  function tryk(q){SFX.ui();if(q==='ind')aabn(selSk);else if(q.startsWith('se:'))aabn(q.slice(3));else if(q==='ud')luk();else aabn(nu.id,+q-1);tegnRul()}
+  function tryk(q){SFX.ui();if(q==='ind')aabn(selSk);else if(q.startsWith('se:'))aabn(q.slice(3));else if(q==='ud')luk();else if(q==='spil')aabn(nu.id,nu.v);else aabn(nu.id,+q-1);tegnRul()}
   const uiK=window.uiHook;window.uiHook=(b,d)=>{if(d.klip){tryk(d.klip);return true}return uiK?uiK(b,d):false};
-  return{html,tik,luk,aabn,get aaben(){return!!nu},get nu(){return nu},get gik(){return!!gik},
+  return{html,tik,luk,aabn,vis,get aaben(){return!!nu},get nu(){return nu},get gik(){return!!gik},set ro(v){roNu=v},   // ro: til prøverne, som om telefonen er bedt om ro (null: spørg telefonen)
+    
     /* til prøverne: kører scenen i s sekunder uden billede og fortæller, hvad der skete */
     proev(id,v,s=7,dt=1/60){aabn(id,v);const o={skade:0,faldne:0,venner:0,skud:0,felter:0,fx:0,ture:0};let t=0;const hf=hitFoe;ind();try{hitFoe=(...a)=>{const d=hf(...a);o.skade+=d||0;return d};for(let i=0;i<s/dt;i++){skridt(dt*(dt>1/60?.6+i%3*.4:1));if(nu.t<t)o.ture++;t=nu.t;o.faldne=Math.max(o.faldne,G.corpses.length-(nu.o.lig||0));o.venner=Math.max(o.venner,G.allies.length);o.skud=Math.max(o.skud,G.shots.length);o.felter=Math.max(o.felter,G.zones.length);o.fx=Math.max(o.fx,G.fx.length);o.liv=G.p.hp/S.hp;o.buffs=Math.max(o.buffs||0,(G.buffs||[]).length);o.doed=o.doed||!!G.p.dead}if(nu.p){o.res=nu.p.res;o.L=nu.p.L;o.m=nu.p.m}}finally{hitFoe=hf;ud();nu=rum=null}return o}}})();
 window.KLIP=KLIP;

@@ -18,9 +18,9 @@ function vejDet(){const m=begMax(),n=(H.beg||[]).slice(0,m).length,K=C.sk.filter
 /* valget af vej fylder hele siden: de to veje ved siden af hinanden med et billede, én sætning og det, man får på 32 og 36.
    Der kører ét klip ad gangen. Et tryk på det, man får, viser det i vejens eget billede. Et tryk på billedet går tilbage til evnerne ligesom Tilbage og vælger ikke noget. Man vælger én gang, og resten kommer af sig selv */
 function vejSide(){const L=vejeFor(),h=vejAf(),ok=H.lvl>=VEJT.vej,pris=vejPris(),ro=calm||!window.KLIP||KLIP.gik,A=vejSe||(ro?'':(h||L[0]).id);
-  if(A&&window.KLIP&&!KLIP.gik&&(!KLIP.aaben||KLIP.nu.id!==A))KLIP.aabn(A);const klip=A&&window.KLIP&&KLIP.aaben;
+  if(A&&window.KLIP&&!KLIP.gik&&(!KLIP.aaben||KLIP.nu.id!==A))KLIP.vis(A);const klip=A&&window.KLIP&&KLIP.aaben;
   const faar=(id,b,l,n,t)=>`<button data-vejse="${id}" class="${klip&&A===id?'on':''}" aria-label="Se ${n}">${vejBil(b)}<span><small>${t}</small><b>${n}</b></span></button>`;
-  const kort=v=>{const top=[v.n,v.ord],her=klip&&(A===v.id||A==='ult:'+v.id),nu=h===v;return`<article class="vejc${nu?' min':''}" style="--v:${v.col}"><button class="vejp" data-vejud="1" aria-label="Tilbage til evnerne">${her?KLIP.html(A,top):`<div class="klip top vejb">${vejBil('vej_'+v.id)}<h3>${top[0]}</h3><p class="sub">${top[1]}</p></div>`}</button><p>${v.d}</p>
+  const kort=v=>{const top=[v.n,v.ord,1],her=klip&&(A===v.id||A==='ult:'+v.id),nu=h===v;return`<article class="vejc${nu?' min':''}" style="--v:${v.col}"><button class="vejp" data-vejud="1" aria-label="Tilbage til evnerne">${her?KLIP.html(A,top):`<div class="klip top vejb">${vejBil('vej_'+v.id)}<h3>${top[0]}</h3><p class="sub">${top[1]}</p></div>`}</button><p>${v.d}</p>
     <div class="vejf">${faar(v.id,'ev_'+v.id,VEJT.evne,v.ev.n,'Evne på niveau '+VEJT.evne)}${faar('ult:'+v.id,'ult_'+v.id,VEJT.ult,v.ult.n,'Ultimativ på niveau '+VEJT.ult)}</div>
     ${nu?'<p class="vejn">Din vej</p>':`<button class="btn${h?' alt':''}" data-vejvalg="${v.id}" ${ok&&(!h||vejSkift()&&H.gold>=pris)?'':'disabled'}>${!ok?'Åbner på niveau '+VEJT.vej:!h?'Vælg '+v.n:!vejSkift()?'Skiftes i lejren':pris?`Skift for ${fmt(pris)} guld`:'Vælg '+v.n}</button>`}</article>`};
   return`<section class="vejs"><header><button class="link" data-vejud="1">Tilbage</button><p>${h?'Det nye kommer af sig selv.':'Vælg én. Du beholder alle dine evner, og det nye kommer af sig selv.'}</p></header><div class="vejto">${L.map(kort).join('')}</div></section>`}
@@ -28,7 +28,7 @@ function vejSide(){const L=vejeFor(),h=vejAf(),ok=H.lvl>=VEJT.vej,pris=vejPris()
 function beggeKort(k,r){if(H.lvl<VEJT.begge[0])return'';const paa=begge(k),n=(H.beg||[]).slice(0,begMax()).length,fuld=!paa&&n>=begMax();
   return`<button data-begge="${k.id}" class="beg${paa?' on':r<VALGRANG?seKlip(k.id,2)?' laas vis':' laas':''}">${vejBil('begge')}<span><b>Begge på én gang</b> <small>${n} af ${begMax()} brugt</small><br>${(BEGGE[k.id]||{}).d||''}${fuld?` <em>Flyttes hertil fra ${C.sk.find(s=>s.id===H.beg[0]).n}.</em>`:''}</span></button>`}
 const uiV=window.uiHook;window.uiHook=(b,d)=>{
-  if(d.vejse){SFX.ui();vejSe=d.vejse;draw();return true}
+  if(d.vejse){SFX.ui();vejSe=d.vejse;if(window.KLIP&&!KLIP.gik)KLIP.aabn(vejSe);draw();return true}
   if(d.vejud){SFX.ui();vejSe=null;selSk=null;vejSenere=1;draw();return true}
   if(d.vejvalg){if(vejVaelg(d.vejvalg)){SFX.lvl();last={};persist();vejSe=null;selSk=H.sk[H.vej]?H.vej:null;draw()}return true}   // valget er taget: tilbage til evnerne, hvor det nye ligger
   if(d.vejult!==undefined){H.vejU=+d.vejult;H.form=null;formSel=null;last={};SFX.lvl();persist();draw();return true}

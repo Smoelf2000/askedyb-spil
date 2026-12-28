@@ -4496,6 +4496,7 @@ Telefonen er fuld|The phone is full
 Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Your hero cannot be saved. Delete something on the phone, and open the game again
 Se den i brug|See it in action
 Uden valg|No choice
+Afspil klippet|Play the clip
 Luk klippet|Close the clip
 Uden|Without
 Med|With

@@ -4453,6 +4453,7 @@ Telefonen er fuld|O celular está cheio
 Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Não dá para salvar seu herói. Apague algo do celular e abra o jogo de novo
 Se den i brug|Ver em ação
 Uden valg|Sem escolha
+Afspil klippet|Reproduzir o clipe
 Luk klippet|Fechar o clipe
 Uden|Sem
 Med|Com

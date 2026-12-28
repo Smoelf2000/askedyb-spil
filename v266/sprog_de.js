@@ -4460,6 +4460,7 @@ Telefonen er fuld|Das Handy ist voll
 Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Dein Held kann nicht gespeichert werden. Lösch etwas auf dem Handy und öffne das Spiel neu
 Se den i brug|Im Einsatz sehen
 Uden valg|Ohne Wahl
+Afspil klippet|Clip abspielen
 Luk klippet|Clip schließen
 Uden|Ohne
 Med|Mit

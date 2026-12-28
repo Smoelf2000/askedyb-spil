@@ -423,9 +423,9 @@ function loop(n){if(manual)return;if(window.FORUD&&FORUD.sort&&FORUD.trin()){pre
 const heltNu=()=>G.mode==='title'||!H?pickC:H.cls;
 const tegnHelt=()=>{last={};if(G.p)GFX.drop(G.p);if(G.mode!=='title'&&!$('menu').hidden)draw()};
 /* en ny figur er hentet: tegn dem, der bruger den */
-const tegnMonstre=n=>{last={};for(const e of[...G.foes||[],...G.allies||[],...G.corpses||[],...G.npcs||[],...G.hoens||[]])if(!n||M3.TIL[M3.slags(e)]===n)GFX.drop(e);if(!$('menu').hidden&&(!n||!M3.venter))draw()};
+const tegnMonstre=n=>{last={};for(const e of[...G.foes||[],...G.allies||[],...G.corpses||[],...G.npcs||[],...G.hoens||[],...G.p&&G.p.form?[G.p.form.e]:[]])if(!n||M3.TIL[M3.slags(e)]===n)GFX.drop(e);if(!$('menu').hidden&&(!n||!M3.venter))draw()};
 /* monstrenes 3D-figurer hentes efter hånden, som områderne har brug for dem */
-const hentMonstre=()=>{const L=new Set(['skel']);for(const e of[...G.foes||[],...G.allies||[],...G.npcs||[],...G.hoens||[]])L.add(M3.slags(e));if(window.FORUD&&G.mode!=='title')for(const k of FORUD.ekstra())L.add(k);M3.omraade(L)};
+const hentMonstre=()=>{const L=new Set(['skel']);for(const e of[...G.foes||[],...G.allies||[],...G.npcs||[],...G.hoens||[]])L.add(M3.slags(e));if(window.FORUD&&G.mode!=='title')for(const k of FORUD.ekstra())L.add(k);if(H&&H.form&&SKIKK[H.form])L.add(SKIKK[H.form].look);M3.omraade(L)};
 M3.naar=tegnMonstre;
 HOOK.push(t=>{if(t==='build'||t==='enter'&&G.retur)hentMonstre()});
 /* tingene i verden er kommet: tegn området igen */

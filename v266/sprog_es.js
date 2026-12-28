@@ -4452,6 +4452,7 @@ Telefonen er fuld|El teléfono está lleno
 Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|No se puede guardar tu héroe. Borra algo del teléfono y abre el juego de nuevo
 Se den i brug|Verla en acción
 Uden valg|Sin elegir
+Afspil klippet|Reproducir el clip
 Luk klippet|Cerrar el clip
 Uden|Sin
 Med|Con
