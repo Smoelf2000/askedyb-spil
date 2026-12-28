@@ -1,12 +1,12 @@
 /* DREADKNELL: heltens fodaftryk i sne og sand. De kan slås fra under Spil, Grafik (DB.opt.fodspor).
    Hvert aftryk sættes dér, hvor heltens egen fod lander, læst fra figurens skelet, så det passer til løb, gang, slag og alle fem helte. Et rul trækker en rende.
    Aftrykkene ligger i ét net på grafikkortet og lægges oven på jorden ved at gange den mørkere og lysere. Derfor følger de selv skygger, fakler, dag og nat.
-   Jorden siger, om der er sne eller sand (SAET i verden3d.js), og aftrykket ses kun dér, hvor sneen eller sandet faktisk ligger, ikke på is, fliser eller træ.
+   Jorden siger, om der er sne eller sand (SAET i verden3d.js og flader i sidelande.js), og aftrykket ses kun dér, hvor sneen eller sandet faktisk ligger, ikke på is, fliser eller træ.
    Tallene står i AFTRYK. De nye aftryk er de eneste, der sendes til grafikkortet, og at de forsvinder, regner det selv ud. */
 const AFTRYK={antal:360,     // flere end der kan nå at ligge, før de første er væk
   sne:{liv:26,falder:.4,dybde:1},   // liv: sekunder, til det er helt væk. falder: hvor meget af livet der er tilbage, når det sner
   sand:{liv:20,falder:1,dybde:1},
-  land:{vidde:'sne',ishule:'sne',kyst:'sand',sand:'sand'},
+  land:{vidde:'sne',ishule:'sne',tinder:'sne',kyst:'sand',sand:'sand',oerken:'sand',soltempel:'sand'},
   taet:.17,     // en fod sætter ikke et nyt aftryk så tæt på sit forrige
   rende:.24,    // afstanden mellem stykkerne af renden efter et rul
   str:1.32};    // aftrykkene er lidt større end støvlen, så de kan ses på en telefon

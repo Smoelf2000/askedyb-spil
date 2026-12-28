@@ -906,7 +906,6 @@ Frie evner|Habilidades grátis
 Fæld den|Derrote-o
 Ny etage|Novo andar
 Drejer din skærm|Gire a tela
-{0} billeder/s, lavest {1}, {2}|{0} quadros/s, mínimo {1}, {2}
 +1 evnepoint|+1 ponto de habilidade
 +{0} evnepoint|+{0} pontos de habilidade
 +1 eliksir|+1 poção
@@ -3372,17 +3371,14 @@ Klø ham bag øret|Coçar atrás da orelha dele
 kan lide dig nu|agora gosta de você
 logrer|abana o rabo
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Moedas brilham lá no fundo. Alguém fez um pedido antes de você.
 Lad være|Deixar quieto
 Brønden hørte dig|O poço ouviu você
-Vandet er stadig uroligt. Lad det falde til ro først.|A água ainda está agitada. Deixe que se acalme primeiro.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|O que você pediu? Não ouvi direito.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Atrás da pedra havia um bilhete: "Para quem ficar mais tempo do que eu."
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|Procuro esse baú há dois anos. Fique com o que havia dentro.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|A Abadia das Cinzas. Há luz em uma única janela. Alguém voltou a morar lá.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|A Abadia das Cinzas. A torre está vazia, e mesmo assim a gente espera ouvir o sino.
 +{0} % held med fund i fem minutter|+{0}% de sorte nos achados por cinco minutos
-Kast {0} guld i vandet|Jogar {0} de ouro na água
 Vindeby|Vila do Vento
 Alle døre er låst indefra.|Todas as portas estão trancadas por dentro.
 Bortløben byboer|Morador perdido
@@ -5931,4 +5927,8 @@ Fodspor i sne og sand|Pegadas na neve e na areia
 Hvil til det bliver lyst ude i landene|Descansar até amanhecer nas terras
 Hvil til det bliver nat ude i landene|Descansar até anoitecer nas terras
 Morgen ude i landene|Amanhece nas terras
-Nat ude i landene|É noite nas terras`};
+Nat ude i landene|É noite nas terras
+Den ramte bunden. Kast en til.|Ela bateu no fundo. Jogue mais uma.
+Du bliver ved. Det gør jeg også.|Você continua. Eu também.
+Det var ikke nok.|Não foi o bastante.
+Brændende fodspor|Pegadas em chamas`};

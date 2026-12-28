@@ -904,7 +904,6 @@ Frie evner|Free skills
 Fæld den|Slay it
 Ny etage|New floor
 Drejer din skærm|Turn your screen
-{0} billeder/s, lavest {1}, {2}|{0} frames/s, lowest {1}, {2}
 +1 evnepoint|+1 skill point
 +{0} evnepoint|+{0} skill points
 +1 eliksir|+1 potion
@@ -3406,17 +3405,14 @@ Klø ham bag øret|Scratch him behind the ear
 kan lide dig nu|likes you now
 logrer|wags his tail
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Coins glint far below. Someone has wished before you.
 Lad være|Leave it
 Brønden hørte dig|The well heard you
-Vandet er stadig uroligt. Lad det falde til ro først.|The water is still restless. Let it settle first.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|What did you wish for? I didn't quite hear it.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Behind the stone lay a note: "For the one who stays longer than I did."
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|I've been looking for that chest for two years. Keep what was in it.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|The Ashen Abbey. There is light in a single window. Someone has moved back in.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|The Ashen Abbey. The tower is empty, and still you listen for the bell.
 +{0} % held med fund i fem minutter|+{0} % luck with finds for five minutes
-Kast {0} guld i vandet|Throw {0} gold in the water
 Vindeby|Windham
 Alle døre er låst indefra.|Every door is locked from the inside.
 Bortløben byboer|Stray Townsman
@@ -6036,4 +6032,14 @@ Klokken 13|1 pm
 Klokken halv syv|Half past six
 Klokken 22|10 pm
 Min egen tid|My own time
-Som på din telefon|As on your phone`;
+Som på din telefon|As on your phone
+Den ramte bunden. Kast en til.|It hit the bottom. Throw another.
+Du bliver ved. Det gør jeg også.|You keep going. So do I.
+Det var ikke nok.|It was not enough.
+Brændende fodspor|Burning footprints
+Test: fodspor i sne|Test: footprints in snow
+Test: fodspor i sand|Test: footprints in sand
+Løb og rul, og se dig tilbage|Run and roll, then look behind you
+Du spiller med en testhelt, og intet bliver gemt|You are playing with a test hero, and nothing is saved
+Fodsporene er slået fra|Footprints are turned off
+Slå dem til under Spil, Grafik|Turn them on under Game, Graphics`;

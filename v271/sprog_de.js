@@ -913,7 +913,6 @@ Frie evner|Freie Fertigkeiten
 Fæld den|Besiege es
 Ny etage|Neue Etage
 Drejer din skærm|Dreh deinen Bildschirm
-{0} billeder/s, lavest {1}, {2}|{0} Bilder/s, niedrigster Wert {1}, {2}
 +1 evnepoint|+1 Fertigkeitspunkt
 +{0} evnepoint|+{0} Fertigkeitspunkte
 +1 eliksir|+1 Trank
@@ -3379,17 +3378,14 @@ Klø ham bag øret|Kraule ihn hinterm Ohr
 kan lide dig nu|mag dich jetzt
 logrer|wedelt mit dem Schwanz
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Tief unten blinken Münzen. Vor dir hat sich schon jemand etwas gewünscht.
 Lad være|Lass es
 Brønden hørte dig|Der Brunnen hat dich gehört
-Vandet er stadig uroligt. Lad det falde til ro først.|Das Wasser ist noch unruhig. Lass es erst zur Ruhe kommen.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|Was hast du dir gewünscht? Ich habe es nicht ganz gehört.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Hinter dem Stein lag ein Zettel: „Für den, der länger bleibt als ich.“
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|Diese Truhe suche ich seit zwei Jahren. Behalte, was drin war.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|Das Aschenkloster. In einem einzigen Fenster ist Licht. Jemand ist wieder eingezogen.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|Das Aschenkloster. Der Turm ist leer, und doch lauscht man auf die Glocke.
 +{0} % held med fund i fem minutter|+{0} % Glück bei Funden für fünf Minuten
-Kast {0} guld i vandet|Wirf {0} Gold ins Wasser
 Vindeby|Windheim
 Alle døre er låst indefra.|Alle Türen sind von innen verschlossen.
 Bortløben byboer|Entlaufener Städter
@@ -5938,4 +5934,8 @@ Fodspor i sne og sand|Fußspuren in Schnee und Sand
 Hvil til det bliver lyst ude i landene|Ruhe, bis es in den Ländern hell wird
 Hvil til det bliver nat ude i landene|Ruhe, bis es in den Ländern Nacht wird
 Morgen ude i landene|Morgen in den Ländern
-Nat ude i landene|Nacht in den Ländern`};
+Nat ude i landene|Nacht in den Ländern
+Den ramte bunden. Kast en til.|Sie ist unten angekommen. Wirf noch eine.
+Du bliver ved. Det gør jeg også.|Du machst weiter. Ich auch.
+Det var ikke nok.|Es war nicht genug.
+Brændende fodspor|Brennende Fußspuren`};

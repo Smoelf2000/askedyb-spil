@@ -20,7 +20,7 @@ const LEJRBY={
   vis:{skilt:5.5,ting:3.2},   // så tæt på skal man være, før et skilt eller en ting får navn på
   revne:[27.4,27.6],svende:[[20.4,38.6,.3],[24.6,37.2,3.6],[20.8,41.2,-.6],[26.6,40.4,2.4]],
   folk:[[24.4,26.4,2.4],[17,24.6,.2],[6.4,22,.8],[26.6,36.8,2.8],[33.4,23.2,3],[19.3,41.6,.9],[11.2,22.6,3.6]],
-  brand:{pris:l=>15+l*5,tid:300,held:12},
+  brand:{tid:300,held:12,svar:.05,flyv:.55,trin:[66,333,666],hvisk:['Den ramte bunden. Kast en til.','Du bliver ved. Det gør jeg også.','Det var ikke nok.']},   // ønskebrønden: heldet i sekunder og procent, hvor tit en mønt får svar, og hvor længe mønten er i luften
   kig:{tid:6.4},
   bane:[36.6,33.2],
   hund:{gang:1.7,loeb:5.2,foelg:14,naer:1.9,drej:5.5},barn:{fart:3.1}};
@@ -124,10 +124,26 @@ const giv=it=>{if(plads(it))H.bag.push(it);else drop(G.p,{item:it});toast('Du fa
 const fjernPlet=id=>{G.pletter=G.pletter.filter(p=>p.id!=='plet_'+id);G.use=null};
 function loesSten(){fund('sten',1);fjernPlet('sten');SFX.chest();burst(luft(3.9,40.6),16,'#ffd98a',2);giv(makeItem(H.lvl+1,{q:3}));tale('','','Bag stenen lå en seddel: "Til den, der bliver længere end jeg."',1)}
 function glemtKiste(){fund('kasse',1);fjernPlet('kasse');SFX.chest();burst(luft(38.8,19.4),14,'#ffd98a',2);giv(H.lvl>=8?makeRune():makeGem(H.lvl+1));tale('Brok','brok','Den kiste har jeg ledt efter i to år. Behold det, der var i.',1)}
-/* ønskebrønden: lidt held i fem minutter. Den svarer kun én gang */
-function oenske(){const B=LEJRBY.brand,c=B.pris(H.lvl);if((G.buffs||[]).some(b=>b.k==='broend'))return tale('','','Vandet er stadig uroligt. Lad det falde til ro først.',1);
-  if(H.gold<c){toast('','Du mangler guld');SFX.ui();return}
-  dialog({who:'Ønskebrønden',title:'Ønskebrønden',text:'Mønter blinker dybt nede. Nogen har ønsket før dig.',opts:[[`Kast ${c} guld i vandet`,()=>{if(H.gold<c)return;H.gold-=c;SFX.gold();ring(luft(8.6,20.8).x,luft(8.6,20.8).y,1.6,[.4,.7,1],0x6ac0ff,1,.5);addBuff('broend',B.tid,{mf:B.held},'drop');toast('Brønden hørte dig',`+${B.held} % held med fund i fem minutter`,'#9fc9ff');persist();if(!fund('broend')){fund('broend',1);later(2.4,()=>tale('Stemmen','stemme','Hvad ønskede du dig? Jeg hørte det ikke helt.'))}}],['Lad være',null,1]]})}
+/* ønskebrønden: ét tryk er én guld. H.broend er alle de mønter, helten nogensinde har kastet. En gang imellem svarer brønden med lidt held i fem minutter, men aldrig oven i det held, man har */
+let broendGem=0;
+function oenske(){const B=LEJRBY.brand,p=G.p,q=luft(8.6,20.8);if(H.gold<1){toast('','Du mangler guld');SFX.ui();return}
+  H.gold--;H.broend=(H.broend||0)+1;broendGem=1.2;p.a=Math.atan2(q.y-p.y,q.x-p.x);SFX.gold();
+  G.fx.push({x:p.x,y:p.y,z:45,vx:(q.x-p.x)/B.flyv,vy:(q.y-p.y)/B.flyv,vz:42,l:B.flyv,c:'#ffd24a',s:10});
+  const h=H;later(B.flyv,()=>{if(H!==h||G.area!=='camp')return;SFX.plask&&SFX.plask(.5);ring(q.x,q.y,.7,[.4,.7,1],0x6ac0ff,1,.35);burst(q,5,['#cfe6e8','#8fb8c0'],.8,22);
+    if(broendSvar(q))return;
+    if((G.buffs||[]).some(b=>b.k==='broend')||R()>=B.svar)return;ring(q.x,q.y,1.6,[.4,.7,1],0x6ac0ff,1,.5);addBuff('broend',B.tid,{mf:B.held},'drop');toast('Brønden hørte dig',`+${B.held} % held med fund i fem minutter`,'#9fc9ff');
+    if(!fund('broend')){fund('broend',1);later(2.4,()=>tale('Stemmen','stemme','Hvad ønskede du dig? Jeg hørte det ikke helt.'))}},1)}
+/* brøndens hemmelighed. Hvert trin kommer én gang pr. helt, første gang antallet er nået ELLER overskredet, for mønter kastet før denne udgave tæller med.
+   Ved det sidste får man alle mønterne igen, og derefter brænder ens fodspor. Alt gemmes, før det ses, så intet går tabt, hvis spillet lukkes. Antallet må ikke stå eller antydes noget sted */
+function broendSvar(q){const B=LEJRBY.brand,f=fund('dyb')||0;let n=f;while(n<B.trin.length&&H.broend>=B.trin[n])n++;if(n===f)return false;
+  const h=H,sig=s=>later(s,()=>{if(H===h&&G.area==='camp')tale('Stemmen','stemme',B.hvisk[n-1])},1);
+  if(n<B.trin.length){fund('dyb',n);ring(q.x,q.y,1.3,[.5,.15,1],0x6a30c0,1,.6);sig(.7);return true}
+  const g=B.trin[n-1];H.gold+=g;findUd('spor','broend');(H.look=H.look||{}).spor='broend';fund('dyb',n);
+  SFX.torden(1);shake=Math.max(shake,9);ring(q.x,q.y,3.2,[1,.3,.06],0xff5010,1,.9);
+  for(let i=0;i<16;i++)later(i*.11,()=>{if(H!==h||G.area!=='camp')return;burst(q,5,['#ffd24a','#ffe9a0','#f0a020'],2.4,60);if(i%3===0)SFX.gold()},1);
+  later(.5,()=>{if(H===h)toast(`+${g} guld`,'','#ffd75e')},1);sig(2.6);later(2.6,()=>{if(H===h)lookNy()},1);return true}
+/* der gemmes, når man holder en pause, og ikke for hver mønt */
+HOOK.push((t,d)=>{if(broendGem>0&&(t==='build'||t==='tick'&&(broendGem-=d)<=0)){broendGem=0;if(H)persist()}});
 /* portklokken: alle ser op, og en af dem brokker sig */
 let klokT=-99;function portKlokke(){if(G.t-klokT<6&&G.t>=klokT)return;klokT=G.t;const K=luft(27.2,17.2);SFX.klokke&&SFX.klokke();ring(K.x,K.y,3,[1,.75,.35],0xffc060,1,.8);let b=null,m=99;for(const n of G.npcs){if(n.id==='dyr')continue;n.vej=null;n.hvil=3;n.va=null;n.a=Math.atan2(K.y-n.y,K.x-n.x);const d=dist(n,G.p);if(d>1.5&&d<m&&!n.siger){m=d;b=n}}if(b)later(1.1,()=>sig(b,pick(VARSEL),.4),1);fund('klokke',(fund('klokke')||0)+1)}
 /* udsigten: kameraet går op, og klostret står ude i mørket */

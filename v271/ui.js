@@ -415,10 +415,10 @@ function tick(dt,dry){
   const o={shake:calm||!DB.opt.shake?0:shake,dry};if(G.p){const b=G.boss,z=G.kz,on=z?!z.doed||G.t-z.doed<4:b&&b.awake&&b.hp>0&&dist(b,G.p)<12,c=z?{x:KZK+2,y:KZK+2}:b,k=1-Math.exp(-dt*2.2),m=z?.56:.42,dx=on?(c.x-G.p.x)*m:0,dy=on?(c.y-G.p.y)*m:0;zm+=((on?z?.68:.8:1)-zm)*k;const u=samNu&&samNu.u,q=u?Math.min(1,k*2.2):k;if(u){zm+=(1.22-zm)*q;bx+=((u.x-G.p.x)/2+.95-bx)*q;bz+=((u.y-G.p.y)/2+.95-bz)*q}else{bx+=(dx-bx)*k;bz+=(dy-bz)*k}const f=G.focus||G.p;o.zoom=zm*(window.slagZoom&&G.mode==='play'?slagZoom(dt):1);o.fx=f.x+bx;o.fz=f.y+bz}
   if(G.p){GFX.frame(G,G.mode==='pause'?0:dt,o);overlay()}
 }
-/* Måleren: billeder i sekundet, det langsomste øjeblik i de sidste ti sekunder og den grafik, telefonen har fået */
-const mt0={n:0,t:0,w:[]};
-function meter(raw){const el=$('fps'),on=!!DB.opt.fps;if(el.hidden===on)el.hidden=!on;if(!on||raw>1000)return;mt0.n++;mt0.t+=raw;mt0.m=Math.max(mt0.m||0,raw);if(mt0.t<500)return;
-  mt0.w.push(mt0.m);if(mt0.w.length>20)mt0.w.shift();el.textContent=`${Math.round(mt0.n*1000/mt0.t)} billeder/s, lavest ${Math.round(1000/Math.max(...mt0.w))}, ${GRAFIK.niveau[grafNiveau()].n} ${Math.min(devicePixelRatio||1,maxD).toFixed(1).replace('.',',')}x`;mt0.n=mt0.t=mt0.m=0}
+/* Måleren: "58 fps", lille og svag i hjørnet under pinden, og kun mens der spilles. Den hedder det samme på alle sprog. De nøjagtige tal står under Grafik, "Mål en stor kamp" */
+const mt0={n:0,t:0};
+function meter(raw){const el=$('fps'),on=!!DB.opt.fps&&G.mode==='play';if(el.hidden===on)el.hidden=!on;if(!on){mt0.n=mt0.t=0;return}if(raw>1000)return;mt0.n++;mt0.t+=raw;if(mt0.t<500)return;
+  el.textContent=Math.round(mt0.n*1000/mt0.t)+' fps';mt0.n=mt0.t=0}
 /* En fejl i ét billede må aldrig fryse spillet: det næste billede tegnes alligevel. Går det galt i halvandet sekund i træk, gemmes helten, og man vågner i lejren */
 let fejlRad=0,fejlSidst='';function loopFejl(e){const m=String(e&&e.message);if(m!==fejlSidst){fejlSidst=m;console.error(e)}if(++fejlRad!==90||!G.p||G.mode==='title')return;try{closeAll();persist();G.p=null;G.mode='load';go('camp',0)}catch(e){location.reload()}}
 function loop(n){if(manual)return;if(window.FORUD&&FORUD.sort&&FORUD.trin()){prev=n;requestAnimationFrame(loop);return}   // mørkt mellem to steder (forud.js)

@@ -905,7 +905,6 @@ Frie evner|Habilidades gratis
 Fæld den|Derrótalo
 Ny etage|Nuevo piso
 Drejer din skærm|Gira la pantalla
-{0} billeder/s, lavest {1}, {2}|{0} imágenes/s, mínimo {1}, {2}
 +1 evnepoint|+1 punto de habilidad
 +{0} evnepoint|+{0} puntos de habilidad
 +1 eliksir|+1 poción
@@ -3371,17 +3370,14 @@ Klø ham bag øret|Rascarle detrás de la oreja
 kan lide dig nu|ahora te quiere
 logrer|mueve la cola
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Brillan monedas en el fondo. Alguien pidió un deseo antes que tú.
 Lad være|Dejarlo
 Brønden hørte dig|El pozo te ha oído
-Vandet er stadig uroligt. Lad det falde til ro først.|El agua sigue inquieta. Deja que se calme primero.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|¿Qué has pedido? No lo he oído bien.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Detrás de la piedra había una nota: «Para quien se quede más tiempo que yo».
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|Llevo dos años buscando ese cofre. Quédate lo que había dentro.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|La Abadía de Ceniza. Hay luz en una sola ventana. Alguien ha vuelto a vivir allí.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|La Abadía de Ceniza. La torre está vacía, y aun así uno espera oír la campana.
 +{0} % held med fund i fem minutter|+{0} % de suerte con los hallazgos durante cinco minutos
-Kast {0} guld i vandet|Echar {0} de oro al agua
 Vindeby|Villaviento
 Alle døre er låst indefra.|Todas las puertas están cerradas por dentro.
 Bortløben byboer|Vecino descarriado
@@ -5930,4 +5926,8 @@ Fodspor i sne og sand|Huellas en la nieve y la arena
 Hvil til det bliver lyst ude i landene|Descansar hasta que amanezca en las tierras
 Hvil til det bliver nat ude i landene|Descansar hasta que anochezca en las tierras
 Morgen ude i landene|Amanece en las tierras
-Nat ude i landene|Es de noche en las tierras`};
+Nat ude i landene|Es de noche en las tierras
+Den ramte bunden. Kast en til.|Llegó al fondo. Echa otra.
+Du bliver ved. Det gør jeg også.|Tú sigues. Yo también.
+Det var ikke nok.|No fue suficiente.
+Brændende fodspor|Huellas ardientes`};

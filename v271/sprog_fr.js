@@ -909,7 +909,6 @@ Frie evner|Compétences gratuites
 Fæld den|Abats-le
 Ny etage|Nouvel étage
 Drejer din skærm|Tourne ton écran
-{0} billeder/s, lavest {1}, {2}|{0} images/s, minimum {1}, {2}
 +1 evnepoint|+1 point de compétence
 +{0} evnepoint|+{0} points de compétence
 +1 eliksir|+1 potion
@@ -3375,17 +3374,14 @@ Klø ham bag øret|Le gratter derrière l'oreille
 kan lide dig nu|t'aime bien, maintenant
 logrer|remue la queue
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Des pièces brillent tout au fond. Quelqu'un a fait un vœu avant toi.
 Lad være|Laisser
 Brønden hørte dig|Le puits t'a entendu
-Vandet er stadig uroligt. Lad det falde til ro først.|L'eau est encore agitée. Laisse-la d'abord se calmer.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|Qu'est-ce que tu as souhaité ? Je n'ai pas bien entendu.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Derrière la pierre, il y avait un mot : « Pour celui qui restera plus longtemps que moi. »
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|Je cherche ce coffre depuis deux ans. Garde ce qu'il y avait dedans.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|L'Abbaye des Cendres. Il y a de la lumière à une seule fenêtre. Quelqu'un y est revenu.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|L'Abbaye des Cendres. La tour est vide, et pourtant on guette la cloche.
 +{0} % held med fund i fem minutter|+{0} % de chance aux trouvailles pendant cinq minutes
-Kast {0} guld i vandet|Jeter {0} or dans l'eau
 Vindeby|Ventbourg
 Alle døre er låst indefra.|Toutes les portes sont fermées de l'intérieur.
 Bortløben byboer|Bourgeois égaré
@@ -5934,4 +5930,8 @@ Fodspor i sne og sand|Traces de pas dans la neige et le sable
 Hvil til det bliver lyst ude i landene|Se reposer jusqu'au matin dans les contrées
 Hvil til det bliver nat ude i landene|Se reposer jusqu'à la nuit dans les contrées
 Morgen ude i landene|Matin dans les contrées
-Nat ude i landene|Nuit dans les contrées`};
+Nat ude i landene|Nuit dans les contrées
+Den ramte bunden. Kast en til.|Elle a touché le fond. Jettes-en une autre.
+Du bliver ved. Det gør jeg også.|Tu continues. Moi aussi.
+Det var ikke nok.|Ce n'était pas assez.
+Brændende fodspor|Traces de pas brûlantes`};
