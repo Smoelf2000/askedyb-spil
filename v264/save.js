@@ -128,9 +128,9 @@ function rigtigIgen(){const d=readSave(store.get(SAVED)),k=readSave(store.get(SA
   if(n)store.put(SAVED,JSON.stringify(d))}
 function load(){
   rigtigIgen();
-  const raw=store.get(SAVED);let d=readSave(raw);if(raw&&!d){store.put(SAVED+'-gemt',raw);d=readSave(store.get(SAVED+'-kopi'))}else if(d)store.put(SAVED+'-kopi',raw);gemSidst=store.get(SAVED);if(!d)return;
+  const raw=store.get(SAVED);let d=readSave(raw);if(raw&&!d){store.put(SAVED+'-gemt',raw);d=readSave(store.get(SAVED+'-kopi'))}else if(d)store.put(SAVED+'-kopi',raw);gemSidst=store.get(SAVED);if(!d)return grafFlyt(0);
   const heroes={};for(const c in d.heroes){const s=JSON.stringify(d.heroes[c]);try{const h=d.heroes[c];if(!CLS[h.cls])throw 0;if(c!==h.cls)h.id=c;heroes[c]=mend(h)}catch(e){store.put(SAVED+'-gemt-'+c,s)}}
-  Object.assign(DB,d,{heroes,opt:{...DB.opt,...d.opt}});for(const k of['look','helt','monstre','verden'])delete DB.opt[k];   // valgene mellem den gamle og den nye grafik er væk
+  Object.assign(DB,d,{heroes,opt:{...DB.opt,...d.opt}});for(const k of['look','helt','monstre','verden'])delete DB.opt[k];grafFlyt(Object.keys(heroes).length);   // valgene mellem den gamle og den nye grafik er væk
   if(!heroes[DB.last])DB.last=Object.keys(heroes)[0]||null;
   // den gamle fælles kiste er i DB, til den er delt ud. Det er først gemt, når heltene bliver det, og det sker i ét, så lukkes spillet her, begynder det bare forfra
   if(DB.kiste){if(DB.kiste.length)store.put(SAVED+'-kiste',JSON.stringify(DB.kiste));if(delKiste(DB.kiste,DB.kisteT)){delete DB.kiste;delete DB.kisteT}}}

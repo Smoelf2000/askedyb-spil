@@ -517,13 +517,22 @@ Spillet gemmer selv. Du kan stoppe når som helst.|Das Spiel speichert selbst. D
 Nyt|Neu
 Grafik|Grafik
 Automatisk|Automatisch
-Flot|Hoch
 Mellem|Mittel
-Let|Niedrig
+Flydende|Flüssig
+Balance|Ausgewogen
+Flot|Schön
+Måler din telefon og vælger selv|Misst dein Handy und wählt selbst
+Kører lettest og sparer på batteriet|Läuft am leichtesten und schont den Akku
+Næsten lige så flot, men lettere at køre|Fast genauso schön, aber leichter
+Alt er slået til|Alles ist eingeschaltet
+Lige nu:|Zurzeit:
+Gnister og dis|Funken und Nebel
+Fjender og farefelter er lige tydelige på dem alle.|Gegner und Gefahrenzonen sind überall gleich gut zu sehen.
 Kamera|Kamera
 Tæt|Nah
 Langt|Weit
 Sprog|Sprache
+Styring|Steuerung
 Du kan ikke gå uden våben|Ohne Waffe kannst du nicht gehen
 1 ting er smadret|1 Gegenstand zerlegt
 {0} ting er smadret|{0} Gegenstände zerlegt
@@ -4451,6 +4460,7 @@ Telefonen er fuld|Das Handy ist voll
 Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Dein Held kann nicht gespeichert werden. Lösch etwas auf dem Handy und öffne das Spiel neu
 Se den i brug|Im Einsatz sehen
 Uden valg|Ohne Wahl
+Afspil klippet|Clip abspielen
 Luk klippet|Clip schließen
 Uden|Ohne
 Med|Mit

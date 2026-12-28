@@ -423,7 +423,9 @@ function buildLevel(G){
   const free=(x,y,r)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(at(x+i,y+j))return false;return true};let tw=[];
   // knækkede broer på søjler dybt nede
   let ax=N,ay=N,bx=0,by=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(g[y*N+x]){if(x<ax)ax=x;if(x>bx)bx=x;if(y<ay)ay=y;if(y>by)by=y}ax-=6;ay-=6;bx+=6;by+=6;const aw=bx-ax,ah=by-ay,dens=clamp(aw*ah/2900,.7,2.1);
-  if(kl)klitter(G,th.sand?1:th.klit.h);if(kl&&!th.sand)spred(I,th.klit.ting.map(([l,n,a,b])=>[l,n*(FELTER||aw*ah)/100,0,0,a,b]),(x,y)=>G.klit(x,y)-.08);if(bu&&bu.ting)spred(I,bu.ting.map(([n,...q])=>[[n],...q]),0);
+  if(kl)klitter(G,th.sand?1:th.klit.h);if(kl&&(th.sand?G.land:th.klit.h>0)){const L=['sten2',...(th.klit?th.klit.ting.flatMap(q=>q[0]).filter(m=>KANT.lave.test(m)):['sten2','sten2','bones'])],V=G.vand;for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){if(at(x,y)||G.slugt&&G.slugt[y*N+x])continue;const q=Math.abs(Math.sin(x*127.1+y*311.7)*43758.5453)%1;if(q>KANT.ting)continue;const d=[[1,0],[-1,0],[0,1],[0,-1]].find(([a,b])=>at(x+a,y+b)===1&&!(V&&V[(y+b)*N+x+a]));if(!d)continue;
+    const w=q/KANT.ting,m=VERDEN3D.udgave(L[(w*L.length*7|0)%L.length],x*37+y*91);(I[m]=I[m]||[]).push(mtx(x+.5+d[0]*.12+(w-.5)*.5*d[1],.34,y+.5+d[1]*.12+(w-.5)*.5*d[0],w*40,/^sten2/.test(m)?1.1+w*.9:.8+w*.6))}}
+  if(kl&&!th.sand)spred(I,th.klit.ting.map(([l,n,a,b])=>[l,n*(FELTER||aw*ah)/100,0,0,a,b]),(x,y)=>G.klit(x,y)-.08);if(bu&&bu.ting)spred(I,bu.ting.map(([n,...q])=>[[n],...q]),0);
   let br=0;for(let k=0;k<2200&&br<(bu?bu.taarn?9:0:15)*dens&&!kl;k++){const alongX=rr()<.5,len=8+Math.floor(rr()*7),x=ax+Math.floor(rr()*aw),y=ay+Math.floor(rr()*ah),ex=x+(alongX?len:2),ey=y+(alongX?2:len);
     let ok=true;for(let j=y-1;j<=ey&&ok;j++)for(let i=x-1;i<=ex;i++)if(at(i,j)||tw.some(t=>Math.abs(t[0]+1-i)<3&&Math.abs(t[1]+1-j)<3)){ok=false;break}if(!ok)continue;br++;const h=-1.8-rr()*3.2,g0=Math.floor(len*(.35+rr()*.25));for(let j=y-1;j<=ey;j+=2)for(let i=x-1;i<=ex;i+=2)tw.push([i,j]);
     for(let q=0;q<len;q++){if(q===g0||q===g0+1)continue;const near=q===g0-1||q===g0+2;for(let w=0;w<2;w++){const a=x+(alongX?q:w),b=y+(alongX?w:q),h1=h-(near?rr()*.5:0);C.q([a,h1,b+1],[a+1,h1,b+1],[a+1,h1,b],[a,h1,b],0,1,0,[a/4,-(b+1)/4],[(a+1)/4,-(b+1)/4],[(a+1)/4,-b/4],[a/4,-b/4]);
@@ -452,14 +454,19 @@ function buildLevel(G){
 function naermest(F,x,y){let R=F.rk;if(!R){R=F.rk=new Map();F.forEach((f,i)=>{let r=R.get(f[1]);if(!r)R.set(f[1],r=[]);r.push(i)})}
   let d=1e9,b=-1;const se=r=>{const L=R.get(r);if(!L)return;const v=(r-y)**2;if(v>d)return;for(const i of L){const e=(F[i][0]-x)**2+v;if(e<d||e===d&&i<b){d=e;b=i}}};
   for(let k=.5;k*k<=d&&k<2*N+99;k++){se(y-k);se(y+k)}return[d,b<0?null:F[b]]}
+const KANT={ind:.32,h:.72,ujaevn:.16,ting:.5,lave:/^(sten2|graes|stub|svamp|bones|busk|blomst|bregne|rubble|Q_drive)$/};   // ind: hvor langt ude jorden er rejst. ting: hvor stor en del af kantens felter der har en lav ting
 function klitter(G,hoej=1){
   const g=G.g,K=30,n=N+2*K+1,H_=new Float32Array(n*n),VA=G.vand,fri=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&g[y*N+x]&&!(VA&&VA[y*N+x]),vade=(x,y)=>VA&&x>=0&&y>=0&&x<N&&y<N&&VA[y*N+x],SL=G.slugt&&G.slugt.includes(1)?G.slugt:null,slugt=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&SL[y*N+x],LANGT=26,vaek=new Uint8Array(n*n),F=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(fri(x,y)&&!(fri(x+1,y)&&fri(x-1,y)&&fri(x,y+1)&&fri(x,y-1)))F.push([x+.5,y+.5]);
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=i-K,y=j-K;if(fri(x,y)||fri(x-1,y)||fri(x,y-1)||fri(x-1,y-1))continue;let[d,q]=naermest(F,x,y);d=Math.max(0,Math.sqrt(d)-.6);vaek[j*n+i]=d>LANGT?1:0;
     const foran=clamp(((x-q[0])+(y-q[1]))/(d+.6)*.6+.5,0,1),kam=.5+.5*Math.sin(x*.31+y*.12+Math.sin(y*.21)*1.3),lille=.5+.5*Math.sin(x*.7-y*.53+1.2);H_[j*n+i]=(1-Math.exp(-d*.95))*(.95+kam*2+lille*.4)*(1-foran*.66)*hoej;if(hoej<0)H_[j*n+i]=(1-Math.exp(-d*.5))*1.7*hoej+lille*.06;if(vade(x,y)||vade(x-1,y)||vade(x,y-1)||vade(x-1,y-1)){const V=AABEN.vand,q=clamp((d+(Math.sin(x*.83+y*.37)+Math.sin(y*.91-x*.44+2.1))*V.bugt-.15)/V.rand,0,1);H_[j*n+i]=-V.bund*q*q*(3-2*q)-.02}
     if(SL&&(slugt(x,y)||slugt(x-1,y)||slugt(x,y-1)||slugt(x-1,y-1)))H_[j*n+i]=-(1-Math.exp(-d*.8))*(7+lille*1.2)} // en slugt: ned i mørket i stedet for op
-  const p=[],m=[],u=[],ix=[],h=(i,j)=>H_[clamp(j,0,n-1)*n+clamp(i,0,n-1)];for(let j=0;j<n;j++)for(let i=0;i<n;i++){p.push(i-K,h(i,j),j-K);const q=V3(h(i-1,j)-h(i+1,j),2,h(i,j-1)-h(i,j+1)).normalize();m.push(q.x,q.y,q.z);u.push((i-K)/4,-(j-K)/4)}
+  /* kanten: den første række punkter uden for banen rykkes helt ind til den, så jorden rejser sig dér, hvor helten stopper, og ikke et skridt længere ude */
+  const RY=new Map();if(hoej>0)for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++){const x=i-K,y=j-K;if(x<-2||y<-2||x>N+2||y>N+2)continue;let d=9,ux=0,uy=0,nej=0;
+    for(let b=-2;b<2&&!nej;b++)for(let a=-2;a<2;a++){if(vade(x+a,y+b)||SL&&slugt(x+a,y+b)||g[(y+b)*N+x+a]===3&&x+a>=0&&x+a<N){nej=1;break}if(!fri(x+a,y+b))continue;const ex=x-clamp(x,x+a,x+a+1),ey=y-clamp(y,y+b,y+b+1),l=Math.hypot(ex,ey);if(l<.01){nej=1;break}if(l<d-.01){d=l;ux=uy=0}if(l<d+.01){ux+=ex/l;uy+=ey/l}}
+    const l=Math.hypot(ux,uy);if(nej||d>1.5||l<.3)continue;const k=d-KANT.ind,q=j*n+i;RY.set(q,[ux/l*k,uy/l*k]);H_[q]=Math.max(H_[q]*.8,(KANT.h+KANT.ujaevn*Math.sin(x*1.7+y*2.3+Math.sin(y*.9)*2))*Math.min(1.25,.6+hoej*.5))}
+  const p=[],m=[],u=[],ix=[],h=(i,j)=>H_[clamp(j,0,n-1)*n+clamp(i,0,n-1)];for(let j=0;j<n;j++)for(let i=0;i<n;i++){const ry=RY.get(j*n+i);p.push(i-K-(ry?ry[0]:0),h(i,j),j-K-(ry?ry[1]:0));const q=V3(h(i-1,j)-h(i+1,j),2,h(i,j-1)-h(i,j+1)).normalize();m.push(q.x,q.y,q.z);u.push((i-K-(ry?ry[0]:0))/4,-(j-K-(ry?ry[1]:0))/4)}
   for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const x=i-K,y=j-K;if(x>=0&&y>=0&&x<N&&y<N&&g[y*N+x]===3)continue;const a=j*n+i;if(vaek[a]&&vaek[a+1]&&vaek[a+n]&&vaek[a+n+1])continue; /* så langt ude, at ingen ser det */if(hoej<0&&H_[a]<-1.45&&H_[a+1]<-1.45&&H_[a+n]<-1.45)continue; /* helt nede under havet */ix.push(a,a+n,a+1,a+1,a+n,a+n+1)}
-  const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));q.setAttribute('normal',new T.Float32BufferAttribute(m,3));q.setAttribute('uv',new T.Float32BufferAttribute(u,2));q.setIndex(ix);const x=new T.Mesh(q,mFloor);x.renderOrder=SIDST.gulv;x.receiveShadow=true;scene.add(x);lvl.push(x);G.dyb=VA?(X,Y)=>{const a=Math.floor(X),b=Math.floor(Y),p=X-a,q=Y-b,i=a+K,k=b+K;return Math.min(0,(h(i,k)*(1-p)+h(i+1,k)*p)*(1-q)+(h(i,k+1)*(1-p)+h(i+1,k+1)*p)*q)}:null;G.klit=(X,Y)=>h(Math.round(X)+K,Math.round(Y)+K);
+  const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));q.setAttribute('normal',new T.Float32BufferAttribute(m,3));q.setAttribute('uv',new T.Float32BufferAttribute(u,2));q.setIndex(ix);if(RY.size)q.computeVertexNormals();const x=new T.Mesh(q,mFloor);x.name='klit';x.renderOrder=SIDST.gulv;x.receiveShadow=true;scene.add(x);lvl.push(x);G.dyb=VA?(X,Y)=>{const a=Math.floor(X),b=Math.floor(Y),p=X-a,q=Y-b,i=a+K,k=b+K;return Math.min(0,(h(i,k)*(1-p)+h(i+1,k)*p)*(1-q)+(h(i,k+1)*(1-p)+h(i+1,k+1)*p)*q)}:null;G.klit=(X,Y)=>h(Math.round(X)+K,Math.round(Y)+K);
   for(const o of G.props)if(o.klit)o.h=h(Math.round(o.x)+K,Math.round(o.y)+K)-.12}
 function bake(G){
   const S=N*LR,a=new Float32Array(S*S*3),dx=new Float32Array(S*S),dy=new Float32Array(S*S),g=G.g,A=lite.image.data,B=liteD.image.data;
@@ -589,7 +596,7 @@ const SOL0=[-3.4,13.5,1.8],SOL=[...SOL0];
 function vejrLys(dt){const Y=window.lysNu&&GF?window.lysNu(dt):null;if(!Y){U.uFak.value=U.uHim.value.w=0;SOL.splice(0,3,...SOL0);if(nedb)nedb.visible=false;return}
   U.uAmb.value.copy(GF.amb);U.uFog.value.copy(GF.fog);['r','g','b'].forEach((k,i)=>{U.uAmb.value[k]*=Y.amb[i];U.uFog.value[k]*=Y.fog[i];if(Y.luft)U.uFog.value[k]+=(Y.luft[i]-U.uFog.value[k])*Y.luft[3]});U.uWarm.value.copy(GF.warm).multiplyScalar(Y.warm);spot.intensity=GF.maane*Y.maane[3];spot.color.setRGB(.78*Y.maane[0]/.95,.82*Y.maane[1]/.83,1*Y.maane[2]/.86);
   U.uFak.value=Y.pletter||0;Y.himmel?U.uHim.value.set(...Y.himmel):U.uHim.value.w=0;for(let i=0;i<3;i++)SOL[i]=(Y.sol||SOL0)[i];U.uVaad.value=Y.vaad;U.uSne.value=Y.sne;U.uLyn.value=Y.lyn*Y.lyn*.9;for(const m of taageM)m.material.uniforms.uA.value=m.userData.a*Y.taage;
-  if(Y.ned<0||Y.styrke<.01){if(nedb)nedb.visible=false;return}if(!nedb)nedboer();const N_=NEDB[Y.ned],u=nedb.material.uniforms;nedb.visible=true;nedb.geometry.setDrawRange(0,6*(Ql>1?1000:Ql?560:240));u.uC.value.set(hx,0,hz);u.uV.value.set(...N_.v);u.uK.value.set(N_.l,N_.b,N_.sw,Y.ned===2?2:Y.ned>2?1:0);u.uA.value=Y.styrke*N_.a;u.uCo.value.set(...N_.c);
+  if(Y.ned<0||Y.styrke<.01){if(nedb)nedb.visible=false;return}if(!nedb)nedboer();const N_=NEDB[Y.ned],u=nedb.material.uniforms;nedb.visible=true;nedb.geometry.setDrawRange(0,6*(!rigt?240:Ql>1?1000:Ql?560:240));u.uC.value.set(hx,0,hz);u.uV.value.set(...N_.v);u.uK.value.set(N_.l,N_.b,N_.sw,Y.ned===2?2:Y.ned>2?1:0);u.uA.value=Y.styrke*N_.a;u.uCo.value.set(...N_.c);
   if(Y.ned===0)for(let i=0;i<4;i++){const x=hx+(Math.random()-.5)*20,y=hz+(Math.random()-.5)*20;if(level.g[(y|0)*N+(x|0)]===1){bb.add(x,.05,y,.13,.05,[.45,.58,.72],1,.8*Y.styrke);bb.add(x,.14,y,.03,.12,[.5,.62,.75],1,.6*Y.styrke)}}}
 /* filmscenernes kamera: hvor det kigger hen, hvor højt, hvor meget der er i billedet (hv felter), og vinklerne ned og rundt */
 const FKAM=V3(0,0,0),kamNu=()=>({x:hx,y:hz,h:.5,hv:H/(ppu*zoom),el:Math.asin(TOCAM.y),az:Math.atan2(TOCAM.z,TOCAM.x),fov:FOV,fri:0});
@@ -603,7 +610,7 @@ const AAB={ro:2.4,kamp:3.6,max:6.5,luft:1.2};
 function aabning(G,p){let r=AAB.ro;for(const e of G.foes)if(e.awake&&e.hp>0&&!e.friend&&!e.kz&&!e.del){const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<AAB.max)r=Math.max(r,AAB.kamp,d+AAB.luft)}return Math.min(r,AAB.max)}
 function frame(G,dt,o={}){
   const t=U.uT.value=G.t,p=G.p;if(level!==G||G.fresh){buildLevel(G);G.fresh=0;friNu=1}nyeNu=0;if(o.film)friNu=1;
-  U.uFl.value=.92+.08*Math.sin(t*11)*Math.sin(t*7.3);vejrLys(dt);
+  U.uFl.value=.92+.08*Math.sin(t*11)*Math.sin(t*7.3);vejrLys(dt);for(const m of taageM)m.visible=rigt;
   const fx=o.fx??p.x,fz=o.fz??p.y,far=Math.hypot(fx-hx,fz-hz),k=1-Math.exp(-dt*(far>1.6?11:24));hx+=(fx-hx)*k;hz+=(fz-hz)*k;zoom=o.zoom||1;
   const d=H/(2*Math.tan(FOV*Math.PI/360)*ppu*zoom),sh=o.shake||0,oy=(o.lift??.5)+hoj(hx,hz);
   U.uAab.value+=((o.film?2.1:aabning(G,p))-U.uAab.value)*(1-Math.exp(-dt*3.2));
@@ -688,7 +695,7 @@ function frame(G,dt,o={}){
     else if(f.lyn){const q=f.l/f.m;if(f.lyn===2){for(let i=0;i<8;i++){const a=i*.79+f.sd,r=(1-q)*1.3;bb.add(f.x+Math.cos(a)*r,.5+q*.3,f.y+Math.sin(a)*r,.55,1.1*q+.2,ORG,0,1.3*q,i)}bb.add(f.x,.6,f.y,2.4,2.4,ORG,1,1.2*q);for(let i=0;i<7;i++)bb.add(f.x+i*.42,.8+i*1.05,f.y-i*.3,.34-.03*i,.6,ORG,1,1.6*q*(1-i/8))}else {bb.add(f.x,4.3,f.y,3.3,.95,[.45,.65,1],7,2.6*q,f.sd%9,6.6,Math.PI/2);bb.add(f.x,4.3,f.y,1.6,5.5,[.35,.55,1],1,.45*q);bb.add(f.x,.4,f.y,2.6,1.7,[.5,.7,1],1,1.5*q);bb.add(f.x,.7,f.y,1.5,1.5,[.55,.72,1],6,.9,0,1-q)}light(f.x,1.5,f.y,f.lc,26*q)}
     else if(f.stjerne){const q=f.l/f.m;bb.add(f.x,f.z,f.y,f.s*(1.05-q*.4),f.s*(1.05-q*.4),f.c3,5,q*.8,0,0,f.a);bb.add(f.x,f.z,f.y,f.s*.8,f.s*.8,f.c3,6,.55,0,1-q,f.a)}
     else if(f.vx!==undefined){const c=col(f.c),k=Math.min(1,f.l*4),vx=(f.vx-f.vy)*.7071,vy=f.vz*.018*.68-(f.vx+f.vy)*.7071*.73,sp=Math.hypot(vx,vy);bb.add(f.x,f.z*.018,f.y,f.s*.028*(1+sp*.55)*k,f.s*.02*k,c,4,1.7*k,0,0,Math.atan2(vy,vx))}else part.add(f.x,f.z*.018,f.y,col(f.c),f.s*.045*Math.min(1,f.l*4))}
-  for(const m of motes){if(Ql<1&&m.s>.4)continue;m.y+=dt*m.v;if(m.y>4)m.y=-4;const x=((m.x-hx)%30+45)%30-15+hx,z=((m.z-hz)%30+45)%30-15+hz,a=.35+.65*Math.sin(t*2+m.s*40);part.add(x+Math.sin(t*.7+m.s*9)*.4,m.y,z,(m.s<.35?moteC[0]:moteC[1]).map(q=>q*a),m.s<.3?.05:.045)}
+  for(const m of motes){if((Ql<1||!rigt)&&m.s>.4)continue;m.y+=dt*m.v;if(m.y>4)m.y=-4;const x=((m.x-hx)%30+45)%30-15+hx,z=((m.z-hz)%30+45)%30-15+hz,a=.35+.65*Math.sin(t*2+m.s*40);part.add(x+Math.sin(t*.7+m.s*9)*.4,m.y,z,(m.s<.35?moteC[0]:moteC[1]).map(q=>q*a),m.s<.3?.05:.045)}
   if(window.livTegn)livTegn({bb,dd,db,part,light,col,torn},t);
   L.sort((a,b)=>b[4]-a[4]);pts.forEach((l,i)=>{const q=L[i];if(q){l.position.set(q[0],q[1],q[2]);l.color.set(q[3]);l.intensity=q[4]}else l.intensity=0});
   const proev=o.varm?proeveFigurer(o.varm,t):0;
@@ -725,7 +732,9 @@ const KLIPRUM=(()=>{let mit=null,sit=null,u0=null,u1=null,gulv=null,inde=false,l
     slip(){if(inde)this.ud();if(!mit)return;for(const c of mit.chars.values())kill(c);for(const o of mine.keys())scene.remove(o);for(const q of mit.skyer.values())q.me.geometry.dispose();mine.clear();mit.lite.dispose();mit.liteD.dispose();mit=null}}})();
 let Ql=2;
 /* 2 flot, 1 mellem, 0 let */
-function quality(q){if(q===Ql)return;Ql=q;varmNu=1;spot.castShadow=q>0;if(q>0){spot.shadow.mapSize.set(q>1?1024:512,q>1?1024:512);if(spot.shadow.map){spot.shadow.map.dispose();spot.shadow.map=null}}pts.forEach((l,i)=>l.visible=i<=q)}
+let skyg=true,rigt=true;
+/* skygger og effekter kan slås fra hver for sig (grafik.js). rigt: gnister i luften, dis over jorden og solstråler. Det, der viser fare, er aldrig med her */
+function quality(q,sk=q>0,ef=true){rigt=ef;if(q===Ql&&sk===skyg)return;Ql=q;skyg=sk;varmNu=1;spot.castShadow=sk;if(sk){spot.shadow.mapSize.set(q>1?1024:512,q>1?1024:512);if(spot.shadow.map){spot.shadow.map.dispose();spot.shadow.map=null}}pts.forEach((l,i)=>l.visible=i<=q)}
 function size(w,h,r){W=w;H=h;dpr=r;R.setPixelRatio(r);R.setSize(w,h,false);cam.aspect=w/h;base=w>h?clamp(h/11.4,26,110):clamp(w/11.6,26,100);ppu=base*near;cullX=1e9}
 /* hvor tæt kameraet er på: 1 er det normale */
 let base=60,near=1;function camera(k){near=k;ppu=base*k;cullX=1e9}
@@ -755,5 +764,5 @@ let iS,iC,iR,iM;function icon(name,o={}){
   if(o.med&&o.med.length){for(const q of o.med)m.add(q);if(!o.at)s.multiplyScalar(1.12)}
   iC.position.set(c.x,c.y,c.z+Math.max(s.x,s.y)*.56/Math.tan(12*Math.PI/180)+s.z/2);iC.lookAt(c);iR.render(iS,iC);const u=iR.domElement.toDataURL('image/png');iS.remove(m);if(Y&&Y.grej)Y.grej.dispose();return u;
 }
-return{klip:KLIPRUM,hoj,stump,kamNu,lys(v){R.toneMappingExposure=1.12*v},inner:{tingen,get loes(){return mLoes},decode,charMat,patch,loadT,U,geo,get scene(){return scene},get R(){return R},get cam(){return cam},get time(){return U.uT.value},get hero(){return{x:hx,y:hz}},get W(){return W},get H(){return H},get dpr(){return dpr}},igen(){if(level&&!level.fresh)level.fresh=2},nulstil(){for(const[e,c]of chars){if(c.mesh)kill(c);else scene.remove(c.g)}chars.clear();level=null},smash,skjul,gelaender,stoev,brag,quality,camera,get view(){return vr},get q(){return Ql},init,frame,size,project,pick,icon,drop:e=>{const c=chars.get(e);if(c){friNu=1;if(c.mesh)kill(c);else scene.remove(c.g);chars.delete(e)}},get info(){return R.info},get dpr(){return dpr}};
+return{klip:KLIPRUM,hoj,stump,kamNu,lys(v){R.toneMappingExposure=1.12*v},inner:{tingen,get loes(){return mLoes},decode,charMat,patch,loadT,U,geo,get scene(){return scene},get R(){return R},get cam(){return cam},get time(){return U.uT.value},get hero(){return{x:hx,y:hz}},get W(){return W},get H(){return H},get dpr(){return dpr}},igen(){if(level&&!level.fresh)level.fresh=2},nulstil(){for(const[e,c]of chars){if(c.mesh)kill(c);else scene.remove(c.g)}chars.clear();level=null},smash,skjul,gelaender,stoev,brag,quality,camera,get view(){return vr},get q(){return Ql},get rigt(){return rigt},init,frame,size,project,pick,icon,drop:e=>{const c=chars.get(e);if(c){friNu=1;if(c.mesh)kill(c);else scene.remove(c.g);chars.delete(e)}},get info(){return R.info},get dpr(){return dpr}};
 })();

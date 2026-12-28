@@ -9,7 +9,7 @@ const KAMPHOOK=[],kampHook=f=>{HOOK.push(f);KAMPHOOK.push(f)};
 /* gfx.js har sit eget H (skærmens højde) og bruger disse to */
 const H_=()=>H,saetH=h=>{H=h};
 let G={mode:'title',t:0},H=null,S=null,C=null,shake=0,stop=0;
-const DB={v:2,heroes:{},last:null,opt:{mute:false,vol:.7,music:.5,numbers:true,shake:true,guide:true,lys:.5,omg:.5,tale:1,film:true,laes:false,fort:true,dogn:true,fodspor:true}};
+const DB={v:2,heroes:{},last:null,opt:{mute:false,vol:.7,music:.5,numbers:true,shake:true,guide:true,lys:.5,omg:.5,tale:1,film:true,laes:false,fort:true,dogn:true}};
 
 /* ---------- Helt ---------- */
 function newHero(cls){const c=CLS[cls],h={cls,v:HV,lvl:1,xp:0,gold:0,pots:BAL.potion.start,at:{...c.base},ap:0,sp:0,selv:0,fund:null,sk:{[c.sk.find(s=>s.use).id]:1},slots:[c.sk.find(s=>s.use).id,null,null],ult:0,mod:{},gear:{},bag:[],kills:0,time:0,deaths:0,rev:{trin:0,bedst:0,antal:0,tid:0},anf:0,tael:{},folk:{},minde:{},dus:[],svend:null,svende:{},look:{},form:null,former:{},formNy:{},valg:{},gaveK:0,film:{},rival:{ro:2},rivaler:0,ryddet:{},falsk:0,byGl:0,byg:{},byF:{},byS:0,byK:0,nyt:null,dag:null,dagN:0,festN:0,vaeg:[],kiste:[],kisteN:0,ur:DOGN.start,bog:{},bedr:{},hrang:0,titel:'',mest:{n:0,g:{}},hemm:{rum:0,gaader:0,skatte:0,kort:[],sjael:{},sten:{}},stoev:0,kraft:[],sted:{},open:{kloster:0,glod:0,dyb:0},best:0,boss:{},met:{},q:{}};
@@ -161,24 +161,52 @@ function foe(k,x,y,o={}){
 const line=(a,b,f)=>{const n=Math.ceil(dist(a,b)*3);for(let i=1;i<n;i++)if(!f(at(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n)))return false;return true};
 const los=(a,b)=>line(a,b,v=>v!==3),walkable=(a,b)=>line(a,b,v=>v===1);
 function flow(){const f=G.flow.fill(-1),q=[(G.p.y|0)*N+(G.p.x|0)];f[q[0]]=0;for(let i=0;i<q.length;i++){const c=q[i];if(f[c]>18)break;for(const d of[1,-1,N,-N])if(G.g[c+d]===1&&f[c+d]<0){f[c+d]=f[c]+1;q.push(c+d)}}}
-/* Småting på vejen er runde og ikke større, end de ser ud, når det er helten, der går: kun stammen, soklen eller stenen fylder, ikke hele feltet. Planter og smårester går man igennem.
-   Tal: radius uden heltens egen. Huse, boder og andet, der fylder mere end fire felter, er stadig kasser, og for fjenderne gælder felterne som før */
-const RUND={graes:0,blomst:0,busk:0,Q_busk:0,Q_vifte:0,candles:0,bones:0,rubble:0,saek:0,lygte:.12,fane:.12,torch:.12,palme:.14,trae:.17,trae2:.17,loevtrae:.18,loevtrae2:.18,gran:.18,pil:.2,brazier:.2,grav:.22,kors:.18,stub:.24,ene:.3,flere:.42};
+/* Når det er helten, der går, fylder en ting det, man ser, og ikke hele felter. For fjenderne gælder felterne.
+   OMRIDS er målt på figurerne i knæ- til brysthøjde, ved størrelse 1: [halv kerne på langs, halv kerne på tværs, afrunding, skævhed på langs, på tværs, mindste størrelse: er den mindre, er den så lav, at man går hen over den]. En rund ting har ingen kerne.
+   Tingen drejes og vokser med sin egen r og s. 0 er planter og smårester, man går igennem. ben er kun de to ben. Det, der ikke står her, fylder stadig hele felter */
+const OMRIDS={graes:0,blomst:0,busk:0,Q_busk:0,Q_vifte:0,siv:0,bregne:0,svamp:0,candles:0,bones:0,rubble:0,saek:0,
+  lygte:[0,0,.1],lygtepael:[0,0,.1],fane:[0,0,.1],torch:[0,0,.1],palme:[0,0,.13],post:[0,0,.18],
+  trae:[0,0,.2,.08,-.06],trae2:[0,0,.2,-.04,.08],loevtrae:[0,0,.2],loevtrae2:[0,0,.2],gran:[0,0,.24],pil:[0,0,.2],stub:[0,0,.27],rodbue:{ben:1.14,r:.2},
+  sten:[.15,0,.34],sten2:[.04,0,.27,0,0,1.3],Q_drive:[.15,0,.3],Q_krystal:[0,.06,.38],krystal_l:[0,0,.48],krystal_b:[0,0,.5],krystal_r:[0,0,.46,.06,0],
+  brazier:[0,0,.22],baalsted:[0,0,.46],krukke:[0,0,.2],urn:[0,0,.18],toende:[0,0,.32],kasse:[.1,0,.26],braende:[.14,0,.38],anvil:[.05,0,.22],gryde:[0,0,.4],book:[0,0,.18],chest:[.12,0,.23],
+  grav:[.15,0,.1],kors:[.17,0,.11],pillar:[0,0,.28],solsoejle:[0,0,.38],obelisk:[0,0,.42],statue:[.1,0,.28,-.05,.16],sokkel:[0,0,.42],kolos:[0,.08,.74],tomb:[.55,0,.48],alter:[.52,0,.43],klokke:[0,0,1],
+  bench:[.52,0,.17],bord:[.93,0,.42],reol:[.27,0,.21],tavle:[.82,0,.08],urtestativ:[.73,0,.09],ravnstativ:[1.04,0,.09],harpe:[.3,0,.09],rpose_tom:[.14,0,.08],Q_ringkort:[.2,0,.12],lid:[.1,0,.23],maalskive:[0,0,.34],lykkehjul:[.6,0,.28],terning:[0,0,.52],
+  telt:[.18,.32,.64,0,.12],laerred:[.2,.5,.74],baad:[0,.9,.42],vogn:[.08,.68,.7,0,.27],broend:[.05,0,.54],klokkestol:[.6,0,.48],byggeplads:[.4,.06,.6,.14,.12],mast:[0,0,.29],mastfod:[0,0,.32],Q_spant:[0,0,.6],
+  bod:[.6,.06,.82,0,.09],bod_b:[.6,.06,.82,0,.09],bod_tom:[.6,.06,.82,0,.08],porttaarn:[.2,.2,.56],hus_a:[1.35,.88,.7],hus_b:[1.02,.84,.58]};
+const RUNDT={flere:.42,ene:.3,naer:1.25,ukendt:1.3,stor:1.05,hus:1.75,luft:.75,smal:.62};   // luft: så meget plads skal der være mellem en ting på et åbent felt og den næste. smal: ting på den størrelse skal også have pladsen i en dungeon. flere og ene: felter uden en kendt ting. naer: så tæt på en ting er et spærret felt tingens. ukendt: så tæt på noget, der ikke står i OMRIDS, er feltet stadig helt. stor og hus: langs ting på den størrelse glider man, og et hus stopper helt
 const KRUKKE=.24;   // krukker, kasser og tønder, der kan slås i stykker
 let rundC=null;
-function runde(){const g=G.g,P=G.props||[];if(rundC&&rundC.g===g&&rundC.n===P.length)return rundC.m;const m=new Map(),set=new Set(),hus=P.filter(p=>/^(hus|bod)_?/.test(p.m));
+/* cirklen, man rører, når man står i x, y: den ligger på det sted i kernen, der er nærmest. Er man helt inde i kernen, vender den mod den korteste vej ud */
+function roer(o,x,y){const dx=x-o.x,dy=y-o.y,u=dx*o.c-dy*o.s,v=dx*o.s+dy*o.c,p=clamp(u,-o.a,o.a),q=clamp(v,-o.b,o.b),ud=(p,q,r)=>({x:o.x+p*o.c+q*o.s,y:o.y-p*o.s+q*o.c,r,stor:o.stor});
+  if(p!==u||q!==v||!o.a&&!o.b)return ud(p,q,o.r);const i=o.a-Math.abs(u),j=o.b-Math.abs(v);return i<j?ud(u-(u<0?-.02:.02),v,o.r+i+.02):ud(u,v-(v<0?-.02:.02),o.r+j+.02)}
+/* tingene, som helten går uden om, og de spærrede felter, helten alligevel må gå ind på: Map fra felt til {r, x, y}. r er 0, når det er tingene selv og ikke feltet, der stopper */
+function runde(){const g=G.g,P=G.props||[];if(rundC&&rundC.g===g&&rundC.n===P.length)return rundC.m;const m=new Map(),set=new Set(),ting=new Map(),ved=new Map(),laeg=(M,x,y,R,o)=>{for(let j=Math.floor(y-R);j<=y+R;j++)for(let i=Math.floor(x-R);i<=x+R;i++){const k=j*N+i;let L=M.get(k);if(!L)M.set(k,L=[]);L.push(o)}};
+  const fast=new Set();for(const o of(G.omg&&G.omg.vaelt)||[])for(const[i,j]of o.celler||[])fast.add(j*N+i);   // søjler, der kan væltes, står ikke i props
+  const faste=[],plads=(p,l)=>{for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++)if((i||j)&&at(p.x+i,p.y+j)!==1||!i&&!j&&!at(p.x,p.y))return false;return faste.every(o=>Math.hypot(o.x-p.x,o.y-p.y)>o.l+l+RUNDT.luft)};
+  for(const p of P.slice().sort((a,b)=>(at(b.x,b.y)===2)-(at(a.x,a.y)===2))){const paa=at(p.x,p.y)===2,F0=OMRIDS[p.m],F=F0&&F0[5]&&(p.s||1)<F0[5]*(paa?1:1.25)?0:F0,ved2=paa||[.5,-.5,0].some(i=>[.5,-.5,0].some(j=>at(p.x+i,p.y+j)===2));if(p.h&&p.h<-1||at(p.x,p.y)!==1&&!paa)continue;
+    if(!paa&&F){if(F.ben||!plads(p,(Math.max(F[0],F[1])+F[2])*(p.s||1)))continue}else if(!ved2)continue;   // en ting på et åbent felt må aldrig kunne spærre en gang
+    const trang=F&&!G.land&&!G.safe&&(F.ben||(Math.max(F[0],F[1])+F[2])*(p.s||1)>RUNDT.smal)&&!plads(p,(F.ben||Math.max(F[0],F[1])+F[2])*(p.s||1));   // i en smal gang fylder de store ting kun deres felter
+    if(F===undefined||trang){laeg(ved,p.x,p.y,RUNDT.ukendt,{x:p.x,y:p.y,ukendt:1});continue}if(!F){laeg(ved,p.x,p.y,1,{x:p.x,y:p.y,plante:1});continue}
+    const s=typeof p.s==='number'?p.s:1,r=p.r||0,c=Math.cos(r),n=Math.sin(r),ny=(u,v,a,b,q)=>{const o={x:p.x+(u*c+v*n)*s,y:p.y+(-u*n+v*c)*s,a:a*s,b:b*s,r:q*s,c,s:n};o.l=Math.max(o.a,o.b)+o.r;o.stor=o.l>RUNDT.hus?2:o.l>RUNDT.stor?1:0;faste.push(o);laeg(ting,o.x,o.y,o.l+.35,o);laeg(ved,o.x,o.y,o.l+RUNDT.naer,o)};
+    if(F.ben){ny(F.ben,0,0,0,F.r);ny(-F.ben,0,0,0,F.r)}else ny(F[3]||0,F[4]||0,F[0],F[1],F[2])}
+  const luge=(G.gates||[]).filter(q=>q.ned);
   for(let k=N;k<N*N-N;k++){if(g[k]!==2||set.has(k))continue;const L=[k];set.add(k);for(let i=0;i<L.length;i++)for(const d of[1,-1,N,-N])if(g[L[i]+d]===2&&!set.has(L[i]+d)){set.add(L[i]+d);L.push(L[i]+d)}
-    for(const c of L){const x=c%N+.5,y=(c/N|0)+.5;let b=null,bd=1.8;for(const p of P){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;b=p}}
-      const r=b&&RUND[b.m];const lille=L.length<5||bd<.5&&r!==undefined&&!hus.some(h=>Math.hypot(h.x-x,h.y-y)<3.4);if(r===0&&(L.length<5||!hus.some(h=>Math.hypot(h.x-x,h.y-y)<3.4)))m.set(c,{x,y,r:0});else if(lille)m.set(c,bd<.4&&r?{x:b.x,y:b.y,r}:{x,y,r:L.length>1?RUND.flere:RUND.ene})}}
-  rundC={g,n:P.length,m};return m}
+    for(const c of L){const x=c%N+.5,y=(c/N|0)+.5,V=ved.get(c)||[],ene=()=>{if(L.length<5)m.set(c,{x,y,r:L.length>1?RUNDT.flere:RUNDT.ene})};
+      if(fast.has(c)||luge.some(q=>Math.hypot(q.x-x,q.y-y)<2.6)||V.some(o=>o.ukendt&&Math.hypot(o.x-x,o.y-y)<RUNDT.ukendt)){ene();continue}
+      const T=V.some(o=>{if(o.plante||o.ukendt)return false;const q=roer(o,x,y);return Math.hypot(q.x-x,q.y-y)-q.r<RUNDT.naer});
+      if(T){if(L.length<10||[1,-1,N,-N,N+1,N-1,-N+1,-N-1].some(d=>g[c+d]===1))m.set(c,{x,y,r:0})}else if(V.some(o=>o.plante&&Math.hypot(o.x-x,o.y-y)<1))m.set(c,{x,y,r:0});else ene()}}
+  rundC={g,n:P.length,m,ting};return m}
 const fri=(x,y)=>{const v=at(x,y);return v===1||v===2&&runde().has((y|0)*N+(x|0))},fri4=(x,y,r=.28)=>fri(x-r,y-r)&&fri(x+r,y-r)&&fri(x-r,y+r)&&fri(x+r,y+r);
 /* den ting, helten står inde i lige nu, om nogen */
-function rundVed(x,y){let b=null,bd=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i|0,Y=y+j|0;if(at(X,Y)!==2)continue;const c=runde().get(Y*N+X);if(!c||!c.r)continue;const q=c.r+.28-Math.hypot(x-c.x,y-c.y);if(q>bd+.001){bd=q;b=c}}
+function rundVed(x,y){let b=null,bd=0;const R_=runde();for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i|0,Y=y+j|0;if(at(X,Y)!==2)continue;const c=R_.get(Y*N+X);if(!c||!c.r)continue;const q=c.r+.28-Math.hypot(x-c.x,y-c.y);if(q>bd+.001){bd=q;b=c}}
+  for(const o of rundC.ting.get((y|0)*N+(x|0))||[]){const c=roer(o,x,y),q=c.r+.28-Math.hypot(x-c.x,y-c.y);if(q>bd+.001){bd=q;b=c}}
   for(const o of G.pots||[]){if(o.gone)continue;const dx=x-o.x,dy=y-o.y;if(Math.abs(dx)>.5||Math.abs(dy)>.5)continue;const q=KRUKKE+.28-Math.hypot(dx,dy);if(q>bd+.001){bd=q;b={x:o.x,y:o.y,r:KRUKKE,o}}}return b}
 function udAf(p){for(let n=0;n<3;n++){const c=rundVed(p.x,p.y);if(!c)return true;let dx=p.x-c.x,dy=p.y-c.y,d=Math.hypot(dx,dy);if(d<.01){dx=1;dy=0;d=1}const R_=c.r+.281,x=c.x+dx/d*R_,y=c.y+dy/d*R_;if(!fri4(x,y))return false;p.x=x;p.y=y}return !rundVed(p.x,p.y)}
 /* rundt om en ting uden at miste farten: hen ad kanten til den side, der er tættest på, og ved den, indtil man er fri */
 function rundtOm(p,dx,dy,w){const c=rundVed(p.x+dx,p.y+dy);if(!c){if(p.om&&(p.om.t-=w)<0)p.om=null;return false}
   const x=p.x,y=p.y,nx=x-c.x,ny=y-c.y,d=Math.hypot(nx,ny)||1,q=(nx*dy-ny*dx)/d/w,s0=p.om?p.om.s:q>=0?1:-1;
+  if(c.stor){const s=p.om&&Math.abs(q)<.5?p.om.s:q>=0?1:-1,l=w*s*Math.max(Math.min(1,Math.abs(q)*1.25),c.stor>1?0:.55);if(Math.abs(q)<.3&&c.stor>1)return true;   // en klippe eller et telt glider man roligt rundt om, og et hus er som en mur
+    for(const v of[l,-l]){p.x=x-ny/d*v;p.y=y+nx/d*v;if(fri4(p.x,p.y)&&udAf(p)&&Math.hypot(p.x-x,p.y-y)>w*.1){p.om={s:Math.sign(v),t:.5,n:0};return true}if(Math.abs(q)>.5||p.om&&p.om.n>1)break}p.x=x;p.y=y;return false}
   const skift=p.om?p.om.n:0,knus=c.o&&c.o.k!=='krudt'&&c.o.k!=='gift';for(const s of skift>1||knus&&p.om?[s0]:[s0,-s0]){p.x=x-ny/d*s*w;p.y=y+nx/d*s*w;if(fri4(p.x,p.y)&&udAf(p)&&Math.hypot(p.x-x,p.y-y)>w*.4){p.om={s,t:.5,n:skift+(p.om&&s!==s0?1:0)};return true}}p.x=x;p.y=y;
   if(knus&&!c.o.gone)smash(c.o); // ingen vej udenom: løb lige igennem krukken
   return false}
@@ -198,7 +226,7 @@ function free(o,r,q=3){let b=null,bd=1e9;for(let j=-q;j<=q;j++)for(let i=-q;i<=q
 
 /* ---------- Kamp ---------- */
 const say=(o,t,c='#fff',s=17,z=1.9,sub)=>{if(G.txt.length<40)G.txt.push({x:o.x+rnd(-.15,.15),y:o.y,z,t,c,s,sub,l:1,m:1})};
-function burst(o,n,c,v=2,z=40){for(let i=0;i<n&&G.fx.length<320;i++){const a=R()*TAU,s=rnd(.3,1)*v;G.fx.push({x:o.x,y:o.y,z:z+rnd(-10,14),vx:Math.cos(a)*s,vy:Math.sin(a)*s,vz:rnd(20,150),l:rnd(.3,.8),c:Array.isArray(c)?pick(c):c,s:rnd(2,4.5)})}}
+function burst(o,n,c,v=2,z=40){if(typeof letGfx==='function'&&letGfx())n=Math.ceil(n*.6);for(let i=0;i<n&&G.fx.length<320;i++){const a=R()*TAU,s=rnd(.3,1)*v;G.fx.push({x:o.x,y:o.y,z:z+rnd(-10,14),vx:Math.cos(a)*s,vy:Math.sin(a)*s,vz:rnd(20,150),l:rnd(.3,.8),c:Array.isArray(c)?pick(c):c,s:rnd(2,4.5)})}}
 const ring=(x,y,r,c3,lc,t=1,m=.4)=>G.fx.push({ring:1,x,y,l:m,m,r,c3,lc,t});
 const comboBonus=()=>Math.min(BAL.combo.max,G.combo.n*BAL.combo.per)*(1+S.combo/100);
 const proc={};const every=(k,s)=>{if(G.t-(proc[k]||-9)<s)return false;proc[k]=G.t;return true};

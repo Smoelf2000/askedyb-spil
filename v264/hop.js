@@ -1,4 +1,4 @@
-/* DREADKNELL: MIDLERTIDIG testknap. Menu, Spil, "Test: hop til en verden". Lavet 26. december til afprøvning og skal væk igen.
+/* DREADKNELL: MIDLERTIDIG testknap. Menu, Spil, "Test: alle testknapper". Lavet 26. december til afprøvning og skal væk igen.
    FJERNES SÅDAN: slet hop.js og tools/t-hop.js, linjen med hop.js i index.html og linjerne under "hop.js" i en.js. Intet andet i spillet kender filen.
    Man hopper med en prøvehelt (H.hop) på stedets niveau. Den rigtige helt ligger urørt i DB.heroes imens, og intet fra prøven gemmes. Den hedder Testhelt, så ingen tager den for sin egen (26. december lignede den en helt, der var rullet tilbage). Fundne vejsten og kort følger med fra hop til hop: ikke helten, kisten, udseendet eller andet i DB, kun indstillingerne. */
 const HOPT={over:7,udstyr:{w:3,h:2,a:2,g:2,b:2,m:2,r:2,r2:2},lande:['mark','lund','skov','mose','slagge','oerken','kyst','vindeby','vidde','tinder'],sidst:['dyb']};
@@ -40,7 +40,9 @@ function hopVindue(){show('way');const g=hopGrad||(H.grad&&GRAD[H.grad]?H.grad:'
   const kort=a=>{const s=Object.keys(AREAS).filter(k=>AREAS[k].hjem===a&&!['hule','revne','kaempe','doedsport','dyb'].includes(k)&&AREAS[k].floors.length);
     return`<article class="${a}"><h3>${AREAS[a].n}</h3>${s.map(k=>`<p>${AREAS[k].n}</p><div class="fl">${AREAS[k].floors.map((F,i)=>knap(k,i,i+1+'. '+F.n)).join('')}</div>`).join('')}</article>`};
   $('way').innerHTML=`<div class="panel big">${head('Test: hop til en verden')}<div class="dif" role="group" aria-label="Sværhed">${Object.keys(GRAD).map(k=>`<button data-hopgrad="${k}" class="${k===g?'on':''}">${GRAD[k].n}</button>`).join('')}<button data-do="hopgud" class="${hopUdoed?'on':''}" aria-pressed="${!!hopUdoed}">Kan ikke dø</button>${iHop()?'<button data-do="hopslut">Tilbage til min helt</button>':''}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt på stedets niveau, og den bliver ikke gemt. Din egen helt venter uændret på forsiden.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPT.lande.map(a=>knap(a,0,`<b>${AREAS[a].n}</b><span>Niveau ${AREAS[a].floors[0].lv}</span>`)).join('')}</div>${HOPT.lande.map(kort).join('')}<article class="dyb"><h3>Andre steder</h3><div class="fl">${knap('camp',0,AREAS.camp.n)}${HOPT.sidst.map(a=>knap(a,0,AREAS[a].n)).join('')}</div></article></div></div>`}
-const optH=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hop">Test: hop til en verden</button>`+(optH?optH():'');
+/* alle testknapperne ligger på deres egen side, som man kommer til fra bunden af Spil. Den forsvinder sammen med denne fil */
+window.testKnap=()=>'<button class="btn alt" data-fane="test">Test: alle testknapper</button>';
+const optH=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hop">Test: hop til en verden</button>`+(optH?optH():'');
 const uiH=window.uiHook;window.uiHook=(b,d)=>{
   if(d.hop){const[a,f]=d.hop.split(',');SFX.ui();hopTil(a,+f);return true}
   if(d.hopgrad){SFX.ui();hopGrad=d.hopgrad;if(iHop())H.grad=hopGrad;hopVindue();return true}
@@ -74,7 +76,7 @@ HOOK.push((t,d)=>{if(t!=='tick'||!H||!H.hop||!H.hopOev||G.area!=='mark'||G.mode!
 const hopHvad=(c,l)=>{const v=iHop()&&H.hopLv&&H.cls===c&&vejAf();return l===30?'Vælg din vej':l===32?v?'Ny evne: '+v.ev.n:'Ny evne':l===34?'Begge former':l===36?v?'Ny ultimativ: '+v.ult.n:'Ny ultimativ':l===38?'Begge former igen':'Mesterpoint'};
 function hopLvVindue(){show('way');const c=hopCls||(iHop()&&H.cls)||'witch';hopCls=c;
   $('way').innerHTML=`<div class="panel big">${head('Test: spring til et niveau')}<div class="dif" role="group" aria-label="Helt">${Object.keys(CLS).map(k=>`<button data-hopcls="${k}" class="${k===c?'on':''}">${CLS[k].n}</button>`).join('')}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, og intet bliver gemt. Din egen helt venter uændret. Du lander ved en flok, der står stille, til du slår, og testhelten husker sin vej.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPLV.niveau.map(l=>`<button data-hoplv="${l}" class="${iHop()&&H.hopLv===l&&H.cls===c?'on':''}"><b>Niveau ${l}</b><span>${hopHvad(c,l)}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
-const optHL=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hoplv">Test: spring til et niveau</button>`+(optHL?optHL():'');
+const optHL=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hoplv">Test: spring til et niveau</button>`+(optHL?optHL():'');
 const uiHL=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hoplv'){SFX.ui();hopLvVindue();return true}
   if(d.hopcls){SFX.ui();hopCls=d.hopcls;hopLvVindue();return true}
@@ -91,7 +93,7 @@ function hopTernTing(){const lv=H.lvl,sten=(g,t=0)=>({k:'gem',ic:'gem',g,t,q:1,l
 function hopTern(){const cls=H.cls,tern=iHop()?H.tern:null;hopLevel(cls,30);if(tern)H.tern=tern;H.hemm.kort=[];H.bag=hopTernTing();calc();
   const q=luft(...TERNR.sted);let b=null,m=99;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const x=(q.x+i|0)+.5,y=(q.y+j|0)+.5,d=Math.hypot(x-q.x,y-q.y-1);if(G.g[(y|0)*N+(x|0)]===1&&d<m){m=d;b={x,y}}}
   if(b){G.p.x=b.x;G.p.y=b.y}toast('Ting til terningen','Du spiller med en testhelt','#ffb84d')}
-const optHT=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hoptern">Test: ting til terningen</button>`+(optHT?optHT():'');
+const optHT=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hoptern">Test: ting til terningen</button>`+(optHT?optHT():'');
 const uiHT=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hoptern'){SFX.ui();hopTern();return true}return uiHT?uiHT(b,d):false};
 
 /* ---------- Test: se de nye monstre ----------
@@ -109,7 +111,7 @@ function hopMonster(k,a){hopUdoed=1;hopTil(a,0);
   if(FOLK[k]){H.folk={...H.folk,[k]:Math.max(1,folk(k))};G.p=null;G.mode='load';go('camp',0);const n=G.npcs.find(n=>n.id===k);let b=null,m=9;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const q={x:(n.x+i|0)+.5,y:(n.y+j|0)+.5},d=dist(q,n);if(fri4(q.x,q.y)&&d>1.4&&d<m){m=d;b=q}}if(b)Object.assign(G.p,b);toast(PPL[k].n+' står lige ved siden af dig','','#ffb84d');return}
   hopFlok(k);toast(FOES[k].n+' står lige ved siden af dig','De står stille, til du slår','#ffb84d')}
 function hopMVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: se de nye monstre')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, der ikke kan dø, og intet bliver gemt. Din egen helt venter uændret.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPM.map(([k,a])=>`<button data-hopm="${k},${a}"><b>${(FOES[k]||PPL[k]).n}</b><span>${AREAS[a].n}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
-const optHM=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopm">Test: se de nye monstre</button>`+(optHM?optHM():'');
+const optHM=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopm">Test: se de nye monstre</button>`+(optHM?optHM():'');
 const uiHM=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopm'){SFX.ui();hopMVindue();return true}
   if(d.hopm){const[k,a]=d.hopm.split(',');SFX.ui();hopMonster(k,a);return true}
@@ -132,7 +134,7 @@ function hopSVindue(){show('way');const ens=V=>Object.keys(V).every(k=>V[k]===ho
   ${Object.keys(hopSV).map(k=>{const[n,o]=hopSNavn(k),L=[[1,o[0]],[2,o[1]],...(VALG[k]?[[0,'Gik forbi']]:[])];return`<div class="dif" role="group" aria-label="${n}" style="grid-column:1/-1;padding:0"><span style="flex:0 0 11em">${n}</span>${L.map(([i,t])=>`<button data-hopsv="${k},${i}" class="${hopSV[k]===i?'on':''}" aria-pressed="${hopSV[k]===i}">${t}</button>`).join('')}</div>`}).join('')}
   ${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
 HOOK.push(t=>{if(t!=='tick'||!hopSk||FILM)return;hopSk=0;if(iHop()&&G.area==='camp'&&G.mode==='play')hopSVindue()});
-const optHS=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopsl">Test: se slutningen</button>`+(optHS?optHS():'');
+const optHS=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopsl">Test: se slutningen</button>`+(optHS?optHS():'');
 const uiHS=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopsl'){SFX.ui();hopSVindue();return true}
   if(d.do==='hopslse'){SFX.ui();hopSlutfilm(hopSV);return true}
@@ -157,7 +159,7 @@ function hopHusk(a,trin){const D=HPERS[a],id=hopHuskId(a);hopTil('kloster',AREAS
   if(b){G.p.x=b.x;G.p.y=b.y;G.p.a=Math.atan2(m.y-b.y,m.x-b.x)}if(D&&D.vis&&D.vis[trin])D.vis[trin]();toast(AREAS[a].n,trin===3?'Efter at landets herre er faldet':trin?VALG[id].o[trin-1].n:hopHuskNavn(a)+' står lige foran dig','#ffb84d')}
 function hopHVindue(){show('way');const L=['mark',...HOPT.lande.filter(a=>HPERS[a])];$('way').innerHTML=`<div class="panel big">${head('Test: verden, der husker dig')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, og intet bliver gemt. Din egen helt venter uændret. Tag hvert land fra venstre: mød personen, se de to følger, og se landet bagefter.</p>${L.map(a=>{const V=VALG[hopHuskId(a)];
     return`<article class="${a}"><h3>${AREAS[a].n}</h3><div class="fl"><button data-hophusk="${a},0">Mød: ${tr(hopHuskNavn(a))}</button>${[1,2].map(i=>`<button data-hophusk="${a},${i}">${V.o[i-1].n}</button>`).join('')}${HLAND[a]?`<button data-hophusk="${a},3">Landet bagefter</button>`:''}</div></article>`}).join('')}${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
-const optHH=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hophusk">Test: verden, der husker dig</button>`+(optHH?optHH():'');
+const optHH=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hophusk">Test: verden, der husker dig</button>`+(optHH?optHH():'');
 const uiHH=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hophusk'){SFX.ui();hopHVindue();return true}if(d.hophusk){const[a,i]=d.hophusk.split(',');SFX.ui();hopHusk(a,+i);return true}return uiHH?uiHH(b,d):false};
 
 /* ---------- Test: din egen kiste ----------
@@ -165,14 +167,14 @@ const uiHH=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hophusk'){SFX.ui();hop
 function hopKiste(){hopLevel(H.cls,30);const T=(n,q)=>Array.from({length:n},(_,i)=>makeItem(30,{q:q+i%3}));H.bag=[...T(12,2),makeGem(30),makeGem(30),makeRune()];H.kiste=T(7,2);H.kisteN=0;H.gold=KISTER.pris.reduce((a,b)=>a+b,0)+5e4;calc();
   const o=G.pletter.find(p=>p.id==='plet_kiste');let b=null,m=99;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const x=(o.x+i|0)+.5,y=(o.y+j|0)+.5,d=Math.hypot(x-o.x,y-o.y-1);if(open(x,y)&&d<m){m=d;b={x,y}}}
   if(b){G.p.x=b.x;G.p.y=b.y}closeAll();toast('Du har guld til al pladsen','Du spiller med en testhelt','#ffb84d')}
-const optHK=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopkiste">Test: din egen kiste</button>`+(optHK?optHK():'');
+const optHK=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopkiste">Test: din egen kiste</button>`+(optHK?optHK():'');
 const uiHK=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopkiste'){SFX.ui();hopKiste();return true}return uiHK?uiHK(b,d):false};
 
 /* ---------- Test: den nye kyst ----------
    Lavet 27. december til landform.js. Prøvehelten kommer ind i landet samme vej, som man gør i historien, og hele kortet er åbent. Et nyt land med egen form får sin egen knap ved at stå i HOPF. Væk sammen med resten af filen. */
 const HOPF={mark:'Test: den nye Gravmark',skov:'Test: den nye skov',slagge:'Test: den nye Slaggemark',vidde:'Test: det nye Hvidvidden',lund:'Test: den nye Sangskov',mose:'Test: den nye Tågemose',oerken:'Test: det nye store sand',vindeby:'Test: det nye Vindeby',tinder:'Test: de nye Krystaltinder',kyst:'Test: den store kyst'};
 function hopForm(a){hopTil(a,0);G.p=null;G.mode='load';ankom=FORMT[a].start;go(a,0);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();G.seen.fill(1);toast('Du spiller med en testhelt','Tryk på det lille kort for at se hele landet','#ffb84d')}
-const optHF=window.extraOpt;window.extraOpt=()=>Object.keys(HOPF).map(a=>`<button class="btn" data-hopform="${a}">${HOPF[a]}</button>`).join('')+(optHF?optHF():'');
+const optHF=window.testOpt;window.testOpt=()=>Object.keys(HOPF).map(a=>`<button class="btn" data-hopform="${a}">${HOPF[a]}</button>`).join('')+(optHF?optHF():'');
 const uiHF=window.uiHook;window.uiHook=(b,d)=>{if(d.hopform){SFX.ui();hopForm(d.hopform);return true}return uiHF?uiHF(b,d):false};
 
 /* ---------- Test: se nedgangene ----------
@@ -184,7 +186,7 @@ const HOPG=[...HOPT.lande.flatMap(a=>Object.keys(NEDFORM[a]).map(t=>[a,t,t==='hu
 function hopPort(a,til){hopUdoed=1;for(let n=0;n<4;n++){hopTil(a,0);const q=G.gates.find(q=>q.til===til&&(til!=='hule'||q.ned)&&(!LAND[til]&&til!=='camp'||q.vej)),R=q&&q.vej?q.vejR:null;if(!q)continue;let b=null,m=99;for(let y=R?-5:0;y<6;y++)for(let x=R?-5:0;x<6;x++){const o={x:(q.x|0)+x+.5,y:(q.y|0)+y+.5},d=R?Math.hypot(x-R[0]*3,y-R[1]*3):Math.hypot(x-2,y-2);if(d<m&&dist(o,q)>1.9&&fri4(o.x,o.y)&&(til==='hule'||naa(o.x,o.y))){m=d;b=o}}
     if(!b)continue;q.skjult=0;q.klar=0;G.p.x=b.x;G.p.y=b.y;G.p.a=Math.atan2(q.y-b.y,q.x-b.x);G.foes=G.foes.filter(e=>dist(e,b)>9);if(window.GFX&&GFX.igen)GFX.igen();toast('Gå selv ind, hvis du vil se, hvor den fører hen','Du kan ikke dø, og intet bliver gemt','#ffb84d');return true}return false}
 function hopGVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: se nedgangene')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, der ikke kan dø, og intet bliver gemt. Din egen helt venter uændret.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPG.map(([a,t,n,g],i)=>(i&&HOPG[i-1][3]===g?'':`<h3 style="flex:1 0 100%;grid-column:1/-1;margin:10px 0 0">${g}</h3>`)+`<button data-hopg="${a},${t}"><b>${n}</b><span>${AREAS[a].n}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
-const optHG=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopg">Test: se nedgangene</button>`+(optHG?optHG():'');
+const optHG=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopg">Test: se nedgangene</button>`+(optHG?optHG():'');
 const uiHG=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopg'){SFX.ui();hopGVindue();return true}
   if(d.hopg){const[a,t]=d.hopg.split(',');SFX.ui();hopPort(a,t);return true}
@@ -197,7 +199,7 @@ function hopLejr(k){hopLevel(H.cls,30);Object.assign(H,{kills:6200,byK:6200,save
   const o=G.pletter.find(p=>p.id==='plet_statue');let b=null,m=99;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const q={x:(o.x+i|0)+.5,y:(o.y+j|0)+.5},d=dist(q,{x:o.x-.6,y:o.y+.4});if(open(q.x,q.y)&&d<m&&!G.npcs.some(n=>dist(n,q)<1)){m=d;b=q}}
   if(b){G.p.x=b.x;G.p.y=b.y}toast('Statuen står lige ved siden af dig','Tryk på den, og gå så ud ad porten','#ffb84d')}
 function hopLVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: lejren efter slutningen')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du ser lejren med en testhelt, der har klaret historien, og intet bliver gemt. Din egen helt venter uændret.</p><div class="rejs" style="grid-column:1/-1;padding:0">${Object.keys(HOPSL).map(k=>`<button data-hoplejr="${k}"><b>${HOPSL[k][0]}</b><span>${HOPSL[k][1]}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
-const optHL2=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hoplejr">Test: lejren efter slutningen</button>`+(optHL2?optHL2():'');
+const optHL2=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hoplejr">Test: lejren efter slutningen</button>`+(optHL2?optHL2():'');
 const uiHL2=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hoplejr'){SFX.ui();hopLVindue();return true}
   if(d.hoplejr){SFX.ui();hopLejr(d.hoplejr);return true}
@@ -213,7 +215,7 @@ function hopRavn(n,glip,glemt){const foer=iHop()&&n<0?ravnRens(DB.ravn):null,cls
   saet();G.p=null;G.mode='load';go('camp',0);G.p.hp=S.hp;G.p.mp=S.mp;toast('Du spiller med en testhelt','Den bliver ikke gemt','#ffb84d')}
 function hopRVindue(){show('way');const k=(v,a,b)=>`<button data-hopr="${v}"><b>${a}</b><span>${b}</span></button>`,g=ravnGuld;
   $('way').innerHTML=`<div class="panel big">${head('Test: ravnens daglige bonus')}<div class="dif" role="group" aria-label="Heltens niveau">${HOPR.niv.map(l=>`<button data-hoprl="${l}" class="${l===hopRlv?'on':''}">${l?'Niveau '+l:'Mit eget'}</button>`).join('')}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, og intet bliver gemt. Tryk på en dag, så flyver ravnen ind med det, den har med den dag. Din egen bonus er urørt.</p><div class="rejs" style="grid-column:1/-1;padding:0">${[1,2,3,4,5,6].map(n=>k(n,'Dag '+n,fmt(g(n))+' guld')).join('')}${k(7,'Dag 7','Alle syv dage i streg')}${k('7,1','Dag 7','Med en glemt dag undervejs')}${k('4,0,1','Du glemte en dag','Fra dag 5 tilbage til dag 4')}${k(-1,'Næste dag','Efter den, du lige har taget')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
-const optHR=window.extraOpt;window.extraOpt=()=>`<button class="btn" data-do="hopr">Test: ravnens bonus</button>`+(optHR?optHR():'');
+const optHR=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopr">Test: ravnens bonus</button>`+(optHR?optHR():'');
 const uiHR=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopr'){SFX.ui();hopRVindue();return true}
   if(d.hoprl){SFX.ui();hopRlv=+d.hoprl;hopRVindue();return true}
@@ -224,7 +226,7 @@ const uiHR=window.uiHook;window.uiHook=(b,d)=>{
    Lavet 28. december til DOGN.lejr, så man kan se alle fire slags lys uden at vente et døgn. Den sætter kun klokken i DOGNK.time, og intet gemmes. Væk sammen med resten af filen. */
 const HOPD=[[7,'Morgen','Klokken 7'],[13,'Dag','Klokken 13'],[18.5,'Skumring','Klokken halv syv'],[22,'Nat','Klokken 22'],['','Min egen tid','Som på din telefon']],hopDtid=DOGNK.time;let hopDnu='';
 function hopDVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: døgnet i lejren')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Vælg, hvad klokken er i lejren. Det gælder, til du lukker spillet eller vælger din egen tid. Din helt bliver ikke rørt.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPD.map(([t,n,k])=>`<button data-hopd="${t}"${hopDnu===t?' class="on"':''}><b>${n}</b><span>${k}</span></button>`).join('')}</div></div></div>`}
-const optHD=window.extraOpt;window.extraOpt=()=>(ditDogn()?'<button class="btn" data-do="hopd">Test: døgnet i lejren</button>':'')+(optHD?optHD():'');
+const optHD=window.testOpt;window.testOpt=()=>(ditDogn()?'<button class="btn" data-do="hopd">Test: døgnet i lejren</button>':'')+(optHD?optHD():'');
 const uiHD=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopd'){SFX.ui();hopDVindue();return true}
   if(d.hopd!==undefined){SFX.ui();const t=hopDnu=d.hopd===''?'':+d.hopd;DOGNK.time=t===''?hopDtid:()=>t;closeAll();return true}

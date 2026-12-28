@@ -1,4 +1,4 @@
-/* DREADKNELL: heltens fodaftryk i sne og sand. De kan slås fra under Spil, Skærm (DB.opt.fodspor).
+/* DREADKNELL: heltens fodaftryk i sne og sand. De kan slås fra under Spil, Grafik (DB.opt.fodspor).
    Hvert aftryk sættes dér, hvor heltens egen fod lander, læst fra figurens skelet, så det passer til løb, gang, slag og alle fem helte. Et rul trækker en rende.
    Aftrykkene ligger i ét net på grafikkortet og lægges oven på jorden ved at gange den mørkere og lysere. Derfor følger de selv skygger, fakler, dag og nat.
    Jorden siger, om der er sne eller sand (SAET i verden3d.js), og aftrykket ses kun dér, hvor sneen eller sandet faktisk ligger, ikke på is, fliser eller træ.
@@ -49,7 +49,7 @@ function saetAftryk(x,y,a,s){const i=n++%AFTRYK.antal;brugt=Math.min(AFTRYK.anta
 /* kaldes fra gfx.js, når helten er tegnet. G er den samme hele tiden, så et nyt sted kendes på, at banen (G.g) er en ny. c er figuren, eller ingenting, når helten er i en anden skikkelse */
 function helt(c,p,G,dt){if(window.KLIP&&KLIP.aaben)return;
   if(bane!==G.g){bane=G.g;fod=rul=null;n=brugt=0;if(net){net.geometry.instanceCount=0;net.visible=false}}
-  const k=aftrykSlags(G.theme),K=AFTRYK[k];if(!K)return;if(DB.opt.fodspor===false){if(net)net.visible=false;n=brugt=0;fod=rul=null;return}if(!net)bygAftryk();net.visible=true;U.uSandet.value=k==='sand'?1:0;U.uLiv.value=K.liv;U.uDyb.value=K.dybde;
+  const k=aftrykSlags(G.theme),K=AFTRYK[k];if(!K)return;if(!grafDel('fodspor')){if(net)net.visible=false;n=brugt=0;fod=rul=null;return}if(!net)bygAftryk();net.visible=true;U.uSandet.value=k==='sand'?1:0;U.uLiv.value=K.liv;U.uDyb.value=K.dybde;
   ur+=dt/(k==='sne'&&vejret()==='sne'?K.falder:1);U.uNu.value=ur;
   if(!net.userData.v){net.userData.v=1;net.onAfterRender=()=>{P.clearUpdateRanges();D.clearUpdateRanges()}}
   if(!c||!c.bn||!c.g.visible||p.dead||p.ligger>0||p.hojt>0||dt<=0){fod=null;return}

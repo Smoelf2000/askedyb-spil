@@ -510,13 +510,22 @@ Spillet gemmer selv. Du kan stoppe når som helst.|O jogo salva sozinho. Você p
 Nyt|Novo
 Grafik|Gráficos
 Automatisk|Automático
-Flot|Alto
 Mellem|Médio
-Let|Baixo
+Flydende|Fluido
+Balance|Equilibrado
+Flot|Bonito
+Måler din telefon og vælger selv|Mede seu celular e escolhe por você
+Kører lettest og sparer på batteriet|O mais leve, poupa bateria
+Næsten lige så flot, men lettere at køre|Quase tão bonito, mas mais leve
+Alt er slået til|Tudo está ligado
+Lige nu:|Agora:
+Gnister og dis|Faíscas e névoa
+Fjender og farefelter er lige tydelige på dem alle.|Os inimigos e as zonas de perigo ficam igualmente visíveis em todos.
 Kamera|Câmera
 Tæt|Perto
 Langt|Longe
 Sprog|Idioma
+Styring|Controles
 Du kan ikke gå uden våben|Você não pode andar sem arma
 1 ting er smadret|1 item destruído
 {0} ting er smadret|{0} itens destruídos
@@ -4444,6 +4453,7 @@ Telefonen er fuld|O celular está cheio
 Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Não dá para salvar seu herói. Apague algo do celular e abra o jogo de novo
 Se den i brug|Ver em ação
 Uden valg|Sem escolha
+Afspil klippet|Reproduzir o clipe
 Luk klippet|Fechar o clipe
 Uden|Sem
 Med|Com
