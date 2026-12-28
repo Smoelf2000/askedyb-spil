@@ -102,7 +102,7 @@ const askeHome=()=>qdone('m1')||(H.open.kloster||0)>1;
 /* valg, der venter på, at man selv går hen og træffer dem */
 const choices=()=>STORY.filter(q=>q.valg&&qdone(q.id)&&!(H.ch||{})[q.id]);
 const active=()=>SIDE.filter(q=>{const s=H.q[q.id];return!!s&&s.s===1&&!s.vent});   // dem, der er i gang. Højst tre i alt med historien (FOKUS i fokus.js), resten venter
-const canTake=q=>!q.land&&!rolig()&&!(q.naar&&!q.naar())&&!(H.q[q.id]||{}).s&&!(q.folk&&folk(q.folk))&&(!q.open||H.open[q.open]>0)&&(!q.need||qdone(q.need)||q.free&&(q.need==='m1'?askeHome():!!H.open.glod));
+const canTake=q=>!q.land&&!koebSpaer(q)&&!rolig()&&!(q.naar&&!q.naar())&&!(H.q[q.id]||{}).s&&!(q.folk&&folk(q.folk))&&(!q.open||H.open[q.open]>0)&&(!q.need||qdone(q.need)||q.free&&(q.need==='m1'?askeHome():!!H.open.glod));
 const offers=who=>SIDE.filter(q=>q.who===who&&(q.foerst||!fyldt())&&canTake(q)).sort((a,b)=>passer(a)-passer(b)).slice(0,1);   // én fra hver, og kun når der er plads
 const where=q=>q.a?(q.a==='camp'?'lejren':AREAS[q.a].floors[q.f].n):'';
 const need=q=>q.type==='touch'||q.type==='drop'||q.type==='ev'?q.num:1;
