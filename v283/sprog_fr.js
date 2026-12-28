@@ -5950,6 +5950,7 @@ Hønsene vinder altid.|Les poules gagnent toujours.
 En gammel støvle|Une vieille botte
 Den anden støvle|L'autre botte
 Det umage par|La Paire Dépareillée
+Den er til venstre fod.|C'est une botte de pied gauche.
 De er begge til venstre fod.|Ce sont deux bottes de pied gauche.
 Den ramte bunden. Kast en til.|Elle a touché le fond. Jettes-en une autre.
 Du bliver ved. Det gør jeg også.|Tu continues. Moi aussi.

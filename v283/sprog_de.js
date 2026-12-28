@@ -5954,6 +5954,7 @@ Hønsene vinder altid.|Die Hühner gewinnen immer.
 En gammel støvle|Ein alter Stiefel
 Den anden støvle|Der andere Stiefel
 Det umage par|Das ungleiche Paar
+Den er til venstre fod.|Er ist für den linken Fuß.
 De er begge til venstre fod.|Beide sind für den linken Fuß.
 Den ramte bunden. Kast en til.|Sie ist unten angekommen. Wirf noch eine.
 Du bliver ved. Det gør jeg også.|Du machst weiter. Ich auch.

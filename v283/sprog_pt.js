@@ -5947,6 +5947,7 @@ Hønsene vinder altid.|As galinhas sempre vencem.
 En gammel støvle|Uma bota velha
 Den anden støvle|A outra bota
 Det umage par|O Par Descasado
+Den er til venstre fod.|É do pé esquerdo.
 De er begge til venstre fod.|As duas são do pé esquerdo.
 Den ramte bunden. Kast en til.|Ela bateu no fundo. Jogue mais uma.
 Du bliver ved. Det gør jeg også.|Você continua. Eu também.

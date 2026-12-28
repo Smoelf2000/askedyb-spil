@@ -53,7 +53,11 @@ function dukkeIgen(e,d){const p=G.p,B=AEG.dukke,I=e.igen,[x,y]=DUKKE.sted;I.t+=d
 let stNaeste=0;   // testknappen: den næste, der bider, er en støvle
 const stoevleBid=()=>{const s=aeg().st||0,B=AEG.stoevle;return s<2&&!H.laan&&(stNaeste>0||(H.tael.fisk||0)>=B.fra&&R()<B.chance)};
 const umagePar=()=>({k:'b',ic:'boot',b:'Rejsestøvler',q:0,n:'Det umage par',lv:1,s:{arm:1},so:[],up:0,laas:1,umage:1});
-function stoevleOp(){const p=G.p,A=aeg();A.st=(A.st||0)+1;if(stNaeste>0)stNaeste--;SFX.item();if(A.st<2)say(p,'En gammel støvle','#c9a868',18,2.1);else{say(p,'Den anden støvle','#c9a868',18,2.1);drop(p,{item:umagePar()});const l=G.loot[G.loot.length-1];l.x=p.x;l.y=p.y}persist()}
+function stoevleOp(){const p=G.p,A=aeg();A.st=(A.st||0)+1;if(stNaeste>0)stNaeste--;SFX.item();if(A.st<2)say(p,'En gammel støvle','#c9a868',18,2.1);else{say(p,'Den anden støvle','#c9a868',18,2.1);const i=umagePar();if(plads(i))giv(i);else{drop(p,{item:i});const l=G.loot[G.loot.length-1];l.x=p.x;l.y=p.y}}persist()}
+/* den første støvle har sin egen plads i tasken lige efter fiskene, til den anden er fundet. Den fylder ikke noget */
+const enStoevle=()=>(H.aeg||{}).st===1;
+const stoevlePlads=valgt=>enStoevle()?`<button class="it q0${valgt?' sel':''}" data-i="stoevle" style="--q:${QC[0]}" aria-label="En gammel støvle"><img src="${img(umagePar())}" alt=""><b>1</b></button>`:'';
+const stoevleInfo=()=>'<h3>En gammel støvle</h3><p class="hint">Den er til venstre fod.</p>';
 
 /* ---------- Klokken ved midnat ---------- */
 let midnatD='',midnatN=0,midnatT=0;

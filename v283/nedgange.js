@@ -4,7 +4,7 @@
    2. FORMEN følger landet (NEDFORM): [navn på figuren i nedting.js, hvad der ellers hører til]. Et land uden en linje har de gamle buer. Et nyt land er en linje her og en figur i nedting.js; intet sted i landene skal ændres.
    3. PLADSEN: nedgangen står skråt, så man ser lige ned ad trappen, og kan stilles hvor som helst. NEDC er de felter, den spærrer. Er der ikke plads, hvor en tilfældig hule er lagt, rykker den hen til det nærmeste sted med plads (nedRyk).
       Hullet i jorden er kun en tegning: gulvet, og havet under det, tegnes ikke inden for NEDMAAL (uHul i gfx.js og bund.js), og skakten bliver tegnet nedenunder.
-   En skjult hule får først sit hul og spærrer først sine felter, når den er fundet. Prøves i tools/t-nedgange.js; se dem alle med Menu, Spil, "Test: se nedgangene" (hop.js). */
+   En skjult hule får først sit hul og spærrer først sine felter, når den er fundet. Prøves i tools/t-nedgange.js; hop.js har en side med dem alle. */
 const PORTF={
   land:{c:[.42,.7,1],hex:'#8fb8ff',tx:'#c4d8ff',lc:0x7ab0ff},
   ned:{c:[.16,1,.52],hex:'#5fe39a',tx:'#b4f5cd',lc:0x3affa0},

@@ -5946,6 +5946,7 @@ Hønsene vinder altid.|Las gallinas siempre ganan.
 En gammel støvle|Una bota vieja
 Den anden støvle|La otra bota
 Det umage par|El Par Desparejado
+Den er til venstre fod.|Es del pie izquierdo.
 De er begge til venstre fod.|Las dos son del pie izquierdo.
 Den ramte bunden. Kast en til.|Llegó al fondo. Echa otra.
 Du bliver ved. Det gør jeg også.|Tú sigues. Yo también.
