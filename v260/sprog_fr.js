@@ -5908,6 +5908,7 @@ en magisk ting|un objet magique
 en sjælden ting|un objet rare
 en unik ting|un objet unique
 Lejren følger døgnet hos dig|Le camp suit l'heure de chez toi
+Fodspor i sne og sand|Traces de pas dans la neige et le sable
 Hvil til det bliver lyst ude i landene|Se reposer jusqu'au matin dans les contrées
 Hvil til det bliver nat ude i landene|Se reposer jusqu'à la nuit dans les contrées
 Morgen ude i landene|Matin dans les contrées

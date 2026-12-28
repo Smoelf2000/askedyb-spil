@@ -9,7 +9,7 @@ const KAMPHOOK=[],kampHook=f=>{HOOK.push(f);KAMPHOOK.push(f)};
 /* gfx.js har sit eget H (skærmens højde) og bruger disse to */
 const H_=()=>H,saetH=h=>{H=h};
 let G={mode:'title',t:0},H=null,S=null,C=null,shake=0,stop=0;
-const DB={v:2,heroes:{},last:null,opt:{mute:false,vol:.7,music:.5,numbers:true,shake:true,guide:true,lys:.5,omg:.5,tale:1,film:true,laes:false,fort:true,dogn:true}};
+const DB={v:2,heroes:{},last:null,opt:{mute:false,vol:.7,music:.5,numbers:true,shake:true,guide:true,lys:.5,omg:.5,tale:1,film:true,laes:false,fort:true,dogn:true,fodspor:true}};
 
 /* ---------- Helt ---------- */
 function newHero(cls){const c=CLS[cls],h={cls,v:HV,lvl:1,xp:0,gold:0,pots:BAL.potion.start,at:{...c.base},ap:0,sp:0,selv:0,fund:null,sk:{[c.sk.find(s=>s.use).id]:1},slots:[c.sk.find(s=>s.use).id,null,null],ult:0,mod:{},gear:{},bag:[],kills:0,time:0,deaths:0,rev:{trin:0,bedst:0,antal:0,tid:0},anf:0,tael:{},folk:{},minde:{},dus:[],svend:null,svende:{},look:{},form:null,former:{},formNy:{},valg:{},gaveK:0,film:{},rival:{ro:2},rivaler:0,ryddet:{},falsk:0,byGl:0,byg:{},byF:{},byS:0,byK:0,nyt:null,dag:null,dagN:0,festN:0,vaeg:[],kiste:[],kisteN:0,ur:DOGN.start,bog:{},bedr:{},hrang:0,titel:'',mest:{n:0,g:{}},hemm:{rum:0,gaader:0,skatte:0,kort:[],sjael:{},sten:{}},stoev:0,kraft:[],sted:{},open:{kloster:0,glod:0,dyb:0},best:0,boss:{},met:{},q:{}};

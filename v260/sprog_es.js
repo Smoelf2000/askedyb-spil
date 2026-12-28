@@ -5904,6 +5904,7 @@ en magisk ting|un objeto mágico
 en sjælden ting|un objeto raro
 en unik ting|un objeto único
 Lejren følger døgnet hos dig|El campamento sigue tu hora del día
+Fodspor i sne og sand|Huellas en la nieve y la arena
 Hvil til det bliver lyst ude i landene|Descansar hasta que amanezca en las tierras
 Hvil til det bliver nat ude i landene|Descansar hasta que anochezca en las tierras
 Morgen ude i landene|Amanece en las tierras

@@ -5912,6 +5912,7 @@ en magisk ting|ein magischer Gegenstand
 en sjælden ting|ein seltener Gegenstand
 en unik ting|ein einzigartiger Gegenstand
 Lejren følger døgnet hos dig|Lager folgt deiner Tageszeit
+Fodspor i sne og sand|Fußspuren in Schnee und Sand
 Hvil til det bliver lyst ude i landene|Ruhe, bis es in den Ländern hell wird
 Hvil til det bliver nat ude i landene|Ruhe, bis es in den Ländern Nacht wird
 Morgen ude i landene|Morgen in den Ländern
