@@ -102,7 +102,8 @@ let sprogNr=0;
 function sprog(v){if(!SPROGE[v])v='en';const nr=++sprogNr;if(sprogKlar(v)){sprogSaet(v);return Promise.resolve(1)}return sprogHent(v).then(()=>{if(nr!==sprogNr)return 0;sprogSaet(v);return 1})}
 /* ved start: kan ordlisten ikke hentes, står spillet på engelsk, til den kan */
 const sprogStart=(v,n=0)=>sprog(v).catch(()=>{sprogSaet('en');if(n<20)setTimeout(()=>{if(sprogNu()===v&&SPROG!==v)sprogStart(v,n+1)},Math.min(60e3,4e3*(n+1)))});
-/* det valgte sprog. Er der ikke valgt et endnu, er det dansk for den, der allerede har en helt, og ellers telefonens eget sprog eller engelsk. En browser, der styres af en prøve, står på dansk */
-function sprogGaet(){if(navigator.webdriver||Object.values(DB.heroes).some(h=>h&&!h.proeve))return'da';
-  for(const l of navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']){const k=String(l).slice(0,2).toLowerCase();if(SPROGE[k])return k}return'en'}
+/* det valgte sprog. Er der ikke valgt et, er det engelsk, uanset telefonens sprog, og dansk for den, der allerede har en helt. En browser, der styres af en prøve, står på dansk */
+const harHelt=()=>Object.values(DB.heroes).some(h=>h&&!h.proeve),sprogGaet=()=>navigator.webdriver||harHelt()?'da':'en';
+/* ved start. opt.sprogV siger, at sproget er spillerens eget. Udgaverne v256 til v282 gættede på telefonens sprog; er det gættet, og er der ingen helt endnu, bliver det engelsk */
+function sprogFoerst(){const o=DB.opt;if(harHelt())o.sprogV=1;else if(!o.sprogV&&o.sprog)o.sprog='en';return sprogNu()}
 const sprogNu=()=>SPROGE[DB.opt.sprog]?DB.opt.sprog:DB.opt.sprog=sprogGaet();

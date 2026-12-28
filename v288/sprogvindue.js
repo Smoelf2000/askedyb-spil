@@ -6,7 +6,7 @@ let sprogFra='',sprogVenter='';
 /* knapperne til vinduet og menuen, og knappen på forsiden */
 const sprogKnapper=()=>{const v=sprogVenter||sprogNu();return`<div class="sprogg">${Object.entries(SPROGE).map(([k,n])=>`<button class="btn alt${k===v?' on':''}${k===sprogVenter?' venter':''}" data-sprog="${k}" lang="${k}" aria-pressed="${k===v}"><span data-tr>${n}</span></button>`).join('')}</div><p class="hint">Stemmerne er på engelsk.</p>`};
 
-const sprogKnap=()=>`<div class="seg"><button data-f="sprog" aria-label="Sprog">${GLOBUS}<span data-tr>${SPROGE[sprogNu()]}</span></button></div>`;
+const sprogKnap=()=>`<div class="seg"><button data-f="sprog" aria-label="Sprog">${GLOBUS}<span data-tr>${SPROGE[sprogNu()].replace(/ \(.*/,'')}</span></button></div>`;
 function tegnSprog(){tegnVindue('sprogv',`<div class="panel big sprogp">${head('Sprog')}${sprogKnapper()}</div>`)}
 function sprogVindue(fra=''){sprogFra=fra;sprogVenter='';show('sprogv');tegnSprog()}
 /* tilbage til det sted, man kom fra: forsiden eller Indstillinger */
@@ -14,7 +14,7 @@ function sprogLuk(){sprogVenter='';if(sprogFra==='front')title();else menu('opt'
 /* ordlisten til et nyt sprog hentes først, når det vælges. Kan den ikke hentes, bliver det gamle sprog */
 async function nytSprog(v){if(!SPROGE[v]||v===sprogNu()&&SPROG===v&&!sprogVenter)return;SFX.ui();sprogVenter=v;const vis=()=>{if(!$('sprogv').hidden)tegnSprog();else if(!$('menu').hidden&&tab==='opt'&&optFane==='sprog')draw()};if(!sprogKlar(v))vis();
   try{if(!await sprog(v))return}catch(e){if(sprogVenter!==v)return;sprogVenter='';vis();return toast('Sproget kunne ikke hentes','Prøv igen med net','#ff9a7a')}
-  sprogVenter='';DB.opt.sprog=v;last={};persist();vis()}
+  sprogVenter='';DB.opt.sprog=v;DB.opt.sprogV=1;last={};persist();vis()}
 const uiSp=window.uiHook;window.uiHook=(b,d)=>{if(d.sprog){nytSprog(d.sprog);return true}if(d.do==='tekstfejl'){SFX.ui();tekstFejl();return true}return uiSp?uiSp(b,d):false};
 document.addEventListener('click',e=>{const b=e.target.closest('#sprogv button');if(!b)return;e.stopPropagation();if(b.dataset.sprog)return nytSprog(b.dataset.sprog);SFX.ui();sprogLuk()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sprogv').hidden){e.stopPropagation();sprogLuk()}},true);

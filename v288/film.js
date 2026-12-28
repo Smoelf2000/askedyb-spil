@@ -66,9 +66,9 @@ const bagHelt=(frem,h,hv,el,az=0,o={})=>({x:G.p.x-frem*.7071,y:G.p.y-frem*.7071,
 const gaarF=kaempeGaar;kaempeGaar=function(){if(FILM||!filmTil()||!iStart()||G.vandrer)return gaarF();const V=vandrNy();V.afbrudt=1;if(taleR&&taleR.fuld){tales=[];telling()}   // det, der er læst, kommer ikke igen efter scenen
  
   UDSYN.banke(G.p,[[62,-20,5,26,8,.75,.5],[58,22,5,28,9,.7,.6],[40,2,3,20,4.5,.6,.9],[30,-16,2.4,15,3.6,.55,1.1],[26,16,2.2,14,3.2,.5,1.2],[15,-6,1.4,10,1.8,.3,1.6]]);
-  filmStart({hvem:'stemme',udsyn:'storm',vr:62,hver:d=>{vandrTik(V,d);filmSe(V.x,V.y,d)},klip:[{l:1.5,fra:'hjem',til:()=>bagHelt(8,3.7,14,-7,-8,{til:-2.6}),ord:''},
-    {l:4.4,fra:()=>bagHelt(8,3.7,14,-7,-8,{til:-2.6}),til:()=>bagHelt(8,4.3,12.6,-9,2,{til:-2.2}),sig:[[STARTT.ord[1],'stemme']],ord:`<b class="fj">${esc(tr('Stemmen'))}</b> ${esc(tr(STARTT.ord[1]))}`},
-    {l:1.1,fra:()=>bagHelt(8,4.3,12.6,-9,2,{til:-2.2}),til:'hjem',ord:''}]})};
+  filmStart({hvem:'stemme',udsyn:'storm',vr:62,hver:d=>{vandrTik(V,d);filmSe(V.x,V.y,d)},klip:[{l:1.5,fra:'hjem',til:()=>bagHelt(8,4.3,14,-9,-8,{til:-2.6}),ord:''},
+    {l:4.4,fra:()=>bagHelt(8,4.3,14,-9,-8,{til:-2.6}),til:()=>bagHelt(8,4.55,13,-10,2,{til:-2.2}),sig:[[STARTT.ord[1],'stemme']],ord:`<b class="fj">${esc(tr('Stemmen'))}</b> ${esc(tr(STARTT.ord[1]))}`},
+    {l:1.1,fra:()=>bagHelt(8,4.55,13,-10,2,{til:-2.2}),til:'hjem',ord:''}]})};
 /* fortælleren siger sin linje bagefter, mens man går videre, så den går ikke tabt, når man springer over */
 const vejF=udsigtVej;udsigtVej=function(){if(FILM||!filmTil())return vejF();const U=G.udsigt={t:0,kig:0,x:G.p.x,y:G.p.y,film:1},p0={x:G.p.x,y:G.p.y},maal=[G.p.x-46,G.p.y-30];SFX.vindstoed&&SFX.vindstoed();
   UDSYN.banke(G.p,[[58,-22,5,24,6,.6,.35],[56,16,4.5,26,6,.65,.4],[46,-4,3,24,3.6,.5,.6],[34,15,2.2,15,2.6,.4,.8],[28,-14,2,14,2.4,.35,.9]]);

@@ -45,7 +45,7 @@ HOOK.push((t,d)=>{if(!H||!iStorm())return;const p=G.p;
 
 /* ---------- Kæmpen i det fjerne: Klokkekolossen, som man møder på Klokkeskrænten ved Gravmarken ---------- */
 /* Den går bag klitterne, mens kameraet sænker sig lidt. Her er det uden film (den er slået fra): man kan gå videre imens, og et slag eller en fjende retter det op med det samme */
-const VANDR={tid:12,fra:[-3,24],til:[18,-10],kam:6.6,skridt:1.7,s:2.2};   // s: hvor stor han er i forhold til den figur, man møder
+const VANDR={tid:12,fra:[-3,24],til:[18,-10],kam:6.6,skridt:1.7,s:1.9};   // s: hvor stor han er i forhold til den figur, man møder
 function vandrNy(){H.saaKolos=1;return G.vandrer={t:0,x:VANDR.fra[0],y:VANDR.fra[1],a:Math.atan2(VANDR.til[0]-VANDR.fra[0],VANDR.til[1]-VANDR.fra[1]),n:0,kig:0,gang:.35,s:VANDR.s,sk:Math.hypot(VANDR.til[0]-VANDR.fra[0],VANDR.til[1]-VANDR.fra[1])/VANDR.tid*VANDR.skridt}}
 let kaempeGaar=function(){if(!iStart()||G.vandrer)return;vandrNy();later(1.1,()=>taleHer('Stemmen','stemme',STARTT.ord[1],1),1)};   // film.js gør det til en scene
 /* et stykke af hans vej. Svarer med, hvor langt han er: 1 er forbi */
