@@ -904,7 +904,6 @@ Frie evner|Free skills
 Fæld den|Slay it
 Ny etage|New floor
 Drejer din skærm|Turn your screen
-{0} billeder/s, lavest {1}, {2}|{0} frames/s, lowest {1}, {2}
 +1 evnepoint|+1 skill point
 +{0} evnepoint|+{0} skill points
 +1 eliksir|+1 potion
@@ -6036,4 +6035,10 @@ Klokken 13|1 pm
 Klokken halv syv|Half past six
 Klokken 22|10 pm
 Min egen tid|My own time
-Som på din telefon|As on your phone`;
+Som på din telefon|As on your phone
+Test: fodspor i sne|Test: footprints in snow
+Test: fodspor i sand|Test: footprints in sand
+Løb og rul, og se dig tilbage|Run and roll, then look behind you
+Du spiller med en testhelt, og intet bliver gemt|You are playing with a test hero, and nothing is saved
+Fodsporene er slået fra|Footprints are turned off
+Slå dem til under Spil, Grafik|Turn them on under Game, Graphics`;

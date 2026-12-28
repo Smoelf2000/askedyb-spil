@@ -909,7 +909,6 @@ Frie evner|Compétences gratuites
 Fæld den|Abats-le
 Ny etage|Nouvel étage
 Drejer din skærm|Tourne ton écran
-{0} billeder/s, lavest {1}, {2}|{0} images/s, minimum {1}, {2}
 +1 evnepoint|+1 point de compétence
 +{0} evnepoint|+{0} points de compétence
 +1 eliksir|+1 potion

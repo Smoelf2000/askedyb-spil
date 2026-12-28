@@ -231,3 +231,14 @@ const uiHD=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopd'){SFX.ui();hopDVindue();return true}
   if(d.hopd!==undefined){SFX.ui();const t=hopDnu=d.hopd===''?'':+d.hopd;DOGNK.time=t===''?hopDtid:()=>t;closeAll();return true}
   return uiHD?uiHD(b,d):false};
+
+/* ---------- Test: fodspor ----------
+   Lavet 28. december til fodaftryk.js. Stiller prøvehelten midt på det største åbne stykke jord i Hvidvidden eller Det store sand, om dagen, i klart vejr og uden fjender tæt på. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+const HOPFOD={vidde:'Test: fodspor i sne',oerken:'Test: fodspor i sand'},HOPFR={r:7,fri:18,ur:.3,vejr:240};
+function hopFod(a){hopUdoed=1;hopTil(a,0);H.ur=HOPFR.ur;himmel[a]={k:'klar',t:HOPFR.vejr};let b=null,m=-1;const R=HOPFR.r;
+  for(let y=R+2;y<N-R-2;y+=2)for(let x=R+2;x<N-R-2;x+=2){if(!naa(x+.5,y+.5)||!fri4(x+.5,y+.5)||dist({x,y},G.way)<8||G.gates.some(q=>dist({x,y},q)<R+2))continue;
+    let n=0;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++)if(i*i+j*j<=R*R&&aftrykHer(G,x+i,y+j))n++;if(n>m){m=n;b={x:x+.5,y:y+.5}}}
+  if(b){G.p.x=b.x;G.p.y=b.y}G.foes=G.foes.filter(e=>dist(e,G.p)>HOPFR.fri);if(window.GFX&&GFX.igen)GFX.igen();
+  if(grafDel('fodspor'))toast('Løb og rul, og se dig tilbage','Du spiller med en testhelt, og intet bliver gemt','#ffb84d');else toast('Fodsporene er slået fra','Slå dem til under Spil, Grafik','#ffb84d')}
+const optHFo=window.testOpt;window.testOpt=()=>Object.keys(HOPFOD).map(a=>`<button class="btn" data-hopfod="${a}">${HOPFOD[a]}</button>`).join('')+(optHFo?optHFo():'');
+const uiHFo=window.uiHook;window.uiHook=(b,d)=>{if(d.hopfod){SFX.ui();hopFod(d.hopfod);return true}return uiHFo?uiHFo(b,d):false};

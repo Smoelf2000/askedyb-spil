@@ -906,7 +906,6 @@ Frie evner|Habilidades grátis
 Fæld den|Derrote-o
 Ny etage|Novo andar
 Drejer din skærm|Gire a tela
-{0} billeder/s, lavest {1}, {2}|{0} quadros/s, mínimo {1}, {2}
 +1 evnepoint|+1 ponto de habilidade
 +{0} evnepoint|+{0} pontos de habilidade
 +1 eliksir|+1 poção

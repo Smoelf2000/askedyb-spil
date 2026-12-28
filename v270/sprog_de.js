@@ -913,7 +913,6 @@ Frie evner|Freie Fertigkeiten
 Fæld den|Besiege es
 Ny etage|Neue Etage
 Drejer din skærm|Dreh deinen Bildschirm
-{0} billeder/s, lavest {1}, {2}|{0} Bilder/s, niedrigster Wert {1}, {2}
 +1 evnepoint|+1 Fertigkeitspunkt
 +{0} evnepoint|+{0} Fertigkeitspunkte
 +1 eliksir|+1 Trank
