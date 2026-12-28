@@ -42,8 +42,8 @@ function falkTid(p,dt){
     if(f.st==='dyk'){const e=f.e,d=dist(e,f)||.01,v=FALKJ.fart*dt;f.t+=dt;if(d<v+.35||f.t>.8){f.x=e.x;f.y=e.y;f.h=.95;ramFalk(f)}else{f.x+=(e.x-f.x)/d*v;f.y+=(e.y-f.y)/d*v;f.h+=(.95-f.h)*(1-Math.exp(-dt*9));f.a=Math.atan2(e.y-f.y,e.x-f.x)}f.slag=.15;return}
     if(f.runde>0){f.runde-=dt;f.va+=dt*5.4;f.x=p.x+Math.cos(f.va)*2;f.y=p.y+Math.sin(f.va)*2;f.h+=(1.05-f.h)*(1-Math.exp(-dt*8));f.a=f.va+Math.PI/2;f.slag=.35;f.sid=0;crush(f.x,f.y,.5);if((f.t-=dt)<=0){f.t=.28;for(const e of omkring(p,2.75))hitFoe(e,f.rm,0,0,{w:.55})}return}
     if(f.st==='op'){f.x+=Math.cos(f.a)*7*dt;f.y+=Math.sin(f.a)*7*dt;f.h+=(FALKJ.h-f.h)*(1-Math.exp(-dt*6));f.slag=1;if((f.t-=dt)<=0)f.st='kreds';return}
-    f.cd-=dt;const hvil=!f.aand&&i===0&&!p.dead&&(G.safe?p.mv===0:p.ro>2.5);
-    if(hvil){const a=p.a-Math.PI/2,tx=p.x+Math.cos(a)*.21,ty=p.y+Math.sin(a)*.21,d=Math.hypot(tx-f.x,ty-f.y);if(f.sid||d<.12&&Math.abs(f.h-1.62)<.12){f.sid=1;f.x=tx;f.y=ty;f.h=1.62;f.a=p.a;f.slag=0;return}const k=1-Math.exp(-dt*6);f.x+=(tx-f.x)*k;f.y+=(ty-f.y)*k;f.h+=(1.62-f.h)*k;f.slag=1}
+    f.cd-=dt;const hvil=!f.aand&&i===0&&!p.dead&&(G.safe?p.mv===0:p.ro>2.5),hs=1.62-(p.hvilS||0)*.84;   // skulderen, også når hun sidder (hvil.js)
+    if(hvil){const a=p.a-Math.PI/2,tx=p.x+Math.cos(a)*.21,ty=p.y+Math.sin(a)*.21,d=Math.hypot(tx-f.x,ty-f.y);if(f.sid||d<.12&&Math.abs(f.h-hs)<.12){f.sid=1;f.x=tx;f.y=ty;f.h=hs;f.a=p.a;f.slag=0;return}const k=1-Math.exp(-dt*6);f.x+=(tx-f.x)*k;f.y+=(ty-f.y)*k;f.h+=(hs-f.h)*k;f.slag=1}
     else{f.sid=0;f.va+=dt*1.5;const v=f.va+i*2.2,k=1-Math.exp(-dt*4.2);f.x+=(p.x+Math.cos(v)*FALKJ.kreds-f.x)*k;f.y+=(p.y+Math.sin(v)*FALKJ.kreds-f.y)*k;f.h+=(FALKJ.h+Math.sin(G.t*2+i)*.15-f.h)*k;f.slag=.7;
       if(f.cd<=0&&!p.dead&&!G.safe){let e=null,b=FALKJ.syn;for(const q of omkring(p,FALKJ.syn))if(q.awake&&!(q.usyn>0)&&los(p,q)){const d=dist(q,f)-(q.maerk>0?2:0);if(d<b){b=d;e=q}}if(e)dyk(f,e,{mul:FALKJ.mul*(1+FALKJ.rang*rank('falk')),n:f.aand?1:S.pw.has('trefang')?2:1})}}
     if(Math.hypot(f.x-x0,f.y-y0)>.01)f.a=Math.atan2(f.y-y0,f.x-x0)})}

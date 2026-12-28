@@ -4,12 +4,11 @@ const LAES={leje:1,fart:.95,ventMest:9,
   folk:{stemme:[.25,.8],morvar:[.55,.82],boss:[.55,.82],kharn:[.3,.85],demon:[.3,.85],brok:[.65,.95],aske:[.9,.95],edda:[1.1,.88],ylva:[1.35,1],tove:[1.2,1.02],ulv:[.8,1.05],soldat:[.85,.9],fange:[1.25,1],
     ysra:[1.4,.75],lytter:[1.8,.7],skipper:[.45,.9],kolos:[.1,.7],rod:[.15,.65],slagge:[.1,.8],halvdan:[.85,1.05],signe:[1.25,1.05],agnes:[1.15,.95],torben:[.6,.9],passager:[1.5,.9]}};
 LAES.folk.rival=[.45,.9];LAES.folk.sune=[.75,1.1];LAES.folk.handler=[.7,.85];   // rivalen og købmanden på vejen (liv.js)
-const sprogNu=()=>DB.opt.sprog||'da';
 const taleSyn=()=>window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
 let laesNu=null,laesFri=0;
 /* den bedste stemme på det sprog, spillet står på. Telefonen kan være længe om at finde sine stemmer, så der spørges hver gang */
-function laesStemme(){const s=taleSyn();if(!s)return null;const l=sprogNu()==='en'?'en':'da',V=s.getVoices().filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(l));
-  const god=v=>(/enhanced|premium|natural|siri/i.test(v.name+v.voiceURI)?4:0)+(v.localService?2:0)+(/^(da-dk|en-gb)$/i.test(v.lang.replace('_','-'))?1:0);return V.sort((a,b)=>god(b)-god(a))[0]||null}
+function laesStemme(){const s=taleSyn();if(!s)return null;const l=SPROG,V=s.getVoices().filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(l));
+  const god=v=>(/enhanced|premium|natural|siri/i.test(v.name+v.voiceURI)?4:0)+(v.localService?2:0)+(/^(da-dk|en-gb|de-de|fr-fr|es-mx|pt-br)$/i.test(v.lang.replace('_','-'))?1:0);return V.sort((a,b)=>god(b)-god(a))[0]||null}
 const laesTil=()=>!!(DB.opt.laes&&!DB.opt.mute&&taleSyn());
 function laesStop(){const s=taleSyn();if(laesNu){laesNu=null;if(s)s.cancel()}laesDaemp(0)}
 const laesDaemp=til=>lydDaemp('laes',til);
@@ -30,6 +29,6 @@ const slutL=filmSlut;filmSlut=function(s){if(laesNu&&(s||FILM&&FILM.slut))laesSt
 document.addEventListener('pointerup',()=>{if(laesFri||!laesTil())return;laesFri=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;taleSyn().speak(u)},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)laesStop()});
 /* knappen under Lyd. Slår man den til, siger Edda en linje, så man kan høre, om man kan lide stemmen */
-window.laesOpt=()=>{if(!taleSyn())return'';const t=!!DB.opt.laes,v=laesStemme();return`<button class="tog${t?' on':''}" data-tog="laes" role="switch" aria-checked="${t}">Læs historien højt<i></i></button><p class="hint">${v||!t?'Telefonens egen stemme læser, mens du spiller.':sprogNu()==='en'?'Telefonen har ingen engelsk stemme. Den kan hentes i telefonens indstillinger.':'Telefonen har ingen dansk stemme. Den kan hentes i telefonens indstillinger.'}</p>`};
+window.laesOpt=()=>{if(!taleSyn())return'';const t=!!DB.opt.laes,v=laesStemme();return`<button class="tog${t?' on':''}" data-tog="laes" role="switch" aria-checked="${t}">Læs historien højt<i></i></button><p class="hint">${v||!t?'Telefonens egen stemme læser, mens du spiller.':'Telefonen har ingen stemme på det sprog. Den kan hentes i telefonens indstillinger.'}</p>`};
 document.addEventListener('click',e=>{if(!e.target.closest('[data-tog=laes]'))return;if(!DB.opt.laes)return laesStop();laesFri=1;laes('Sæt dig. Jeg fortæller, mens du slås.','edda');if(laesNu)laesNu.fast=1});
 if(taleSyn())taleSyn().getVoices();

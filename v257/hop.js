@@ -219,3 +219,13 @@ const uiHR=window.uiHook;window.uiHook=(b,d)=>{
   if(d.hoprl){SFX.ui();hopRlv=+d.hoprl;hopRVindue();return true}
   if(d.hopr){SFX.ui();hopRavn(...d.hopr.split(',').map(Number));return true}
   return uiHR?uiHR(b,d):false};
+
+/* ---------- Test: døgnet i lejren ----------
+   Lavet 28. december til DOGN.lejr, så man kan se alle fire slags lys uden at vente et døgn. Den sætter kun klokken i DOGNK.time, og intet gemmes. Væk sammen med resten af filen. */
+const HOPD=[[7,'Morgen','Klokken 7'],[13,'Dag','Klokken 13'],[18.5,'Skumring','Klokken halv syv'],[22,'Nat','Klokken 22'],['','Min egen tid','Som på din telefon']],hopDtid=DOGNK.time;let hopDnu='';
+function hopDVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: døgnet i lejren')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Vælg, hvad klokken er i lejren. Det gælder, til du lukker spillet eller vælger din egen tid. Din helt bliver ikke rørt.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPD.map(([t,n,k])=>`<button data-hopd="${t}"${hopDnu===t?' class="on"':''}><b>${n}</b><span>${k}</span></button>`).join('')}</div></div></div>`}
+const optHD=window.extraOpt;window.extraOpt=()=>(ditDogn()?'<button class="btn" data-do="hopd">Test: døgnet i lejren</button>':'')+(optHD?optHD():'');
+const uiHD=window.uiHook;window.uiHook=(b,d)=>{
+  if(d.do==='hopd'){SFX.ui();hopDVindue();return true}
+  if(d.hopd!==undefined){SFX.ui();const t=hopDnu=d.hopd===''?'':+d.hopd;DOGNK.time=t===''?hopDtid:()=>t;closeAll();return true}
+  return uiHD?uiHD(b,d):false};

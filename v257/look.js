@@ -151,6 +151,7 @@ class Helt extends Figur{
       else if(p.cast>0&&this.pc<=0&&!k.bue)this.play(p.cast<.28&&!k.stav?'h_throw':'h_cast',Math.max(.34,p.cast*1.5),{map:slagMap(.12,.4),ind:.04});
       else if(p.ulT>.2&&!(this.pu>0))this.play(k.skjold?'k_a3':'h_raise',p.ulT,{fuld:1})}
     if(k.bue)this.skyd(p,dt);
+    if(p.slid){const u=this.mat.userData.u;u.uSlid.value.set(p.slid[0],p.slid[1]);if(p.slidC)u.uStoev.value.set(...p.slidC)}   // støv og ridser (slid.js)
     this.pn=p.n;this.pc=p.cast;this.pd=p.dash;this.pu=p.ulT;
     let ly=0,bag=0;if(p.mdir!=null&&p.mv>0){ly=Math.atan2(Math.cos(p.mdir),Math.sin(p.mdir))-Math.atan2(Math.cos(p.a),Math.sin(p.a));ly=Math.atan2(Math.sin(ly),Math.cos(ly));if(Math.abs(ly)>1.9){ly-=Math.sign(ly)*Math.PI;bag=1}}
     const spin=p.spin>0||p.hvir>0;this.spinA=spin?this.spinA+dt*23:0;
@@ -163,6 +164,7 @@ class Helt extends Figur{
       // figuren er bygget smal om hals og hætte: ryggen rettes op, så ansigtet ses under hætten. Armene bliver, hvor de er
       {const a=this.act,u=p.dead||a&&/roll|die|jump|dash/.test(a.n)?0:1;this.op=(this.op??1)+(u-(this.op??1))*(1-Math.exp(-dt*14));for(const j of OPRET){const o=j*4;q1.set(Q[o],Q[o+1],Q[o+2],Q[o+3]);const l=Math.hypot(q1.y,q1.w)||1;q3.set(0,q1.y/l,0,q1.w/l);q1.slerp(q3,this.op*(j>=JI.neck?this.K.h3.TAL.hoved:this.K.h3.TAL.ryg));Q[o]=q1.x;Q[o+1]=q1.y;Q[o+2]=q1.z;Q[o+3]=q1.w}}
       if(p.sid)sidPose(Q,P,this);
+      if(p.hvil||this.hv)HVILF.stil(Q,P,this,p,dt);   // hvil_fig.js
       if(this.lean>.005||p.roll){q3.setFromEuler(eul.set(this.lean,0,(this.roll||0)*.9));for(let j=0;j<NJ;j++)if(!/foot|toe|shin/.test(J[j]))pre(Q,j,q3)}}},dt);
     this.bn.root.rotation.y=spin?this.spinA:0;this.cloth(dt,true);
     if(p.fisk||this.fi)for(const s in this.w)if(this.w[s]&&this.w[s].m)this.w[s].m.visible=!p.fisk;this.fi=!!p.fisk;if(p.fisk){pA.setFromMatrixPosition(this.bn.handR.matrixWorld);p.fisk.haand=[pA.x,pA.y,pA.z]}   // stangen (fiskeri.js) i stedet for våbnet

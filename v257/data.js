@@ -556,6 +556,14 @@ const DOGN={laengde:840,start:.52,blod:.07,faser:{
   dag:{fra:.09,n:'Dag',amb:[2.6,2.5,2.3],fog:[1.9,1.8,1.65],warm:.78,maane:[1.05,.96,.84,1.55],taage:.7},
   skumring:{fra:.5,n:'Skumring',amb:[1.12,1,.95],fog:[1.1,1,1],warm:1,maane:[.95,.83,.86,1],taage:1},
   nat:{fra:.6,n:'Nat',amb:[.74,.82,1.06],fog:[.7,.8,1.1],warm:1.14,maane:[.62,.77,1,1.15],taage:1.2}},
+  /* lejren, når den følger døgnet hos spilleren (indstillingen "Lejren følger dit døgn"). kl er telefonens klokkeslæt over for uret: [time, ur].
+     luft = [r,g,b,hvor meget] er himlens egen farve hen over omgivelserne, sol = hvor lyset står i forhold til helten,
+     himmel = skyerne nede omkring lejren, pletter = hvor meget faklerne kun lyser i små øer af lys (0 som i landene). Rør kun ved lyset her, aldrig ved priser eller gaver */
+  lejr:{kl:[[0,.76],[6,1],[6,0],[9,.09],[17,.5],[20,.6],[24,.76]],faser:{
+    morgen:{amb:[9,4.4,2.3],fog:[2.6,1.3,1],warm:.32,maane:[1.6,.78,.36,3.6],taage:1.1,luft:[.4,.18,.08,.65],sol:[-8.5,8,3],himmel:[.75,.36,.18,.9],pletter:.8},
+    dag:{amb:[13,9.8,6.4],fog:[2.4,1.9,1.7],warm:.2,maane:[1.32,1.04,.68,2.9],taage:.2,luft:[.27,.28,.25,.75],sol:[-3.4,13.5,1.8],himmel:[.46,.58,.64,.9],pletter:.8},
+    skumring:{amb:[2.6,1.15,1.6],fog:[1.5,.8,.95],warm:.95,maane:[1.25,.58,.5,1.3],taage:.8,luft:[.13,.05,.08,.55],sol:[6.5,10,2.5],himmel:[.2,.075,.12,.8],pletter:.85},
+    nat:{amb:[.75,1,1.75],fog:[.4,.5,.85],warm:.8,maane:[.42,.64,1.05,.9],taage:.6,luft:[.008,.016,.045,.5],sol:[-3.4,13.5,1.8],himmel:[.012,.02,.05,.8],pletter:1}}},
   nat:{xp:1.25,fund:25,skade:1.12,flokke:2,mix:['wraith','wraith','skel','jager']},
   skift:{dag:['Det bliver lyst','Nattens væsner går hjem'],nat:['Natten falder på','Fjenderne slår hårdere, men giver mere erfaring og bedre fund']}};
 /* vejret skifter hvert tid sekund og er forskelligt fra land til land. Hver slags gør én ting ved kampen */
