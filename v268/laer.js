@@ -56,7 +56,7 @@ const dropLa=drop;drop=function(o,it){const i=it.item;if(i&&i.k==='gem'&&H.aab&&
 const talkL=window.talkTo;window.talkTo=u=>{const g=u.id==='brok'&&!kan('smed')&&GAVER.find(g=>g.id==='smed');if(g&&(H.lvl>=g.lv||g.naar())){H.aab.smed=1;ev('gave',g);persist()}if(u.id==='brok'&&!kan('smed')&&!u.quest){tale('Brok','brok','Essen er kold. Sluk et af de sorte lys derude, så tænder jeg den for dig.',1);return true}return talkL(u)};
 
 /* ---------- En evne læres under Evner i menuen ---------- */
-function laerEvne(id){const k=C.sk.find(s=>s.id===id);if(!k||!H.sp||H.lvl<TIER[k.t]||(H.sk[id]||0)>=RANK)return false;H.sp--;H.sk[id]=(H.sk[id]||0)+1;if(k.use&&H.sk[id]===1&&!H.slots.includes(id)){const i=H.slots.indexOf(null);if(i>=0)H.slots[i]=id}SFX.lvl();return true}
+function laerEvne(id){const k=C.sk.find(s=>s.id===id);if(!kanLaeres(k))return false;H.sp--;H.sk[id]=(H.sk[id]||0)+1;if(k.use&&H.sk[id]===1&&!H.slots.includes(id)){const i=H.slots.indexOf(null);if(i>=0)H.slots[i]=id}if(!H.sp)delete H.traeNy;traeHusk(id);SFX.lvl();return true}
 /* evnen, hvis den kan ligge på en knap */
 const kanTraekkes=id=>{const k=id&&C.sk.find(s=>s.id===id);return k&&k.use&&H.sk[id]?k:null};
 /* lægger evnen på knap i. Lå den på en anden knap, bytter de to plads, så der ikke bliver et hul */
@@ -131,7 +131,7 @@ function doedRaad(){const r=G.ramt;if(!r)return null;const e=r.e,hvem=e?e.name||
 function maalBud(){const L=[],x=clamp(H.xp/naeste(),0,1),nx=H.lvl+1;
   for(const s of SEGL)if(!(H.segl||{})[s.id]&&seglKlar(s)&&(H.sted||{})[s.a])L.push([1.2,`Et segl i ${AREAS[s.a].n} kan brydes nu`,'segl']);
   if(kan('smed')&&H.gear.w&&(H.gear.w.up||0)<upMax()){const p=PRIS.op(H.gear.w),m=p[0]-H.gold;if(m<=0){if(raad(p))L.push([.95,'Du har råd til et bedre våben hos Brok','guld'])}else if(H.gold/p[0]>.35)L.push([H.gold/p[0]*.9,`${fmt(Math.ceil(m/5)*5)} guld til et bedre våben`,'guld'])}
-  if(nx<=MEST.top){const ny=H.lvl===ULT[H.cls].lv-1?'Ultimativ evne':vejKommer(nx)?vejKommer(nx):C.sk.some(s=>s.use&&!s.vej&&!H.sk[s.id]&&TIER[s.t]===nx)?'Ny evne':(H.aab&&GAVER.find(g=>!H.aab[g.id]&&!g.hjem&&g.lv===nx)||{}).n;
+  if(nx<=MEST.top){const ny=H.lvl===ULT[H.cls].lv-1?'Ultimativ evne':vejKommer(nx)?vejKommer(nx):C.sk.some(s=>s.use&&!s.vej&&!H.sk[s.id]&&TIER[s.t]===nx&&!traeMangler(s))?'Ny evne':(H.aab&&GAVER.find(g=>!H.aab[g.id]&&!g.hjem&&g.lv===nx)||{}).n;
     if(ny)L.push([.45+x*.5,`${ny} på næste niveau`,'niv']);else if(x>.5)L.push([x*.8,`${Math.ceil((1-x)*100)} % til niveau ${nx}`,'niv'])}
   if(kan('form'))for(const k in SKIKK){const n=SKIKK[k].fra[1],f=formTal(k);if(n>1&&f>=n/2&&f<n)L.push([.5+f/n*.4,n-f===1?`1 drab til en ny skikkelse`:`${n-f} drab til en ny skikkelse`,'form'])}
   return L.sort((a,b)=>b[0]-a[0])}

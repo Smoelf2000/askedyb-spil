@@ -39,7 +39,9 @@ function nedLaeg(q,fast){const x=q.x|0,y=q.y|0;
   for(const[i,j]of[...NEDC,...NEDEKS[q.ned]||[]]){const k=(y+j)*N+x+i;G.g[k]=2;if(fast&&G.naas)G.naas[k]=0;if(NEDC.some(c=>c[0]===i&&c[1]===j)){if(G.vand)G.vand[k]=0;if(G.hgt)G.hgt[k]=0}}
   // ved en fast nedgang brænder faklerne varmt, så det grønne lys nedefra er det eneste farvede. Ved vraget står der kun én, for skroget fylder
   if(fast){if(q.ned==='ned_vrag'){const v=o=>Math.abs(o.x-q.x+2)<.3&&Math.abs(o.y-q.y)<.9;G.lamps=G.lamps.filter(o=>!v(o));G.props=G.props.filter(o=>!(o.m==='brazier'&&v(o)))}for(const l of G.lamps)if(dist(l,q)<3)l.cold=l.vio=0;for(const l of G.lights)if(dist(l,q)<3&&(l.c==='cold'||l.c==='vio'))l.c='warm'}
-  q.nedA=1;nedRyd(q,fast);return true}
+  q.nedA=1;nedRyd(q,fast);
+  for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]]){const k=(y+j)*N+x+i,c={x:x+i+.5,y:y+j+.5};if(G.g[k]===2&&![...G.props,...G.chests,...G.shrines].some(o=>dist(o,c)<.8)&&!((G.omg||{}).vaelt||[]).some(v=>(v.celler||[]).some(([a,b])=>a===x+i&&b===y+j)))G.g[k]=1}   // det, der stod foran, er ryddet væk, så feltet må ikke blive ved med at spærre
+  return true}
 function nedRyd(q,fast){const[B,D]=NEDBAG[q.ned]||[0,0],bag=o=>{const[u,w]=nedUW(q,o);return Math.abs(u)<B&&w<0&&w>-D},bort=o=>o.m!=='waystone'&&bag(o)||nedInde(q,o,o.m==='graes'||o.m==='candles'?.1:.42)||nedInde({x:q.x-.55,y:q.y-.55},o,.3);
   G.props=G.props.filter(o=>!(bort(o)||fast&&/^(arch|pillar|stub)$/.test(o.m)&&dist(o,q)<2.6&&o.y<q.y+.2));G.lamps=G.lamps.filter(o=>!bort(o));G.pots=G.pots.filter(o=>!bort(o)&&dist(o,q)>1.5)}
 /* en tilfældig hule rykker hen til det nærmeste felt, hvor der er plads. Stenene omkring den følger med */

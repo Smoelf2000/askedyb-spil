@@ -31,7 +31,7 @@ function buildNej(b){const p=G.p;if(!p||p.dead)return'Ikke lige nu';if(p.form||p
 function buildEvner(b){const alle=CLS[H.cls].sk,fri=(sk,v)=>v&&sk[v]?1:0,T=buildSum(H.sk)+H.sp-fri(H.sk,H.vej),vej=b.vej&&vejeFor().some(v=>v.id===b.vej)&&H.lvl>=VEJT.vej?b.vej:H.vej||null,sk={};
   for(const id in b.sk){const k=alle.find(s=>s.id===id);if(k&&(!k.vej||id===vej))sk[id]=b.sk[id]}
   if(vej&&H.lvl>=VEJT.evne&&!sk[vej])sk[vej]=1;
-  let brugt=buildSum(sk)-fri(sk,vej);for(const id of Object.keys(sk).reverse())while(brugt>T&&sk[id]>(id===vej?1:0)){sk[id]--;brugt--;if(!sk[id])delete sk[id]}
+  let brugt=buildSum(sk)-fri(sk,vej);while(brugt>T){const id=Object.keys(sk).reverse().find(id=>sk[id]>(id===vej?1:0)&&traeKanAf(id,sk));if(!id)break;sk[id]--;brugt--;if(!sk[id])delete sk[id]}
   H.vej=vej;H.sk=sk;H.sp=T-brugt;H.vejU=b.vejU;H.slots=[0,1,2].map(i=>sk[b.slots[i]]?b.slots[i]:null);H.mod={...b.mod};H.beg=b.beg.filter(id=>sk[id]);H.form=b.form&&harForm(b.form)?b.form:null;
   // egenskabspoint følger kun med, når man fordeler dem selv
   if(b.selv){const t=buildSum(H.at)+H.ap,r=t-buildSum(b.at);if(r>=0){H.selv=1;H.at={...b.at};H.ap=r}}else if(H.selv){H.selv=0;fordelOm();fordel()}}
@@ -55,5 +55,5 @@ function buildRens(h){const o=q=>q&&typeof q==='object'&&!Array.isArray(q);if(h.
   h.builds=Array.from({length:BUILDS.antal},(_,n)=>{const b=L[n];if(!o(b)||!o(b.gear)||!o(b.sk)||!Array.isArray(b.slots))return null;
     for(const k in b.gear)if(!o(b.gear[k])||typeof b.gear[k].b!=='string')delete b.gear[k];else b.gear[k].n=String(b.gear[k].n||'');
     for(const id in b.sk)if(!alle.some(s=>s.id===id)||!(b.sk[id]>0))delete b.sk[id];else b.sk[id]=Math.min(RANK,Math.floor(b.sk[id])||1);
-    b.slots=[0,1,2].map(i=>b.sk[b.slots[i]]?b.slots[i]:null);if(!o(b.mod))b.mod={};if(!Array.isArray(b.beg))b.beg=[];if(!o(b.at)||['str','dex','vit','ene'].some(k=>!Number.isFinite(b.at[k]))){b.at={...h.at};b.selv=0}return b});
+    traeFyld(b.sk,h.cls);b.slots=[0,1,2].map(i=>b.sk[b.slots[i]]?b.slots[i]:null);if(!o(b.mod))b.mod={};if(!Array.isArray(b.beg))b.beg=[];if(!o(b.at)||['str','dex','vit','ene'].some(k=>!Number.isFinite(b.at[k]))){b.at={...h.at};b.selv=0}return b});
   if(!h.builds[h.buildN])delete h.buildN}

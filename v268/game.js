@@ -196,7 +196,7 @@ function runde(){const g=G.g,P=G.props||[];if(rundC&&rundC.g===g&&rundC.n===P.le
       const T=V.some(o=>{if(o.plante||o.ukendt)return false;const q=roer(o,x,y);return Math.hypot(q.x-x,q.y-y)-q.r<RUNDT.naer});
       if(T){if(L.length<10||[1,-1,N,-N,N+1,N-1,-N+1,-N-1].some(d=>g[c+d]===1))m.set(c,{x,y,r:0})}else if(V.some(o=>o.plante&&Math.hypot(o.x-x,o.y-y)<1))m.set(c,{x,y,r:0});else ene()}}
   rundC={g,n:P.length,m,ting};return m}
-const fri=(x,y)=>{const v=at(x,y);return v===1||v===2&&runde().has((y|0)*N+(x|0))},fri4=(x,y,r=.28)=>fri(x-r,y-r)&&fri(x+r,y-r)&&fri(x-r,y+r)&&fri(x+r,y+r);
+const fri=(x,y)=>{const v=at(x,y);return v===1||v===2&&runde().has((y|0)*N+(x|0))||(v===4||v===0)&&G.land&&soppe(x,y)},fri4=(x,y,r=.28)=>fri(x-r,y-r)&&fri(x+r,y-r)&&fri(x-r,y+r)&&fri(x+r,y+r);
 /* den ting, helten står inde i lige nu, om nogen */
 function rundVed(x,y){let b=null,bd=0;const R_=runde();for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i|0,Y=y+j|0;if(at(X,Y)!==2)continue;const c=R_.get(Y*N+X);if(!c||!c.r)continue;const q=c.r+.28-Math.hypot(x-c.x,y-c.y);if(q>bd+.001){bd=q;b=c}}
   for(const o of rundC.ting.get((y|0)*N+(x|0))||[]){const c=roer(o,x,y),q=c.r+.28-Math.hypot(x-c.x,y-c.y);if(q>bd+.001){bd=q;b=c}}

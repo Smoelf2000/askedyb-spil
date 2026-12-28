@@ -73,8 +73,8 @@ function stil(){const O=G.omg=omgTom(),a=G.area,F=G.F||{};if(G.safe||a==='bane'|
   // broerne først, for de skal ligge på bare gange
   if(!G.theme.klit)broSteder(O,A.broer,optaget);
   const fyr=q=>{const x=q.x,y=q.y,k=pick(slags);if(iVand(x,y)||![[.4,.4],[-.4,.4],[.4,-.4],[-.4,-.4]].every(([i,j])=>open(x+i,y+j))||O.broer.some(b=>paaBro(b,q,.8)))return 0;G.pots=G.pots.filter(o=>dist(o,q)>.6);G.pots.push({x,y,k,s:rnd(.95,1.1),r:R()*6});return 1};
-  const veje=(G.gates||[]).filter(q=>q.ud);   // vejene ud af et land skal være åbne lige frem
-  function soejle(c,r0,r1,kunSoejle){const mur=!kunSoejle&&R()<.35,q=punkt(c,r0,r1,q=>{q.x=(q.x|0)+.5;q.y=(q.y|0)+.5;if(!langt(q,2)||!langt(q,OMGIV.vej+(mur?1:0),veje)||!langt(q,3.4,ting())||!langt(q,3.5,G.start?[G.start]:[]))return false;if(!mur)return fri(q.x,q.y);q.op=R()<.5;for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++)if(!open(q.x+(q.op?j:i),q.y+(q.op?i:j))||iVand(q.x+(q.op?j:i),q.y+(q.op?i:j)))return false;return true},40);if(!q)return;
+  const nede=(G.gates||[]).filter(q=>!q.ud),veje=(G.gates||[]).filter(q=>q.ud);   // vejene ud af et land skal være åbne lige frem, og en væg må ikke stå foran en nedgang
+  function soejle(c,r0,r1,kunSoejle){const mur=!kunSoejle&&R()<.35,q=punkt(c,r0,r1,q=>{q.x=(q.x|0)+.5;q.y=(q.y|0)+.5;if(!langt(q,2)||!langt(q,OMGIV.vej+(mur?1:0),veje)||!langt(q,mur?4:3,nede)||!langt(q,3.4,ting())||!langt(q,3.5,G.start?[G.start]:[]))return false;if(!mur)return fri(q.x,q.y);q.op=R()<.5;for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++)if(!open(q.x+(q.op?j:i),q.y+(q.op?i:j))||iVand(q.x+(q.op?j:i),q.y+(q.op?i:j)))return false;return true},40);if(!q)return;
     const X=q.x|0,Y=q.y|0,celler=mur?[-1,0,1].map(i=>q.op?[X,Y+i]:[X+i,Y]):[[X,Y]];for(const[i,j]of celler)g[j*N+i]=2;G.pots=G.pots.filter(o=>!celler.some(([i,j])=>Math.abs(o.x-i-.5)<.95&&Math.abs(o.y-j-.5)<.95));
     O.vaelt.push({k:mur?'mur':'soejle',mur,x:q.x,y:q.y,a:mur?q.op?0:Math.PI/2:0,celler,liv:OMGIV[mur?'mur':'soejle'].liv,f:0,t:0,r:R()*6})}
   if(G.boss&&!G.theme.trae)for(let i=0;i<2;i++)soejle(G.boss,3.2,4.8,1);
