@@ -32,7 +32,7 @@ const STI={},sti=n=>STI[n]||(STI[n]=new Path2D([...IC[n].matchAll(/ d="([^"]+)"/
 function maerke(c,x,y,r,F){if(F[2])return tegnVare(c,F[2],x,y,r);c.save();c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle='#14100cf2';c.fill();c.lineWidth=r*.14;c.strokeStyle=F[1];c.stroke();const k=r*1.24/24;c.translate(x-12*k,y-12*k);c.scale(k,k);c.fillStyle=F[1];c.fill(sti(F[0]));c.restore()}
 
 /* ---------- HUD ----------
-   Heltens billede er den eneste vej ind i menuen. Mærket på billedet lyser kun, når der er noget at vælge under Evner, og så åbner et tryk den fane. Udstyr, egenskabspoint og mesterpoint giver intet mærke: dem ser man selv til. */
+   Heltens billede er den eneste vej ind i menuen. Mærket på billedet lyser kun, når der er noget at vælge under Evner, og så åbner et tryk den fane. Det er et lille mørkt mærke med +1, der står stille, for det bliver stående hele kampen: ingen fyldt guldfarve og ingen puls. Udstyr, egenskabspoint og mesterpoint giver intet mærke: dem ser man selv til. */
 const nyFane=()=>todo()?'tree':null;
 /* grunden til målet står der lidt, når målet er nyt, og går så væk igen */
 let hvorT=0,hvorN='';function visHvorfor(){const h=G.goal&&G.goal[2]||'',k=h+G.area;if(k===hvorN)return;hvorN=k;$('qH').textContent=h;hvorVis(!!h);clearTimeout(hvorT);if(h)hvorT=setTimeout(()=>hvorVis(false),11000)}
@@ -51,7 +51,7 @@ function hud(){
   set('mp',Math.floor(p.mp)+'/'+S.mp,()=>{$('bMp').style.width=p.mp/S.mp*100+'%'});
   set('face',H.cls+(h3d(H.cls)?HELT3D.noegle():''),()=>{const v=H.cls;$('face').src=portrait(v);KNAP.saet('bDash',KNAP.maleri('rul','wind','#6ab8e0'));const po=IKON.bil('potion');KNAP.saet('bPot',po?[`<span class="vb"><img src="${po}" alt=""></span>`,'#ff4a56']:[KNAP.tegn('pot','#ff4a56'),'#ff4a56'],'<em></em>');delete last.pots});
   set('xp',Math.round(clamp(H.xp/naeste(),0,1)*300)/3,v=>{xpRing(v);$('xp').firstElementChild.style.width=v+'%'});set('lvl',H.lvl>=MEST.top&&mester().n?'★'+mester().n:H.lvl,v=>{$('lvl').textContent=v;$('lvl').classList.toggle('mester',typeof v==='string')});
-  const nf=nyFane()||'';set('nyt',nf&&nf+evneFri(),v=>{const n=/\d+$/.exec(v);$('nyt').innerHTML=n&&+n[0]?`<b>${n[0]}</b>`:svg(nf||'menu');$('nyt').classList.toggle('paa',!!v)});
+  const nf=nyFane()||'';set('nyt',nf&&nf+evneFri(),v=>{const n=/\d+$/.exec(v);$('nyt').innerHTML=n&&+n[0]?`<b>+${n[0]}</b>`:svg(nf||'menu');$('nyt').classList.toggle('paa',!!v)});
   set('pots',H.pots,v=>{$('bPot').querySelector('em').textContent=v});
   const cd=(id,v,m,no)=>{set(id,Math.round(v/m*30),x=>$(id).style.setProperty('--c',x/30));set(id+'n',!!no,x=>$(id).classList.toggle('no',x))};
   cd('bDash',p.dashCd,p.dashM||BAL.dash.cd);cd('bPot',p.potCd,BAL.potion.cd,H.pots<1);cd('bGuard',p.guardCd,p.guardCM||1);

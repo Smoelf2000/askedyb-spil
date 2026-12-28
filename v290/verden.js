@@ -170,7 +170,7 @@ function gaa(q){if(q.lukket)return;const fra=G.area;
   if(q.til==='revne'){if(!aabnRevne(q,fra))return}
   SFX.chest&&SFX.swing();ankom=fra==='hule'||AREAS[fra]&&!LAND[fra]&&fra!=='camp'?fra:fra;const v=styrRet();portRet=v===null?null:{v,til:fra};go(q.til,0)}
 HOOK.push((t,d)=>{if(!H)return;
-  if(t==='build'){if(G.area==='camp'){G.gates=[{x:23,y:12.4,til:'mark',ud:1,n:'Gravmarken',c:[.55,.75,1]}];if(ankom==='mark'){ankom=null;const p=G.p;p.x=G.start.x=23;p.y=G.start.y=15.6;p.a=1.4}else if(ankom==='bane'){const p=G.p;p.x=G.start.x=LEJRBY.bane[0]-.9;p.y=G.start.y=LEJRBY.bane[1]+1.2;p.a=2}ankom=null;return}
+  if(t==='build'){if(G.area==='camp'){G.gates=[{x:23,y:12.4,til:'mark',ud:1,n:'Gravmarken',c:[.55,.75,1]}];if(ankom==='mark'){ankom=null;const p=G.p;p.x=G.start.x=23;p.y=G.start.y=15.6;p.a=1.4}else if(ankom==='bane'&&byAaben('oeve')){/* før broen er bygget, er Øvepladsen en ø uden vej til lejren */const p=G.p;p.x=G.start.x=LEJRBY.bane[0]-.9;p.y=G.start.y=LEJRBY.bane[1]+1.2;p.a=2}ankom=null;return}
     if(!G.land){G.gates=G.area==='bane'?[{...BANEUD,til:'camp',op:1,n:'Tilbage til lejren',c:[1,.72,.3]}]:[];   // buen i muren på prøvebanen er vejen hjem
       const h=AREAS[G.area].hjem;if(h&&G.f===0){const r=G.rooms[0],s=G.start;let b=null,bd=0;for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++){if(!open(x+.5,y+.5))continue;const o={x:x+.5,y:y+.5},e=dist(o,s)-(at(x,y-1)===3?0:1.4)+(at(x,y+1)===1&&at(x+1,y)===1&&at(x-1,y)===1?1:0)-([...G.chests,...G.shrines].some(c=>dist(c,o)<1.2)?9:0);if(e>bd){bd=e;b=o}}if(b)G.gates.push({...b,til:h,op:1,n:'Op til '+AREAS[h].n,c:[.35,.65,1]})}
       if(G.area==='hule')skat()}return}

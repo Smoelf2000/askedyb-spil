@@ -6103,6 +6103,12 @@ Test: nordlys i lejren|Test: northern lights in camp
 Nordlyset begynder om et øjeblik|The northern lights begin in a moment
 Nordlyset er slået fra|The northern lights are switched off
 Slå det til under Spil, Grafik|Switch them on under Game, Graphics
+Test: optag trailer|Test: record trailer
+Optag trailer|Record trailer
+1. Start telefonens skærmoptagelse i Kontrolcenter, og kom tilbage hertil.|1. Start the phone's screen recording in Control Centre, then come back here.
+2. Tryk på Begynd, og rør ikke skærmen, før der står Færdig. Det tager cirka fire minutter.|2. Tap Begin, and do not touch the screen until it says Finished. It takes about four minutes.
+Din egen helt røres ikke. Lad telefonen ligge vandret, og sæt gerne lysstyrken op.|Your own hero is not touched. Keep the phone level, and turn the brightness up if you like.
+Stop skærmoptagelsen nu, og send filmen fra Fotos i tråden om traileren.|Stop the screen recording now, and send the film from Photos in the trailer thread.
 Tast koden|Enter the code
 Forkert kode. Prøv igen.|Wrong code. Try again.
 Slet tal|Delete digit
@@ -6110,4 +6116,9 @@ Testknapperne er fremme|The test buttons are showing
 Gå ind i spillet, og tryk på Menu og Spil. Knappen hedder "Test: alle testknapper".|Enter the game, then tap Menu and Game. The button is called "Test: all test buttons".
 Skjul testknapperne|Hide the test buttons
 Testknapperne er skjult|The test buttons are hidden
-Hold på udgavens nummer på forsiden for at få dem frem igen|Hold the version number on the front page to bring them back`;
+Hold på udgavens nummer på forsiden for at få dem frem igen|Hold the version number on the front page to bring them back
+Tryk to gange hurtigt her for at drikke uden at slippe slaget|Tap twice quickly here to drink without letting go of the attack
+Dobbelttryk|Double tap
+Tryk to gange hurtigt, hvor du styrer, for at drikke en eliksir|Tap twice quickly where you steer to drink a potion
+Dobbelttryk drikker en eliksir|Double tap drinks a potion
+Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Tap twice quickly on the side where you steer. It works when you are low on health or mana.`;
