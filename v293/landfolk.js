@@ -18,7 +18,7 @@ function landFolk(a,...L){for(const p of L){LFOLK[p.id]=p;p.a=a;PPL[p.id]={n:p.n
 const lfTrin=q=>{const s=typeof H!=='undefined'&&H&&H.q&&H.q[q.id];return s&&s.s===1?q.trin[Math.min(s.trin||0,q.trin.length-1)]:null};
 const lfOmr=(q,T)=>T.a||T.hos&&LFOLK[T.hos].a||q.land,lfAntal=T=>T.k==='find'?T.ved.length:T.k==='hoer'?Object.keys(T.hvem).length:1;
 const lfTael=q=>{let n=0;for(let h=qs(q.id).har||0;h;h>>=1)n+=h&1;return n};
-const lfHer=()=>!!(H&&!H.laan&&G.land&&G.naas&&G.vejAf&&!rolig()),lfKan=q=>!rolig()&&!(H.q[q.id]||{}).s,lfNpc=id=>(G.npcs||[]).find(n=>n.lf===id)||null;
+const lfHer=()=>!!(H&&!H.laan&&G.land&&G.naas&&G.vejAf&&!rolig()),lfKan=q=>!rolig()&&!koebSpaer(q)&&!(H.q[q.id]||{}).s,lfNpc=id=>(G.npcs||[]).find(n=>n.lf===id)||null;
 
 /* ---------- Stederne ---------- */
 /* det nærmeste gode felt til ved. Alle landets steder findes på én gang og i samme rækkefølge, så de altid er de samme */

@@ -136,4 +136,4 @@ HOOK.push(t=>{if(!H||H.laan)return;
     else if(videNu()){genvejHer();const q=genvejNu&&G.gates.find(q=>q.genvej);if(q){const c=taet({x:q.x,y:q.y+1.6},1);p.x=G.start.x=c.x;p.y=G.start.y=c.y}genvejNu=0}return}
   if(t==='tick'&&videNu()&&G.p&&!G.p.dead&&!G.gates.some(q=>q.genvej))genvejHer(1);
   // første gang historien peger videre fra Gravmarken, fortæller spillet, at der er to veje
-  if(t==='tick'&&G.area==='mark'&&!H.toveje&&!rolig()&&G.t>6&&maalPort('mark')==='skov'&&!G.foes.some(e=>e.awake)){H.toveje=1;toast('Vejen deler sig','Den døde skov er vejen i historien. Sangskoven er en stille omvej','#ffd75e',7);persist()}});
+  if(t==='tick'&&G.area==='mark'&&!H.toveje&&!koebLaast('skov')&&!rolig()&&G.t>6&&maalPort('mark')==='skov'&&!G.foes.some(e=>e.awake)){H.toveje=1;toast('Vejen deler sig','Den døde skov er vejen i historien. Sangskoven er en stille omvej','#ffd75e',7);persist()}});

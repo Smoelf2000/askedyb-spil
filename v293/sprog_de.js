@@ -5987,4 +5987,36 @@ Tryk to gange hurtigt her for at drikke uden at slippe slaget|Tipp hier zweimal 
 Dobbelttryk|Doppeltippen
 Tryk to gange hurtigt, hvor du styrer, for at drikke en eliksir|Tipp zweimal schnell dort, wo du steuerst, um einen Trank zu trinken
 Dobbelttryk drikker en eliksir|Doppeltippen trinkt einen Trank
-Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Tipp zweimal schnell auf der Seite, auf der du steuerst. Es wirkt, wenn dir Leben oder Mana fehlt.`};
+Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Tipp zweimal schnell auf der Seite, auf der du steuerst. Es wirkt, wenn dir Leben oder Mana fehlt.
+Vejen er låst|Der Weg ist verschlossen
+Tryk på hånden for at se, hvad der ligger bag|Tippe auf die Hand, um zu sehen, was dahinter liegt
+Se, hvad der ligger bag|Sieh, was dahinter liegt
+Du er klar til mere|Du bist bereit für mehr
+Den næste erfaring venter i Den døde skov|Die nächste Erfahrung wartet im Toten Wald
+Vejen til Den døde skov er åben|Der Weg in den Toten Wald ist frei
+Hele spillet er låst op|Das ganze Spiel ist freigeschaltet
+Lås hele spillet op|Ganzes Spiel freischalten
+Tak, spillet er dit|Danke, das Spiel gehört dir
+Alle lande er åbne, og dine helte har alt, hvad de havde.|Alle Länder sind offen, und deine Helden haben alles, was sie hatten.
+Spil videre|Weiterspielen
+Ni lande mere med nye fjender og bosser|Neun weitere Länder mit neuen Gegnern und Bossen
+Resten af historien|Der Rest der Geschichte
+Niveau 40 og to veje for hver helt|Stufe 40 und zwei Pfade für jeden Helden
+Gælder alle dine helte, nu og senere|Gilt für alle deine Helden, jetzt und später
+Du betaler én gang. Der er ingen reklamer og intet andet at købe.|Du zahlst einmal. Es gibt keine Werbung und nichts weiter zu kaufen.
+Købet venter på en godkendelse. Spillet åbner af sig selv, når den er givet.|Der Kauf wartet auf eine Genehmigung. Danach öffnet sich das Spiel von selbst.
+Der er intet køb på denne Apple-konto.|Auf diesem Apple Account gibt es keinen Kauf.
+App Store svarede ikke. Prøv igen lidt senere.|Der App Store hat nicht geantwortet. Versuch es etwas später noch einmal.
+Venter på App Store|Warte auf den App Store
+Gendan køb|Kauf wiederherstellen
+Stærkest i {0}: {1} % mere skade dér.|Am stärksten hier: {0}. Dort {1} % mehr Schaden.
+I Den døde skov går sporene op ad træerne. Aldrig ned igen.|Im Toten Wald führen die Spuren die Bäume hinauf. Nie wieder hinunter.
+Bag Slaggemarken lugter vinden af salt. Så langt har jeg aldrig jaget.|Hinter den Schlackefeldern riecht der Wind nach Salz. So weit habe ich nie gejagt.
+I Slaggemarken ligger malmen oven på jorden. Den er bedre end min.|Auf den Schlackefeldern liegt das Erz offen auf dem Boden. Es ist besser als meins.
+Der kom engang en klinge fra Det store sand. Den blev aldrig sløv.|Einmal kam eine Klinge aus dem Großen Sand. Sie wurde nie stumpf.
+I Vindeby betalte de med blåt glas. Jeg savner den by.|In Windheim zahlten sie mit blauem Glas. Ich vermisse die Stadt.
+Jeg solgte engang en sten fra Krystaltinderne. Den sang hele vejen.|Ich habe einmal einen Stein von den Kristallgipfeln verkauft. Er sang den ganzen Weg.
+Når vinden står rigtigt, kan jeg høre Sangskoven hertil.|Wenn der Wind richtig steht, höre ich den Singenden Wald bis hierher.
+Der er så stille i Hvidvidden, at man kan høre sneen falde.|In der Weißen Weite ist es so still, dass man den Schnee fallen hört.
+Klostret sendte brød til kroen i Tågemosen. Nu svarer ingen.|Das Kloster schickte Brot ins Gasthaus im Nebelmoor. Jetzt antwortet niemand.
+Mine brødre gik mod Den døde skov. De bad mig ikke vente.|Meine Brüder gingen in den Toten Wald. Sie sagten, ich soll nicht warten.`};

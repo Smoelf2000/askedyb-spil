@@ -5979,4 +5979,36 @@ Tryk to gange hurtigt her for at drikke uden at slippe slaget|Toca dos veces rá
 Dobbelttryk|Doble toque
 Tryk to gange hurtigt, hvor du styrer, for at drikke en eliksir|Toca dos veces rápido donde te mueves para beber una poción
 Dobbelttryk drikker en eliksir|Doble toque para beber una poción
-Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Toca dos veces rápido en el lado con el que te mueves. Funciona cuando te falta vida o maná.`};
+Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Toca dos veces rápido en el lado con el que te mueves. Funciona cuando te falta vida o maná.
+Vejen er låst|El camino está cerrado
+Tryk på hånden for at se, hvad der ligger bag|Toca la mano para ver qué hay detrás
+Se, hvad der ligger bag|Mira qué hay detrás
+Du er klar til mere|Ya puedes con más
+Den næste erfaring venter i Den døde skov|La próxima experiencia te espera en el Bosque Muerto
+Vejen til Den døde skov er åben|El camino al Bosque Muerto está abierto
+Hele spillet er låst op|El juego completo está desbloqueado
+Lås hele spillet op|Desbloquear el juego completo
+Tak, spillet er dit|Gracias, el juego es tuyo
+Alle lande er åbne, og dine helte har alt, hvad de havde.|Todas las tierras están abiertas y tus héroes conservan todo lo que tenían.
+Spil videre|Seguir jugando
+Ni lande mere med nye fjender og bosser|Nueve tierras más con nuevos enemigos y jefes
+Resten af historien|El resto de la historia
+Niveau 40 og to veje for hver helt|Nivel 40 y dos sendas para cada héroe
+Gælder alle dine helte, nu og senere|Vale para todos tus héroes, ahora y después
+Du betaler én gang. Der er ingen reklamer og intet andet at købe.|Pagas una sola vez. No hay anuncios ni nada más que comprar.
+Købet venter på en godkendelse. Spillet åbner af sig selv, når den er givet.|La compra espera una autorización. El juego se abrirá solo cuando la reciba.
+Der er intet køb på denne Apple-konto.|No hay ninguna compra en esta cuenta de Apple.
+App Store svarede ikke. Prøv igen lidt senere.|El App Store no respondió. Inténtalo de nuevo más tarde.
+Venter på App Store|Esperando al App Store
+Gendan køb|Restaurar compra
+Stærkest i {0}: {1} % mere skade dér.|Más fuerte aquí: {0}. Hace {1} % más de daño.
+I Den døde skov går sporene op ad træerne. Aldrig ned igen.|En el Bosque Muerto las huellas suben por los árboles. Nunca bajan.
+Bag Slaggemarken lugter vinden af salt. Så langt har jeg aldrig jaget.|Más allá de los Campos de Escoria el viento huele a sal. Nunca he cazado tan lejos.
+I Slaggemarken ligger malmen oven på jorden. Den er bedre end min.|En los Campos de Escoria el mineral está a ras de suelo. Es mejor que el mío.
+Der kom engang en klinge fra Det store sand. Den blev aldrig sløv.|Una vez llegó una hoja del Gran Arenal. Nunca perdió el filo.
+I Vindeby betalte de med blåt glas. Jeg savner den by.|En Villaviento pagaban con vidrio azul. Extraño ese pueblo.
+Jeg solgte engang en sten fra Krystaltinderne. Den sang hele vejen.|Una vez vendí una piedra de los Picos de Cristal. Cantó todo el camino.
+Når vinden står rigtigt, kan jeg høre Sangskoven hertil.|Cuando el viento sopla bien, oigo el Bosque Cantor desde aquí.
+Der er så stille i Hvidvidden, at man kan høre sneen falde.|En el Páramo Blanco hay tanto silencio que se oye caer la nieve.
+Klostret sendte brød til kroen i Tågemosen. Nu svarer ingen.|El monasterio mandaba pan a la posada del Pantano de Niebla. Ahora nadie responde.
+Mine brødre gik mod Den døde skov. De bad mig ikke vente.|Mis hermanos se fueron hacia el Bosque Muerto. Me dijeron que no esperara.`};

@@ -76,6 +76,7 @@ function folkLinjer(kode){const L=[],set=new Set,ind=(k,hvor,...a)=>{k=fortRolle
   for(const k in LEJRSTEMME)ind(k,'lejren',...VSNAK[k]||[],...FOLKLOES[k]||[],...HILS[k]||[]);for(const k of['Rasmus','Asta','Ejnar'])ind(k,'lejren',...HILS.nyt);
   REDDET.forEach((n,i)=>ind(n[0],'lejren',...LANDSBY.filter((t,j)=>j%2===i%2)));
   if(typeof huskLinjer!=='undefined')for(const[k,t]of huskLinjer())ind(k,'husker dig',t);
+  if(typeof KOEBORD!=='undefined')for(const k in KOEBORD)ind(k,'om låste lande',...KOEBORD[k]);   // koeb.js
   if(typeof slutLinjer!=='undefined'){for(const[k,t]of slutLinjer())ind(k,'efter slutningen',t)}
   for(const g of new Set(Object.values(LEJRSTEMME)))ind(g,'hilsner',...HILS.alle,...HILS.fald);
   const hold=L=>L.forEach((t,i)=>{for(const g of LEJRHOLD[i%2])ind(g,'lejren',t)});

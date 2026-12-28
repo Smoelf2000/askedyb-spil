@@ -270,7 +270,7 @@ function slay(e){
     toast(T.n+' er faldet','','#ffd75e');music('win');ev('boss',e);persist();return}
   if(!intet)spill(e,e.sjael?'sjaelden':e.el===3?'anfoerer':e.el===2?'flokudv':e.el?'udvalgt':T.heavy?'tung':'fjende',lv,{first:e.sjael&&hem().sjael[e.sjael]===1});
 }
-function gain(n){if(G.area==='bane'||H.laan)return;if(window.xpBonus)n*=xpBonus();if(G.buffs)for(const b of G.buffs)if(b.k==='guld')n*=1.3;H.xp+=n;let up=0;while(H.lvl<MEST.top&&H.xp>=KRAV(H.lvl)){H.xp-=KRAV(H.lvl);H.lvl++;H.sp++;H.ap+=3;up++}if(up){const d0=S.dmg,h0=S.hp;autoFordel();calc();ev('level');niveauOp('Niveau '+H.lvl,H.selv?`+${up} evnepoint, +${up*3} egenskabspoint`:`+${up} evnepoint, +${Math.max(1,Math.round(S.dmg-d0))} skade, +${Math.max(1,Math.round(S.hp-h0))} liv`)}if(H.lvl>=MEST.top)mestOp()}
+function gain(n){if(G.area==='bane'||H.laan)return;if(window.xpBonus)n*=xpBonus();if(G.buffs)for(const b of G.buffs)if(b.k==='guld')n*=1.3;H.xp+=n;let up=0;while(H.lvl<nivTop()&&H.xp>=KRAV(H.lvl)){H.xp-=KRAV(H.lvl);H.lvl++;H.sp++;H.ap+=3;up++}if(up){const d0=S.dmg,h0=S.hp;autoFordel();calc();ev('level');niveauOp('Niveau '+H.lvl,H.selv?`+${up} evnepoint, +${up*3} egenskabspoint`:`+${up} evnepoint, +${Math.max(1,Math.round(S.dmg-d0))} skade, +${Math.max(1,Math.round(S.hp-h0))} liv`)}if(H.lvl>=MEST.top)mestOp();else if(H.lvl>=nivTop())H.xp=Math.min(H.xp,KRAV(H.lvl)-1)}   // uden købet venter det næste niveau lige på den anden side (koeb.js)
 /* flere slag i samme øjeblik (en vifte af kugler tæt på, streger, der krydser hinanden) er ét slag for den, der bliver ramt: det største tæller helt, resten kun lidt, og tilsammen går de aldrig over loftet */
 function samtidig(p,d,loft){let b=p.byge;if(!b||G.t-b.t>BAL.byge.t||G.t<b.t)b=p.byge={t:G.t,m:0,sum:0};const v=Math.min(Math.round(Math.max(0,d-b.m)+Math.min(d,b.m)*BAL.byge.del),Math.max(0,loft-b.sum));b.m=Math.max(b.m,d);b.sum+=v;return v}
 function hurt(d,from,src='slag'){
@@ -419,6 +419,7 @@ function update(dt){
   for(const s of G.shrines)if(!s.used&&dist(s,p)<1.1){s.used=1;const d=SHRINES[s.k];addBuff(s.k,30,d[2],'sun');toast(d[0],d[1],'#9fc9ff');SFX.lvl();ring(p.x,p.y,3,[.4,.6,1],0x4aa8ff,1,.6);ev('shrine')}
   G.use=null;if(G.safe){let b=1.5;for(const n of G.npcs){const d=dist(n,p);if(d<b){b=d;G.use=n}if(d<3&&!n.hund&&!(n.mv>.05))n.a=Math.atan2(p.y-n.y,p.x-n.x)}if(G.way&&dist(G.way,p)<1.5&&dist(G.way,p)<b)G.use={way:1,n:'Vejstenen',sub:'Vælg, hvor du vil hen'};if(G.pletter)pletBrug()}else{for(const n of G.npcs)if(dist(n,p)<1.5&&n.act)G.use=n;if(!G.use&&G.way&&dist(G.way,p)<1.6&&!G.foes.some(e=>e.awake&&dist(e,p)<8))G.use={way:1,n:'Vejstenen',sub:'Rejs til et andet sted'}}
   if(G.fiskS&&(!G.use||p.fisk))fiskBrug();   // fiskeri.js
+  if(!G.use)koebBrug();   // koeb.js
   if(G.exit&&!p.dead){if(G.exit.wait>0)G.exit.wait-=dt;else if(dist(G.exit,p)<.75)leave()}
   for(const f of G.fx){f.l-=dt;if(f.ring||f.bolt||f.stjerne||f.lyn)continue;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=330*dt;if(f.z<0){f.z=0;f.vx*=.5;f.vy*=.5;f.vz=0}}G.fx=G.fx.filter(f=>f.l>0);
   for(const t of G.txt){t.l-=dt*1.15;t.z+=dt*(.5+t.l*1.2)}G.txt=G.txt.filter(t=>t.l>0);
