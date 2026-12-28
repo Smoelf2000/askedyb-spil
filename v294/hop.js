@@ -272,6 +272,30 @@ function hopNord(a){hopUdoed=1;hopTil(a,0);H.ur=DOGN.faser.nat.fra+.02;H.dag=nul
 const optHNl=window.testOpt;window.testOpt=()=>Object.keys(HOPNL).map(a=>`<button class="btn" data-hopnord="${a}">${HOPNL[a]}</button>`).join('')+(optHNl?optHNl():'');
 const uiHNl=window.uiHook;window.uiHook=(b,d)=>{if(d.hopnord){SFX.ui();hopNord(d.hopnord);return true}return uiHNl?uiHNl(b,d):false};
 
+/* ---------- Test: den gratis del og købet ----------
+   Lavet 28. december til koeb.js. Lægger en falsk butik ind, så spillet ser ud, som når købet mangler. Betalingen er et vindue herfra, og der trækkes aldrig penge. Prisen her er et eksempel, og i appen kommer den fra Apple.
+   Appens egen butik lægges tilbage, så snart man går videre (hopKoebVaek). */
+const HOPKOEB={port:'Ved porten til Den døde skov',niv:'Lige før niveau 10',lejr:'Lejren og folkene',vaaben:'Et våben til et låst land',kort:'Verdenskortet',front:'Knappen på forsiden',ny:'Ny telefon: købet kan gendannes'},HOPPRIS='39,00 kr.';
+let hopEgte,hopFalsk=null;
+function hopKoebVaek(){if(!hopFalsk)return;const q=document.getElementById('hopbetal');if(q&&q.remove)q.remove();hopFalsk=null;if(hopEgte)window.APPKOEB=hopEgte;else delete window.APPKOEB;koebVar=laasPaa();koebNu='';if(H&&G.g)koebPorte()}
+function hopButik(foer){hopKoebVaek();hopEgte=window.APPKOEB;window.APPKOEB=hopFalsk={ejer:false,pris:HOPPRIS,koeb:hopBetal,gendan:()=>new Promise(r=>setTimeout(()=>r(foer?'ja':'intet'),900))};koebVar=true;koebNu='';if(G.g)koebPorte()}
+/* den falske betaling. "Spørg en forælder" svarer af sig selv ja efter seks sekunder, så man også kan se dét */
+function hopBetal(){return new Promise(r=>{const q=document.createElement('div'),her=hopFalsk;q.id='hopbetal';q.style.cssText='position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#000a;font-family:Grenze,Georgia,serif';
+  q.innerHTML=`<div style="width:min(420px,88%);padding:16px;border-radius:14px;background:#f2f2f5;color:#111;text-align:center"><b style="font-size:var(--t4)">${tr('Test: her kommer Apples betaling')}</b><p style="margin:6px 0 10px;font-size:var(--t3)">${tr('Der bliver ikke trukket penge.')}</p><div style="display:grid;gap:7px">${[['ja','Køb'],['nej','Fortryd'],['venter','Spørg en forælder'],['fejl','Ingen forbindelse']].map(([k,n],i)=>`<button class="btn${i?' alt':''}" style="margin:0" data-svar="${k}">${tr(n)}</button>`).join('')}</div></div>`;
+  q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();q.remove();const k=b.dataset.svar;if(k==='venter')setTimeout(()=>{if(hopFalsk===her&&!her.ejer){her.ejer=true;koebNyt()}},6000);r(k)});document.body.appendChild(q)})}
+/* en helt på niveau 9, der er færdig med Gravmarken og aldrig har været længere ude */
+function hopKoeb(k){if(k==='front'){title();hopButik();return drawTitle()}
+  hopTil(k==='lejr'||k==='kort'?'camp':'mark',0);const h=H;h.lvl=9;h.xp=k==='niv'?KRAV(9)-1:0;h.sp=0;for(const n in HOPT.udstyr)if(!h.gear[n]||h.gear[n].lv>10)h.gear[n]=makeItem(9,{k:n==='r2'?'r':n,q:HOPT.udstyr[n]});for(const n of['koebSagt','koebV','mest'])delete h[n];h.sted={camp:1,mark:1};h.set={camp:1,mark:1};
+  for(const q of STORY){if(q.id==='n2')break;h.q[q.id]={s:3,n:0}}for(const q of STORY.slice(STORY.findIndex(q=>q.id==='n2')))delete h.q[q.id];h.q.n2={s:0,n:0};calc();hopButik(k==='ny');goal();const p=G.p;p.hp=S.hp;p.mp=S.mp;
+  if(k==='port'||k==='ny'){const q=G.gates.find(q=>q.til==='skov'),v=Math.atan2(N/2-q.y,N/2-q.x),c=taet({x:q.x+Math.cos(v)*2.4,y:q.y+Math.sin(v)*2.4},.6);p.x=c.x;p.y=c.y;G.foes=G.foes.filter(e=>dist(e,p)>16)}
+  if(k==='vaaben'){G.foes=G.foes.filter(e=>dist(e,p)>12);drop(p,{item:koebVaaben()})}
+  if(window.GFX&&GFX.igen)GFX.igen();if(k==='kort')way(1);if(k==='niv')toast('Fæld én fjende','Så når testhelten niveau 10','#ffb84d')}
+function hopKoebVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: den gratis del og købet')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Spillet ser ud, som når man ikke har købt det. Betalingen er kun til test. Du spiller med en testhelt, og din egen helt bliver ikke rørt.</p><div class="rejs" style="grid-column:1/-1;padding:0">${Object.keys(HOPKOEB).map(k=>`<button data-hopkoeb="${k}"><b>${HOPKOEB[k]}</b></button>`).join('')}</div></div></div>`}
+const hopTilKo=hopTil;hopTil=function(a,f){hopKoebVaek();return hopTilKo(a,f)};const hopLevelKo=hopLevel;hopLevel=function(...a){hopKoebVaek();return hopLevelKo(...a)};const hopSlutKo=hopSlut;hopSlut=function(){hopKoebVaek();return hopSlutKo()};
+if(typeof begin==='function'){const beginKo=begin;begin=function(){hopKoebVaek();return beginKo()}}   // forsiden findes ikke i prøverne
+const optHKo=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopkoeb">Test: den gratis del og købet</button>`+(optHKo?optHKo():'');
+const uiHKo=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopkoeb'){SFX.ui();hopKoebVindue();return true}if(d.hopkoeb){SFX.ui();hopKoeb(d.hopkoeb);return true}return uiHKo?uiHKo(b,d):false};
+
 /* ---------- Test: optag trailer ----------
    Lavet 28. december til filmen i App Store, som skal være optaget på en rigtig telefon. Ti scener spiller sig selv to gange, med mørkt imellem, mens telefonens egen skærmoptagelse kører.
    Alt sker med en prøvehelt, og intet gemmes, før det er slut (OPTAG.til). Indstillingerne sættes til filmen, og hele DB lægges tilbage bagefter, præcis som den var. Vises en scene for lyst, for sent eller for kort, står den i OPSC. */

@@ -13,6 +13,8 @@ const kvSten=a=>a==='camp'||!!(H.sted||{})[a],kvKendt=a=>kvSten(a)||a===G.area||
 const kvVeje=()=>{const L=[],har=new Set();for(const a of kvLande())for(const u of(LAND[a]||{}).ud||[]){const b=u.til,k=[a,b].sort().join('|');if(!KORTV.sted[b]||har.has(k))continue;har.add(k);L.push([a,b])}return L};
 /* naboer til et kendt land: dem viser kortet som et spørgsmålstegn. fra er landet, vejen går ud fra */
 const kvNaboer=()=>{const N={};for(const[a,b]of kvVeje())for(const[x,y]of[[a,b],[b,a]])if(kvKendt(x)&&!kvKendt(y)&&!N[y])N[y]=x;return N};
+/* uden købet (koeb.js) er de låste lande også malet frem, med navn og hængelås */
+const kvVist=a=>kvKendt(a)||koebLaast(a);
 const kvNiv=a=>{const A=AREAS[a].floors[0],q=floorOf(a,0);return[q.lv,q.til+(q.lv-A.lv)]};
 /* opgaverne i et land: først historien, så sideopgaverne */
 const kvOpg=a=>{const m=storyOn()&&mainQ(),L=[];if(m&&m.a&&landAf(m.a)===a)L.push([m,1]);for(const q of active())if(q.a&&landAf(q.a)===a)L.push([q,0]);return L};
@@ -27,7 +29,7 @@ function kvEtager(k){const A=AREAS[k],n=H.open[k],L=A.endless?[...new Set([1,...
   return`<h4>${A.n}</h4><div class="fl">${L.map(i=>`<button data-go="${k},${i-1}" class="${window.floorMark?floorMark(k,i-1):''}">${A.endless?'Etage '+i:i+'. '+A.floors[i-1].n}</button>`).join('')}</div>`}
 function kvSide(){const a=kvValgt;if(!a)return'';
   if(a==='+')return`<header><h3>Prøver</h3></header><div class="vkr">${window.wayTop?window.wayTop():''}<div class="areas">${window.wayExtra?window.wayExtra():''}</div></div>`;
-  if(a==='%')return fremSide();
+  if(a==='%')return fremSide();if(koebLaast(a))return koebKort(a);
   if(!kvKendt(a)){const fra=kvNaboer()[a];return`<header><h3>Ukendt land</h3></header><div class="vkr"><p>${fra?'Der går en vej hertil fra '+AREAS[fra].n+'.':''}</p><p class="sub">${typeof laast==='function'&&laast(a)&&LAAS[a]?LAAS[a].t[0]+'. '+LAAS[a].t[1]+'.':'Gå selv derhen, så letter tågen.'}</p></div>`}
   const nu=a===G.area,ok=kvSten(a),A=AREAS[a],P=fremFor(a).p,[l1,l2]=a==='camp'?[]:kvNiv(a),o=kvOpg(a),g=typeof roSted==='function'&&a!=='camp'&&roSted(a);
   return`<header><h3>${A.n}</h3><p class="sub">${a==='camp'?'Lejren':`Niveau ${l1} til ${l2}`}</p><b class="vkh2${P===100?' fuld':''}">${P} %</b></header>
@@ -38,17 +40,17 @@ function kvSide(){const a=kvValgt;if(!a)return'';
   <footer>${nu?'<p class="sub">Du er her</p>':kvSe?'<p class="sub">Brug en vejsten for at rejse</p>':ok?`<button class="btn" data-rejs="${a}">Rejs hertil</button>`:'<p class="sub">Vejstenen er ikke fundet</p>'}</footer>`}
 
 /* ---------- Kortet ---------- */
-function kvLinjer(){return kvVeje().map(([a,b])=>{const ka=kvKendt(a),kb=kvKendt(b);if(!ka&&!kb)return'';const[x,y]=kvPt(a),[u,v]=kvPt(b),d=Math.hypot(u-x,v-y),q=KORTV.bue[a+'|'+b]??-KORTV.bue[b+'|'+a]??0,w=q||d*.1,mx=(x+u)/2-(v-y)/d*w,my=(y+v)/2+(u-x)/d*w;
+function kvLinjer(){return kvVeje().map(([a,b])=>{const ka=kvKendt(a),kb=kvKendt(b);if(!kvVist(a)&&!kvVist(b))return'';const[x,y]=kvPt(a),[u,v]=kvPt(b),d=Math.hypot(u-x,v-y),q=KORTV.bue[a+'|'+b]??-KORTV.bue[b+'|'+a]??0,w=q||d*.1,mx=(x+u)/2-(v-y)/d*w,my=(y+v)/2+(u-x)/d*w;
   // vejen begynder og slutter et stykke fra mærkerne
   const p=t=>{const s=1-t;return[(s*s*x+2*s*t*mx+t*t*u).toFixed(1),(s*s*y+2*s*t*my+t*t*v).toFixed(1)]},t0=Math.min(.3,46/d),P=[];for(let i=0;i<=12;i++)P.push(p(t0+(1-2*t0)*i/12).join());return`<polyline class="${ka&&kb?'':'svag'}" points="${P.join(' ')}"/>`}).join('')}
-function kvMaerker(){const N=kvNaboer(),U=fremAlt();return kvLande().map(a=>{const k=kvKendt(a),p=k?fremFor(a,U).p:0;if(!k&&!N[a])return'';const[x,y]=kvPt(a),nu=a===G.area,o=k?kvOpg(a):[],c=[k?kvSten(a)?'sten':'':'ukendt',nu?'nu':'',a===kvValgt?'valgt':'',KORTV.b-x<200?'ind':'',k&&p===100?'fuld':''].filter(Boolean).join(' ');
+function kvMaerker(){const N=kvNaboer(),U=fremAlt();return kvLande().map(a=>{if(koebLaast(a)){const[x,y]=kvPt(a);return`<button data-vk="${a}" class="koebl ${a===kvValgt?'valgt ':''}${KORTV.b-x<200?'ind':''}" style="left:${x/KORTV.b*100}%;top:${y/KORTV.h*100}%"${a===kvValgt?' aria-current="true"':''}><i>${svg('laas')}</i><b>${AREAS[a].n}</b><small>Niveau ${kvNiv(a)[0]}</small></button>`}const k=kvKendt(a),p=k?fremFor(a,U).p:0;if(!k&&!N[a])return'';const[x,y]=kvPt(a),nu=a===G.area,o=k?kvOpg(a):[],c=[k?kvSten(a)?'sten':'':'ukendt',nu?'nu':'',a===kvValgt?'valgt':'',KORTV.b-x<200?'ind':'',k&&p===100?'fuld':''].filter(Boolean).join(' ');
   return`<button data-vk="${a}" class="${c}" style="left:${x/KORTV.b*100}%;top:${y/KORTV.h*100}%" ${a===kvValgt?'aria-current="true"':''}${k?'':' aria-label="Ukendt land"'}><i>${k?'':'?'}</i>${o.length?`<em class="${o[0][1]?'hoved':''}">!</em>`:''}${k?`<b>${AREAS[a].n}</b>${nu?'<small>Du er her</small>':''}<small>${nu||a==='camp'?'':`Niveau ${kvNiv(a)[0]} · `}${p} %</small>`:''}</button>`}).join('')}
 /* tågen: et billede af skyer med huller i over de kendte lande. Hullerne er mange runde pletter, så kanten bliver ujævn */
 const kvBil={};function kvHent(n){return kvBil[n]||(kvBil[n]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>{delete kvBil[n];r(null)};i.src=n}))}
 function kvTaage(cv,sky,del){const c=cv.getContext&&cv.getContext('2d');if(!c)return;const f=cv.width/KORTV.b;c.globalCompositeOperation='source-over';c.clearRect(0,0,cv.width,cv.height);c.globalAlpha=.92;if(sky)c.drawImage(sky,0,0,cv.width,cv.height);else{c.fillStyle='#14171d';c.fillRect(0,0,cv.width,cv.height)}
   c.globalAlpha=1;c.globalCompositeOperation='destination-out';
-  const alle=kvLande().every(kvKendt)?1.25:1,hul=(x,y,r)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#000');g.addColorStop(.66,'#000e');g.addColorStop(1,'#0000');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
-  for(const a of kvLande()){if(!kvKendt(a))continue;const p=del[a]??1;if(p<=0)continue;const[x,y]=kvPt(a),r=KORTV.klar[a]*f*p*alle;hul(x*f,y*f,r);for(let i=0;i<9;i++){const v=i*2.4+x,q=.62+.2*Math.sin(i*5.1+y);hul(x*f+Math.cos(v)*r*q,y*f+Math.sin(v)*r*q*.8,r*(.3+.14*Math.sin(i*3.7+x)))}}
+  const alle=kvLande().every(kvVist)?1.25:1,hul=(x,y,r)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#000');g.addColorStop(.66,'#000e');g.addColorStop(1,'#0000');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+  for(const a of kvLande()){if(!kvVist(a))continue;const p=del[a]??1;if(p<=0)continue;const[x,y]=kvPt(a),r=KORTV.klar[a]*f*p*alle;hul(x*f,y*f,r);for(let i=0;i<9;i++){const v=i*2.4+x,q=.62+.2*Math.sin(i*5.1+y);hul(x*f+Math.cos(v)*r*q,y*f+Math.sin(v)*r*q*.8,r*(.3+.14*Math.sin(i*3.7+x)))}}
   c.globalCompositeOperation='source-over'}
 let kvLoeb=0;
 function kvTegnTaage(){const cv=$('way').querySelector('canvas');if(!cv)return;const nr=++kvLoeb,nye=kvLande().filter(a=>kvKendt(a)&&!(H.vk||{})[a]),foerste=!H.vk;if(nye.length){H.vk=H.vk||{};for(const a of nye)H.vk[a]=1;persist()}

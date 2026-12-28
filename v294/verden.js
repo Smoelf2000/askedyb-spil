@@ -161,7 +161,7 @@ function fundFraKort(h){const f=h.fund;if(!f||typeof f!=='object'||f.d===undefin
 
 /* ---------- Porte og veje mellem områderne ----------
    LAAS: hvad der er lukket til at begynde med, og hvem der åbner det (game.js sætter H.open, når bossen falder) */
-const LAAS={hjerte:{k:'demon',t:['Porten er låst','Kharn Smeltefyrste bærer nøglen']},kyst:{k:'stemme',t:['Vejen er skyllet væk','Vandet trækker sig først, når Stemmen i dybet er tavs']},vidde:{k:'ysra',t:['Vejen ligger under vand','Den dukker op, når Dronning Ysra er faldet']}},laast=a=>!!LAAS[a]&&!(H.open[LAAS[a].som||a]>0);
+const LAAS={hjerte:{k:'demon',t:['Porten er låst','Kharn Smeltefyrste bærer nøglen']},kyst:{k:'stemme',t:['Vejen er skyllet væk','Vandet trækker sig først, når Stemmen i dybet er tavs']},vidde:{k:'ysra',t:['Vejen ligger under vand','Den dukker op, når Dronning Ysra er faldet']}},laast=a=>koebLaast(a)||!!LAAS[a]&&!(H.open[LAAS[a].som||a]>0);
 /* helten løber videre, når man kommer frem med fingeren på pinden. Så længe den holdes i samme retning, er porten tilbage lukket, ellers kan man løbe i ring mellem to lande */
 let portRet=null;const styrRet=()=>Math.hypot(joy.dx,joy.dy)>.1?Math.atan2(joy.dy,joy.dx):null;
 function gaa(q){if(q.lukket)return;const fra=G.area;

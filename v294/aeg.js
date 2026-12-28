@@ -56,7 +56,9 @@ const umagePar=()=>({k:'b',ic:'boot',b:'Rejsestøvler',q:0,n:'Det umage par',lv:
 function stoevleOp(){const p=G.p,A=aeg();A.st=(A.st||0)+1;if(stNaeste>0)stNaeste--;SFX.item();if(A.st<2)say(p,'En gammel støvle','#c9a868',18,2.1);else{say(p,'Den anden støvle','#c9a868',18,2.1);const i=umagePar();if(plads(i))giv(i);else{drop(p,{item:i});const l=G.loot[G.loot.length-1];l.x=p.x;l.y=p.y}}persist()}
 /* den første støvle har sin egen plads i tasken lige efter fiskene, til den anden er fundet. Den fylder ikke noget */
 const enStoevle=()=>(H.aeg||{}).st===1;
-const stoevlePlads=valgt=>enStoevle()?`<button class="it q0${valgt?' sel':''}" data-i="stoevle" style="--q:${QC[0]}" aria-label="En gammel støvle"><img src="${img(umagePar())}" alt=""><b>1</b></button>`:'';
+/* maleriet viser et par: her klippes den forreste støvle ud og flyttes ind på midten */
+const EN='clip-path:polygon(61.4% 0,61.4% 24%,59.8% 31%,62.8% 40%,62.8% 60%,59.2% 68.5%,53.5% 76%,42% 82%,42% 100%,100% 100%,100% 0);transform:translateX(-20%)';
+const stoevlePlads=valgt=>enStoevle()?`<button class="it q0${valgt?' sel':''}" data-i="stoevle" style="--q:${QC[0]}" aria-label="En gammel støvle"><img src="${img(umagePar())}" style="${EN}" alt=""><b>1</b></button>`:'';
 const stoevleInfo=()=>'<h3>En gammel støvle</h3><p class="hint">Den er til venstre fod.</p>';
 
 /* ---------- Klokken ved midnat ---------- */

@@ -6121,4 +6121,51 @@ Tryk to gange hurtigt her for at drikke uden at slippe slaget|Tap twice quickly 
 Dobbelttryk|Double tap
 Tryk to gange hurtigt, hvor du styrer, for at drikke en eliksir|Tap twice quickly where you steer to drink a potion
 Dobbelttryk drikker en eliksir|Double tap drinks a potion
-Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Tap twice quickly on the side where you steer. It works when you are low on health or mana.`;
+Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Tap twice quickly on the side where you steer. It works when you are low on health or mana.
+Vejen er låst|The way is locked
+Tryk på hånden for at se, hvad der ligger bag|Tap the hand to see what lies beyond
+Se, hvad der ligger bag|See what lies beyond
+Du er klar til mere|You are ready for more
+Den næste erfaring venter i Den døde skov|More experience awaits in the Dead Forest
+Vejen til Den døde skov er åben|The way to the Dead Forest is open
+Hele spillet er låst op|The whole game is unlocked
+Lås hele spillet op|Unlock the full game
+Tak, spillet er dit|Thank you, the game is yours
+Alle lande er åbne, og dine helte har alt, hvad de havde.|All lands are open, and your heroes have everything they had.
+Spil videre|Keep playing
+Ni lande mere med nye fjender og bosser|Nine more lands with new enemies and bosses
+Resten af historien|The rest of the story
+Niveau 40 og to veje for hver helt|Level 40 and two paths for each hero
+Gælder alle dine helte, nu og senere|Applies to all your heroes, now and later
+Du betaler én gang. Der er ingen reklamer og intet andet at købe.|You pay once. There are no ads and nothing else to buy.
+Købet venter på en godkendelse. Spillet åbner af sig selv, når den er givet.|The purchase is waiting for approval. The game unlocks by itself once it is given.
+Der er intet køb på denne Apple-konto.|There is no purchase on this Apple Account.
+App Store svarede ikke. Prøv igen lidt senere.|The App Store did not answer. Try again a little later.
+Venter på App Store|Waiting for the App Store
+Gendan køb|Restore purchase
+Stærkest i {0}: {1} % mere skade dér.|Strongest in {0}: {1}% more damage there.
+I Den døde skov går sporene op ad træerne. Aldrig ned igen.|In the Dead Forest the tracks go up the trees. Never down again.
+Bag Slaggemarken lugter vinden af salt. Så langt har jeg aldrig jaget.|Beyond the Slag Fields the wind smells of salt. I have never hunted that far.
+I Slaggemarken ligger malmen oven på jorden. Den er bedre end min.|In the Slag Fields the ore lies on top of the ground. It is better than mine.
+Der kom engang en klinge fra Det store sand. Den blev aldrig sløv.|A blade once came from the Great Sand. It never went dull.
+I Vindeby betalte de med blåt glas. Jeg savner den by.|In Windham they paid with blue glass. I miss that town.
+Jeg solgte engang en sten fra Krystaltinderne. Den sang hele vejen.|I once sold a stone from the Crystal Peaks. It sang the whole way.
+Når vinden står rigtigt, kan jeg høre Sangskoven hertil.|When the wind is right, I can hear the Singing Wood from here.
+Der er så stille i Hvidvidden, at man kan høre sneen falde.|It is so quiet in the White Waste that you can hear the snow fall.
+Klostret sendte brød til kroen i Tågemosen. Nu svarer ingen.|The monastery sent bread to the inn in the Mistmire. Now no one answers.
+Mine brødre gik mod Den døde skov. De bad mig ikke vente.|My brothers walked toward the Dead Forest. They told me not to wait.
+Test: den gratis del og købet|Test: the free part and the purchase
+Ved porten til Den døde skov|At the gate to the Dead Forest
+Lige før niveau 10|Just before level 10
+Lejren og folkene|The camp and its people
+Et våben til et låst land|A weapon for a locked land
+Verdenskortet|The world map
+Knappen på forsiden|The button on the front page
+Ny telefon: købet kan gendannes|New phone: the purchase can be restored
+Spillet ser ud, som når man ikke har købt det. Betalingen er kun til test. Du spiller med en testhelt, og din egen helt bliver ikke rørt.|The game looks as it does before you buy it. The payment is only a test. You play a test hero, and your own hero is not touched.
+Test: her kommer Apples betaling|Test: Apple's payment appears here
+Der bliver ikke trukket penge.|No money is taken.
+Spørg en forælder|Ask a parent
+Ingen forbindelse|No connection
+Fæld én fjende|Defeat one enemy
+Så når testhelten niveau 10|Then the test hero reaches level 10`;
