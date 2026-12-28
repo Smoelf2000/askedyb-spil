@@ -5982,4 +5982,9 @@ Min mor sagde, at det er de døde, der danser.|Meine Mutter sagte, das sind die 
 Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Grünes Licht. Und ausnahmsweise will es uns nichts Böses.
 Jeg har set det én gang før. Da var jeg barn.|Ich habe es schon einmal gesehen. Da war ich ein Kind.
 Stille. Bare et øjeblik.|Still. Nur einen Augenblick.
-Så er himlen der altså endnu.|Der Himmel ist also noch da.`};
+Så er himlen der altså endnu.|Der Himmel ist also noch da.
+Tryk to gange hurtigt her for at drikke uden at slippe slaget|Tipp hier zweimal schnell, um zu trinken, ohne den Angriff loszulassen
+Dobbelttryk|Doppeltippen
+Tryk to gange hurtigt, hvor du styrer, for at drikke en eliksir|Tipp zweimal schnell dort, wo du steuerst, um einen Trank zu trinken
+Dobbelttryk drikker en eliksir|Doppeltippen trinkt einen Trank
+Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Tipp zweimal schnell auf der Seite, auf der du steuerst. Es wirkt, wenn dir Leben oder Mana fehlt.`};

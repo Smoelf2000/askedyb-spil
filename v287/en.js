@@ -6110,4 +6110,9 @@ Testknapperne er fremme|The test buttons are showing
 Gå ind i spillet, og tryk på Menu og Spil. Knappen hedder "Test: alle testknapper".|Enter the game, then tap Menu and Game. The button is called "Test: all test buttons".
 Skjul testknapperne|Hide the test buttons
 Testknapperne er skjult|The test buttons are hidden
-Hold på udgavens nummer på forsiden for at få dem frem igen|Hold the version number on the front page to bring them back`;
+Hold på udgavens nummer på forsiden for at få dem frem igen|Hold the version number on the front page to bring them back
+Tryk to gange hurtigt her for at drikke uden at slippe slaget|Tap twice quickly here to drink without letting go of the attack
+Dobbelttryk|Double tap
+Tryk to gange hurtigt, hvor du styrer, for at drikke en eliksir|Tap twice quickly where you steer to drink a potion
+Dobbelttryk drikker en eliksir|Double tap drinks a potion
+Tryk to gange hurtigt i den side, hvor du styrer. Det virker, når du mangler liv eller mana.|Tap twice quickly on the side where you steer. It works when you are low on health or mana.`;
