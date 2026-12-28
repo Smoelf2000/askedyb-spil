@@ -505,13 +505,22 @@ Spillet gemmer selv. Du kan stoppe når som helst.|The game saves by itself. You
 Nyt|New
 Grafik|Graphics
 Automatisk|Automatic
-Flot|High
 Mellem|Medium
-Let|Low
+Flydende|Performance
+Balance|Balanced
+Flot|Quality
+Måler din telefon og vælger selv|Measures your phone and chooses for you
+Kører lettest og sparer på batteriet|Runs lightest and saves battery
+Næsten lige så flot, men lettere at køre|Looks almost as good, but runs lighter
+Alt er slået til|Everything is switched on
+Lige nu:|Right now:
+Gnister og dis|Sparks and mist
+Fjender og farefelter er lige tydelige på dem alle.|Enemies and danger zones are equally clear on all of them.
 Kamera|Camera
 Tæt|Close
 Langt|Far
 Sprog|Language
+Styring|Controls
 Du kan ikke gå uden våben|You cannot go without a weapon
 1 ting er smadret|1 item scrapped
 {0} ting er smadret|{0} items scrapped
@@ -3442,6 +3451,7 @@ Det ringer for mine ører. Men det er en god tone.|My ears are ringing. But it i
 Bjerget er holdt op med at lytte. Det synger bare.|The mountain has stopped listening. It just sings.
 Han ledte efter én tone. Du gav ham den.|He was looking for one note. You gave it to him.
 Test: hop til en verden|Test: jump to a world
+Test: alle testknapper|Test: all test buttons
 Kan ikke dø|Cannot die
 Tilbage til min helt|Back to my hero
 Andre steder|Other places
@@ -4486,6 +4496,7 @@ Telefonen er fuld|The phone is full
 Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Your hero cannot be saved. Delete something on the phone, and open the game again
 Se den i brug|See it in action
 Uden valg|No choice
+Afspil klippet|Play the clip
 Luk klippet|Close the clip
 Uden|Without
 Med|With
@@ -6001,6 +6012,7 @@ en almindelig ting|a common item
 en magisk ting|a magic item
 en unik ting|a unique item
 Lejren følger døgnet hos dig|The camp follows your time of day
+Fodspor i sne og sand|Footprints in snow and sand
 Hvil til det bliver lyst ude i landene|Rest until it gets light out in the lands
 Hvil til det bliver nat ude i landene|Rest until nightfall out in the lands
 Morgen ude i landene|Morning out in the lands

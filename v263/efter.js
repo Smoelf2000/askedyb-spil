@@ -20,7 +20,7 @@ function bind(i){I=i;cam=new T.OrthographicCamera(-1,1,1,-1,0,1);sc=new T.Scene(
       vec3 s=gl_FragColor.rgb;s=mix(s,s*s*(3.-2.*s),.32);s.r+=uRoed*v*.55;float n=fract(sin(dot(gl_FragCoord.xy+uT*61.,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(s+(n-.5)*.018,1.);}`,{tA:{value:null},tB:{value:null},uT:{value:0},uK:{value:STEM.kant},uB:{value:STEM.gloed},uLys:{value:STEM.lys},uRoed:{value:0},uRes:{value:1}});
 }
 function stor(w,h,q){if(w===W&&h===H&&q===Q)return;W=w;H=h;Q=q;main&&main.dispose();trin.forEach(t=>t.dispose());
-  main=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:q>0?4:0,depthBuffer:true,stencilBuffer:false});main.texture.colorSpace=T.NoColorSpace;udenDybde(main);trin=[];const n=q>1?4:q>0?3:2;let a=w>>1,b=h>>1;for(let i=0;i<n;i++){a=Math.max(4,a>>1);b=Math.max(4,b>>1);trin.push(new T.WebGLRenderTarget(a,b,{type:T.HalfFloatType,depthBuffer:false}))}}
+  main=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:q>0?4:2,depthBuffer:true,stencilBuffer:false});main.texture.colorSpace=T.NoColorSpace;udenDybde(main);trin=[];const n=q>1?4:q>0?3:2;let a=w>>1,b=h>>1;for(let i=0;i<n;i++){a=Math.max(4,a>>1);b=Math.max(4,b>>1);trin.push(new T.WebGLRenderTarget(a,b,{type:T.HalfFloatType,depthBuffer:false}))}}
 const go=(m,t)=>{quad.material=m;I.R.setRenderTarget(t);I.R.render(sc,cam)};
 function tegn(scene,c,q){const R=I.R,s=R.getDrawingBufferSize(new T.Vector2());stor(s.x,s.y,q);const inf=R.info;R.setRenderTarget(main);R.render(scene,c);
   const au=R.autoClear;let src=main;trin.forEach((t,i)=>{const u=mats.ned.uniforms;u.tA.value=src.texture;u.uP.value.set(1/t.width*.5,1/t.height*.5);u.uG.value=i?0:STEM.graense;go(mats.ned,t);src=t});

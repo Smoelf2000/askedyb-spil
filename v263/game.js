@@ -198,7 +198,7 @@ function free(o,r,q=3){let b=null,bd=1e9;for(let j=-q;j<=q;j++)for(let i=-q;i<=q
 
 /* ---------- Kamp ---------- */
 const say=(o,t,c='#fff',s=17,z=1.9,sub)=>{if(G.txt.length<40)G.txt.push({x:o.x+rnd(-.15,.15),y:o.y,z,t,c,s,sub,l:1,m:1})};
-function burst(o,n,c,v=2,z=40){for(let i=0;i<n&&G.fx.length<320;i++){const a=R()*TAU,s=rnd(.3,1)*v;G.fx.push({x:o.x,y:o.y,z:z+rnd(-10,14),vx:Math.cos(a)*s,vy:Math.sin(a)*s,vz:rnd(20,150),l:rnd(.3,.8),c:Array.isArray(c)?pick(c):c,s:rnd(2,4.5)})}}
+function burst(o,n,c,v=2,z=40){if(typeof letGfx==='function'&&letGfx())n=Math.ceil(n*.6);for(let i=0;i<n&&G.fx.length<320;i++){const a=R()*TAU,s=rnd(.3,1)*v;G.fx.push({x:o.x,y:o.y,z:z+rnd(-10,14),vx:Math.cos(a)*s,vy:Math.sin(a)*s,vz:rnd(20,150),l:rnd(.3,.8),c:Array.isArray(c)?pick(c):c,s:rnd(2,4.5)})}}
 const ring=(x,y,r,c3,lc,t=1,m=.4)=>G.fx.push({ring:1,x,y,l:m,m,r,c3,lc,t});
 const comboBonus=()=>Math.min(BAL.combo.max,G.combo.n*BAL.combo.per)*(1+S.combo/100);
 const proc={};const every=(k,s)=>{if(G.t-(proc[k]||-9)<s)return false;proc[k]=G.t;return true};

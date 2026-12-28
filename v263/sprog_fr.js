@@ -513,13 +513,22 @@ Spillet gemmer selv. Du kan stoppe når som helst.|Le jeu se sauvegarde tout seu
 Nyt|Nouveau
 Grafik|Graphismes
 Automatisk|Automatique
-Flot|Élevé
 Mellem|Moyen
-Let|Léger
+Flydende|Fluide
+Balance|Équilibré
+Flot|Beau
+Måler din telefon og vælger selv|Mesure ton téléphone et choisit pour toi
+Kører lettest og sparer på batteriet|Le plus léger, économise la batterie
+Næsten lige så flot, men lettere at køre|Presque aussi beau, mais plus léger
+Alt er slået til|Tout est activé
+Lige nu:|En ce moment :
+Gnister og dis|Étincelles et brume
+Fjender og farefelter er lige tydelige på dem alle.|Les ennemis et les zones de danger restent aussi visibles partout.
 Kamera|Caméra
 Tæt|Proche
 Langt|Loin
 Sprog|Langue
+Styring|Commandes
 Du kan ikke gå uden våben|Tu ne peux pas partir sans arme
 1 ting er smadret|1 objet détruit
 {0} ting er smadret|{0} objets détruits
@@ -4447,6 +4456,7 @@ Telefonen er fuld|Le téléphone est plein
 Din helt kan ikke gemmes. Slet noget på telefonen, og åbn spillet igen|Ton héros ne peut pas être sauvegardé. Supprime quelque chose sur le téléphone, puis rouvre le jeu
 Se den i brug|Voir en action
 Uden valg|Sans choix
+Afspil klippet|Lire le clip
 Luk klippet|Fermer le clip
 Uden|Sans
 Med|Avec
@@ -5908,6 +5918,7 @@ en magisk ting|un objet magique
 en sjælden ting|un objet rare
 en unik ting|un objet unique
 Lejren følger døgnet hos dig|Le camp suit l'heure de chez toi
+Fodspor i sne og sand|Traces de pas dans la neige et le sable
 Hvil til det bliver lyst ude i landene|Se reposer jusqu'au matin dans les contrées
 Hvil til det bliver nat ude i landene|Se reposer jusqu'à la nuit dans les contrées
 Morgen ude i landene|Matin dans les contrées
