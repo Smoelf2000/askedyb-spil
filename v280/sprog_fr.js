@@ -5950,6 +5950,7 @@ Hønsene vinder altid.|Les poules gagnent toujours.
 En gammel støvle|Une vieille botte
 Den anden støvle|L'autre botte
 Det umage par|La Paire Dépareillée
+Den er til venstre fod.|C'est une botte de pied gauche.
 De er begge til venstre fod.|Ce sont deux bottes de pied gauche.
 Den ramte bunden. Kast en til.|Elle a touché le fond. Jettes-en une autre.
 Du bliver ved. Det gør jeg også.|Tu continues. Moi aussi.
@@ -5957,7 +5958,10 @@ Det var ikke nok.|Ce n'était pas assez.
 Brændende fodspor|Traces de pas brûlantes
 Sidder du fast?|Impossible de bouger ?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|Dans 60 secondes, ton héros rentre au camp. Tu ne perds rien, mais tu ne reviendras pas au même endroit.
-Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|Le jeu continue pendant ce temps. En cas de combat, le compte à rebours s'arrête.
+Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|Tu peux bouger pendant ce temps. En cas de combat, le compte à rebours s'arrête.
+Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|Il faut 60 secondes. Reste immobile, même en plein combat. Si tu bouges, tout s'arrête.
+Du rejser ikke hjem alligevel|Le retour au camp est annulé
+Stå stille, mens der tælles ned|Reste immobile pendant le compte à rebours
 Ja, hjælp mig fri|Oui, sors-moi de là
 Stop nedtællingen|Arrêter le compte à rebours
 Her har du siddet fast|Endroits où tu ne pouvais plus bouger
@@ -5967,4 +5971,11 @@ Stedet er gemt|L'endroit est enregistré
 Nedtællingen er stoppet|Le compte à rebours s'est arrêté
 Den kan ikke bruges i kamp|Impossible en plein combat
 Hjem om {0}|Retour dans {0}
-Stop|Arrêter`};
+Stop|Arrêter
+Rimstøv|Poussière de givre
+Se op. Himlen brænder, og den er kold.|Lève les yeux. Le ciel brûle, et il est froid.
+Min mor sagde, at det er de døde, der danser.|Ma mère disait que ce sont les morts qui dansent.
+Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Une lumière verte. Et pour une fois, elle ne nous veut aucun mal.
+Jeg har set det én gang før. Da var jeg barn.|Je l'ai déjà vue une fois. J'étais enfant.
+Stille. Bare et øjeblik.|Silence. Juste un instant.
+Så er himlen der altså endnu.|Le ciel est donc toujours là.`};

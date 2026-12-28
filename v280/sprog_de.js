@@ -5954,6 +5954,7 @@ Hønsene vinder altid.|Die Hühner gewinnen immer.
 En gammel støvle|Ein alter Stiefel
 Den anden støvle|Der andere Stiefel
 Det umage par|Das ungleiche Paar
+Den er til venstre fod.|Er ist für den linken Fuß.
 De er begge til venstre fod.|Beide sind für den linken Fuß.
 Den ramte bunden. Kast en til.|Sie ist unten angekommen. Wirf noch eine.
 Du bliver ved. Det gør jeg også.|Du machst weiter. Ich auch.
@@ -5961,7 +5962,10 @@ Det var ikke nok.|Es war nicht genug.
 Brændende fodspor|Brennende Fußspuren
 Sidder du fast?|Steckst du fest?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|In 60 Sekunden kommt dein Held zurück ins Lager. Du verlierst nichts, kommst aber nicht an dieselbe Stelle zurück.
-Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|Das Spiel läuft währenddessen weiter. Wird gekämpft, stoppt der Countdown.
+Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|Du kannst dich dabei bewegen. Wird gekämpft, stoppt der Countdown.
+Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|Es dauert 60 Sekunden. Bleib so lange stehen, auch im Kampf. Bewegst du dich, wird abgebrochen.
+Du rejser ikke hjem alligevel|Du reist doch nicht zurück
+Stå stille, mens der tælles ned|Bleib während des Countdowns stehen
 Ja, hjælp mig fri|Ja, hol mich hier raus
 Stop nedtællingen|Countdown stoppen
 Her har du siddet fast|Hier hast du festgesteckt
@@ -5971,4 +5975,11 @@ Stedet er gemt|Die Stelle ist gespeichert
 Nedtællingen er stoppet|Der Countdown wurde gestoppt
 Den kan ikke bruges i kamp|Im Kampf nicht möglich
 Hjem om {0}|Zurück in {0}
-Stop|Stopp`};
+Stop|Stopp
+Rimstøv|Raureifstaub
+Se op. Himlen brænder, og den er kold.|Schau nach oben. Der Himmel brennt, und er ist kalt.
+Min mor sagde, at det er de døde, der danser.|Meine Mutter sagte, das sind die Toten, die tanzen.
+Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Grünes Licht. Und ausnahmsweise will es uns nichts Böses.
+Jeg har set det én gang før. Da var jeg barn.|Ich habe es schon einmal gesehen. Da war ich ein Kind.
+Stille. Bare et øjeblik.|Still. Nur einen Augenblick.
+Så er himlen der altså endnu.|Der Himmel ist also noch da.`};

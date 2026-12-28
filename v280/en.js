@@ -6052,6 +6052,7 @@ Hønsene vinder altid.|The hens always win.
 En gammel støvle|An old boot
 Den anden støvle|The other boot
 Det umage par|The Mismatched Pair
+Den er til venstre fod.|It is for the left foot.
 De er begge til venstre fod.|They are both for the left foot.
 Test: easter eggs|Test: easter eggs
 Du spiller med en testhelt, og intet bliver gemt. De er hemmelige, så denne side forsvinder, før spillet udkommer.|You are playing a test hero, and nothing is saved. They are secret, so this page goes away before release.
@@ -6075,7 +6076,10 @@ Fodsporene er slået fra|Footprints are turned off
 Slå dem til under Spil, Grafik|Turn them on under Game, Graphics
 Sidder du fast?|Stuck?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|In 60 seconds the hero returns to camp. You lose nothing, but you will not come back to the same spot.
-Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|The game keeps running meanwhile. If there is fighting, the countdown stops.
+Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|You can move around meanwhile. If there is fighting, the countdown stops.
+Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|It takes 60 seconds. Stand still, even in combat. If you move, it stops.
+Du rejser ikke hjem alligevel|You are not travelling home after all
+Stå stille, mens der tælles ned|Stand still during the countdown
 Ja, hjælp mig fri|Yes, get me out
 Stop nedtællingen|Stop the countdown
 Her har du siddet fast|Places where you got stuck
@@ -6085,4 +6089,17 @@ Stedet er gemt|The spot has been saved
 Nedtællingen er stoppet|The countdown has stopped
 Den kan ikke bruges i kamp|It cannot be used in combat
 Hjem om {0}|Home in {0}
-Stop|Stop`;
+Stop|Stop
+Rimstøv|Rime Dust
+Se op. Himlen brænder, og den er kold.|Look up. The sky is burning, and it is cold.
+Min mor sagde, at det er de døde, der danser.|My mother said it is the dead, dancing.
+Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Green light. And for once it means us no harm.
+Jeg har set det én gang før. Da var jeg barn.|I have seen it once before. I was a child then.
+Stille. Bare et øjeblik.|Hush. Just for a moment.
+Så er himlen der altså endnu.|So the sky is still there after all.
+Test: nordlys i Hvidvidden|Test: northern lights in the White Waste
+Test: nordlys på Krystaltinderne|Test: northern lights on the Crystal Peaks
+Test: nordlys i lejren|Test: northern lights in camp
+Nordlyset begynder om et øjeblik|The northern lights begin in a moment
+Nordlyset er slået fra|The northern lights are switched off
+Slå det til under Spil, Grafik|Switch them on under Game, Graphics`;

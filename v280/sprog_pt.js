@@ -5947,6 +5947,7 @@ Hønsene vinder altid.|As galinhas sempre vencem.
 En gammel støvle|Uma bota velha
 Den anden støvle|A outra bota
 Det umage par|O Par Descasado
+Den er til venstre fod.|É do pé esquerdo.
 De er begge til venstre fod.|As duas são do pé esquerdo.
 Den ramte bunden. Kast en til.|Ela bateu no fundo. Jogue mais uma.
 Du bliver ved. Det gør jeg også.|Você continua. Eu também.
@@ -5954,7 +5955,10 @@ Det var ikke nok.|Não foi o bastante.
 Brændende fodspor|Pegadas em chamas
 Sidder du fast?|Não consegue sair?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|Em 60 segundos você volta ao acampamento. Você não perde nada, mas não volta ao mesmo lugar.
-Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|O jogo continua enquanto isso. Se houver combate, a contagem para.
+Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|Você pode se mover enquanto isso. Se houver combate, a contagem para.
+Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|Leva 60 segundos. Não se mova, nem em combate. Se você se mover, a volta é cancelada.
+Du rejser ikke hjem alligevel|A volta foi cancelada
+Stå stille, mens der tælles ned|Não se mova durante a contagem
 Ja, hjælp mig fri|Sim, me tire daqui
 Stop nedtællingen|Parar a contagem
 Her har du siddet fast|Lugares de onde você não conseguia sair
@@ -5964,4 +5968,11 @@ Stedet er gemt|O lugar foi salvo
 Nedtællingen er stoppet|A contagem parou
 Den kan ikke bruges i kamp|Não pode ser usado em combate
 Hjem om {0}|Volta em {0}
-Stop|Parar`};
+Stop|Parar
+Rimstøv|Pó de geada
+Se op. Himlen brænder, og den er kold.|Olha pra cima. O céu está em chamas, e é frio.
+Min mor sagde, at det er de døde, der danser.|Minha mãe dizia que são os mortos dançando.
+Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Luz verde. E, desta vez, ela não quer nos fazer mal.
+Jeg har set det én gang før. Da var jeg barn.|Já vi isso uma vez. Eu era criança.
+Stille. Bare et øjeblik.|Silêncio. Só um instante.
+Så er himlen der altså endnu.|Então o céu ainda está lá.`};

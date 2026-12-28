@@ -73,7 +73,7 @@ const fiskSlags=()=>Object.entries(net().a||{}).sort((a,b)=>b[1]-a[1]);
 /* pladsen forrest i tasken, og det, der står ved siden af, når den er valgt */
 const fiskPlads=valgt=>{const n=net();return n.n?`<button class="it fiskp${valgt?' sel':''}" data-i="fisk" style="--q:#5fb3c4" aria-label="Dine fisk"><img src="${fiskBillede((fiskSlags()[0]||[])[0])}" alt=""><b>${n.n}</b></button>`:''};
 const fiskInfo=()=>{const n=net(),L=fiskSlags(),rest=n.n-L.reduce((s,q)=>s+q[1],0);if(rest>0)L.push(['Andre fisk',rest]);
-  return`<h3>Dine fisk</h3><ul class="fiskl">${L.map(([k,v])=>`<li><img src="${fiskBillede(k)}" alt=""><span>${k}</span><b>${v}</b></li>`).join('')}${(H.aeg||{}).st===1?`<li><img src="${img(umagePar())}" alt=""><span>En gammel støvle</span><b>1</b></li>`:''}</ul><p class="hint">Ylva i lejren køber dem alle for ${fmt(n.g)} guld. De fylder ikke i tasken.</p>`};
+  return`<h3>Dine fisk</h3><ul class="fiskl">${L.map(([k,v])=>`<li><img src="${fiskBillede(k)}" alt=""><span>${k}</span><b>${v}</b></li>`).join('')}</ul><p class="hint">Ylva i lejren køber dem alle for ${fmt(n.g)} guld. De fylder ikke i tasken.</p>`};
 
 HOOK.push((t,d)=>{if(!H||!G)return;
   if(t==='build'){G.fiskS=null;if(udSted()&&!rolig())fiskByg();return}

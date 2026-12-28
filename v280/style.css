@@ -682,3 +682,4 @@ body.w6 #menu .det>.klip.top{height:120px}.w6 #menu .klip.top h3{font-size:var(-
 /* "Sidder du fast?" (fri.js): nedtællingen øverst blandt beskederne til venstre, og stederne på siden i menuen */
 #fri{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:0;border-radius:6px;background:#0a0b11b8;color:#e6f1ff;font:500 calc(var(--t2)*var(--s))/1 Grenze,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}#fri[hidden],.screen:not([hidden])~#feed #fri,body.film #fri{display:none}#fri b{color:#9fd0ff;font-weight:600}
 .fril{margin:0;padding:0;list-style:none;font-size:var(--t2);line-height:1.3;color:var(--dim)}.fril li{padding:4px 0}.fril b{color:var(--ink);font-weight:600}
+.opts.spil>[data-do=camp],.opts.spil>.hint.hj{order:0}

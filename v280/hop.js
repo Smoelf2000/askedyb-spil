@@ -258,3 +258,16 @@ function hopFod(a){hopUdoed=1;hopTil(a,0);H.ur=HOPFR.ur;himmel[a]={k:'klar',t:HO
   if(grafDel('fodspor'))toast('Løb og rul, og se dig tilbage','Du spiller med en testhelt, og intet bliver gemt','#ffb84d');else toast('Fodsporene er slået fra','Slå dem til under Spil, Grafik','#ffb84d')}
 const optHFo=window.testOpt;window.testOpt=()=>Object.keys(HOPFOD).map(a=>`<button class="btn" data-hopfod="${a}">${HOPFOD[a]}</button>`).join('')+(optHFo?optHFo():'');
 const uiHFo=window.uiHook;window.uiHook=(b,d)=>{if(d.hopfod){SFX.ui();hopFod(d.hopfod);return true}return uiHFo?uiHFo(b,d):false};
+
+/* ---------- Test: nordlys ----------
+   Lavet 28. december til nordlys.js. Stiller prøvehelten ude på åben jord i Hvidvidden, mellem krystallerne på tinderne eller ved bålet i lejren, om natten, og nordlyset begynder efter et øjeblik. DB.nord røres ikke, så det rigtige kommer stadig, når det skal. Væk sammen med resten af filen. */
+const HOPNL={vidde:'Test: nordlys i Hvidvidden',tinder:'Test: nordlys på Krystaltinderne',camp:'Test: nordlys i lejren'};
+function hopNord(a){hopUdoed=1;hopTil(a,0);H.ur=DOGN.faser.nat.fra+.02;H.dag=null;himmel[a]={k:'klar',t:HOPFR.vejr};
+  if(a==='camp'){if(ditDogn()&&!erNat()){hopDnu=22;DOGNK.time=()=>22}const c=taet({x:LIVET.baal.x+1.8,y:LIVET.baal.y+2.6},.6);G.p.x=c.x;G.p.y=c.y}
+  else{const R=HOPFR.r;let b=null,m=-1;for(let y=R+2;y<N-R-2;y+=2)for(let x=R+2;x<N-R-2;x+=2){if(!naa(x+.5,y+.5)||!fri4(x+.5,y+.5)||dist({x,y},G.way)<8||G.gates.some(q=>dist({x,y},q)<R+2))continue;
+      let n=0;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++)if(i*i+j*j<=R*R&&aftrykHer(G,x+i,y+j))n++;if(a==='tinder')n=n/8+G.props.filter(q=>/^krystal_/.test(q.m)&&dist(q,{x,y})<6).length*9;if(n>m){m=n;b={x:x+.5,y:y+.5}}}
+    if(b){G.p.x=b.x;G.p.y=b.y}G.foes=G.foes.filter(e=>dist(e,G.p)>HOPFR.fri)}
+  if(window.GFX&&GFX.igen)GFX.igen();G.fase=fase();nordNul();nordStart(a,2);NORD.proeve=1;
+  if(grafDel('nordlys'))toast('Nordlyset begynder om et øjeblik','Du spiller med en testhelt, og intet bliver gemt','#8affc0');else toast('Nordlyset er slået fra','Slå det til under Spil, Grafik','#ffb84d')}
+const optHNl=window.testOpt;window.testOpt=()=>Object.keys(HOPNL).map(a=>`<button class="btn" data-hopnord="${a}">${HOPNL[a]}</button>`).join('')+(optHNl?optHNl():'');
+const uiHNl=window.uiHook;window.uiHook=(b,d)=>{if(d.hopnord){SFX.ui();hopNord(d.hopnord);return true}return uiHNl?uiHNl(b,d):false};
