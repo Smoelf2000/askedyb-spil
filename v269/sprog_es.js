@@ -451,8 +451,6 @@ Fyldes, når du slår, dræber og parerer|Se llena cuando golpeas, matas y paras
 Har sin egen knap og skal ikke læres|Tiene su propio botón y no hay que aprenderla
 {0} af {1}|{0} de {1}
 {0} mana, ventetid {1} sek.|{0} de maná, recarga {1} s
-{0} mana, ventetid {1} sek. Næste rang: {2} % skade|{0} de maná, recarga {1} s. Siguiente rango: {2} % de daño
-Næste rang: {0} % skade|Siguiente rango: {0} % de daño
 Virker altid.|Siempre activa.
 Kræver niveau {0}|Requiere nivel {0}
 Fuldt lært|Aprendida del todo
@@ -462,6 +460,20 @@ Forbedr, {0} point|Mejorar, {0} puntos
 Lær, {0} point|Aprender, {0} puntos
 Knap {0}|Botón {0}
 Nulstil alle evner for {0} guld|Restablecer las habilidades por {0} de oro
+Evnerne bygger nu på hinanden|Las habilidades ahora se encadenan
+Du har fået 1 evnepoint tilbage|Has recuperado 1 punto de habilidad
+Du har fået {0} evnepoint tilbage|Has recuperado {0} puntos de habilidad
+Brug dem under Evner|Úsalos en Habilidades
+Nulstil alle evner gratis|Restablecer las habilidades gratis
+Lær først {0}|Aprende antes {0}
+Kræver mindst ét point i evnen lige ovenover.|Requiere al menos un punto en la habilidad de justo encima.
+Næste point|Siguiente punto
+Nu|Ahora
+{0} sek.|{0} s
+Varighed|Duración
+Skud|Disparos
+Spring|Saltos
+På én gang|A la vez
 Styrke|Fuerza
 rustning og skade|armadura y daño
 Behændighed|Destreza
@@ -893,7 +905,6 @@ Frie evner|Habilidades gratis
 Fæld den|Derrótalo
 Ny etage|Nuevo piso
 Drejer din skærm|Gira la pantalla
-{0} billeder/s, lavest {1}, {2}|{0} imágenes/s, mínimo {1}, {2}
 +1 evnepoint|+1 punto de habilidad
 +{0} evnepoint|+{0} puntos de habilidad
 +1 eliksir|+1 poción

@@ -447,8 +447,6 @@ Fyldes, når du slår, dræber og parerer|Fills when you hit, kill and parry
 Har sin egen knap og skal ikke læres|Has its own button and needs no learning
 {0} af {1}|{0} of {1}
 {0} mana, ventetid {1} sek.|{0} mana, cooldown {1} s
-{0} mana, ventetid {1} sek. Næste rang: {2} % skade|{0} mana, cooldown {1} s. Next rank: {2}% damage
-Næste rang: {0} % skade|Next rank: {0}% damage
 Virker altid.|Always active.
 Kræver niveau {0}|Requires level {0}
 Fuldt lært|Fully learned
@@ -458,6 +456,20 @@ Forbedr, {0} point|Improve, {0} points
 Lær, {0} point|Learn, {0} points
 Knap {0}|Button {0}
 Nulstil alle evner for {0} guld|Reset all skills for {0} gold
+Evnerne bygger nu på hinanden|Skills now build on each other
+Du har fået 1 evnepoint tilbage|You got 1 skill point back
+Du har fået {0} evnepoint tilbage|You got {0} skill points back
+Brug dem under Evner|Spend them under Skills
+Nulstil alle evner gratis|Reset all skills for free
+Lær først {0}|Learn {0} first
+Kræver mindst ét point i evnen lige ovenover.|Requires at least one point in the skill just above.
+Næste point|Next point
+Nu|Now
+{0} sek.|{0} s
+Varighed|Duration
+Skud|Shots
+Spring|Jumps
+På én gang|At once
 Styrke|Strength
 rustning og skade|armour and damage
 Behændighed|Dexterity
@@ -892,7 +904,6 @@ Frie evner|Free skills
 Fæld den|Slay it
 Ny etage|New floor
 Drejer din skærm|Turn your screen
-{0} billeder/s, lavest {1}, {2}|{0} frames/s, lowest {1}, {2}
 +1 evnepoint|+1 skill point
 +{0} evnepoint|+{0} skill points
 +1 eliksir|+1 potion

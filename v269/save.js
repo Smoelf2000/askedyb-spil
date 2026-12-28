@@ -74,7 +74,7 @@ function mend(h){
   h.bag=h.bag.filter(okItem);h.kiste=Array.isArray(h.kiste)?h.kiste.filter(okItem):[];h.kisteN=clamp(h.kisteN|0,0,KISTER.pris.length);if(h.jord)h.jord=Array.isArray(h.jord)?h.jord.filter(okItem):[];for(const k in h.gear)if(!okItem(h.gear[k]))delete h.gear[k];if(!h.gear.w)h.gear.w=d.gear.w;
   for(const i of[...h.bag,...h.kiste,...Object.values(h.gear)]){if(i.set&&!SETS[i.set])delete i.set;if(i.pw&&!POW[i.pw])delete i.pw;if(i.pw2&&!POW[i.pw2])delete i.pw2;if(i.so)i.so=i.so.map(g=>g&&(GEMS[g.g]||RUNER[g.g])?g:null)}
   const know=id=>CLS[h.cls].sk.some(s=>s.id===id);for(const id in h.sk)if(!know(id)){h.sp+=h.sk[id];delete h.sk[id]}   // en evne, der ikke findes mere, giver point tilbage
-  stenFraKort(h);fundFraKort(h);buildRens(h);
+  stenFraKort(h);fundFraKort(h);traeHelt(h);buildRens(h);
   if(h.navn!==undefined&&!(h.navn=rensNavn(h.navn)))delete h.navn;
   h.slots=[0,1,2].map(i=>h.slots[i]&&know(h.slots[i])?h.slots[i]:null);return h}
 /* ---------- Den fælles kiste fra før v215 ---------- */
