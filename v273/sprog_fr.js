@@ -3374,17 +3374,14 @@ Klø ham bag øret|Le gratter derrière l'oreille
 kan lide dig nu|t'aime bien, maintenant
 logrer|remue la queue
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Des pièces brillent tout au fond. Quelqu'un a fait un vœu avant toi.
 Lad være|Laisser
 Brønden hørte dig|Le puits t'a entendu
-Vandet er stadig uroligt. Lad det falde til ro først.|L'eau est encore agitée. Laisse-la d'abord se calmer.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|Qu'est-ce que tu as souhaité ? Je n'ai pas bien entendu.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Derrière la pierre, il y avait un mot : « Pour celui qui restera plus longtemps que moi. »
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|Je cherche ce coffre depuis deux ans. Garde ce qu'il y avait dedans.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|L'Abbaye des Cendres. Il y a de la lumière à une seule fenêtre. Quelqu'un y est revenu.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|L'Abbaye des Cendres. La tour est vide, et pourtant on guette la cloche.
 +{0} % held med fund i fem minutter|+{0} % de chance aux trouvailles pendant cinq minutes
-Kast {0} guld i vandet|Jeter {0} or dans l'eau
 Vindeby|Ventbourg
 Alle døre er låst indefra.|Toutes les portes sont fermées de l'intérieur.
 Bortløben byboer|Bourgeois égaré
@@ -5933,4 +5930,28 @@ Fodspor i sne og sand|Traces de pas dans la neige et le sable
 Hvil til det bliver lyst ude i landene|Se reposer jusqu'au matin dans les contrées
 Hvil til det bliver nat ude i landene|Se reposer jusqu'à la nuit dans les contrées
 Morgen ude i landene|Matin dans les contrées
-Nat ude i landene|Nuit dans les contrées`};
+Nat ude i landene|Nuit dans les contrées
+Av!|Aïe !
+Nu er vi lige.|Maintenant, on est quittes.
+Hønsene vinder altid.|Les poules gagnent toujours.
+En gammel støvle|Une vieille botte
+Den anden støvle|L'autre botte
+Det umage par|La Paire Dépareillée
+De er begge til venstre fod.|Ce sont deux bottes de pied gauche.
+Den ramte bunden. Kast en til.|Elle a touché le fond. Jettes-en une autre.
+Du bliver ved. Det gør jeg også.|Tu continues. Moi aussi.
+Det var ikke nok.|Ce n'était pas assez.
+Brændende fodspor|Traces de pas brûlantes
+Sidder du fast?|Impossible de bouger ?
+Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|Dans 60 secondes, ton héros rentre au camp. Tu ne perds rien, mais tu ne reviendras pas au même endroit.
+Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|Le jeu continue pendant ce temps. En cas de combat, le compte à rebours s'arrête.
+Ja, hjælp mig fri|Oui, sors-moi de là
+Stop nedtællingen|Arrêter le compte à rebours
+Her har du siddet fast|Endroits où tu ne pouvais plus bouger
+Vis os listen, så kan vi rette fejlen.|Montre-nous la liste pour que nous puissions corriger le problème.
+Du er fri igen|Te voilà libre
+Stedet er gemt|L'endroit est enregistré
+Nedtællingen er stoppet|Le compte à rebours s'est arrêté
+Den kan ikke bruges i kamp|Impossible en plein combat
+Hjem om {0}|Retour dans {0}
+Stop|Arrêter`};

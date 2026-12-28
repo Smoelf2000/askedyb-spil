@@ -3371,17 +3371,14 @@ Klø ham bag øret|Coçar atrás da orelha dele
 kan lide dig nu|agora gosta de você
 logrer|abana o rabo
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Moedas brilham lá no fundo. Alguém fez um pedido antes de você.
 Lad være|Deixar quieto
 Brønden hørte dig|O poço ouviu você
-Vandet er stadig uroligt. Lad det falde til ro først.|A água ainda está agitada. Deixe que se acalme primeiro.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|O que você pediu? Não ouvi direito.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Atrás da pedra havia um bilhete: "Para quem ficar mais tempo do que eu."
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|Procuro esse baú há dois anos. Fique com o que havia dentro.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|A Abadia das Cinzas. Há luz em uma única janela. Alguém voltou a morar lá.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|A Abadia das Cinzas. A torre está vazia, e mesmo assim a gente espera ouvir o sino.
 +{0} % held med fund i fem minutter|+{0}% de sorte nos achados por cinco minutos
-Kast {0} guld i vandet|Jogar {0} de ouro na água
 Vindeby|Vila do Vento
 Alle døre er låst indefra.|Todas as portas estão trancadas por dentro.
 Bortløben byboer|Morador perdido
@@ -5930,4 +5927,28 @@ Fodspor i sne og sand|Pegadas na neve e na areia
 Hvil til det bliver lyst ude i landene|Descansar até amanhecer nas terras
 Hvil til det bliver nat ude i landene|Descansar até anoitecer nas terras
 Morgen ude i landene|Amanhece nas terras
-Nat ude i landene|É noite nas terras`};
+Nat ude i landene|É noite nas terras
+Av!|Ai!
+Nu er vi lige.|Agora estamos quites.
+Hønsene vinder altid.|As galinhas sempre vencem.
+En gammel støvle|Uma bota velha
+Den anden støvle|A outra bota
+Det umage par|O Par Descasado
+De er begge til venstre fod.|As duas são do pé esquerdo.
+Den ramte bunden. Kast en til.|Ela bateu no fundo. Jogue mais uma.
+Du bliver ved. Det gør jeg også.|Você continua. Eu também.
+Det var ikke nok.|Não foi o bastante.
+Brændende fodspor|Pegadas em chamas
+Sidder du fast?|Não consegue sair?
+Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|Em 60 segundos você volta ao acampamento. Você não perde nada, mas não volta ao mesmo lugar.
+Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|O jogo continua enquanto isso. Se houver combate, a contagem para.
+Ja, hjælp mig fri|Sim, me tire daqui
+Stop nedtællingen|Parar a contagem
+Her har du siddet fast|Lugares de onde você não conseguia sair
+Vis os listen, så kan vi rette fejlen.|Mostre a lista para nós e poderemos corrigir o erro.
+Du er fri igen|Você já pode se mover
+Stedet er gemt|O lugar foi salvo
+Nedtællingen er stoppet|A contagem parou
+Den kan ikke bruges i kamp|Não pode ser usado em combate
+Hjem om {0}|Volta em {0}
+Stop|Parar`};

@@ -3405,17 +3405,14 @@ Klø ham bag øret|Scratch him behind the ear
 kan lide dig nu|likes you now
 logrer|wags his tail
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Coins glint far below. Someone has wished before you.
 Lad være|Leave it
 Brønden hørte dig|The well heard you
-Vandet er stadig uroligt. Lad det falde til ro først.|The water is still restless. Let it settle first.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|What did you wish for? I didn't quite hear it.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Behind the stone lay a note: "For the one who stays longer than I did."
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|I've been looking for that chest for two years. Keep what was in it.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|The Ashen Abbey. There is light in a single window. Someone has moved back in.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|The Ashen Abbey. The tower is empty, and still you listen for the bell.
 +{0} % held med fund i fem minutter|+{0} % luck with finds for five minutes
-Kast {0} guld i vandet|Throw {0} gold in the water
 Vindeby|Windham
 Alle døre er låst indefra.|Every door is locked from the inside.
 Bortløben byboer|Stray Townsman
@@ -6035,4 +6032,44 @@ Klokken 13|1 pm
 Klokken halv syv|Half past six
 Klokken 22|10 pm
 Min egen tid|My own time
-Som på din telefon|As on your phone`;
+Som på din telefon|As on your phone
+Av!|Ouch!
+Nu er vi lige.|Now we're even.
+Hønsene vinder altid.|The hens always win.
+En gammel støvle|An old boot
+Den anden støvle|The other boot
+Det umage par|The Mismatched Pair
+De er begge til venstre fod.|They are both for the left foot.
+Test: easter eggs|Test: easter eggs
+Du spiller med en testhelt, og intet bliver gemt. De er hemmelige, så denne side forsvinder, før spillet udkommer.|You are playing a test hero, and nothing is saved. They are secret, so this page goes away before release.
+De vrede høns|The angry hens
+De samler sig efter et øjeblik|They gather after a moment
+Træfiguren|The wooden figure
+Slå fem gange på den|Hit it five times
+Støvlerne|The boots
+De to næste, der bider, er støvler|The next two bites are boots
+Midnatsklokken|The midnight bell
+13 slag begynder med det samme|13 strikes begin at once
+Den ramte bunden. Kast en til.|It hit the bottom. Throw another.
+Du bliver ved. Det gør jeg også.|You keep going. So do I.
+Det var ikke nok.|It was not enough.
+Brændende fodspor|Burning footprints
+Test: fodspor i sne|Test: footprints in snow
+Test: fodspor i sand|Test: footprints in sand
+Løb og rul, og se dig tilbage|Run and roll, then look behind you
+Du spiller med en testhelt, og intet bliver gemt|You are playing with a test hero, and nothing is saved
+Fodsporene er slået fra|Footprints are turned off
+Slå dem til under Spil, Grafik|Turn them on under Game, Graphics
+Sidder du fast?|Stuck?
+Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|In 60 seconds the hero returns to camp. You lose nothing, but you will not come back to the same spot.
+Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|The game keeps running meanwhile. If there is fighting, the countdown stops.
+Ja, hjælp mig fri|Yes, get me out
+Stop nedtællingen|Stop the countdown
+Her har du siddet fast|Places where you got stuck
+Vis os listen, så kan vi rette fejlen.|Show us the list so we can fix the problem.
+Du er fri igen|You are free again
+Stedet er gemt|The spot has been saved
+Nedtællingen er stoppet|The countdown has stopped
+Den kan ikke bruges i kamp|It cannot be used in combat
+Hjem om {0}|Home in {0}
+Stop|Stop`;

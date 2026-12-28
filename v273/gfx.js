@@ -156,6 +156,13 @@ async function init(cv){
   // skiver på gulvet: 0 varsel, 1 chokbølge, 2 klingespor, 3 hvirvel, 4 portal, 5 aura-ring, 6 skygge-nova, 11 til 14 sigtet
   const DV=`uniform vec3 uHero;varying vec2 vF;void main(){vU=position.xy;vC=iCol;vD=iDat;float c=cos(iSc.z),s=sin(iSc.z);vec2 q=position.xy*iSc.x;vec3 p=iPos+vec3(q.x*c-q.y*s,iSc.y*position.x,q.x*s+q.y*c);vF=p.xz;if(uHk>0.)p.y+=hojde(p.xz)+.03;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);if(uHk>0.)gl_Position.z-=.0035*gl_Position.w;}`;
   dd=quads(220,`uniform sampler2D uD;varying vec2 vF;void main(){float d=length(vU),an=atan(vU.y,vU.x),t=vD.x,k=vD.w,a=0.;vec3 c=vC;if(d>1.&&t<7.5)discard;float n=ns(vU*.35+uT*.05),n2=ns(vec2(an*.16+vD.z,d*.5-uT*.2));
+    if(t>14.5){   // en brændende sål (ildspor): sort i kanten, glød i midten. vD.z er siden (fortegn) og et tilfældigt tal, k er alderen
+      float q=vD.z;vec2 u=vec2(vU.x,vU.y*sign(q));float f=length((u-vec2(.3,.03))/vec2(.56,.32)),h=length((u-vec2(-.56,-.03))/vec2(.33,.25)),l=min(f,h)+(ns(vU*.5+q*3.)-.5)*.35;if(l>1.25)discard;
+      float g=ns(vU*.7+q*5.+uT*.06),v=smoothstep(1.,.35,l)*smoothstep(k*1.15-.25,k*1.15+.1,g+.12)*(.8+.2*sin(uT*7.+q*20.))*(.3+1.4*smoothstep(.25,.75,ns(vU*.9+q*7.)));
+      gl_FragColor=vec4((vC*1.05+vec3(.55,.4,.1)*smoothstep(.22,.0,k)*smoothstep(.75,.1,l))*v,.8*smoothstep(1.2,.8,l)*smoothstep(1.,.6,k));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      return;}
     if(t>10.5){float e;   // sigtet (raekke.js): 11 linje, 12 kegle, 13 cirkel, 14 så langt evnen når. k er halve længden eller radius i felter, så stregen er lige tynd på dem alle
       if(t<11.5){float y=abs(vU.y)/vD.z,x=vU.x*.5+.5;if(y>1.)discard;e=(1.-y)*vD.z*k;a=(.08+.8*smoothstep(.1,.04,e))*smoothstep(0.,.08,x)*mix(1.,k>3.?.3:.75,x);}
       else{if(d>1.)discard;e=(1.-d)*k;if(t<12.5){float w=abs(an)/vD.z;if(w>1.)discard;if(vD.z<3.1)e=min(e,(1.-w)*vD.z*d*k);a=(.08+.8*smoothstep(.1,.04,e))*mix(1.,k>4.?.3:1.,d);}
@@ -580,8 +587,13 @@ const hex=s=>{const c=new T.Color(s);return[c.r,c.g,c.b]},HX={};const col=s=>HX[
 const ISB=[.2,.62,1],PUR=[.5,.2,1],BLU=[.1,.42,1],ORG=[1,.38,.08],GOL=[1,.66,.18],BLA=[.3,.62,1],ANF=[1,.42,.1];
 let moteC=[[1,.4,.1],[.1,.35,.4]];const motes=Array.from({length:170},(_,i)=>({x:Math.random()*30-15,y:Math.random()*7-4,z:Math.random()*30-15,s:Math.random(),v:.1+Math.random()*.4}));
 /* dag, nat og vejr: farverne ganges på områdets egne, og det, der falder, er ét net, som grafikkortet selv flytter */
-/* fodspor efter helten, som et udseende kan give */
-const FSPOR=[];function fodspor(p,S_,dt){const s=FSPOR[0];if(p.mv>.3&&(!s||Math.hypot(s.x-p.x,s.y-p.y)>.42)){const k=(s?-s.k:1);FSPOR.unshift({x:p.x-Math.sin(p.mdir??p.a)*.14*k,y:p.y+Math.cos(p.mdir??p.a)*.14*k,t:0,k,r:Math.random()});if(FSPOR.length>16)FSPOR.pop()}
+/* fodspor efter helten, som et udseende kan give. ild: sålen gløder, en lille flamme slikker op, og aftrykket brænder ud */
+const FSPOR=[],ILDSPOR={liv:4.2,flamme:1.5,antal:24};
+function ildspor(p,S_,dt){const s=FSPOR[0],a=p.mdir??p.a;if(p.mv>.3&&(!s||Math.hypot(s.x-p.x,s.y-p.y)>.46)){const k=(s?-s.k:1);FSPOR.unshift({x:p.x-Math.sin(a)*.13*k,y:p.y+Math.cos(a)*.13*k,t:0,k,a,r:Math.random()});if(FSPOR.length>ILDSPOR.antal)FSPOR.pop()}
+  for(const q of FSPOR){q.t+=dt;const k=q.t/ILDSPOR.liv,f=1-q.t/ILDSPOR.flamme;if(k>=1)continue;dd.add(q.x,.03,q.y,.36,0,S_.c,15,1,q.k*(1+q.r),k,q.a);
+    if(f>0){const h=(.12+.26*f)*(.8+.2*Math.sin(q.t*17+q.r*9));bb.add(q.x,h*.85,q.y,.19*(.5+f*.5),h,S_.c,0,1.5*Math.min(1,f*2),q.r*9)}}
+  while(FSPOR.length&&FSPOR[FSPOR.length-1].t>ILDSPOR.liv)FSPOR.pop()}
+function fodspor(p,S_,dt){if(S_.ild)return ildspor(p,S_,dt);const s=FSPOR[0];if(p.mv>.3&&(!s||Math.hypot(s.x-p.x,s.y-p.y)>.42)){const k=(s?-s.k:1);FSPOR.unshift({x:p.x-Math.sin(p.mdir??p.a)*.14*k,y:p.y+Math.cos(p.mdir??p.a)*.14*k,t:0,k,r:Math.random()});if(FSPOR.length>16)FSPOR.pop()}
   for(const q of FSPOR){q.t+=dt;const a=1-q.t/1.7;if(a<=0)continue;dd.add(q.x,.03,q.y,.2,0,S_.c,5,a*.55,q.r*9);bb.add(q.x+Math.sin(q.t*3+q.r*9)*.12,.1+q.t*S_.op,q.y,.11,.11,S_.c,1,a*.9)}while(FSPOR.length&&FSPOR[FSPOR.length-1].t>1.7)FSPOR.pop()}
 let GF=null,taageM=[],nedb=null;const NEDB=[{v:[-1.6,-19,1.2],l:.42,b:.011,c:[.5,.62,.78],a:.42,sw:0},{v:[-.7,-1.7,.4],l:.045,b:.045,c:[.82,.9,1],a:.85,sw:.7},{v:[-.9,-1.2,.5],l:.045,b:.045,c:[.3,.27,.25],a:.8,sw:.8},{v:[-5.5,-2.6,3.2],l:.1,b:.03,c:[3,1.05,.25],a:.9,sw:.5},{v:[.12,.3,-.1],l:.05,b:.05,c:[.35,1.5,1.05],a:.75,sw:1.1},{v:[-6.5,-.5,4.2],l:.13,b:.016,c:[1.1,.78,.46],a:.5,sw:.35},{v:[-.6,-1,.4],l:.055,b:.045,c:[1.15,.5,.8],a:.85,sw:1},{v:[-1.4,-.35,.9],l:.035,b:.035,c:[1.5,.9,2.6],a:.8,sw:1.2}];
 function nedboer(){const n=1000,P=new Float32Array(n*12),Q=new Float32Array(n*16),I_=new Uint16Array(n*6);for(let i=0;i<n;i++){const r=[Math.random(),Math.random(),Math.random(),Math.random()];for(let j=0;j<4;j++){P.set([j%2*2-1,(j>>1)*2-1,0],(i*4+j)*3);Q.set(r,(i*4+j)*4)}I_.set([0,1,2,1,3,2].map(q=>q+i*4),i*6)}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('aR',new T.BufferAttribute(Q,4));g.setIndex(new T.BufferAttribute(I_,1));

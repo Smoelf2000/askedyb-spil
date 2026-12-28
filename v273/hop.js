@@ -231,3 +231,30 @@ const uiHD=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopd'){SFX.ui();hopDVindue();return true}
   if(d.hopd!==undefined){SFX.ui();const t=hopDnu=d.hopd===''?'':+d.hopd;DOGNK.time=t===''?hopDtid:()=>t;closeAll();return true}
   return uiHD?uiHD(b,d):false};
+
+/* ---------- Test: easter eggs ----------
+   Lavet 28. december til aeg.js, så man ikke skal slå 1.000 gange eller vente til midnat. Den røber dem, så den skal væk sammen med resten af filen. */
+const HOPAE={hoens:['De vrede høns','De samler sig efter et øjeblik'],dukke:['Træfiguren','Slå fem gange på den'],stoevle:['Støvlerne','De to næste, der bider, er støvler'],midnat:['Midnatsklokken','13 slag begynder med det samme']};
+function hopAeg(k){const cls=H.cls;stNaeste=0;if(k==='midnat'){closeAll();midnatN=AEG.midnat.slag;midnatT=1;return}
+  hopLevel(cls,12);H.boss.boss=H.boss.boss||1;H.aeg={};G.p=null;G.mode='load';ankom=null;go(k==='dukke'?'bane':'camp',0);const p=G.p;p.hp=S.hp;p.mp=S.mp;const til=(x,y)=>{const c=taet({x,y},.5);p.x=c.x;p.y=c.y};
+  if(k==='dukke'){H.aeg.duk=AEG.dukke.nok-5;til(DUKKE.sted[0]+1.3,DUKKE.sted[1]+.4)}
+  else if(k==='stoevle'){stNaeste=2;const s=G.fiskS[0];til(s.x,s.y)}
+  else{const h=G.hoens[0];if(h)til(h.x+2.5,h.y+1);later(1.2,()=>{if(G.hoens.length&&!G.haevn)haevnStart()},1)}
+  toast('Du spiller med en testhelt','Den bliver ikke gemt','#ffb84d')}
+function hopAVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: easter eggs')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, og intet bliver gemt. De er hemmelige, så denne side forsvinder, før spillet udkommer.</p><div class="rejs" style="grid-column:1/-1;padding:0">${Object.keys(HOPAE).map(k=>`<button data-hopaeg="${k}"><b>${HOPAE[k][0]}</b><span>${HOPAE[k][1]}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
+const optHAe=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopaeg">Test: easter eggs</button>`+(optHAe?optHAe():'');
+const uiHAe=window.uiHook;window.uiHook=(b,d)=>{
+  if(d.do==='hopaeg'){SFX.ui();hopAVindue();return true}
+  if(d.hopaeg){SFX.ui();hopAeg(d.hopaeg);return true}
+  return uiHAe?uiHAe(b,d):false};
+
+/* ---------- Test: fodspor ----------
+   Lavet 28. december til fodaftryk.js. Stiller prøvehelten midt på det største åbne stykke jord i Hvidvidden eller Det store sand, om dagen, i klart vejr og uden fjender tæt på. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+const HOPFOD={vidde:'Test: fodspor i sne',oerken:'Test: fodspor i sand'},HOPFR={r:7,fri:18,ur:.3,vejr:240};
+function hopFod(a){hopUdoed=1;hopTil(a,0);H.ur=HOPFR.ur;himmel[a]={k:'klar',t:HOPFR.vejr};let b=null,m=-1;const R=HOPFR.r;
+  for(let y=R+2;y<N-R-2;y+=2)for(let x=R+2;x<N-R-2;x+=2){if(!naa(x+.5,y+.5)||!fri4(x+.5,y+.5)||dist({x,y},G.way)<8||G.gates.some(q=>dist({x,y},q)<R+2))continue;
+    let n=0;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++)if(i*i+j*j<=R*R&&aftrykHer(G,x+i,y+j))n++;if(n>m){m=n;b={x:x+.5,y:y+.5}}}
+  if(b){G.p.x=b.x;G.p.y=b.y}G.foes=G.foes.filter(e=>dist(e,G.p)>HOPFR.fri);if(window.GFX&&GFX.igen)GFX.igen();
+  if(grafDel('fodspor'))toast('Løb og rul, og se dig tilbage','Du spiller med en testhelt, og intet bliver gemt','#ffb84d');else toast('Fodsporene er slået fra','Slå dem til under Spil, Grafik','#ffb84d')}
+const optHFo=window.testOpt;window.testOpt=()=>Object.keys(HOPFOD).map(a=>`<button class="btn" data-hopfod="${a}">${HOPFOD[a]}</button>`).join('')+(optHFo?optHFo():'');
+const uiHFo=window.uiHook;window.uiHook=(b,d)=>{if(d.hopfod){SFX.ui();hopFod(d.hopfod);return true}return uiHFo?uiHFo(b,d):false};

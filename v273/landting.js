@@ -46,6 +46,7 @@ window.LANDTING={lav({T,geo,kit,box,turned,V3,merge}){
     for(const[x,z,s]of[[1.45,.75,.27],[1.05,1.3,.2],[1.7,.15,.17],[-1.35,1.2,.23]])P.push([new T.CylinderGeometry(s,s,.012,12,1,false,.3,5.7).rotateY(x*3).translate(x,.19,z),[.05,.15,.06],[120,0,0,0]]);
     P.push([new T.ConeGeometry(.07,.09,7).rotateX(Math.PI).translate(1.45,.25,.75),[.62,.42,.5],[150,0,40,0]]);geo.fiskedam=kit(P)}
   geo.flaad=kit([[new T.SphereGeometry(.085,9,6),[.62,.05,.03],[90,0,40,0]],[new T.SphereGeometry(.087,9,3,0,TAU,Math.PI*.55,Math.PI*.45),[.6,.58,.5]],[new T.CylinderGeometry(.012,.012,.2,5).translate(0,.13,0),[.6,.58,.5]]]);
+  geo.stoevle=kit([[new T.CylinderGeometry(.085,.075,.26,9).translate(0,.13,-.05),[.1,.05,.025]],[new T.CylinderGeometry(.092,.092,.05,9).translate(0,.25,-.05),[.16,.09,.045]],[new T.SphereGeometry(.09,9,6).scale(.88,.72,1.7).translate(0,.01,.05),[.085,.042,.02]],[new T.BoxGeometry(.13,.03,.3).translate(0,-.055,.04),[.03,.024,.02]],[new T.BoxGeometry(.11,.05,.08).translate(0,-.08,-.07),[.03,.024,.02]]]);
   geo.fisk=kit([[new T.SphereGeometry(.13,10,7).scale(.5,.85,1.9),[.24,.31,.32],[80,130,0,0]],[new T.SphereGeometry(.125,10,5).scale(.46,.62,1.8).translate(0,-.035,.01),[.5,.52,.46],[80,130,0,0]],[new T.ConeGeometry(.13,.2,4).scale(.18,1,1).rotateX(Math.PI/2).translate(0,0,-.3),[.17,.22,.22]],[new T.ConeGeometry(.07,.16,3).scale(.2,1,1).rotateX(-.7).translate(0,.12,-.02),[.17,.22,.22]],...[-1,1].map(s=>[new T.SphereGeometry(.02,5,4).translate(s*.05,.03,.17),[.02,.02,.02],[40,0,0,0]])]);
 
   /* Tågemosen */

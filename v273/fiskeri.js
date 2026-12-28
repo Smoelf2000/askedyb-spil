@@ -47,10 +47,11 @@ function fiskBrug(){const p=G.p,F=p.fisk;if(F){F.u.sub=FISKO[F.f];G.use=F.u;retu
 function fiskStart(s){const p=G.p;p.a=s.a;p.fisk={s,f:'kast',t:FISKR.kast,u:{id:'fiskested',fisk:1,ic:'krog',x:s.bx,y:s.by,h:1.15,n:'Fiskested',sub:'',enc:fiskTryk}};SFX.swing()}
 const fiskFase=(f,t)=>{const F=G.p.fisk;F.f=f;F.t=F.m=t};
 function fiskTryk(){const p=G.p,F=p.fisk;if(!F)return;if(F.f==='vent')F.t=Math.max(F.t,FISKR.tidligt);if(F.f!=='bid')return;
-  const by=G.area==='camp'&&FISKR.by;F.skat=R()<(by||FISKR).skat;F.tom=!F.skat&&!!by&&R()>=by.fang;let x=R();F.str=FISKR.str.findIndex(q=>(x-=q[0])<0);if(F.str<0)F.str=0;fiskFase('op',FISKR.op);SFX.plask(1);burst({x:F.s.bx,y:F.s.by},12,['#cfe6e8','#8fb8c0'],2,40)}
+  const by=G.area==='camp'&&FISKR.by;F.skat=R()<(by||FISKR).skat;F.tom=!F.skat&&!!by&&R()>=by.fang;if(!F.skat&&stoevleBid()){F.stoevle=1;F.tom=false}let x=R();F.str=FISKR.str.findIndex(q=>(x-=q[0])<0);if(F.str<0)F.str=0;fiskFase('op',FISKR.op);SFX.plask(1);burst({x:F.s.bx,y:F.s.by},12,['#cfe6e8','#8fb8c0'],2,40)}
 /* den legendariske ting ligger på jorden foran helten og bliver samlet op som alt andet, så en fuld taske ikke koster noget */
 function fiskSkat(){const k=R()<FISKR.vaaben?'w':null;let i=k&&makeItem(H.lvl+1,{q:4,k});if(!i||i.q<4)i=makeItem(H.lvl+1,{q:4});return i}
 function fiskOp(){const p=G.p,F=p.fisk;if(F.skat){drop(p,{item:fiskSkat()});tael('fiskeskat');persist()}
+  else if(F.stoevle)stoevleOp();
   else if(F.tom)say(p,'Den slap væk','#9fb0b4',16,2.1);
   else{const g=FISKR.pris(FISK[G.area]?Math.min(H.lvl,G.lv+FUNDV.let.fri):H.lvl,F.str),n=H.net=net(),navn=(FISK[G.area]||FISKBY)[F.str];n.n++;n.g+=g;n.a=n.a||{};n.a[navn]=(n.a[navn]||0)+1;say(p,navn,FISKR.str[F.str][2],17,2.1);SFX.item();tael('fisk')}
   p.fisk=null}
@@ -72,7 +73,7 @@ const fiskSlags=()=>Object.entries(net().a||{}).sort((a,b)=>b[1]-a[1]);
 /* pladsen forrest i tasken, og det, der står ved siden af, når den er valgt */
 const fiskPlads=valgt=>{const n=net();return n.n?`<button class="it fiskp${valgt?' sel':''}" data-i="fisk" style="--q:#5fb3c4" aria-label="Dine fisk"><img src="${fiskBillede((fiskSlags()[0]||[])[0])}" alt=""><b>${n.n}</b></button>`:''};
 const fiskInfo=()=>{const n=net(),L=fiskSlags(),rest=n.n-L.reduce((s,q)=>s+q[1],0);if(rest>0)L.push(['Andre fisk',rest]);
-  return`<h3>Dine fisk</h3><ul class="fiskl">${L.map(([k,v])=>`<li><img src="${fiskBillede(k)}" alt=""><span>${k}</span><b>${v}</b></li>`).join('')}</ul><p class="hint">Ylva i lejren køber dem alle for ${fmt(n.g)} guld. De fylder ikke i tasken.</p>`};
+  return`<h3>Dine fisk</h3><ul class="fiskl">${L.map(([k,v])=>`<li><img src="${fiskBillede(k)}" alt=""><span>${k}</span><b>${v}</b></li>`).join('')}${(H.aeg||{}).st===1?`<li><img src="${img(umagePar())}" alt=""><span>En gammel støvle</span><b>1</b></li>`:''}</ul><p class="hint">Ylva i lejren køber dem alle for ${fmt(n.g)} guld. De fylder ikke i tasken.</p>`};
 
 HOOK.push((t,d)=>{if(!H||!G)return;
   if(t==='build'){G.fiskS=null;if(udSted()&&!rolig())fiskByg();return}
@@ -86,12 +87,12 @@ let fiskM=null,damG=null;
 function fiskNet(){const T=THREE,S=GFX.inner&&GFX.inner.scene;if(!S)return null;if(fiskM&&fiskM.S===G.fiskS)return fiskM;if(fiskM){for(const m of fiskM.alt)S.remove(m);fiskM.snor.geometry.dispose();fiskM.snor.material.dispose()}
   const lav=(n,s=1)=>{const m=GFX.inner.tingen(n);m.material=GFX.inner.loes;m.scale.setScalar(s);m.rotation.order='YXZ';m.castShadow=true;m.visible=false;S.add(m);return m},snor=new T.Line(new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(new Float32Array(30),3)),new T.LineBasicMaterial({color:0xdfe6e6,transparent:true,opacity:.55}));snor.frustumCulled=false;snor.visible=false;S.add(snor);
   let dam=null;if(G.fiskS[0].vy){const v=dam=lav('flaad');damG=damG||[new T.CircleGeometry(2.3,40).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x0a3a42,roughness:.32,metalness:.1})];[v.geometry,v.material]=damG;v.position.set(G.fiskS[0].bx,.17,G.fiskS[0].by+FISKR.by.r+.75-FISKR.ud);v.castShadow=false;v.receiveShadow=true}   // vandfladen i lejrens dam
-  fiskM={S:G.fiskS,snor,dam,stang:G.fiskS.map(()=>lav('fiskestang')),flaad:lav('flaad'),fisk:lav('fisk')};fiskM.alt=[snor,...fiskM.stang,fiskM.flaad,fiskM.fisk,...(dam?[dam]:[])];return fiskM}
+  fiskM={S:G.fiskS,snor,dam,stang:G.fiskS.map(()=>lav('fiskestang')),flaad:lav('flaad'),fisk:lav('fisk'),stoevle:lav('stoevle')};fiskM.alt=[snor,...fiskM.stang,fiskM.flaad,fiskM.fisk,fiskM.stoevle,...(dam?[dam]:[])];return fiskM}
 const tegnFi=window.livTegn;window.livTegn=(X,t)=>{if(tegnFi)tegnFi(X,t);if(!G||!G.fiskS||!G.p||G.mode==='title'){if(fiskM){for(const m of fiskM.alt)m.visible=false}return}
   const{bb,dd,part,light}=X,p=G.p,M=fiskNet(),F=p.fisk,vy=G.fiskS[0].vy??((G.theme||{}).bund||{}).y??-.12;if(!M)return;const ringe=(x,y,r,v,n=2)=>{for(let i=0;i<n;i++){const k=(t*.55+i/n+x)%1;dd.add(x,vy+.03,y,r*(.25+k),0,[.5,.66,.68],5,v*(1-k),x+i)}};
   G.fiskS.forEach((s,i)=>{const m=M.stang[i],o=F&&F.s===s;m.visible=!o&&Math.hypot(s.x-p.x,s.y-p.y)<20;if(!m.visible)return;m.position.set(s.x+Math.cos(s.a)*.34,-.02,s.y+Math.sin(s.a)*.34);m.rotation.set(-.8,Math.PI/2-s.a,0);ringe(s.bx,s.by,.75,.5);
     const k=(t*.13+s.x)%1;if(k<.02&&Math.random()<.5)part.add(s.bx+Math.random()*.4-.2,.05+Math.random()*.3,s.by+Math.random()*.4-.2,[.6,.75,.8],.08)});
-  if(M.dam)M.dam.visible=true;M.snor.visible=M.flaad.visible=!!F;M.fisk.visible=false;if(!F)return;
+  if(M.dam)M.dam.visible=true;M.snor.visible=M.flaad.visible=!!F;M.fisk.visible=M.stoevle.visible=false;if(!F)return;
   const st=M.stang[G.fiskS.indexOf(F.s)],h=F.haand||[p.x,1.05,p.y],k=1-clamp(F.t/(F.m||FISKR.kast),0,1),bid=F.f==='bid',e=q=>q*q*(3-2*q),
     // stangens hældning: 0 er vandret, 1,57 er lodret. Den svinger frem i kastet og op i trækket
     v=F.f==='kast'?1.75-1.2*e(clamp(k*1.7,0,1)):F.f==='op'?.3+1.15*e(clamp(k*2.6,0,1)):bid?.36+.07*Math.sin(t*34):.55+.02*Math.sin(t*1.4);
@@ -100,7 +101,7 @@ const tegnFi=window.livTegn;window.livTegn=(X,t)=>{if(tegnFi)tegnFi(X,t);if(!G||
   if(F.f==='kast'){const q=clamp((k-.3)/.7,0,1);b=[top[0]+(b[0]-top[0])*q,top[1]*(1-q)+b[1]*q+Math.sin(q*Math.PI)*.7,top[2]+(b[2]-top[2])*q];if(q<=0)b[1]=top[1]-.5}
   else if(bid){b[1]-=.13+.05*Math.sin(t*26);ringe(b[0],b[2],1.25,1.5,3);bb.add(b[0],.75+.06*Math.sin(t*9),b[2],.5,.5,[1,.82,.3],1,.9);if(Math.random()<.5)part.add(b[0]+Math.random()*.6-.3,.05+Math.random()*.3,b[2]+Math.random()*.6-.3,[.7,.85,.9],.09)}
   else if(F.f==='op'){const q=e(k),z=[b[0]+(p.x-b[0])*q*.85,b[1]+(1.15-b[1])*q+Math.sin(q*Math.PI)*1.1,b[2]+(p.y-b[2])*q*.85];b=z;
-    if(F.skat){bb.add(...z,1.5,1.5,[1,.55,.12],1,1.1);bb.add(...z,.4,.4,[1,.9,.6],1,1.6);light(...z,0xffa040,9)}else if(!F.tom){const m=M.fisk;m.visible=true;m.scale.setScalar([.75,1.05,1.6][F.str]);m.position.set(...z);m.rotation.set(-1.1+Math.sin(t*30)*.35,Math.PI/2-F.s.a+Math.PI,Math.sin(t*23)*.5)}ringe(F.s.bx,F.s.by,1.2,1.2*(1-k),3)}
+    if(F.skat){bb.add(...z,1.5,1.5,[1,.55,.12],1,1.1);bb.add(...z,.4,.4,[1,.9,.6],1,1.6);light(...z,0xffa040,9)}else if(!F.tom){const m=F.stoevle?M.stoevle:M.fisk;m.visible=true;m.scale.setScalar(F.stoevle?1:[.75,1.05,1.6][F.str]);m.position.set(...z);m.rotation.set(-1.1+Math.sin(t*30)*.35,Math.PI/2-F.s.a+Math.PI,Math.sin(t*23)*.5)}ringe(F.s.bx,F.s.by,1.2,1.2*(1-k),3)}
   else ringe(b[0],b[2],.5,.7);
   M.flaad.position.set(...b);M.flaad.visible=F.f!=='op';
   const A=M.snor.geometry.attributes.position,slap=F.f==='vent'?.35:F.f==='kast'?.2:0;for(let i=0;i<10;i++){const q=i/9;A.setXYZ(i,top[0]+(b[0]-top[0])*q,top[1]+(b[1]-top[1])*q-Math.sin(q*Math.PI)*slap,top[2]+(b[2]-top[2])*q)}A.needsUpdate=true};

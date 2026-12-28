@@ -3378,17 +3378,14 @@ Klø ham bag øret|Kraule ihn hinterm Ohr
 kan lide dig nu|mag dich jetzt
 logrer|wedelt mit dem Schwanz
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Tief unten blinken Münzen. Vor dir hat sich schon jemand etwas gewünscht.
 Lad være|Lass es
 Brønden hørte dig|Der Brunnen hat dich gehört
-Vandet er stadig uroligt. Lad det falde til ro først.|Das Wasser ist noch unruhig. Lass es erst zur Ruhe kommen.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|Was hast du dir gewünscht? Ich habe es nicht ganz gehört.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Hinter dem Stein lag ein Zettel: „Für den, der länger bleibt als ich.“
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|Diese Truhe suche ich seit zwei Jahren. Behalte, was drin war.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|Das Aschenkloster. In einem einzigen Fenster ist Licht. Jemand ist wieder eingezogen.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|Das Aschenkloster. Der Turm ist leer, und doch lauscht man auf die Glocke.
 +{0} % held med fund i fem minutter|+{0} % Glück bei Funden für fünf Minuten
-Kast {0} guld i vandet|Wirf {0} Gold ins Wasser
 Vindeby|Windheim
 Alle døre er låst indefra.|Alle Türen sind von innen verschlossen.
 Bortløben byboer|Entlaufener Städter
@@ -5937,4 +5934,28 @@ Fodspor i sne og sand|Fußspuren in Schnee und Sand
 Hvil til det bliver lyst ude i landene|Ruhe, bis es in den Ländern hell wird
 Hvil til det bliver nat ude i landene|Ruhe, bis es in den Ländern Nacht wird
 Morgen ude i landene|Morgen in den Ländern
-Nat ude i landene|Nacht in den Ländern`};
+Nat ude i landene|Nacht in den Ländern
+Av!|Aua!
+Nu er vi lige.|Jetzt sind wir quitt.
+Hønsene vinder altid.|Die Hühner gewinnen immer.
+En gammel støvle|Ein alter Stiefel
+Den anden støvle|Der andere Stiefel
+Det umage par|Das ungleiche Paar
+De er begge til venstre fod.|Beide sind für den linken Fuß.
+Den ramte bunden. Kast en til.|Sie ist unten angekommen. Wirf noch eine.
+Du bliver ved. Det gør jeg også.|Du machst weiter. Ich auch.
+Det var ikke nok.|Es war nicht genug.
+Brændende fodspor|Brennende Fußspuren
+Sidder du fast?|Steckst du fest?
+Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|In 60 Sekunden kommt dein Held zurück ins Lager. Du verlierst nichts, kommst aber nicht an dieselbe Stelle zurück.
+Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|Das Spiel läuft währenddessen weiter. Wird gekämpft, stoppt der Countdown.
+Ja, hjælp mig fri|Ja, hol mich hier raus
+Stop nedtællingen|Countdown stoppen
+Her har du siddet fast|Hier hast du festgesteckt
+Vis os listen, så kan vi rette fejlen.|Zeig uns die Liste, dann können wir den Fehler beheben.
+Du er fri igen|Du bist wieder frei
+Stedet er gemt|Die Stelle ist gespeichert
+Nedtællingen er stoppet|Der Countdown wurde gestoppt
+Den kan ikke bruges i kamp|Im Kampf nicht möglich
+Hjem om {0}|Zurück in {0}
+Stop|Stopp`};

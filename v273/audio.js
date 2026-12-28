@@ -69,7 +69,7 @@ addEventListener('load',()=>setTimeout(()=>{LYDBANK.korte();lydHent()},600));
 const lastS={};
 /* Hver effekt har sin egen styrke. Tallene er fundet med tools/lyd.js, så slag og eksplosioner også kan høres i en telefons lille
    højttaler, der næsten intet gengiver under 350 Hz. Kanalen "varme" mætter lyden let, og det giver de dybe slag overtoner */
-const STYRKE={plask:1,vaks_goe:1,vaks_glad:1,vaks_pip:1,vaks_suk:1,vaks_bange:1,vaks_brum:1,vaks_klynk:1,hoene_kluk:1,hoene_skrig:1,die:0.68,pot:0.25,ult:1.07,spin:0.66,dash:0.83,guard:0.96,parry:1.83,crack:1.51,smash:1.33,roar:0.87,forge:0.4,ui:0.19,talk:0.34,tung:1.97,legende:0.67,serie:2.09,rival:0.79,frit:0.31,vindstoed:0.35,ambolt:0.84,knit:0.36,torden:1.03,rune:0.63,klokke:0.36,skridt:0.1,hjerte:0.69,swing:0.28,hit:0.78,kill:0.88,hurt:2.26,gold:0.63,item:0.45,loeft:0.42,laeg:0.35,tilbage:0.35,rare:0.42,combo:1.14,lvl:0.4,niveau:0.5,chest:0.49,bolt:0.9,zap:1.18,boom:1.7,anslag:0.8,itu:1.15,ultstart:0.55,ultbrag:1.28};
+const STYRKE={plask:1,vaks_goe:1,vaks_glad:1,vaks_pip:1,vaks_suk:1,vaks_bange:1,vaks_brum:1,vaks_klynk:1,hoene_kluk:1,hoene_skrig:1,die:0.68,pot:0.25,ult:1.07,spin:0.66,dash:0.83,guard:0.96,parry:1.83,crack:1.51,smash:1.33,roar:0.87,forge:0.4,ui:0.19,talk:0.34,tung:1.97,legende:0.67,serie:2.09,rival:0.79,frit:0.31,vindstoed:0.35,ambolt:0.84,knit:0.36,torden:1.03,rune:0.63,klokke:0.36,midnat:0.3,skridt:0.1,hjerte:0.69,swing:0.28,hit:0.78,kill:0.88,hurt:2.26,gold:0.63,item:0.45,loeft:0.42,laeg:0.35,tilbage:0.35,rare:0.42,combo:1.14,lvl:0.4,niveau:0.5,chest:0.49,bolt:0.9,zap:1.18,boom:1.7,anslag:0.8,itu:1.15,ultstart:0.55,ultbrag:1.28};
 /* lyde lavet til spillet (tools/lyd/egne.py), og hvor kraftigt hver spilles. De er færdige, som de er, og går uden om "varme" og "lysere" */
 const EGNE={koed:2.6,knogle:.77,kritisk:.84,drab:.97,ildkugle:1.1,eksplosion:1.65,tungt:4.00,stordrab:1.77,storsving:0.51,skal:2.29,sten:2.94,drabsrus:1.08,skjold:0.94,ramt:4.00,magiskud:0.18,kaedelyn:0.67,knaek:4.00,kasse:2.09,tordenbrag:0.96,baalknit:0.30,samtale:0.15,itu_koed:2.50,itu_knogle:2.38,itu_sten:2.29,itu_is:2.25,skud_is:3.90,skud_lys:0.40,skud_gift:0.76,skud_ben:0.67,skud_snit:4.00,ultstart_ild:0.76,ultstart_pil:0.52,ultbrag_pil:1.66,brag_is:1.20,brag_knus:2.99,brag_ben:2.66,brag_lys:1.96,anslag_is:0.95,anslag_ild:2.96,anslag_lyn:0.46,anslag_ben:1.34,anslag_lys:1.14,anslag_gift:1.24,anslag_knus:1.24,anslag_snit:0.67,boss:1.70,vaks_goe:.8,vaks_glad:.7,vaks_pip:.4,vaks_suk:.3,vaks_bange:.65,vaks_brum:.6,vaks_klynk:.5,hoene_kluk:.3,hoene_skrig:.45};
 let varme=null,lysere=null,kanaler={};
@@ -121,6 +121,7 @@ const SFX={
   torden:sfx('torden',.6,(s,v=1)=>s(v>.7?'tordenbrag':'tordenfjern',v>.7?v:v*1.4,{sen:1})),
   rune:sfx('rune',.2,s=>s('rune',1,{sen:1})),
   klokke:sfx('klokke',6,s=>{for(const om of[0,2.6,5.2])s('klokke',1,{om,r:1,sen:1})}),   // klokken over Askeporten
+  midnat:sfx('midnat',1,s=>{daemp(.55,1.6);s('klokke',.7,{r:.74,rum:.8,sen:1})}),   // ét slag langt væk (aeg.js)
   skridt:sfx('skridt',.1,(s,tema,vejr,k)=>{const o={r:k?1.04:.96};if(vejr==='regn'||vejr==='torden')s('skridtvaad',.7,o);s(vejr==='sne'||tema==='vidde'||tema==='ishule'?'skridtsne':/^(mark|skov|camp|sand|kyst)$/.test(tema)?'skridtjord':'skridtsten',1,o)}),
   hjerte:sfx('hjerte',.4,(s,v=1)=>s('hjerte',v)),
   // Vaks og hønsene (rusty.js)

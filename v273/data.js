@@ -621,7 +621,9 @@ const UDS={
   spor:{n:'Fodspor',l:{
     aske:{n:'Aske',c:[.35,.3,.28],op:.25,fri:1},gloeder:{n:'Gløder',c:[1,.4,.08],op:.7,h:'Fæld 100 fjender på Slaggemarken',naar:()=>(H.tael.l_slagge||0)>99},frost:{n:'Frost',c:[.35,.7,1],op:.15,h:'Fæld 60 fjender i snevejr',naar:()=>(H.tael.v_sne||0)>59},
     sporer:{n:'Sporer',c:[.2,1,.6],op:.9,h:'Fæld 100 fjender i Den døde skov',naar:()=>(H.tael.l_skov||0)>99},guld:{n:'Guldstøv',c:[1,.75,.2],op:.5,h:'Saml 10.000 guld op',naar:()=>(H.tael.guld||0)>=10000},skygge:{n:'Skygger',c:[.45,.15,1],op:.6,h:'Nå niveau 20',naar:()=>H.lvl>19},
-    daggry:{n:'Morgenrøde',c:[1,.55,.4],op:.8,h:'Klar 100 % af verden med en helt',naar:()=>(H.fuld||{}).givet}}}};
+    daggry:{n:'Morgenrøde',c:[1,.55,.4],op:.8,h:'Klar 100 % af verden med en helt',naar:()=>(H.fuld||{}).givet},
+    // skjult: nævnes og tælles ingen steder, før det er fundet. ild: aftrykket gløder og brænder (fodspor i gfx.js)
+    broend:{n:'Brændende fodspor',c:[1,.17,.02],op:.5,ild:1,fund:1,skjult:1}}}};
 /* Forvandlinger (former.js). En skikkelse sidder på knappen til den ultimative evne. fra: det, der skal fældes, og hvor mange.
    slag: grundslaget (t tid, r rækkevidde, m skade, w tyngde), ev: de tre evner, der ligger på knapperne imens, red: del af skaden, der bliver væk, bf: tal lagt oven i heltens */
 const FORMREG={tid:12,drab:.35,mere:8,falder:.25,trin:[0,40,120,260,480],trinSkade:.08,trinTid:.6,brag:[1.6,.42],bragR:4};

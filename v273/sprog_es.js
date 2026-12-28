@@ -3370,17 +3370,14 @@ Klø ham bag øret|Rascarle detrás de la oreja
 kan lide dig nu|ahora te quiere
 logrer|mueve la cola
 Vaks|Rusty
-Mønter blinker dybt nede. Nogen har ønsket før dig.|Brillan monedas en el fondo. Alguien pidió un deseo antes que tú.
 Lad være|Dejarlo
 Brønden hørte dig|El pozo te ha oído
-Vandet er stadig uroligt. Lad det falde til ro først.|El agua sigue inquieta. Deja que se calme primero.
 Hvad ønskede du dig? Jeg hørte det ikke helt.|¿Qué has pedido? No lo he oído bien.
 Bag stenen lå en seddel: "Til den, der bliver længere end jeg."|Detrás de la piedra había una nota: «Para quien se quede más tiempo que yo».
 Den kiste har jeg ledt efter i to år. Behold det, der var i.|Llevo dos años buscando ese cofre. Quédate lo que había dentro.
 Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.|La Abadía de Ceniza. Hay luz en una sola ventana. Alguien ha vuelto a vivir allí.
 Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.|La Abadía de Ceniza. La torre está vacía, y aun así uno espera oír la campana.
 +{0} % held med fund i fem minutter|+{0} % de suerte con los hallazgos durante cinco minutos
-Kast {0} guld i vandet|Echar {0} de oro al agua
 Vindeby|Villaviento
 Alle døre er låst indefra.|Todas las puertas están cerradas por dentro.
 Bortløben byboer|Vecino descarriado
@@ -5929,4 +5926,28 @@ Fodspor i sne og sand|Huellas en la nieve y la arena
 Hvil til det bliver lyst ude i landene|Descansar hasta que amanezca en las tierras
 Hvil til det bliver nat ude i landene|Descansar hasta que anochezca en las tierras
 Morgen ude i landene|Amanece en las tierras
-Nat ude i landene|Es de noche en las tierras`};
+Nat ude i landene|Es de noche en las tierras
+Av!|¡Ay!
+Nu er vi lige.|Ahora estamos a mano.
+Hønsene vinder altid.|Las gallinas siempre ganan.
+En gammel støvle|Una bota vieja
+Den anden støvle|La otra bota
+Det umage par|El Par Desparejado
+De er begge til venstre fod.|Las dos son del pie izquierdo.
+Den ramte bunden. Kast en til.|Llegó al fondo. Echa otra.
+Du bliver ved. Det gør jeg også.|Tú sigues. Yo también.
+Det var ikke nok.|No fue suficiente.
+Brændende fodspor|Huellas ardientes
+Sidder du fast?|¿No puedes salir?
+Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|En 60 segundos volverás al campamento. No pierdes nada, pero no regresarás al mismo lugar.
+Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|El juego sigue mientras tanto. Si hay combate, la cuenta atrás se detiene.
+Ja, hjælp mig fri|Sí, sácame de aquí
+Stop nedtællingen|Detener la cuenta atrás
+Her har du siddet fast|Lugares donde no podías salir
+Vis os listen, så kan vi rette fejlen.|Muéstranos la lista para que podamos corregir el error.
+Du er fri igen|Ya puedes moverte
+Stedet er gemt|El lugar se ha guardado
+Nedtællingen er stoppet|La cuenta atrás se ha detenido
+Den kan ikke bruges i kamp|No se puede usar en combate
+Hjem om {0}|Regreso en {0}
+Stop|Parar`};
