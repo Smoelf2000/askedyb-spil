@@ -9,7 +9,7 @@ const HVILR={vent:6.5,                                     // sekunder uden et t
   hund:{side:.66,frem:.24,langt:9,vent:6}};               // Vaks' plads ved heltens venstre side, og hvor længe der ventes på ham
 /* er der ro til at sidde ned? */
 function hvilKan(p){if(joy.dx||joy.dy||mouse.on||Object.values(held).some(Boolean)||p.dead||p.mv>.02||p.atk>0||p.cast>0||p.guard>0||p.dash>0||p.spin>0||p.hvir>0||p.ulT>0||p.hurt>0||p.push||p.fisk||p.form||p.ligger!=null||G.t-(p.ramtT??-99)<4)return false;
-  if(G.area==='start'||G.area==='bane'||G.hold||G.kz||G.boss&&G.boss.awake&&G.boss.hp>0||G.use&&!G.use.hund||iVand(p.x,p.y))return false;
+  if(G.area==='start'||G.area==='bane'||G.hold||G.kz||G.boss&&G.boss.awake&&G.boss.hp>0||G.use&&!G.use.hund||iVaadt(p.x,p.y))return false;
   if(G.zones.some(z=>!z.own&&dist(z,p)<(z.r||0)+1))return false;
   return!G.foes.some(e=>e.hp>0&&!e.passive&&!e.friend&&dist(e,p)<(e.awake?HVILR.fri:HVILR.sover))}
 const hvilHund=()=>hoeneJager()?null:G.npcs.find(n=>n.hund&&!n.vaek&&!n.gemt&&!(n.dans>0)&&(n.foelger||G.area==='camp')&&dist(n,G.p)<HVILR.hund.langt)||null;

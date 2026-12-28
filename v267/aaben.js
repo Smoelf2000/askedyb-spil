@@ -1,10 +1,10 @@
 /* DREADKNELL: de åbne lande. Før var et land pletter i en afgrund med stier imellem. Nu gror jorden ud fra pletterne og stierne, til landet hænger sammen,
    og der kun er huller i den hist og her: en sø, en kløft eller en lomme af lava. Stierne ligger der stadig og viser vej, men man kan gå, hvor man vil.
    LAND[a].aaben: {r: hvor langt jorden gror ud, i felter, vand: om det nye er vand i stedet for jord, bred: hvor bred bredden er, før vandet begynder, sti: hvor jordet vejen er (0 er fliser), flok: flere flokke, kister: flere kister}
-   G.vand er de felter, hvor der er vand. Ingen kan gå i det: feltet i G.g er 4 (vandSpaer). Man kan se, skyde og flyve hen over det, og på en gangbro (G.bro) går man tørt.
+   G.vand er de felter, hvor der er vand. Ingen kan gå i det: feltet i G.g er 4 (vandSpaer), undtagen helt inde ved bredden, hvor sandet stadig er tørt. Man kan se, skyde og flyve hen over det, og på en gangbro (G.bro) går man tørt.
    Formen kommer af landets eget frø og er altid den samme, så man kan lære landet at kende. */
 const AABEN={kant:5,hul:7,   // så langt fra kortets rand holder jorden op, og huller med færre felter end det her bliver fyldt
-  vand:{bund:.42,rand:2.9,bugt:.42}};   // hvor dybt man går i det lave vand, hvor mange felter det er om at blive så dybt, og hvor bugtet vandkanten er
+  vand:{bund:.42,rand:2.9,bugt:.42,toer:.13,sopp:.25}};   // hvor dybt man går i det lave vand, hvor mange felter det er om at blive så dybt, hvor bugtet vandkanten er, hvor dybt der må være, før et felt er vand, man ikke kan gå i, og hvor dybt helten selv kan gå ud og soppe (vandfladen ligger ved .12)
 Object.assign(LAND.mark,{aaben:{r:2.6,flok:2}});
 Object.assign(LAND.skov,{aaben:{r:4.6,sti:.72,flok:3,kister:2}});
 Object.assign(LAND.slagge,{aaben:{r:3.6,sti:.4,flok:3,kister:2}});
@@ -42,7 +42,18 @@ function landBakke(L){const EGEN=L.form&&formHoej(G.area);if(!L.bakke&&!EGEN)ret
   for(let j=0;j<M;j++)for(let i=0;i<M;i++){const x=i-16,y=j-16;let v=s(x,y,B.l/6.283)/1.85;v=B.skarp?1-Math.abs(v)*1.5:v*.5+.5;v=Math.max(0,Math.min(1,v));v=v*v*(3-2*v);if(B.trin){const q=v*B.trin,f=q%1,u=Math.max(0,Math.min(1,(f-.3)/.4));v=(q-f+u*u*(3-2*u))/B.trin}if(kyst)v*=x<0||y<0||x>=N||y>=N?0:clamp(kyst[y*N+x]/7,0,1);for(const[a,b,r]of F){const d=Math.hypot(x-a,y-b);v*=Math.max(0,Math.min(1,(d-r)/7))}A[j*M+i]=EGEN?EGEN(x,y)+v*Math.min(B.h,.7):v*B.h}return A}
 const iVand=(x,y)=>!!G.vand&&G.vand[(y|0)*N+(x|0)]===1&&!(G.bro&&G.bro[(y|0)*N+(x|0)]);   // på en gangbro (G.bro) går man tørt over vandet
 /* vandet spærrer. Kaldes af land(), når alt er stillet op, og før der bliver regnet ud, hvad man kan nå, så fjender, kister og folk altid kommer til at stå tørt */
-function vandSpaer(g){if(G.vand)for(let k=0;k<N*N;k++)if(g[k]&&g[k]!==3&&G.vand[k]===1&&!(G.bro&&G.bro[k]))g[k]=4}
+function vandSpaer(g){G.vandH=null;if(!G.vand)return;G.vandH=vandBund(g);for(let k=0;k<N*N;k++)if(g[k]&&g[k]!==3&&G.vand[k]===1&&!(G.bro&&G.bro[k])&&vandDyb(k%N+.5,(k/N|0)+.5)<-AABEN.vand.toer)g[k]=4}
+/* Bredden skråner ned i vandet og slår bugter, så det tørre sand går et stykke længere ud end felterne. Det, man ser, og det, man kan gå på, regnes ud af det samme:
+   vandHoejde er bundens højde så mange felter ude, klitter() i gfx.js tegner den, vandBund er den i hvert hjørne af felterne, og vandDyb i et punkt. */
+const vandHoejde=(d,x,y)=>{const V=AABEN.vand,q=clamp((d+(Math.sin(x*.83+y*.37)+Math.sin(y*.91-x*.44+2.1))*V.bugt-.15)/V.rand,0,1);return-V.bund*q*q*(3-2*q)-.02};
+/* i lande, hvor jorden også skråner ned under havet uden for banen (klit.h under 0: kysten og mosen), gælder det samme dér */
+const havHoejde=(d,x,y,h)=>(1-Math.exp(-d*.5))*1.7*h+(.5+.5*Math.sin(x*.7-y*.53+1.2))*.06,havUde=()=>{const t=THEMES[AREAS[G.area].theme];return t.klit&&!t.sand&&t.klit.h<0?t.klit.h:0};
+function vandBund(g){const V=G.vand,h=G.havU=havUde(),n=N+1,H_=new Float32Array(n*n),toer=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&g[y*N+x]&&!V[y*N+x],vaad=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&V[y*N+x];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(toer(x,y)||toer(x-1,y)||toer(x,y-1)||toer(x-1,y-1))continue;const V_=vaad(x,y)||vaad(x-1,y)||vaad(x,y-1)||vaad(x-1,y-1);if(!V_&&!h)continue;let m=99;for(let j=-5;j<5;j++)for(let i=-5;i<5;i++)if(toer(x+i,y+j)){const u=i+.5,v=j+.5,d=u*u+v*v;if(d<m)m=d}const d=Math.max(0,Math.sqrt(m)-.6);H_[y*n+x]=V_?vandHoejde(d,x,y):havHoejde(d,x,y,h)}return H_}
+function vandDyb(X,Y){const H_=G.vandH;if(!H_||X<0||Y<0||X>=N||Y>=N)return 0;const n=N+1,a=X|0,b=Y|0,p=X-a,q=Y-b,k=b*n+a;return(H_[k]*(1-p)+H_[k+1]*p)*(1-q)+(H_[k+n]*(1-p)+H_[k+n+1]*p)*q}
+const iVaadt=(x,y)=>iVand(x,y)&&vandDyb(x,y)<-AABEN.vand.toer;   // iVand er hele feltet, hvor intet må stilles; iVaadt er dér, hvor man kan se vand
+/* helten kan gå helt ud i vandkanten og sætte fødderne i, men kun ud fra fast grund, så fjender og følgesvende altid kan nå ham */
+const soppe=(x,y)=>{const k=(y|0)*N+(x|0),g=G.g;return!!G.vandH&&(g[k]===4||G.havU&&!G.slugt?.[k])&&(g[k-1]===1||g[k+1]===1||g[k-N]===1||g[k+N]===1)&&vandDyb(x,y)>-AABEN.vand.sopp};
 /* et større land har flere flokke, men ikke tættere sammen */
 const flokAntal=()=>VERDEN.flok.antal+(((LAND[G.area]||{}).aaben||{}).flok||0);
 /* både på Den druknede kyst: nogle er trukket op på sandet, og andre ligger ude på det lave vand. De spærrer de tre felter, de fylder. land() kalder to gange, første gang med et tomt P, og så må intet spærres */

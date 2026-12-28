@@ -455,8 +455,6 @@ Fyldes, når du slår, dræber og parerer|Se remplit quand tu frappes, tues et p
 Har sin egen knap og skal ikke læres|A son propre bouton, inutile de l'apprendre
 {0} af {1}|{0} sur {1}
 {0} mana, ventetid {1} sek.|{0} mana, recharge {1} s
-{0} mana, ventetid {1} sek. Næste rang: {2} % skade|{0} mana, recharge {1} s. Rang suivant : {2} % de dégâts
-Næste rang: {0} % skade|Rang suivant : {0} % de dégâts
 Virker altid.|Toujours active.
 Kræver niveau {0}|Niveau {0} requis
 Fuldt lært|Entièrement apprise
@@ -466,6 +464,20 @@ Forbedr, {0} point|Améliorer, {0} points
 Lær, {0} point|Apprendre, {0} points
 Knap {0}|Bouton {0}
 Nulstil alle evner for {0} guld|Réinitialiser les compétences pour {0} or
+Evnerne bygger nu på hinanden|Les compétences s'enchaînent désormais
+Du har fået 1 evnepoint tilbage|Tu as récupéré 1 point de compétence
+Du har fået {0} evnepoint tilbage|Tu as récupéré {0} points de compétence
+Brug dem under Evner|Dépense-les dans Compétences
+Nulstil alle evner gratis|Réinitialiser les compétences gratuitement
+Lær først {0}|Apprends d'abord {0}
+Kræver mindst ét point i evnen lige ovenover.|Requiert au moins un point dans la compétence juste au-dessus.
+Næste point|Prochain point
+Nu|Maintenant
+{0} sek.|{0} s
+Varighed|Durée
+Skud|Tirs
+Spring|Rebonds
+På én gang|À la fois
 Styrke|Force
 rustning og skade|armure et dégâts
 Behændighed|Dextérité

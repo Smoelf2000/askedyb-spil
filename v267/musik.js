@@ -101,7 +101,7 @@ let roestT=0,skridtT=0,hjerteT=0,skridtK=0;
 HOOK.push((t,d)=>{if(t==='kill'&&G.t-roestT>.09){roestT=G.t;roest(d,1)}if(t==='fase')MUSIK.fase=1;if(t==='enter'&&G.boss&&typeof LYDBANK!=='undefined'){const b=bossStemme(G.boss,1);if(b)for(const n of['','_d'])for(let i=0;i<2;i++)LYDBANK.hent('boss_'+b[0]+n,i)}if(t!=='tick')return;const dt=d,p=G.p;if(!p||p.dead||G.mode!=='play')return;
   // monstre der får øje på helten, siger noget. Højst et ad gangen
   if(G.t-roestT>.5)for(const e of G.foes)if(e.awake&&!e.sagt&&e.hp>0){e.sagt=1;if(!e.boss){roestT=G.t;roest(e,0)}break}
-  if(p.mv>.3){skridtT-=dt;if(skridtT<=0){skridtT=.27;skridtK^=1;SFX.skridt(AREAS[G.area].theme,iVand(p.x,p.y)?'regn':ude()?vejret():'',skridtK)}}else skridtT=.05;
+  if(p.mv>.3){skridtT-=dt;if(skridtT<=0){skridtT=.27;skridtK^=1;SFX.skridt(AREAS[G.area].theme,iVaadt(p.x,p.y)?'regn':ude()?vejret():'',skridtK)}}else skridtT=.05;
   const f=livFare();if(f>0){if((hjerteT-=dt)<=0){hjerteT=FARE.slag[0]+(FARE.slag[1]-FARE.slag[0])*f;G.slagT=G.t;SFX.hjerte(FARE.lyd[0]+(FARE.lyd[1]-FARE.lyd[0])*f)}}else hjerteT=0});
 /* Lidt liv: hjertet slår hurtigere og højere, jo tættere på døden helten er, og skærmens kant pulserer i takt (fareKant i ui.js). Midten af billedet er altid fri, så ingen fjende eller advarsel på jorden bliver skjult */
 const FARE={fra:.3,slag:[.95,.52],lyd:[.9,1.9],klar:.74},livFare=()=>{const p=G.p;return!p||p.dead||p.hp>=S.hp*FARE.fra?0:clamp(1-p.hp/(S.hp*FARE.fra),.05,1)};
