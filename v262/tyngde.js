@@ -34,7 +34,7 @@ const artAf=o=>{const p=G.p;return o.art||artNu||(p.spin>0&&p.spinK&&artTil[p.sp
 /* ---------- Anslaget ---------- */
 let slagL=[],slagN=0,slagT=0,holdt=0,kritT=-9,bidT=-9,sprN=0,sprT=0;
 const tilf=Math.random;                       // pynten har sine egne tilfældige tal, så spillets forbliver, som de var
-const letGfx=()=>typeof qNow==='function'&&qNow()<1;
+const letGfx=()=>typeof qNow==='function'&&(qNow()<1||!grafDel('effekter'));
 function anslag(o){if(slagL.length>=(letGfx()?TYNGDE.max/2:TYNGDE.max))slagL.shift();slagL.push({l:o.m,sd:tilf()*9,...o})}
 /* dråber og splinter i slagets retning */
 function stroem(x,y,z,a,bred,n,c,v,op=70){for(let i=0;i<n&&G.fx.length<290;i++){const q=a+(tilf()-.5)*bred,s=(.35+tilf()*.65)*v;G.fx.push({x,y,z:z+tilf()*20-10,vx:Math.cos(q)*s,vy:Math.sin(q)*s,vz:20+tilf()*op,l:.25+tilf()*.4,c:c[tilf()*c.length|0],s:2+tilf()*3})}}

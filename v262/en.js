@@ -505,13 +505,22 @@ Spillet gemmer selv. Du kan stoppe når som helst.|The game saves by itself. You
 Nyt|New
 Grafik|Graphics
 Automatisk|Automatic
-Flot|High
 Mellem|Medium
-Let|Low
+Flydende|Performance
+Balance|Balanced
+Flot|Quality
+Måler din telefon og vælger selv|Measures your phone and chooses for you
+Kører lettest og sparer på batteriet|Runs lightest and saves battery
+Næsten lige så flot, men lettere at køre|Looks almost as good, but runs lighter
+Alt er slået til|Everything is switched on
+Lige nu:|Right now:
+Gnister og dis|Sparks and mist
+Fjender og farefelter er lige tydelige på dem alle.|Enemies and danger zones are equally clear on all of them.
 Kamera|Camera
 Tæt|Close
 Langt|Far
 Sprog|Language
+Styring|Controls
 Du kan ikke gå uden våben|You cannot go without a weapon
 1 ting er smadret|1 item scrapped
 {0} ting er smadret|{0} items scrapped
@@ -3442,6 +3451,7 @@ Det ringer for mine ører. Men det er en god tone.|My ears are ringing. But it i
 Bjerget er holdt op med at lytte. Det synger bare.|The mountain has stopped listening. It just sings.
 Han ledte efter én tone. Du gav ham den.|He was looking for one note. You gave it to him.
 Test: hop til en verden|Test: jump to a world
+Test: alle testknapper|Test: all test buttons
 Kan ikke dø|Cannot die
 Tilbage til min helt|Back to my hero
 Andre steder|Other places
@@ -3816,7 +3826,7 @@ En god sten vil gerne ses. En dårlig vil gerne sælges.|A good stone wants to b
 Luften er tyk hernede. Som suppe.|The air is thick down here. Like soup.
 Slædefører fra Hvidvidden|Sled driver from the White Waste
 Fenrisungen tog mine hunde. Du tog den. Så er du også min flok.|The Fenris cub took my dogs. You took it. So you are my pack too.
-Vaks er en god hund. For varm, men god.|Vaks is a good dog. Too warm, but good.
+Vaks er en god hund. For varm, men god.|Rusty is a good dog. Too warm, but good.
 Kalder I det her kulde?|You call this cold?
 Jeg har hængt slæden op. Det er første gang.|I have hung up the sled. That is a first.
 Stjernekigger fra Stjernetårnet|Stargazer from the Star Tower
@@ -3904,8 +3914,8 @@ En pakke til dig|A parcel for you
 Der ligger en pakke ved bålet|There is a parcel by the fire
 På sedlen står der: "Fra os alle sammen."|The note says: "From all of us."
 Et hul i jorden|A hole in the ground
-Vaks har gravet noget op|Vaks has dug something up
-Der er tandmærker på. Vaks ser meget stolt ud.|There are tooth marks on it. Vaks looks very proud.
+Vaks har gravet noget op|Rusty has dug something up
+Der er tandmærker på. Vaks ser meget stolt ud.|There are tooth marks on it. Rusty looks very proud.
 Brændet er tørt|The firewood is dry
 Broks esse er rødglødende|Brok's forge is red hot
 Essen har aldrig været varmere. Næste forstærkning får du for ingenting. Skynd dig.|The forge has never been hotter. Your next strengthening is free. Hurry.
@@ -6001,6 +6011,7 @@ en almindelig ting|a common item
 en magisk ting|a magic item
 en unik ting|a unique item
 Lejren følger døgnet hos dig|The camp follows your time of day
+Fodspor i sne og sand|Footprints in snow and sand
 Hvil til det bliver lyst ude i landene|Rest until it gets light out in the lands
 Hvil til det bliver nat ude i landene|Rest until nightfall out in the lands
 Morgen ude i landene|Morning out in the lands

@@ -510,13 +510,22 @@ Spillet gemmer selv. Du kan stoppe når som helst.|O jogo salva sozinho. Você p
 Nyt|Novo
 Grafik|Gráficos
 Automatisk|Automático
-Flot|Alto
 Mellem|Médio
-Let|Baixo
+Flydende|Fluido
+Balance|Equilibrado
+Flot|Bonito
+Måler din telefon og vælger selv|Mede seu celular e escolhe por você
+Kører lettest og sparer på batteriet|O mais leve, poupa bateria
+Næsten lige så flot, men lettere at køre|Quase tão bonito, mas mais leve
+Alt er slået til|Tudo está ligado
+Lige nu:|Agora:
+Gnister og dis|Faíscas e névoa
+Fjender og farefelter er lige tydelige på dem alle.|Os inimigos e as zonas de perigo ficam igualmente visíveis em todos.
 Kamera|Câmera
 Tæt|Perto
 Langt|Longe
 Sprog|Idioma
+Styring|Controles
 Du kan ikke gå uden våben|Você não pode andar sem arma
 1 ting er smadret|1 item destruído
 {0} ting er smadret|{0} itens destruídos
@@ -5905,6 +5914,7 @@ en magisk ting|um item mágico
 en sjælden ting|um item raro
 en unik ting|um item único
 Lejren følger døgnet hos dig|O acampamento segue a sua hora do dia
+Fodspor i sne og sand|Pegadas na neve e na areia
 Hvil til det bliver lyst ude i landene|Descansar até amanhecer nas terras
 Hvil til det bliver nat ude i landene|Descansar até anoitecer nas terras
 Morgen ude i landene|Amanhece nas terras

@@ -589,7 +589,7 @@ const SOL0=[-3.4,13.5,1.8],SOL=[...SOL0];
 function vejrLys(dt){const Y=window.lysNu&&GF?window.lysNu(dt):null;if(!Y){U.uFak.value=U.uHim.value.w=0;SOL.splice(0,3,...SOL0);if(nedb)nedb.visible=false;return}
   U.uAmb.value.copy(GF.amb);U.uFog.value.copy(GF.fog);['r','g','b'].forEach((k,i)=>{U.uAmb.value[k]*=Y.amb[i];U.uFog.value[k]*=Y.fog[i];if(Y.luft)U.uFog.value[k]+=(Y.luft[i]-U.uFog.value[k])*Y.luft[3]});U.uWarm.value.copy(GF.warm).multiplyScalar(Y.warm);spot.intensity=GF.maane*Y.maane[3];spot.color.setRGB(.78*Y.maane[0]/.95,.82*Y.maane[1]/.83,1*Y.maane[2]/.86);
   U.uFak.value=Y.pletter||0;Y.himmel?U.uHim.value.set(...Y.himmel):U.uHim.value.w=0;for(let i=0;i<3;i++)SOL[i]=(Y.sol||SOL0)[i];U.uVaad.value=Y.vaad;U.uSne.value=Y.sne;U.uLyn.value=Y.lyn*Y.lyn*.9;for(const m of taageM)m.material.uniforms.uA.value=m.userData.a*Y.taage;
-  if(Y.ned<0||Y.styrke<.01){if(nedb)nedb.visible=false;return}if(!nedb)nedboer();const N_=NEDB[Y.ned],u=nedb.material.uniforms;nedb.visible=true;nedb.geometry.setDrawRange(0,6*(Ql>1?1000:Ql?560:240));u.uC.value.set(hx,0,hz);u.uV.value.set(...N_.v);u.uK.value.set(N_.l,N_.b,N_.sw,Y.ned===2?2:Y.ned>2?1:0);u.uA.value=Y.styrke*N_.a;u.uCo.value.set(...N_.c);
+  if(Y.ned<0||Y.styrke<.01){if(nedb)nedb.visible=false;return}if(!nedb)nedboer();const N_=NEDB[Y.ned],u=nedb.material.uniforms;nedb.visible=true;nedb.geometry.setDrawRange(0,6*(!rigt?240:Ql>1?1000:Ql?560:240));u.uC.value.set(hx,0,hz);u.uV.value.set(...N_.v);u.uK.value.set(N_.l,N_.b,N_.sw,Y.ned===2?2:Y.ned>2?1:0);u.uA.value=Y.styrke*N_.a;u.uCo.value.set(...N_.c);
   if(Y.ned===0)for(let i=0;i<4;i++){const x=hx+(Math.random()-.5)*20,y=hz+(Math.random()-.5)*20;if(level.g[(y|0)*N+(x|0)]===1){bb.add(x,.05,y,.13,.05,[.45,.58,.72],1,.8*Y.styrke);bb.add(x,.14,y,.03,.12,[.5,.62,.75],1,.6*Y.styrke)}}}
 /* filmscenernes kamera: hvor det kigger hen, hvor højt, hvor meget der er i billedet (hv felter), og vinklerne ned og rundt */
 const FKAM=V3(0,0,0),kamNu=()=>({x:hx,y:hz,h:.5,hv:H/(ppu*zoom),el:Math.asin(TOCAM.y),az:Math.atan2(TOCAM.z,TOCAM.x),fov:FOV,fri:0});
@@ -603,7 +603,7 @@ const AAB={ro:2.4,kamp:3.6,max:6.5,luft:1.2};
 function aabning(G,p){let r=AAB.ro;for(const e of G.foes)if(e.awake&&e.hp>0&&!e.friend&&!e.kz&&!e.del){const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<AAB.max)r=Math.max(r,AAB.kamp,d+AAB.luft)}return Math.min(r,AAB.max)}
 function frame(G,dt,o={}){
   const t=U.uT.value=G.t,p=G.p;if(level!==G||G.fresh){buildLevel(G);G.fresh=0;friNu=1}nyeNu=0;if(o.film)friNu=1;
-  U.uFl.value=.92+.08*Math.sin(t*11)*Math.sin(t*7.3);vejrLys(dt);
+  U.uFl.value=.92+.08*Math.sin(t*11)*Math.sin(t*7.3);vejrLys(dt);for(const m of taageM)m.visible=rigt;
   const fx=o.fx??p.x,fz=o.fz??p.y,far=Math.hypot(fx-hx,fz-hz),k=1-Math.exp(-dt*(far>1.6?11:24));hx+=(fx-hx)*k;hz+=(fz-hz)*k;zoom=o.zoom||1;
   const d=H/(2*Math.tan(FOV*Math.PI/360)*ppu*zoom),sh=o.shake||0,oy=(o.lift??.5)+hoj(hx,hz);
   U.uAab.value+=((o.film?2.1:aabning(G,p))-U.uAab.value)*(1-Math.exp(-dt*3.2));
@@ -664,7 +664,7 @@ function frame(G,dt,o={}){
   for(const e of G.allies||[]){const c=sync(e,t,dt);db.add(e.x,.012,e.y,.6,0,[0,0,0],1,.5);if(e.id==='svend')dd.add(e.x,.03,e.y,.5,0,[1,.75,.3],5,.35,2);else bb.add(e.x,.9,e.y,.9,.9,[.2,.9,.6],1,.25)}
   // her sigter man, mens man trækker i en evneknap
   if(G.sigt&&!p.dead)raekkeTegn(dd);   // raekke.js
-  p.pl=1;const fo=p.form,h0=fo&&chars.get(p);if(h0){h0.seen=t;h0.g.visible=false}const hc=sync(fo?formKrop(p,dt):p,t,dt);if(hc&&o.film&&o.film.udenHelt){hc.g.visible=false;hc.seen=t}else if(hc){hc.g.visible=true;const hcX=p.fxc||PUR;db.add(p.x,.012,p.y,.6,0,[0,0,0],1,.6);if(!p.sid)dd.add(p.x,.03,p.y,.62,0,hcX,5,.28,1);if(fo){dd.add(p.x,.04,p.y,1.15,0,hcX,4,.3,t*.2);bb.add(p.x,1,p.y,2.3,2.6,hcX,1,.22);light(p.x,1.5,p.y,fo.F.lc,5);if(Math.random()<.5)part.add(p.x+Math.random()*1.2-.6,Math.random()*1.9,p.y+Math.random()*1.2-.6,hcX,.12);if(fo.skal>0){dd.add(p.x,.5,p.y,1.35,0,hcX,7,1.1,t);bb.add(p.x,1,p.y,2.4,2.4,hcX,1,.5)}}
+  p.pl=1;const fo=p.form,h0=fo&&chars.get(p);if(h0){h0.seen=t;h0.g.visible=false}const hc=sync(fo?formKrop(p,dt):p,t,dt);if(window.FODAFTRYK)FODAFTRYK.helt(fo?null:hc,p,G,dt);if(hc&&o.film&&o.film.udenHelt){hc.g.visible=false;hc.seen=t}else if(hc){hc.g.visible=true;const hcX=p.fxc||PUR;db.add(p.x,.012,p.y,.6,0,[0,0,0],1,.6);if(!p.sid)dd.add(p.x,.03,p.y,.62,0,hcX,5,.28,1);if(fo){dd.add(p.x,.04,p.y,1.15,0,hcX,4,.3,t*.2);bb.add(p.x,1,p.y,2.3,2.6,hcX,1,.22);light(p.x,1.5,p.y,fo.F.lc,5);if(Math.random()<.5)part.add(p.x+Math.random()*1.2-.6,Math.random()*1.9,p.y+Math.random()*1.2-.6,hcX,.12);if(fo.skal>0){dd.add(p.x,.5,p.y,1.35,0,hcX,7,1.1,t);bb.add(p.x,1,p.y,2.4,2.4,hcX,1,.5)}}
     for(const s of['R','L'])if(hc.w[s]&&/sabre|staffh|N_w/.test(hc.w[s].n)){hc.w[s].m.localToWorld(v.set(0,.12,.6));bb.add(v.x,v.y,v.z,.42,.42,hcX,1,.5)}
     if(p.atk>0&&p.swing){const q=clamp((1-p.atk/p.cdm)*2.6,0,1),d=p.n%2?1:-1;dd.add(p.x,p.big?.7:.95,p.y,(fo?p.raek:(C.atk.reach||1.85)*(p.big?1.2:1)),d*(p.big?.1:.28),hcX,2,p.big?1.12:.95,p.n*.37,q,p.a);if(d<0){}}
     if(p.guard>0){const g=1-p.guard/(p.guardM||1),f=p.guardM-p.guard<.17;dd.add(p.x,.9,p.y,1.05,.0,f?[1,.8,.4]:[.45,.6,1],7,f?1.1:.6,0);bb.add(p.x+Math.cos(p.a)*.5,1,p.y+Math.sin(p.a)*.5,1.5,1.5,f?[1,.75,.35]:[.4,.55,1],1,f?.9:.45);light(p.x,1.2,p.y,f?0xffd080:0x7a9aff,f?7:3)}
@@ -688,7 +688,7 @@ function frame(G,dt,o={}){
     else if(f.lyn){const q=f.l/f.m;if(f.lyn===2){for(let i=0;i<8;i++){const a=i*.79+f.sd,r=(1-q)*1.3;bb.add(f.x+Math.cos(a)*r,.5+q*.3,f.y+Math.sin(a)*r,.55,1.1*q+.2,ORG,0,1.3*q,i)}bb.add(f.x,.6,f.y,2.4,2.4,ORG,1,1.2*q);for(let i=0;i<7;i++)bb.add(f.x+i*.42,.8+i*1.05,f.y-i*.3,.34-.03*i,.6,ORG,1,1.6*q*(1-i/8))}else {bb.add(f.x,4.3,f.y,3.3,.95,[.45,.65,1],7,2.6*q,f.sd%9,6.6,Math.PI/2);bb.add(f.x,4.3,f.y,1.6,5.5,[.35,.55,1],1,.45*q);bb.add(f.x,.4,f.y,2.6,1.7,[.5,.7,1],1,1.5*q);bb.add(f.x,.7,f.y,1.5,1.5,[.55,.72,1],6,.9,0,1-q)}light(f.x,1.5,f.y,f.lc,26*q)}
     else if(f.stjerne){const q=f.l/f.m;bb.add(f.x,f.z,f.y,f.s*(1.05-q*.4),f.s*(1.05-q*.4),f.c3,5,q*.8,0,0,f.a);bb.add(f.x,f.z,f.y,f.s*.8,f.s*.8,f.c3,6,.55,0,1-q,f.a)}
     else if(f.vx!==undefined){const c=col(f.c),k=Math.min(1,f.l*4),vx=(f.vx-f.vy)*.7071,vy=f.vz*.018*.68-(f.vx+f.vy)*.7071*.73,sp=Math.hypot(vx,vy);bb.add(f.x,f.z*.018,f.y,f.s*.028*(1+sp*.55)*k,f.s*.02*k,c,4,1.7*k,0,0,Math.atan2(vy,vx))}else part.add(f.x,f.z*.018,f.y,col(f.c),f.s*.045*Math.min(1,f.l*4))}
-  for(const m of motes){if(Ql<1&&m.s>.4)continue;m.y+=dt*m.v;if(m.y>4)m.y=-4;const x=((m.x-hx)%30+45)%30-15+hx,z=((m.z-hz)%30+45)%30-15+hz,a=.35+.65*Math.sin(t*2+m.s*40);part.add(x+Math.sin(t*.7+m.s*9)*.4,m.y,z,(m.s<.35?moteC[0]:moteC[1]).map(q=>q*a),m.s<.3?.05:.045)}
+  for(const m of motes){if((Ql<1||!rigt)&&m.s>.4)continue;m.y+=dt*m.v;if(m.y>4)m.y=-4;const x=((m.x-hx)%30+45)%30-15+hx,z=((m.z-hz)%30+45)%30-15+hz,a=.35+.65*Math.sin(t*2+m.s*40);part.add(x+Math.sin(t*.7+m.s*9)*.4,m.y,z,(m.s<.35?moteC[0]:moteC[1]).map(q=>q*a),m.s<.3?.05:.045)}
   if(window.livTegn)livTegn({bb,dd,db,part,light,col,torn},t);
   L.sort((a,b)=>b[4]-a[4]);pts.forEach((l,i)=>{const q=L[i];if(q){l.position.set(q[0],q[1],q[2]);l.color.set(q[3]);l.intensity=q[4]}else l.intensity=0});
   const proev=o.varm?proeveFigurer(o.varm,t):0;
@@ -725,7 +725,9 @@ const KLIPRUM=(()=>{let mit=null,sit=null,u0=null,u1=null,gulv=null,inde=false,l
     slip(){if(inde)this.ud();if(!mit)return;for(const c of mit.chars.values())kill(c);for(const o of mine.keys())scene.remove(o);for(const q of mit.skyer.values())q.me.geometry.dispose();mine.clear();mit.lite.dispose();mit.liteD.dispose();mit=null}}})();
 let Ql=2;
 /* 2 flot, 1 mellem, 0 let */
-function quality(q){if(q===Ql)return;Ql=q;varmNu=1;spot.castShadow=q>0;if(q>0){spot.shadow.mapSize.set(q>1?1024:512,q>1?1024:512);if(spot.shadow.map){spot.shadow.map.dispose();spot.shadow.map=null}}pts.forEach((l,i)=>l.visible=i<=q)}
+let skyg=true,rigt=true;
+/* skygger og effekter kan slås fra hver for sig (grafik.js). rigt: gnister i luften, dis over jorden og solstråler. Det, der viser fare, er aldrig med her */
+function quality(q,sk=q>0,ef=true){rigt=ef;if(q===Ql&&sk===skyg)return;Ql=q;skyg=sk;varmNu=1;spot.castShadow=sk;if(sk){spot.shadow.mapSize.set(q>1?1024:512,q>1?1024:512);if(spot.shadow.map){spot.shadow.map.dispose();spot.shadow.map=null}}pts.forEach((l,i)=>l.visible=i<=q)}
 function size(w,h,r){W=w;H=h;dpr=r;R.setPixelRatio(r);R.setSize(w,h,false);cam.aspect=w/h;base=w>h?clamp(h/11.4,26,110):clamp(w/11.6,26,100);ppu=base*near;cullX=1e9}
 /* hvor tæt kameraet er på: 1 er det normale */
 let base=60,near=1;function camera(k){near=k;ppu=base*k;cullX=1e9}
@@ -755,5 +757,5 @@ let iS,iC,iR,iM;function icon(name,o={}){
   if(o.med&&o.med.length){for(const q of o.med)m.add(q);if(!o.at)s.multiplyScalar(1.12)}
   iC.position.set(c.x,c.y,c.z+Math.max(s.x,s.y)*.56/Math.tan(12*Math.PI/180)+s.z/2);iC.lookAt(c);iR.render(iS,iC);const u=iR.domElement.toDataURL('image/png');iS.remove(m);if(Y&&Y.grej)Y.grej.dispose();return u;
 }
-return{klip:KLIPRUM,hoj,stump,kamNu,lys(v){R.toneMappingExposure=1.12*v},inner:{tingen,get loes(){return mLoes},decode,charMat,patch,loadT,U,geo,get scene(){return scene},get R(){return R},get cam(){return cam},get time(){return U.uT.value},get hero(){return{x:hx,y:hz}},get W(){return W},get H(){return H},get dpr(){return dpr}},igen(){if(level&&!level.fresh)level.fresh=2},nulstil(){for(const[e,c]of chars){if(c.mesh)kill(c);else scene.remove(c.g)}chars.clear();level=null},smash,skjul,gelaender,stoev,brag,quality,camera,get view(){return vr},get q(){return Ql},init,frame,size,project,pick,icon,drop:e=>{const c=chars.get(e);if(c){friNu=1;if(c.mesh)kill(c);else scene.remove(c.g);chars.delete(e)}},get info(){return R.info},get dpr(){return dpr}};
+return{klip:KLIPRUM,hoj,stump,kamNu,lys(v){R.toneMappingExposure=1.12*v},inner:{tingen,get loes(){return mLoes},decode,charMat,patch,loadT,U,geo,get scene(){return scene},get R(){return R},get cam(){return cam},get time(){return U.uT.value},get hero(){return{x:hx,y:hz}},get W(){return W},get H(){return H},get dpr(){return dpr}},igen(){if(level&&!level.fresh)level.fresh=2},nulstil(){for(const[e,c]of chars){if(c.mesh)kill(c);else scene.remove(c.g)}chars.clear();level=null},smash,skjul,gelaender,stoev,brag,quality,camera,get view(){return vr},get q(){return Ql},get rigt(){return rigt},init,frame,size,project,pick,icon,drop:e=>{const c=chars.get(e);if(c){friNu=1;if(c.mesh)kill(c);else scene.remove(c.g);chars.delete(e)}},get info(){return R.info},get dpr(){return dpr}};
 })();
