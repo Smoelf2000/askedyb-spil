@@ -25,7 +25,8 @@ Object.assign(HILS,{solveig:['Sæt dig. Den næste er god.','Strengene er kolde.
 /* viserne: den sidste store sejr først. {0} er den, der faldt */
 const VISER=['Den gik ned, da alle gik hjem. {0} så op og slog blikket ned.','{0} var stor, og natten var lang. Nu er der kun denne sang.','Syv mand sagde: det kan ikke ske. {0} sagde det samme, og faldt ned.','Hæld op for den, der gik derud. {0} blev derude. Her er lys og brød.'];
 const VISE0='Der gik en helt ud ad porten i dag. Vi synger resten, når turen er slut.';
-const aften=()=>G.area==='camp'&&typeof fase==='function'&&(fase()==='skumring'||fase()==='nat');
+/* lejrAften er det, man ser. Solveig synger også, når det er aften ude i landene, så den, der altid spiller om dagen, kan høre hende */
+const lejrAften=()=>G.area==='camp'&&typeof fase==='function'&&(fase()==='skumring'||fase()==='nat'),aften=()=>lejrAften()||G.area==='camp'&&typeof landUr==='function'&&['skumring','nat'].includes(fase(landUr()));
 function visen(){const k=[...Object.keys(TROFAE)].filter(k=>(H.boss||{})[k]).pop(),n=(H.viseN||0);tale('Solveig','solveig',k?VISER[n%VISER.length].replace('{0}',TROFAE[k][2]):VISE0,1);
   if(H.viseK!==H.byK){H.viseK=H.byK;H.viseN=n+1;addBuff('vise',600,{reg:1+H.lvl*.12,gf:10},'node');toast('Visen bliver i hovedet','10 % mere guld og mere liv, der kommer igen, i 10 minutter','#ffb0a0');SFX.lvl();persist()}}
 function byttet(){const L=[1,2].map(q=>[q,H.bag.filter(i=>i.k!=='gem'&&i.q===q&&!erLaast(i)).sort((a,b)=>score(a)-score(b))]).filter(([,l])=>l.length>2);
@@ -65,7 +66,7 @@ const klokkeL=portKlokke;portKlokke=function(){if(dagEr('angreb')&&!G.vagt)retur
 HAENDT.vagt=['Du stod der bare. Midt i porten.','Jeg gemte mig bag gryden. Fortæl det ikke til nogen.','Hvis de kommer igen, så ring. Så gemmer jeg mig igen.'];
 
 {const f0=window.tegnOrd;window.tegnOrd=(X,f,W,HT)=>{const m=G.mode==='play'&&H&&!H.laan&&dagSted();if(m){const[x,y]=GFX.project(m.x,m.y,m.y<18?3.2:1.7);if(x>0&&y>0&&x<W&&y<HT)bannerF(X,x,y+Math.sin(G.t*2.4)*2*f,34*f,NYTM)}if(f0)f0(X,f,W,HT)}}
-const byMusik=()=>H.dag==='fest'?'fest':aften()&&byHar(1)?({mild:'fest',haard:'camp'})[G.stemning]||'aften':'camp';
+const byMusik=()=>H.dag==='fest'?'fest':lejrAften()&&byHar(1)?({mild:'fest',haard:'camp'})[G.stemning]||'aften':'camp';
 HOOK.push((t,d)=>{if(!H||H.laan)return;
   if(t==='build'){G.vagt=null;if(G.area==='camp'){if(H.dag==='fest'&&!H.dagU){H.dagU=1;H.ur=DOGN.faser.skumring.fra+.01}dagStil()}return}
   if(G.area!=='camp')return;

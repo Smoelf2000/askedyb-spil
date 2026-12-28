@@ -56,7 +56,7 @@ if(window.SCR_FLYT!==0)(()=>{
     else if(a==='laes')proev(q.querySelector('textarea').value);
     else if(a==='om'){fundet=null;tegn()}
     else if(a.startsWith('v-')){const c=a.slice(2);if(!valgt.includes(c)&&!plads(c))return besked('Der er plads til otte helte');valgt=valgt.includes(c)?valgt.filter(x=>x!==c):[...valgt,c];tegn()}
-    else if(a==='hent'){if(!flytInd(fundet,valgt))return besked('Heltene kunne ikke gemmes på telefonen');if(DB.opt.sprog)sprog(DB.opt.sprog);volume();applyQ();G.p=null;fra='title';luk();SFX.lvl()}});
+    else if(a==='hent'){if(!flytInd(fundet,valgt))return besked('Heltene kunne ikke gemmes på telefonen');sprogStart(sprogNu());volume();applyQ();G.p=null;fra='title';luk();SFX.lvl()}});
   const extra=window.extraOpt;window.extraOpt=()=>(extra?extra():'')+'<button class="btn alt" data-do="flyt">Flyt helte</button>';
   const more=window.moreHook;window.moreHook=(b,d)=>d.do==='flyt'?(SFX.ui(),aabnFlyt(),true):more?more(b,d):false;
   

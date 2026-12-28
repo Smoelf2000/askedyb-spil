@@ -61,7 +61,7 @@ const barnSl=barnTik;barnTik=function(n,d){const p=G.p;if(G.stemning==='haard'&&
 
 HOOK.push((t,d)=>{if(!H||!G)return;if(t==='build'){G.stemning=slutStemning();G.slutN=0;if(G.stemning)slutStil(G.stemning);return}
   const m=G.stemning;if(!m||G.area!=='camp')return;
-  if(t==='enter'){for(const n of G.npcs)if(n.vagtS)n.rund=false;if(m==='mild'&&aften()&&!H.dag)samles();return}
+  if(t==='enter'){for(const n of G.npcs)if(n.vagtS)n.rund=false;if(m==='mild'&&lejrAften()&&!H.dag)samles();return}
   if(t!=='tick'||G.mode!=='play'||G.vagt)return;
   if(m==='haard')for(const n of G.npcs)if(n.hjem)slutVig(n,d);
   if(G.t>5&&H.slutSet!==m&&!tales.length&&!(typeof FILM!=='undefined'&&FILM)){H.slutSet=m;persist();tale('','',SLUTL.ord[m])}});

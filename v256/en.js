@@ -688,7 +688,7 @@ Køb for {0} guld|Buy for {0} gold
 Tryk på en vare for at se den. Hun har nye varer, hver gang du er steget i niveau.|Tap an item to look at it. She has new wares every time you gain a level.
 Broks esse|Brok's Forge
 Vælg det udstyr, Brok skal arbejde på.|Pick the gear Brok should work on.
-Smelt 3 {0} {1} til 1 {2}|Fuse 3 {0} {1} into 1 {2}
+Smelt 3 {0} {1} til 1 {2}|Fuse 3 × {0} {1} into 1 {2}
 Kan ikke blive bedre|Cannot get any better
 Forstærk for {0} guld|Reinforce for {0} gold
 Bor et hul for {0} guld|Drill a socket for {0} gold
@@ -789,11 +789,13 @@ Stor knap|Big button
 Hold nede for at slå, eller tal med folk|Hold to strike, or talk to people
 Tre små knapper|Three small buttons
 Dine evner. Tryk for at ramme den nærmeste, eller træk i knappen for selv at sigte|Your skills. Tap to hit the nearest, or drag the button to aim yourself
-Stor violet knap|Big violet button
+Knap med en ring|Button with a ring
 Ultimativ evne. Fyldes, når du slår og dræber|Ultimate. Fills when you hit and kill
-Løbende mand|Running man
+Støvle|Boot
 Rul væk. Du kan ikke rammes imens|Roll away. You cannot be hit meanwhile
-Krydsede klinger|Crossed blades
+Skjold|Shield
+Gravkorets|Grave Choir's
+Vindjægerens|Wind Hunter's
 {0}. Tryk lige før et slag, så vakler fjenden|{0}. Tap just before a blow and the enemy staggers
 Flaske|Bottle
 Drik en eliksir|Drink a potion
@@ -2079,6 +2081,7 @@ Den, der bliver|The one who stays
 to evnepoint|two skill points
 {0} egenskabspoint|{0} attribute points
 en legendarisk ting|a legendary item
+en sjælden ting|a rare item
 to legendariske ting|two legendary items
 Værn|Ward
 Færd|Journey
@@ -2916,8 +2919,6 @@ Indtalte stemmer|Recorded voices
 Stemmer|Voices
 Din helt, fortælleren, folkene i lejren og de store fjender taler engelsk. Teksten på skærmen følger spillets sprog.|Your hero, the narrator, the people in camp and the great enemies speak English. The text on screen follows the game's language.
 Telefonens egen stemme læser, mens du spiller.|Your phone's own voice reads while you play.
-Telefonen har ingen engelsk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no English voice. You can get one in the phone's settings.
-Telefonen har ingen dansk stemme. Den kan hentes i telefonens indstillinger.|Your phone has no Danish voice. You can get one in the phone's settings.
 Sæt dig. Jeg fortæller, mens du slås.|Sit down. I will tell the story while you fight.
 Udmattet!|Worn out!
 Flyt helte|Move heroes
@@ -5984,4 +5985,31 @@ Ravnen er rykket tilbage til dag {0}|The raven has moved back to day {0}
 Ravnen er tilbage|The raven is back
 Den begynder forfra på dag 1|It starts over at day 1
 Hold for at gå hurtigere|Hold to speed up
-Hurtigt »|Fast »`;
+Hurtigt »|Fast »
+Stemmerne er på engelsk.|The voices are in English.
+Sproget kunne ikke hentes|The language could not be fetched
+Prøv igen med net|Try again when you are online
+Meld en fejl i teksten|Report a mistake in the text
+Der står|It says
+Der burde stå|It should say
+Beskeden er kopieret|The message is copied
+Sæt den ind, hvor du vil skrive|Paste it where you want to write
+Beskeden kunne ikke deles|The message could not be shared
+Skriv fejlen ned, og prøv igen|Write the mistake down and try again
+Telefonen har ingen stemme på det sprog. Den kan hentes i telefonens indstillinger.|The phone has no voice in this language. It can be downloaded in the phone's settings.
+en almindelig ting|a common item
+en magisk ting|a magic item
+en unik ting|a unique item
+Lejren følger døgnet hos dig|The camp follows your time of day
+Hvil til det bliver lyst ude i landene|Rest until it gets light out in the lands
+Hvil til det bliver nat ude i landene|Rest until nightfall out in the lands
+Morgen ude i landene|Morning out in the lands
+Nat ude i landene|Night out in the lands
+Test: døgnet i lejren|Test: the time of day in camp
+Vælg, hvad klokken er i lejren. Det gælder, til du lukker spillet eller vælger din egen tid. Din helt bliver ikke rørt.|Choose what time it is in camp. It lasts until you close the game or choose your own time. Your hero is not touched.
+Klokken 7|7 o'clock
+Klokken 13|1 pm
+Klokken halv syv|Half past six
+Klokken 22|10 pm
+Min egen tid|My own time
+Som på din telefon|As on your phone`;
