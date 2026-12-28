@@ -31,7 +31,7 @@ function hopSlut(){if(!iHop())return;const c=hid(H),k0=H.cls,rest=JSON.parse(hop
 const hopGud=()=>{if(iHop())G.god=hopUdoed};
 HOOK.push(t=>{if(t==='enter')hopGud()});
 const goHop=go;go=function(a,f){const r=goHop(a,f);hopGud();return r};
-const persistH=persist;persist=function(){if(!iHop())return persistH();const rest=JSON.parse(hopKopi||'{}');store.put(SAVED,JSON.stringify({...rest,heroes:DB.heroes,opt:DB.opt}))};
+const persistH=persist;persist=function(){if(OPTAG.til)return;if(!iHop())return persistH();const rest=JSON.parse(hopKopi||'{}');store.put(SAVED,JSON.stringify({...rest,heroes:DB.heroes,opt:DB.opt}))};
 const titleH=title;title=function(){hopSlut();hopFaneVaek();return titleH()};
 
 /* ---------- Vinduet ---------- */
@@ -272,28 +272,79 @@ function hopNord(a){hopUdoed=1;hopTil(a,0);H.ur=DOGN.faser.nat.fra+.02;H.dag=nul
 const optHNl=window.testOpt;window.testOpt=()=>Object.keys(HOPNL).map(a=>`<button class="btn" data-hopnord="${a}">${HOPNL[a]}</button>`).join('')+(optHNl?optHNl():'');
 const uiHNl=window.uiHook;window.uiHook=(b,d)=>{if(d.hopnord){SFX.ui();hopNord(d.hopnord);return true}return uiHNl?uiHNl(b,d):false};
 
+/* ---------- Test: optag trailer ----------
+   Lavet 28. december til filmen i App Store, som skal være optaget på en rigtig telefon. Ti scener spiller sig selv to gange, med mørkt imellem, mens telefonens egen skærmoptagelse kører.
+   Alt sker med en prøvehelt, og intet gemmes, før det er slut (OPTAG.til). Indstillingerne sættes til filmen, og hele DB lægges tilbage bagefter, præcis som den var. Vises en scene for lyst, for sent eller for kort, står den i OPSC. */
+const OPTAG={til:0,s:null,t:0,opt:null,nr:0,laas:null,gange:2,mellem:.7,luft:.5};
+const opVent=async(n,dt=1e-4)=>{for(let i=0;i<n&&OPTAG.til;i++){try{tick(dt,i%6)}catch(e){}await new Promise(r=>setTimeout(r,40))}};
+const opKor=s=>{for(let i=0;i<s*30;i++)tick(1/30,1)};
+const opGaa=(a,s=1)=>{joy.id=null;joy.dx=Math.cos(a)*s;joy.dy=Math.sin(a)*s},opStaa=()=>{joy.id=null;joy.dx=joy.dy=0};
+const opHaendt=L=>{let i=0;return t=>{while(i<L.length&&t>=L[i][0])L[i++][1]()}};
+const opHelt=async()=>{try{await HELT3D.hent(H.cls)}catch(e){}for(let i=0;i<60&&!HELT3D.til(H.cls)&&OPTAG.til;i++)await opVent(2);await opVent(14)};
+const opKlar=(c,lv=24)=>{hopLevel(c,lv);H.dif=0;H.navn='';tales=[];closeAll();G.god=1};
+/* åben plads uden mure, gåder og porte */
+function opPlads(r=5){const L=LAND[G.area]&&LAND[G.area].pletter,z=L?{x:L[2][0],y:L[2][1]}:G.p,T=[...(G.things||[]),...(G.shrines||[]),...(G.gaade?G.gaade.plader:[]),...G.gates];
+  for(let q=0;q<22;q++)for(let i=0;i<24;i++){const x=z.x+Math.cos(i)*q,y=z.y+Math.sin(i)*q;if(T.some(o=>dist(o,{x,y})<r+3))continue;let ok=1;for(let a=0;a<20&&ok;a++)for(const k of[.5,1])if(!open(x+Math.cos(a*.314)*r*k,y+Math.sin(a*.314)*r*k))ok=0;if(ok)return{x,y}}return z}
+const opFlok=(F,o={})=>F.split(',').forEach((k,i,l)=>{const p=G.p,a=(o.a0??-.4)+i/l.length*(o.bue??5.4),r=(o.r??3.2)+(i%3)*.9,e=foe(k,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,{awake:1});e.a=a+Math.PI;e.max=e.hp*=o.hp??2.6});
+const opKamp=(l,c,a,F,sk,o={})=>({l,async klar(){opKlar(c);H.slots=[sk,...CLS[c].sk.filter(k=>k.use&&!k.vej&&k.id!==sk).map(k=>k.id)].slice(0,3);H.ult=60;go(a,0);if(o.ur!=null){H.ur=o.ur;H.dag=null}himmel[a]={k:'klar',t:999};await opVent(30);Object.assign(G.p,opPlads());G.foes=[];await opHelt();opFlok(F,o);G.p.a=.3;await opVent(24);opKor(o.pre??.12);G.p.cds={};this.h=opHaendt(o.h)},trin(t){G.god=1;G.p.mp=S.mp;this.h(t);if(o.trin)o.trin(t)}});
+const opForan={a0:-.55,bue:1.9,r:3};
+const opHero=c=>({l:1.5,rent:1,async klar(){title();vaelg(proeve(c));H.lvl=21;H.gear.w=makeItem(21,{k:'w',q:3});opstil();for(let i=0;i<140&&OPTAG.til;i++){tick(1/20,1);await new Promise(r=>setTimeout(r,SKUE.klar?8:60));if(SKUE.klar&&i>45)break}},trin(){}});
+const OPSC=[
+  opKamp(3.5,'weaver','mark','skel,skel,skel,skel,skel,wraith,skel,archer,skel,skel,skel','storm',{hp:3.4,h:[[.12,()=>useSkill('storm')],[1.1,()=>opFlok('skel,skel,skel,skel,skel,skel,skel',{r:3.4,hp:2})],[2.5,()=>useSkill(H.slots[1])]],trin:t=>opGaa(.6+t*3.2,.55)}),
+  opKamp(3,'witch','skov','skel,skel,jager,skel,brute,imp,imp,skel,skel','meteor',{...opForan,hp:2.2,ur:.8,h:[[.1,()=>useSkill('meteor')],[2.2,()=>useSkill(H.slots[1])]]}),
+  opKamp(3,'knight','slagge','imp,imp,golem,imp,skel,imp,golem,imp,imp','pillar',{...opForan,hp:2.2,h:[[.15,()=>useSkill('pillar')],[1.6,()=>held.hit=1],[2.9,()=>held.hit=0]]}),
+  ...['weaver','witch','knight','binder','falk'].map(opHero),
+  opKamp(3.5,'binder','mose','skel,skel,mosefolk,skel,mosekrabbe,skel,mosefolk,skel','haand',{...opForan,hp:2.4,h:[[.15,()=>useSkill('haand')],[1.9,()=>useSkill(H.slots[1])]]}),
+  {l:3,async klar(){opKlar('knight');go('mark',0);await opVent(24);Object.assign(G.p,opPlads());G.foes=[];await opHelt();const p=G.p,e=foe('brute',p.x+1.7,p.y+.2,{awake:1});e.cd=99;e.max=e.hp=1e6;e.a=Math.PI;p.a=0;await opVent(20);
+    this.h=opHaendt([[.15,()=>held.hit=1],[.55,()=>{held.hit=0;e.hp=0;slay(e);[4,2,3,4,1].forEach((q,i)=>{const a=.2+i*1.25;drop({x:e.x-.6+Math.cos(a)*2.7,y:e.y+Math.sin(a)*2.7},{item:makeItem(24,{q,k:['w','h','a','r','b'][i]})})})}]])},trin(t){G.god=1;this.h(t)}},
+  {l:2.6,async klar(){opKlar('witch');go('mark',0);await opVent(20);selSk='meteor';menu('tree');await opVent(24);this.h=opHaendt([[1,()=>{const v=[...document.querySelectorAll('#menu [data-valg]')].find(b=>!b.classList.contains('on'));if(v)v.click()}]])},trin(t){this.h(t)}},
+  {l:2,async klar(){opKlar('weaver');go('camp',0);for(const k of HOPT.lande)H.sted[k]=1;await opVent(20);way();await opVent(36)},trin(){}},
+  {l:4,rent:1,async klar(){opKlar('falk');hopNord('vidde');H.navn='';H.dif=0;closeAll();G.foes=[];H.ur=(DOGN.faser.nat.fra+1)/2;G.fase=fase();await opVent(24);let b=null,m=-1e9;const T=[...G.gates,G.way,...(G.things||[]),...(G.shrines||[])];
+    for(let y=12;y<N-12;y+=1.5)for(let x=12;x<N-12;x+=1.5){let n=0;for(let j=-9;j<=9;j+=1.5)for(let i=-9;i<=9;i+=1.5)n+=open(x+i,y+j)?aftrykHer(G,x+i,y+j)?.45:1:0;for(const q of G.props)if(dist(q,{x,y})<5)n-=1.5;for(const q of T)if(q&&dist(q,{x,y})<11)n-=30;if(n>m){m=n;b={x,y}}}
+    Object.assign(G.p,b);if(GFX.igen)GFX.igen();await opHelt();Object.assign(NORD,{a:'vidde',vent:0,t:20,l:170,s:1,k:1});G.foes=[];opGaa(.75,.55);opKor(.5)},trin(){G.foes=[];opGaa(.75,.55)}},
+  {l:5,async klar(){opKlar('weaver');H.film={};for(const k in FOES)H.film[k]=1;H.boss={};go('glod',3);await opVent(12);const e=G.boss,p=G.p;let bd=99,q=null;for(let i=0;i<N*N;i++){const o={x:i%N+.5,y:(i/N|0)+.5},d=dist(o,e);if(d>4.5&&d<bd&&open(o.x,o.y)&&walkable(o,e)){bd=d;q=o}}Object.assign(p,q);e.awake=true;await opHelt();if(FILM)filmSlut(1);tales=[];telling();opKor(.6);this.r=0},
+    trin(t){G.god=1;const p=G.p,e=G.boss;if(!this.r&&t>1&&(t>3.6||e&&e.wind>0&&t>2.6)){this.r=1;let B=0,m=-1;for(let i=0;i<32;i++){const a=i*.196;let l=0;while(l<7&&open(p.x+Math.cos(a)*(l+.4),p.y+Math.sin(a)*(l+.4)))l+=.4;const d=dist({x:p.x+Math.cos(a)*l,y:p.y+Math.sin(a)*l},e)+l*.4;if(d>m){m=d;B=a}}this.a=B;p.mdir=B;p.dashCd=0;dash()}if(this.r)opGaa(this.a);else opStaa()}}];
+const tickO=typeof tick==='function'?tick:null;if(tickO)tick=function(dt,dry){const s=OPTAG.s;if(s&&!dry){OPTAG.t+=dt;if(OPTAG.t<s.l+OPTAG.luft)s.trin(OPTAG.t)}return tickO(dt,dry)};
+function opSkaerm(h,sort=1){let n=$('optag');if(!n){n=document.createElement('div');n.id='optag';document.body.append(n);const c=document.createElement('style');c.textContent='#optag{position:absolute;inset:0;z-index:999;background:#000;color:#e8dcc0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;font:400 18px/1.35 Grenze,Georgia,serif;padding:20px}#optag p{max-width:34em;margin:0}body.optag [data-spol]::after,body.optag [data-spol]::before,body.optag :is(#fps,#serie,#maal,#nyt,#tip,#sted,#lines,#tale,#toast,#feed){display:none!important}body.oprent #hud,body.oprent #hud *,body.oprent #view,body.oprent #title,body.oprent #title *{visibility:hidden!important}';document.head.append(c)}
+  n.hidden=!sort;n.style.display=sort?'':'none';n.innerHTML=h||''}
+function opVindue(){closeAll();opSkaerm(`<b style="font-size:26px">${tr('Optag trailer')}</b><p>${tr('1. Start telefonens skærmoptagelse i Kontrolcenter, og kom tilbage hertil.')}</p><p>${tr('2. Tryk på Begynd, og rør ikke skærmen, før der står Færdig. Det tager cirka fire minutter.')}</p><p>${tr('Din egen helt røres ikke. Lad telefonen ligge vandret, og sæt gerne lysstyrken op.')}</p><button class="btn" data-do="opbegynd">${tr('Begynd')}</button><button class="btn alt" data-do="opluk">${tr('Tilbage')}</button>`)}
+async function opBegynd(){if(OPTAG.til)return;persist();audio();const m0=askedyb.haand,sprogF=DB.opt.sprog;const{opt,...foer}=DB;Object.assign(OPTAG,{til:1,opt,foer:JSON.stringify(foer),nr:0,s:null});
+  DB.opt={...JSON.parse(JSON.stringify(DB.opt)),sprog:'en',fps:false,gfx:'2',nordlys:1,effekter:1,skygger:1,fodspor:1,spar:false,music:0,vol:.7,omg:.5,mute:false,fort:false,tale:0,cam:'normal',film:true};DB.opt.styr={...(DB.opt.styr||{}),skjul:1};
+  document.body.classList.add('optag');opSkaerm('');try{OPTAG.laas=await navigator.wakeLock.request('screen')}catch(e){}
+  try{await sprog('en')}catch(e){}applyQ();volume();
+  for(let g=0;g<OPTAG.gange&&OPTAG.til;g++)for(const s of OPSC){if(!OPTAG.til)break;opSkaerm('');OPTAG.s=null;askedyb.manual(true);opStaa();held.hit=0;document.body.classList.remove('oprent');
+    try{await s.klar();DB.tips={off:1};document.body.classList.toggle('oprent',!!s.rent);tick(1/60)}catch(e){console.error(e);continue}
+    if(!OPTAG.til)break;OPTAG.nr++;OPTAG.t=0;OPTAG.s=s;askedyb.manual(m0);if(!m0){prev=performance.now();requestAnimationFrame(loop)}opSkaerm('',0);
+    await new Promise(r=>{const i=setInterval(()=>{if(!OPTAG.til||OPTAG.t>=s.l+OPTAG.luft){clearInterval(i);r()}},30)});opSkaerm('');await new Promise(r=>setTimeout(r,OPTAG.mellem*500))}
+  OPTAG.s=null;opStaa();held.hit=0;closeAll();document.body.classList.remove('oprent','optag');hopSlut();for(const k in DB)delete DB[k];Object.assign(DB,JSON.parse(OPTAG.foer),{opt:OPTAG.opt});H=DB.heroes[DB.last]||H;if(OPTAG.laas)OPTAG.laas.release().catch(()=>{});OPTAG.laas=null;
+  try{await sprog(sprogF||'da')}catch(e){}applyQ();volume();title();OPTAG.til=0;askedyb.manual(m0);
+  opSkaerm(`<b style="font-size:26px">${tr('Færdig')}</b><p>${tr('Stop skærmoptagelsen nu, og send filmen fra Fotos i tråden om traileren.')}</p><button class="btn" data-do="opluk">${tr('Tilbage')}</button>`)}
+const optHOp=window.testOpt;window.testOpt=()=>'<button class="btn" data-do="optag">Test: optag trailer</button>'+(optHOp?optHOp():'');
+const uiHOp=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='optag'){SFX.ui();opVindue();return true}if(d.do==='opbegynd'){opBegynd();return true}if(d.do==='opluk'){opSkaerm('',0);return true}return uiHOp?uiHOp(b,d):false};
+
 /* ---------- Indgangen ----------
    Står til sidst, så "Skjul testknapperne" kommer nederst på siden. Telefonen husker, at koden er tastet, til man selv skjuler knapperne igen. Det ligger for sig selv i telefonens lager og følger hverken med helten, skyen eller flyttekoden.
    Koden kan læses i filen. Den holder andre fra at falde over knapperne og er ikke en rigtig lås. */
-const HOPLAAS={kode:'666',hold:5000,rand:18,gem:'askedyb-test'};
+const HOPLAAS={kode:'666',hold:5000,rand:18,max:8,gem:'askedyb-test'};
 let hopTast='',hopFejl=0;
 function hopLaast(){return store.get(HOPLAAS.gem)!=='1'}
 /* fingeren på nummeret. Feltet er større end teksten, og helten bag det drejer ikke med imens */
 {let g=null;const slip=()=>{if(g)clearTimeout(g.t);g=null},paa=e=>{const q=document.querySelector('#title:not([hidden]) .udg');if(!q)return false;const r=q.getBoundingClientRect(),m=HOPLAAS.rand;return e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m};
   addEventListener('pointerdown',e=>{slip();if(G.mode!=='title'||e.target.closest&&e.target.closest('button')||!paa(e))return;e.stopPropagation();g={id:e.pointerId,t:setTimeout(()=>{g=null;if(G.mode!=='title'||$('title').hidden)return;hopTast='';hopFejl=0;SFX.ui();hopLaasVindue()},HOPLAAS.hold)}},true);
   addEventListener('pointermove',e=>{if(g&&e.pointerId===g.id&&!paa(e))slip()},true);for(const n of['pointerup','pointercancel','blur'])addEventListener(n,slip,true)}
-function hopLaasVindue(){show('way');const aaben=!hopLaast(),n=HOPLAAS.kode.length;
+/* skærmen må ikke røbe, hvor mange tal koden har: ingen tomme pladser, og der svares først, når man trykker OK */
+function hopLaasVindue(){show('way');const aaben=!hopLaast();
   $('way').innerHTML=`<div class="panel big">${head(aaben?'Testknapperne er fremme':'Tast koden')}${aaben?`<div class="areas"><p style="grid-column:1/-1;margin:0">Gå ind i spillet, og tryk på Menu og Spil. Knappen hedder "Test: alle testknapper".</p><div class="row" style="grid-column:1/-1"><button class="btn" data-hoplaas="luk">Til forsiden</button><button class="btn alt" data-hoplaas="skjul">Skjul testknapperne</button></div></div>`
-    :`<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,6%,60px);padding:8px"><p role="status" style="margin:0;width:170px;text-align:center;font-size:var(--t6);letter-spacing:.25em">${hopFejl?'<span style="letter-spacing:0;font-size:var(--t3);color:#ff9d8c">Forkert kode. Prøv igen.</span>':'●'.repeat(hopTast.length)+'○'.repeat(n-hopTast.length)}</p>
-    <div style="display:grid;grid-template-columns:repeat(3,84px);gap:7px">${[1,2,3,4,5,6,7,8,9,'',0,'slet'].map(t=>t===''?'<i></i>':`<button class="btn alt" style="margin:0;min-height:46px;padding:0;font-size:var(--t4)" data-hoplaas="${t}"${t==='slet'?' aria-label="Slet tal"':''}>${t==='slet'?'←':t}</button>`).join('')}</div></div>`}</div>`}
+    :`<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,6%,60px);padding:8px"><p role="status" style="margin:0;width:200px;text-align:center;font-size:var(--t5);letter-spacing:.15em">${hopFejl?'<span style="letter-spacing:0;font-size:var(--t3);color:#ff9d8c">Forkert kode. Prøv igen.</span>':'●'.repeat(hopTast.length)}</p>
+    <div style="display:grid;grid-template-columns:repeat(3,84px);gap:7px">${[1,2,3,4,5,6,7,8,9,'ok',0,'slet'].map(t=>`<button class="btn alt" style="margin:0;min-height:46px;padding:0;font-size:var(--t4)" data-hoplaas="${t}"${t==='slet'?' aria-label="Slet tal"':''}>${t==='slet'?'←':t==='ok'?'OK':t}</button>`).join('')}</div></div>`}</div>`}
 /* Indstillinger åbner på den side, man sidst så, og det må ikke være testsiden, når der ingen helt er i gang, eller når knapperne er skjult */
 function hopFaneVaek(){if(typeof optFane!=='undefined'&&optFane==='test')optFane='spil'}
 function hopSkjul(){hopFaneVaek();store.slet(HOPLAAS.gem);hopUdoed=0;hopGrad=null;hopDnu='';DOGNK.time=hopDtid}
 function hopLaasTryk(t){SFX.ui();if(t==='luk')return title();if(t==='skjul'){hopSkjul();return title()}
-  if(t==='slet')hopTast=hopTast.slice(0,-1);else{hopTast+=t;hopFejl=0}
-  if(hopTast.length>=HOPLAAS.kode.length){if(hopTast===HOPLAAS.kode){store.put(HOPLAAS.gem,'1');SFX.lvl()}else hopFejl=1;hopTast=''}hopLaasVindue()}
+  if(t==='slet')hopTast=hopTast.slice(0,-1);else if(t!=='ok'){hopFejl=0;if(hopTast.length<HOPLAAS.max)hopTast+=t}
+  else if(hopTast){if(hopTast===HOPLAAS.kode){store.put(HOPLAAS.gem,'1');SFX.lvl()}else hopFejl=1;hopTast=''}hopLaasVindue()}
 /* på forsiden er der intet spil at vende tilbage til, så krydset og Escape går til forsiden */
 document.addEventListener('click',e=>{if(G.mode!=='title'||!e.target.closest)return;const b=e.target.closest('#way button');if(!b)return;const t=b.dataset.hoplaas;if(t===undefined&&b.dataset.do!=='close')return;e.stopPropagation();hopLaasTryk(t===undefined?'luk':t)},true);
-document.addEventListener('keydown',e=>{if(G.mode!=='title'||$('way').hidden)return;if(e.key==='Escape'){e.stopPropagation();hopLaasTryk('luk')}else if(hopLaast()&&/^[0-9]$/.test(e.key)){e.stopPropagation();hopLaasTryk(e.key)}},true);
+document.addEventListener('keydown',e=>{if(G.mode!=='title'||$('way').hidden)return;if(e.key==='Escape'){e.stopPropagation();hopLaasTryk('luk')}else if(hopLaast()&&/^([0-9]|Enter|Backspace)$/.test(e.key)){e.stopPropagation();e.preventDefault();hopLaasTryk({Enter:'ok',Backspace:'slet'}[e.key]||e.key)}},true);
 const optHZ=window.testOpt;window.testOpt=()=>(optHZ?optHZ():'')+'<button class="btn alt" data-do="hopskjul">Skjul testknapperne</button>';
 const uiHZ=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopskjul'){SFX.ui();hopSkjul();if(iHop()){closeAll();hopSlut();go('camp',0)}else menu('opt');toast('Testknapperne er skjult','Hold på udgavens nummer på forsiden for at få dem frem igen','#ffb84d');return true}return uiHZ?uiHZ(b,d):false};

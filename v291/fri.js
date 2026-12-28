@@ -5,7 +5,7 @@
    4. Stedet, hvor helten stod, da nedtællingen begyndte, gemmes i DB.fast (land, etage, felt, udgave og de nærmeste ting) og vises på samme side, så fejlen kan findes.
    5. "Rejs hjem til lejren" i samme menu bruger den samme nedtælling (rejsStart, friNu.rejs), men med en anden regel: den må gerne tælle i kamp, og den stopper, når helten bevæger sig mere end FRIT.skridt felter. En vågen boss lukker den stadig. Er der ro, når den er færdig, åbner den portalen, så man kan komme tilbage, og stedet gemmes ikke.
    Et nyt sted, døden eller en ny helt stopper den også. Prøves i tools/t-fri.js og node tools/fri.js */
-const FRIT={tid:60,skridt:.5,husk:10,naer:2.5};
+const FRIT={tid:60,skridt:.5,husk:10,naer:2.5,baal:[21.6,24.6]};
 let friNu=null;
 const friKan=()=>!!H&&!H.laan&&!H.proeve&&!!G.p&&!G.p.dead&&!G.vagt&&G.mode!=='title';
 const friTid=()=>friNu?Math.max(0,Math.ceil(friNu.t)):0;
@@ -26,6 +26,12 @@ HOOK.push((t,d)=>{if(!friNu)return;
     if(dist(friNu,G.p)>FRIT.skridt){friStop();toast('Du rejser ikke hjem alligevel','Stå stille, mens der tælles ned',HPORT.tx);return}}
   else if(t==='comboHit'||t==='hurt'||t==='parry'){friStop();toast('Nedtællingen er stoppet','Den kan ikke bruges i kamp',HPORT.tx);return}
   if(t==='tick'&&(friNu.t-=d)<=0)friHjem()});
+
+/* I lejren kommer helten fri af sig selv: kan helten ikke gå til vejstenen fra det sted, turen endte (en ø, hvor broen ikke er bygget endnu), begynder helten ved bålet i stedet */
+function lejrFri(){const f=luft(...FRIT.baal),k=o=>(o.y|0)*N+(o.x|0),S=new Set([k(f)]),til=k(G.p);
+  for(const q of S){if(q===til)return false;for(const d of[1,-1,N,-N])if(G.g[q+d]===1)S.add(q+d)}
+  G.p.x=G.start.x=f.x;G.p.y=G.start.y=f.y;return true}
+HOOK.push(t=>{if(t==='enter'&&G.area==='camp'&&H&&G.p)lejrFri()});
 
 /* ---------- Siden i menuen og den lille nedtælling ---------- */
 const friListe=()=>(DB.fast||[]).filter(q=>AREAS[q.a]).map(q=>{const F=(AREAS[q.a].floors||[])[q.f];

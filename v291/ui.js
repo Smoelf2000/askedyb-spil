@@ -362,9 +362,11 @@ function pegBrug(){const q=peg,g=G.sigt;pegOff();if(q.on)g?press(q.k,g):huskTryk
 /* knappen siger nej: et kort blink, blåt når der mangler mana, ellers rødt. Kun gennemsigtigheden ændrer sig, så det koster ingenting */
 nej=(k,mana)=>{if(G.klip)return;const p=PADS.find(q=>q[1]===k),b=p&&p[0];if(!b||!b.animate)return;let i=b.querySelector('.nejlys');if(!i){i=document.createElement('i');b.append(i)}i.className='nejlys'+(mana?' mana':'');
   for(const a of i.getAnimations())a.cancel();i.animate({opacity:[0,1,.25,.9,0]},{duration:360,easing:'ease-out'}).onfinish=()=>i.remove()};
+/* en tom evneplads gør ingenting. Den må aldrig åbne et vindue, for så ryger man ud af kampen ved et fejltryk. I en skikkelse har alle tre knapper en evne */
+const tomEvne=k=>/^s[0-2]$/.test(k)&&!(G.p&&G.p.form)&&!H.slots[+k[1]];
 const PADS=[];
 for(const[id,k]of[['bHit','hit'],['s0','s0'],['s1','s1'],['s2','s2'],['s3','s3'],['bDash','dash'],['bPot','pot'],['bGuard','guard']]){const b=$(id),one=/dash|pot|guard|s3/.test(k);PADS.push([b,k]);
-  b.addEventListener('pointerdown',e=>{e.preventDefault();audio();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('on');if(k==='hit'&&SPOL.knap(e.pointerId))return;if(/^s[0-2]/.test(k)&&!H.slots[+k[1]]){tab='tree';b.classList.remove('on');return menu()}
+  b.addEventListener('pointerdown',e=>{e.preventDefault();audio();try{b.setPointerCapture(e.pointerId)}catch(_){}if(tomEvne(k))return;b.classList.add('on');if(k==='hit'&&SPOL.knap(e.pointerId))return;
     if(/^s[0-2]/.test(k)&&!G.safe&&(G.p.form||canAim(SK(H.slots[+k[1]])))){if(peg)pegBrug();peg={k,id:e.pointerId,x:gx(e),y:gy(e),w:setTimeout(()=>{if(peg&&!peg.on)press(k)},170)};return}press(k)});
   if(/^s[0-2]/.test(k)){b.addEventListener('pointermove',pegMove);b.addEventListener('pointerup',pegUp);b.addEventListener('pointercancel',pegOff)}
   for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>{b.classList.remove('on');if(!one)held[k]=0})}
