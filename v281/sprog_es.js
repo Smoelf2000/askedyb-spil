@@ -5946,6 +5946,7 @@ Hønsene vinder altid.|Las gallinas siempre ganan.
 En gammel støvle|Una bota vieja
 Den anden støvle|La otra bota
 Det umage par|El Par Desparejado
+Den er til venstre fod.|Es del pie izquierdo.
 De er begge til venstre fod.|Las dos son del pie izquierdo.
 Den ramte bunden. Kast en til.|Llegó al fondo. Echa otra.
 Du bliver ved. Det gør jeg også.|Tú sigues. Yo también.
@@ -5966,4 +5967,11 @@ Stedet er gemt|El lugar se ha guardado
 Nedtællingen er stoppet|La cuenta atrás se ha detenido
 Den kan ikke bruges i kamp|No se puede usar en combate
 Hjem om {0}|Regreso en {0}
-Stop|Parar`};
+Stop|Parar
+Rimstøv|Polvo de escarcha
+Se op. Himlen brænder, og den er kold.|Mira arriba. El cielo arde, y está frío.
+Min mor sagde, at det er de døde, der danser.|Mi madre decía que son los muertos, que bailan.
+Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Luz verde. Y por una vez no quiere hacernos daño.
+Jeg har set det én gang før. Da var jeg barn.|Ya lo vi una vez, en mi infancia.
+Stille. Bare et øjeblik.|Silencio. Solo un momento.
+Så er himlen der altså endnu.|Así que el cielo sigue ahí.`};

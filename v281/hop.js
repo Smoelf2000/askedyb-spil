@@ -1,5 +1,5 @@
-/* DREADKNELL: MIDLERTIDIG testknap. Menu, Spil, "Test: alle testknapper". Lavet 26. december til afprøvning og skal væk igen.
-   FJERNES SÅDAN: slet hop.js og tools/t-hop.js, linjen med hop.js i index.html og linjerne under "hop.js" i en.js. Intet andet i spillet kender filen.
+/* DREADKNELL: testknapperne. De er kun med i testudgaven og ligger bag en kode: hold fingeren på udgavens nummer nederst på forsiden i fem sekunder, og tast koden (HOPLAAS nederst i filen). Så står de under Menu, Spil, "Test: alle testknapper".
+   APP STORE: spillet må ikke have skjulte funktioner dér. `python3 tools/app.py vN MAPPE --butik` bygger udgaven helt uden denne fil og dens tekster. Intet andet i spillet kender filen, så alt om test, også indgangen og koden, skal blive ved med at ligge her.
    Man hopper med en prøvehelt (H.hop) på stedets niveau. Den rigtige helt ligger urørt i DB.heroes imens, og intet fra prøven gemmes. Den hedder Testhelt, så ingen tager den for sin egen (26. december lignede den en helt, der var rullet tilbage). Fundne vejsten og kort følger med fra hop til hop: ikke helten, kisten, udseendet eller andet i DB, kun indstillingerne. */
 const HOPT={over:7,udstyr:{w:3,h:2,a:2,g:2,b:2,m:2,r:2,r2:2},lande:['mark','lund','skov','mose','slagge','oerken','kyst','vindeby','vidde','tinder'],sidst:['dyb']};
 let hopKopi=null,hopUdoed=0,hopGrad=null;
@@ -32,7 +32,7 @@ const hopGud=()=>{if(iHop())G.god=hopUdoed};
 HOOK.push(t=>{if(t==='enter')hopGud()});
 const goHop=go;go=function(a,f){const r=goHop(a,f);hopGud();return r};
 const persistH=persist;persist=function(){if(!iHop())return persistH();const rest=JSON.parse(hopKopi||'{}');store.put(SAVED,JSON.stringify({...rest,heroes:DB.heroes,opt:DB.opt}))};
-const titleH=title;title=function(){hopSlut();return titleH()};
+const titleH=title;title=function(){hopSlut();hopFaneVaek();return titleH()};
 
 /* ---------- Vinduet ---------- */
 /* øverst alle landene, så man er af sted med to tryk, og derunder stederne under jorden, etage for etage */
@@ -40,8 +40,8 @@ function hopVindue(){show('way');const g=hopGrad||(H.grad&&GRAD[H.grad]?H.grad:'
   const kort=a=>{const s=Object.keys(AREAS).filter(k=>AREAS[k].hjem===a&&!['hule','revne','kaempe','doedsport','dyb'].includes(k)&&AREAS[k].floors.length);
     return`<article class="${a}"><h3>${AREAS[a].n}</h3>${s.map(k=>`<p>${AREAS[k].n}</p><div class="fl">${AREAS[k].floors.map((F,i)=>knap(k,i,i+1+'. '+F.n)).join('')}</div>`).join('')}</article>`};
   $('way').innerHTML=`<div class="panel big">${head('Test: hop til en verden')}<div class="dif" role="group" aria-label="Sværhed">${Object.keys(GRAD).map(k=>`<button data-hopgrad="${k}" class="${k===g?'on':''}">${GRAD[k].n}</button>`).join('')}<button data-do="hopgud" class="${hopUdoed?'on':''}" aria-pressed="${!!hopUdoed}">Kan ikke dø</button>${iHop()?'<button data-do="hopslut">Tilbage til min helt</button>':''}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt på stedets niveau, og den bliver ikke gemt. Din egen helt venter uændret på forsiden.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPT.lande.map(a=>knap(a,0,`<b>${AREAS[a].n}</b><span>Niveau ${AREAS[a].floors[0].lv}</span>`)).join('')}</div>${HOPT.lande.map(kort).join('')}<article class="dyb"><h3>Andre steder</h3><div class="fl">${knap('camp',0,AREAS.camp.n)}${HOPT.sidst.map(a=>knap(a,0,AREAS[a].n)).join('')}</div></article></div></div>`}
-/* alle testknapperne ligger på deres egen side, som man kommer til fra bunden af Spil. Den forsvinder sammen med denne fil */
-window.testKnap=()=>'<button class="btn alt" data-fane="test">Test: alle testknapper</button>';
+/* alle testknapperne ligger på deres egen side, som man kommer til fra bunden af Spil. De er kun fremme, når koden er tastet (nederst i filen) */
+window.testKnap=()=>hopLaast()||typeof indst!=='undefined'&&indst?'':'<button class="btn alt" data-fane="test">Test: alle testknapper</button>';
 const optH=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hop">Test: hop til en verden</button>`+(optH?optH():'');
 const uiH=window.uiHook;window.uiHook=(b,d)=>{
   if(d.hop){const[a,f]=d.hop.split(',');SFX.ui();hopTil(a,+f);return true}
@@ -52,7 +52,7 @@ const uiH=window.uiHook;window.uiHook=(b,d)=>{
   return uiH?uiH(b,d):false};
 
 /* ---------- Test: spring til et niveau ----------
-   Lavet 27. december, så niveau 30 til 40 kan prøves (veje.js). Det er den samme prøvehelt som ovenfor, så den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+   Lavet 27. december, så niveau 30 til 40 kan prøves (veje.js). Det er den samme prøvehelt som ovenfor, så den rigtige helt røres ikke, og intet gemmes. */
 const HOPLV={niveau:[30,32,34,36,38,40],dif:1};
 let hopCls=null;
 function hopLevel(cls,lv,oev=0){if(!iHop()){persist();const{heroes,opt,...rest}=DB;hopKopi=JSON.stringify(rest)}
@@ -85,7 +85,7 @@ const uiHL=window.uiHook;window.uiHook=(b,d)=>{
 
 /* ---------- Test: ting til terningen ----------
    Lavet 27. december, så alle opskrifter i den sorte terning (terning.js) kan prøves med det samme. Det er prøvehelten på niveau 30 igen, stillet ved terningen med de rigtige ting til hver opskrift i tasken.
-   Trykker man igen, bliver tasken fyldt op på ny, og det, prøvehelten har fundet ud af, huskes. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+   Trykker man igen, bliver tasken fyldt op på ny, og det, prøvehelten har fundet ud af, huskes. Den rigtige helt røres ikke, og intet gemmes. */
 function hopTernTing(){const lv=H.lvl,sten=(g,t=0)=>({k:'gem',ic:'gem',g,t,q:1,lv}),rune=g=>({k:'gem',ic:'tomb',g,t:0,q:2,lv:1}),I=(k,q,l=lv)=>makeItem(l,{k,q}),
   U=UNI.filter(u=>!u.from&&u.lv<=lv-6&&fits(u)&&u.k!=='w'),navn=[...new Set(U.map(u=>u.n))],N=(n,l=lv)=>makeItem(l,{q:4,uni:navn[n]}),set=mineSaet()[0],del=Object.keys(SETS[set].p)[0],S3=()=>makeItem(lv,{q:3,set,k:del}),R_=Object.keys(RUNER),G_=Object.keys(GEMS);
   return[...['h','h','h'].map(k=>I(k,1)),...['w','a','g','b','m'].map(k=>I(k,1)),...[...HEL].map(k=>I(k,2)),S3(),S3(),I('r',2),N(0,lv-6),I('m',1),I('m',2),S3(),N(1),N(2),N(2),N(3),N(4),N(5),
@@ -98,7 +98,7 @@ const uiHT=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hoptern'){SFX.ui();hop
 
 /* ---------- Test: se de nye monstre ----------
    Lavet 27. december. Fører prøvehelten hen til de figurer, der skal ses efter, med en lille flok lige ved siden af. En ny figur er en linje mere i HOPM: [fjende, land]. 
-   En kæmpe står på sin egen afsats, og en ven fra lejren (PPL) venter på sin plads dér. Væk sammen med resten af filen. */
+   En kæmpe står på sin egen afsats, og en ven fra lejren (PPL) venter på sin plads dér. */
 const HOPM=[['loevkryb','lund'],['skovaand','lund'],['barktrold','lund'],['mosefolk','mose'],['mosekrabbe','mose'],['mumie','oerken'],['skarab','oerken'],['sandgolem','oerken'],
   ['byboer','vindeby'],['byvagt','vindeby'],['klokkesvend','vindeby'],['krystalkryb','tinder'],['krystalgolem','tinder'],['kolos','mark'],['rod','skov'],['slagge','slagge'],['odd','camp'],['sigrid','camp']],HOPN={antal:4,fra:4,til:6.5};
 /* pladserne: åbent gulv i en kreds om helten, som han kan gå lige hen til, og ikke oven i hinanden */
@@ -119,7 +119,7 @@ const uiHM=window.uiHook;window.uiHook=(b,d)=>{
 
 /* ---------- Test: se slutningen ----------
    Lavet 27. december. Slutfilmen (film.js) med en prøvehelt, der har klaret historien, så man kan se, hvad de forskellige valg gør. Tre færdige udgaver øverst og hvert valg for sig nedenunder.
-   Når filmen er slut eller sprunget over, kommer vinduet igen, så man kan se en udgave mere. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+   Når filmen er slut eller sprunget over, kommer vinduet igen, så man kan se en udgave mere. Den rigtige helt røres ikke, og intet gemmes. */
 /* tallet er svaret: 1 eller 2, og 0 er et valg, man gik forbi. De store valg i historien kan ikke gås forbi */
 const HOPSL={mild:['Mild slutning','Du hjalp alle, du mødte',{m4:1,roever:1,eg:1,ovn:1,m8:1,m9:1,h6:1,faerge:1,saks:1,billede:1,fanger:1,i6:1}],
   haard:['Hård slutning','Du tog alt for dig selv',{m4:2,roever:2,eg:2,ovn:2,m8:2,m9:2,h6:2,faerge:2,saks:2,billede:2,fanger:2,i6:2}],
@@ -143,7 +143,7 @@ const uiHS=window.uiHook;window.uiHook=(b,d)=>{
   return uiHS?uiHS(b,d):false};
 
 /* ---------- Test: verden, der husker dig ----------
-   Lavet 27. december til husker.js og husker_lande.js. Et vindue med alle lande: mød personen, se hver af de to følger, og se landet, efter at dets herre er faldet. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+   Lavet 27. december til husker.js og husker_lande.js. Et vindue med alle lande: mød personen, se hver af de to følger, og se landet, efter at dets herre er faldet. Den rigtige helt røres ikke, og intet gemmes. */
 const hopHuskId=a=>a==='mark'?'frafald':HPERS[a].id,hopHuskNavn=a=>{const V=VALG[hopHuskId(a)];return V.ppl?PPL[V.ppl].n:HPERS[a].navn};
 /* trin: 0 før valget, 1 og 2 følgen af den første og den anden cirkel, 3 landet uden sin herre */
 function hopHusk(a,trin){const D=HPERS[a],id=hopHuskId(a);hopTil('kloster',AREAS.kloster.floors.length-1);const h=H,herre=HLAND[a]&&HLAND[a].boss,lv=AREAS[a].floors[0].lv;
@@ -163,7 +163,7 @@ const optHH=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hoph
 const uiHH=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hophusk'){SFX.ui();hopHVindue();return true}if(d.hophusk){const[a,i]=d.hophusk.split(',');SFX.ui();hopHusk(a,+i);return true}return uiHH?uiHH(b,d):false};
 
 /* ---------- Test: din egen kiste ----------
-   Lavet 27. december til kiste.js. Prøvehelten på niveau 30 står ved kisten med noget i tasken, noget i kisten og guld til alle udvidelserne. Den rigtige helts kiste røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+   Lavet 27. december til kiste.js. Prøvehelten på niveau 30 står ved kisten med noget i tasken, noget i kisten og guld til alle udvidelserne. Den rigtige helts kiste røres ikke, og intet gemmes. */
 function hopKiste(){hopLevel(H.cls,30);const T=(n,q)=>Array.from({length:n},(_,i)=>makeItem(30,{q:q+i%3}));H.bag=[...T(12,2),makeGem(30),makeGem(30),makeRune()];H.kiste=T(7,2);H.kisteN=0;H.gold=KISTER.pris.reduce((a,b)=>a+b,0)+5e4;calc();
   const o=G.pletter.find(p=>p.id==='plet_kiste');let b=null,m=99;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const x=(o.x+i|0)+.5,y=(o.y+j|0)+.5,d=Math.hypot(x-o.x,y-o.y-1);if(open(x,y)&&d<m){m=d;b={x,y}}}
   if(b){G.p.x=b.x;G.p.y=b.y}closeAll();toast('Du har guld til al pladsen','Du spiller med en testhelt','#ffb84d')}
@@ -171,14 +171,14 @@ const optHK=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopk
 const uiHK=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopkiste'){SFX.ui();hopKiste();return true}return uiHK?uiHK(b,d):false};
 
 /* ---------- Test: den nye kyst ----------
-   Lavet 27. december til landform.js. Prøvehelten kommer ind i landet samme vej, som man gør i historien, og hele kortet er åbent. Et nyt land med egen form får sin egen knap ved at stå i HOPF. Væk sammen med resten af filen. */
+   Lavet 27. december til landform.js. Prøvehelten kommer ind i landet samme vej, som man gør i historien, og hele kortet er åbent. Et nyt land med egen form får sin egen knap ved at stå i HOPF. */
 const HOPF={mark:'Test: den nye Gravmark',skov:'Test: den nye skov',slagge:'Test: den nye Slaggemark',vidde:'Test: det nye Hvidvidden',lund:'Test: den nye Sangskov',mose:'Test: den nye Tågemose',oerken:'Test: det nye store sand',vindeby:'Test: det nye Vindeby',tinder:'Test: de nye Krystaltinder',kyst:'Test: den store kyst'};
 function hopForm(a){hopTil(a,0);G.p=null;G.mode='load';ankom=FORMT[a].start;go(a,0);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();G.seen.fill(1);toast('Du spiller med en testhelt','Tryk på det lille kort for at se hele landet','#ffb84d')}
 const optHF=window.testOpt;window.testOpt=()=>Object.keys(HOPF).map(a=>`<button class="btn" data-hopform="${a}">${HOPF[a]}</button>`).join('')+(optHF?optHF():'');
 const uiHF=window.uiHook;window.uiHook=(b,d)=>{if(d.hopform){SFX.ui();hopForm(d.hopform);return true}return uiHF?uiHF(b,d):false};
 
 /* ---------- Test: se nedgangene ----------
-   Lavet 27. december til nedgange.js. Stiller prøvehelten foran en af de nye nedgange eller en dødsport. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+   Lavet 27. december til nedgange.js. Stiller prøvehelten foran en af de nye nedgange eller en dødsport. Den rigtige helt røres ikke, og intet gemmes. */
 const HOPG=[...HOPT.lande.flatMap(a=>Object.keys(NEDFORM[a]).map(t=>[a,t,t==='hule'?'Skjult hule':AREAS[t].n,'Nedgange'])),
   // en vej til hvert land, for porten ser ud som det land, den fører hen til
   ...[['mark','camp'],['skov','mark'],['mose','skov'],['mark','lund'],['oerken','mose'],['vindeby','oerken'],['kyst','slagge'],['vindeby','kyst'],['tinder','vindeby'],['kyst','vidde'],['vidde','tinder']].map(([a,t])=>[a,t,AREAS[t].n,'Veje til andre lande']),
@@ -193,7 +193,7 @@ const uiHG=window.uiHook;window.uiHook=(b,d)=>{
   return uiHG?uiHG(b,d):false};
 
 /* ---------- Test: lejren efter slutningen ----------
-   Lavet 27. december til slutlejr.js og statuens styrke (STATUE i byen.js). Prøvehelten har klaret det hele og står ved statuen om aftenen. Svarene er dem fra HOPSL. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+   Lavet 27. december til slutlejr.js og statuens styrke (STATUE i byen.js). Prøvehelten har klaret det hele og står ved statuen om aftenen. Svarene er dem fra HOPSL. Den rigtige helt røres ikke, og intet gemmes. */
 function hopLejr(k){hopLevel(H.cls,30);Object.assign(H,{kills:6200,byK:6200,saved:20,folk:Object.fromEntries(Object.keys(FOLK).map(f=>[f,3])),byg:Object.fromEntries(Object.keys(BYG).map(b=>[b,3])),dag:null,sidst:null,byStat:0});for(const b in TROFAE)H.boss[b]=1;H.festN=sejre();H.byT=byTrin();hopValg(HOPSL[k][2]);
   tales=[];calc();G.p=null;G.mode='load';H.ur=DOGN.faser.skumring.fra+.01;go('camp',0);H.dag=null;closeAll();G.p.hp=S.hp;G.p.mp=S.mp;hopGud();
   const o=G.pletter.find(p=>p.id==='plet_statue');let b=null,m=99;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const q={x:(o.x+i|0)+.5,y:(o.y+j|0)+.5},d=dist(q,{x:o.x-.6,y:o.y+.4});if(open(q.x,q.y)&&d<m&&!G.npcs.some(n=>dist(n,q)<1)){m=d;b=q}}
@@ -206,7 +206,7 @@ const uiHL2=window.uiHook;window.uiHook=(b,d)=>{
   return uiHL2?uiHL2(b,d):false};
 
 /* ---------- Test: ravnens daglige bonus ----------
-   Lavet 27. december til ravn.js. Prøvehelten står i lejren, og ravnen flyver ind med det, den har med på den valgte dag. DB.ravn hentes igen fra hopKopi, når prøven slutter, så den rigtige bonus er urørt. Væk sammen med resten af filen. */
+   Lavet 27. december til ravn.js. Prøvehelten står i lejren, og ravnen flyver ind med det, den har med på den valgte dag. DB.ravn hentes igen fra hopKopi, når prøven slutter, så den rigtige bonus er urørt. */
 const HOPR={niv:[0,5,12,20,30,40]};let hopRlv=0;
 /* n: den dag, ravnen kommer med. glip: en dag er glemt undervejs. glemt: man var på vej til dag 5 og kom en dag for sent. -1: dagen efter den, man lige har taget */
 function hopRavn(n,glip,glemt){const foer=iHop()&&n<0?ravnRens(DB.ravn):null,cls=H.cls,t=ravnNu();
@@ -223,7 +223,7 @@ const uiHR=window.uiHook;window.uiHook=(b,d)=>{
   return uiHR?uiHR(b,d):false};
 
 /* ---------- Test: døgnet i lejren ----------
-   Lavet 28. december til DOGN.lejr, så man kan se alle fire slags lys uden at vente et døgn. Den sætter kun klokken i DOGNK.time, og intet gemmes. Væk sammen med resten af filen. */
+   Lavet 28. december til DOGN.lejr, så man kan se alle fire slags lys uden at vente et døgn. Den sætter kun klokken i DOGNK.time, og intet gemmes. */
 const HOPD=[[7,'Morgen','Klokken 7'],[13,'Dag','Klokken 13'],[18.5,'Skumring','Klokken halv syv'],[22,'Nat','Klokken 22'],['','Min egen tid','Som på din telefon']],hopDtid=DOGNK.time;let hopDnu='';
 function hopDVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: døgnet i lejren')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Vælg, hvad klokken er i lejren. Det gælder, til du lukker spillet eller vælger din egen tid. Din helt bliver ikke rørt.</p><div class="rejs" style="grid-column:1/-1;padding:0">${HOPD.map(([t,n,k])=>`<button data-hopd="${t}"${hopDnu===t?' class="on"':''}><b>${n}</b><span>${k}</span></button>`).join('')}</div></div></div>`}
 const optHD=window.testOpt;window.testOpt=()=>(ditDogn()?'<button class="btn" data-do="hopd">Test: døgnet i lejren</button>':'')+(optHD?optHD():'');
@@ -233,7 +233,7 @@ const uiHD=window.uiHook;window.uiHook=(b,d)=>{
   return uiHD?uiHD(b,d):false};
 
 /* ---------- Test: easter eggs ----------
-   Lavet 28. december til aeg.js, så man ikke skal slå 1.000 gange eller vente til midnat. Den røber dem, så den skal væk sammen med resten af filen. */
+   Lavet 28. december til aeg.js, så man ikke skal slå 1.000 gange eller vente til midnat. Den røber dem, så den må aldrig komme med i App Store-udgaven. */
 const HOPAE={hoens:['De vrede høns','De samler sig efter et øjeblik'],dukke:['Træfiguren','Slå fem gange på den'],stoevle:['Støvlerne','De to næste, der bider, er støvler'],midnat:['Midnatsklokken','13 slag begynder med det samme']};
 function hopAeg(k){const cls=H.cls;stNaeste=0;if(k==='midnat'){closeAll();midnatN=AEG.midnat.slag;midnatT=1;return}
   hopLevel(cls,12);H.boss.boss=H.boss.boss||1;H.aeg={};G.p=null;G.mode='load';ankom=null;go(k==='dukke'?'bane':'camp',0);const p=G.p;p.hp=S.hp;p.mp=S.mp;const til=(x,y)=>{const c=taet({x,y},.5);p.x=c.x;p.y=c.y};
@@ -241,7 +241,7 @@ function hopAeg(k){const cls=H.cls;stNaeste=0;if(k==='midnat'){closeAll();midnat
   else if(k==='stoevle'){stNaeste=2;const s=G.fiskS[0];til(s.x,s.y)}
   else{const h=G.hoens[0];if(h)til(h.x+2.5,h.y+1);later(1.2,()=>{if(G.hoens.length&&!G.haevn)haevnStart()},1)}
   toast('Du spiller med en testhelt','Den bliver ikke gemt','#ffb84d')}
-function hopAVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: easter eggs')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, og intet bliver gemt. De er hemmelige, så denne side forsvinder, før spillet udkommer.</p><div class="rejs" style="grid-column:1/-1;padding:0">${Object.keys(HOPAE).map(k=>`<button data-hopaeg="${k}"><b>${HOPAE[k][0]}</b><span>${HOPAE[k][1]}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
+function hopAVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: easter eggs')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Du spiller med en testhelt, og intet bliver gemt. De er hemmelige, så denne side er kun med i testudgaven.</p><div class="rejs" style="grid-column:1/-1;padding:0">${Object.keys(HOPAE).map(k=>`<button data-hopaeg="${k}"><b>${HOPAE[k][0]}</b><span>${HOPAE[k][1]}</span></button>`).join('')}</div>${iHop()?'<div class="row" style="grid-column:1/-1"><button class="btn alt" data-do="hopslut">Tilbage til min helt</button></div>':''}</div></div>`}
 const optHAe=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopaeg">Test: easter eggs</button>`+(optHAe?optHAe():'');
 const uiHAe=window.uiHook;window.uiHook=(b,d)=>{
   if(d.do==='hopaeg'){SFX.ui();hopAVindue();return true}
@@ -249,7 +249,7 @@ const uiHAe=window.uiHook;window.uiHook=(b,d)=>{
   return uiHAe?uiHAe(b,d):false};
 
 /* ---------- Test: fodspor ----------
-   Lavet 28. december til fodaftryk.js. Stiller prøvehelten midt på det største åbne stykke jord i Hvidvidden eller Det store sand, om dagen, i klart vejr og uden fjender tæt på. Den rigtige helt røres ikke, og intet gemmes. Væk sammen med resten af filen. */
+   Lavet 28. december til fodaftryk.js. Stiller prøvehelten midt på det største åbne stykke jord i Hvidvidden eller Det store sand, om dagen, i klart vejr og uden fjender tæt på. Den rigtige helt røres ikke, og intet gemmes. */
 const HOPFOD={vidde:'Test: fodspor i sne',oerken:'Test: fodspor i sand'},HOPFR={r:7,fri:18,ur:.3,vejr:240};
 function hopFod(a){hopUdoed=1;hopTil(a,0);H.ur=HOPFR.ur;himmel[a]={k:'klar',t:HOPFR.vejr};let b=null,m=-1;const R=HOPFR.r;
   for(let y=R+2;y<N-R-2;y+=2)for(let x=R+2;x<N-R-2;x+=2){if(!naa(x+.5,y+.5)||!fri4(x+.5,y+.5)||dist({x,y},G.way)<8||G.gates.some(q=>dist({x,y},q)<R+2))continue;
@@ -258,3 +258,42 @@ function hopFod(a){hopUdoed=1;hopTil(a,0);H.ur=HOPFR.ur;himmel[a]={k:'klar',t:HO
   if(grafDel('fodspor'))toast('Løb og rul, og se dig tilbage','Du spiller med en testhelt, og intet bliver gemt','#ffb84d');else toast('Fodsporene er slået fra','Slå dem til under Spil, Grafik','#ffb84d')}
 const optHFo=window.testOpt;window.testOpt=()=>Object.keys(HOPFOD).map(a=>`<button class="btn" data-hopfod="${a}">${HOPFOD[a]}</button>`).join('')+(optHFo?optHFo():'');
 const uiHFo=window.uiHook;window.uiHook=(b,d)=>{if(d.hopfod){SFX.ui();hopFod(d.hopfod);return true}return uiHFo?uiHFo(b,d):false};
+
+/* ---------- Test: nordlys ----------
+   Lavet 28. december til nordlys.js. Stiller prøvehelten ude på åben jord i Hvidvidden, mellem krystallerne på tinderne eller ved bålet i lejren, om natten, og nordlyset begynder efter et øjeblik. DB.nord røres ikke, så det rigtige kommer stadig, når det skal. */
+const HOPNL={vidde:'Test: nordlys i Hvidvidden',tinder:'Test: nordlys på Krystaltinderne',camp:'Test: nordlys i lejren'};
+function hopNord(a){hopUdoed=1;hopTil(a,0);H.ur=DOGN.faser.nat.fra+.02;H.dag=null;himmel[a]={k:'klar',t:HOPFR.vejr};
+  if(a==='camp'){if(ditDogn()&&!erNat()){hopDnu=22;DOGNK.time=()=>22}const c=taet({x:LIVET.baal.x+1.8,y:LIVET.baal.y+2.6},.6);G.p.x=c.x;G.p.y=c.y}
+  else{const R=HOPFR.r;let b=null,m=-1;for(let y=R+2;y<N-R-2;y+=2)for(let x=R+2;x<N-R-2;x+=2){if(!naa(x+.5,y+.5)||!fri4(x+.5,y+.5)||dist({x,y},G.way)<8||G.gates.some(q=>dist({x,y},q)<R+2))continue;
+      let n=0;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++)if(i*i+j*j<=R*R&&aftrykHer(G,x+i,y+j))n++;if(a==='tinder')n=n/8+G.props.filter(q=>/^krystal_/.test(q.m)&&dist(q,{x,y})<6).length*9;if(n>m){m=n;b={x:x+.5,y:y+.5}}}
+    if(b){G.p.x=b.x;G.p.y=b.y}G.foes=G.foes.filter(e=>dist(e,G.p)>HOPFR.fri)}
+  if(window.GFX&&GFX.igen)GFX.igen();G.fase=fase();nordNul();nordStart(a,2);NORD.proeve=1;
+  if(grafDel('nordlys'))toast('Nordlyset begynder om et øjeblik','Du spiller med en testhelt, og intet bliver gemt','#8affc0');else toast('Nordlyset er slået fra','Slå det til under Spil, Grafik','#ffb84d')}
+const optHNl=window.testOpt;window.testOpt=()=>Object.keys(HOPNL).map(a=>`<button class="btn" data-hopnord="${a}">${HOPNL[a]}</button>`).join('')+(optHNl?optHNl():'');
+const uiHNl=window.uiHook;window.uiHook=(b,d)=>{if(d.hopnord){SFX.ui();hopNord(d.hopnord);return true}return uiHNl?uiHNl(b,d):false};
+
+/* ---------- Indgangen ----------
+   Står til sidst, så "Skjul testknapperne" kommer nederst på siden. Telefonen husker, at koden er tastet, til man selv skjuler knapperne igen. Det ligger for sig selv i telefonens lager og følger hverken med helten, skyen eller flyttekoden.
+   Koden kan læses i filen. Den holder andre fra at falde over knapperne og er ikke en rigtig lås. */
+const HOPLAAS={kode:'666',hold:5000,rand:18,gem:'askedyb-test'};
+let hopTast='',hopFejl=0;
+function hopLaast(){return store.get(HOPLAAS.gem)!=='1'}
+/* fingeren på nummeret. Feltet er større end teksten, og helten bag det drejer ikke med imens */
+{let g=null;const slip=()=>{if(g)clearTimeout(g.t);g=null},paa=e=>{const q=document.querySelector('#title:not([hidden]) .udg');if(!q)return false;const r=q.getBoundingClientRect(),m=HOPLAAS.rand;return e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m};
+  addEventListener('pointerdown',e=>{slip();if(G.mode!=='title'||e.target.closest&&e.target.closest('button')||!paa(e))return;e.stopPropagation();g={id:e.pointerId,t:setTimeout(()=>{g=null;if(G.mode!=='title'||$('title').hidden)return;hopTast='';hopFejl=0;SFX.ui();hopLaasVindue()},HOPLAAS.hold)}},true);
+  addEventListener('pointermove',e=>{if(g&&e.pointerId===g.id&&!paa(e))slip()},true);for(const n of['pointerup','pointercancel','blur'])addEventListener(n,slip,true)}
+function hopLaasVindue(){show('way');const aaben=!hopLaast(),n=HOPLAAS.kode.length;
+  $('way').innerHTML=`<div class="panel big">${head(aaben?'Testknapperne er fremme':'Tast koden')}${aaben?`<div class="areas"><p style="grid-column:1/-1;margin:0">Gå ind i spillet, og tryk på Menu og Spil. Knappen hedder "Test: alle testknapper".</p><div class="row" style="grid-column:1/-1"><button class="btn" data-hoplaas="luk">Til forsiden</button><button class="btn alt" data-hoplaas="skjul">Skjul testknapperne</button></div></div>`
+    :`<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(20px,6%,60px);padding:8px"><p role="status" style="margin:0;width:170px;text-align:center;font-size:var(--t6);letter-spacing:.25em">${hopFejl?'<span style="letter-spacing:0;font-size:var(--t3);color:#ff9d8c">Forkert kode. Prøv igen.</span>':'●'.repeat(hopTast.length)+'○'.repeat(n-hopTast.length)}</p>
+    <div style="display:grid;grid-template-columns:repeat(3,84px);gap:7px">${[1,2,3,4,5,6,7,8,9,'',0,'slet'].map(t=>t===''?'<i></i>':`<button class="btn alt" style="margin:0;min-height:46px;padding:0;font-size:var(--t4)" data-hoplaas="${t}"${t==='slet'?' aria-label="Slet tal"':''}>${t==='slet'?'←':t}</button>`).join('')}</div></div>`}</div>`}
+/* Indstillinger åbner på den side, man sidst så, og det må ikke være testsiden, når der ingen helt er i gang, eller når knapperne er skjult */
+function hopFaneVaek(){if(typeof optFane!=='undefined'&&optFane==='test')optFane='spil'}
+function hopSkjul(){hopFaneVaek();store.slet(HOPLAAS.gem);hopUdoed=0;hopGrad=null;hopDnu='';DOGNK.time=hopDtid}
+function hopLaasTryk(t){SFX.ui();if(t==='luk')return title();if(t==='skjul'){hopSkjul();return title()}
+  if(t==='slet')hopTast=hopTast.slice(0,-1);else{hopTast+=t;hopFejl=0}
+  if(hopTast.length>=HOPLAAS.kode.length){if(hopTast===HOPLAAS.kode){store.put(HOPLAAS.gem,'1');SFX.lvl()}else hopFejl=1;hopTast=''}hopLaasVindue()}
+/* på forsiden er der intet spil at vende tilbage til, så krydset og Escape går til forsiden */
+document.addEventListener('click',e=>{if(G.mode!=='title'||!e.target.closest)return;const b=e.target.closest('#way button');if(!b)return;const t=b.dataset.hoplaas;if(t===undefined&&b.dataset.do!=='close')return;e.stopPropagation();hopLaasTryk(t===undefined?'luk':t)},true);
+document.addEventListener('keydown',e=>{if(G.mode!=='title'||$('way').hidden)return;if(e.key==='Escape'){e.stopPropagation();hopLaasTryk('luk')}else if(hopLaast()&&/^[0-9]$/.test(e.key)){e.stopPropagation();hopLaasTryk(e.key)}},true);
+const optHZ=window.testOpt;window.testOpt=()=>(optHZ?optHZ():'')+'<button class="btn alt" data-do="hopskjul">Skjul testknapperne</button>';
+const uiHZ=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopskjul'){SFX.ui();hopSkjul();if(iHop()){closeAll();hopSlut();go('camp',0)}else menu('opt');toast('Testknapperne er skjult','Hold på udgavens nummer på forsiden for at få dem frem igen','#ffb84d');return true}return uiHZ?uiHZ(b,d):false};

@@ -5950,6 +5950,7 @@ Hønsene vinder altid.|Les poules gagnent toujours.
 En gammel støvle|Une vieille botte
 Den anden støvle|L'autre botte
 Det umage par|La Paire Dépareillée
+Den er til venstre fod.|C'est une botte de pied gauche.
 De er begge til venstre fod.|Ce sont deux bottes de pied gauche.
 Den ramte bunden. Kast en til.|Elle a touché le fond. Jettes-en une autre.
 Du bliver ved. Det gør jeg også.|Tu continues. Moi aussi.
@@ -5970,4 +5971,11 @@ Stedet er gemt|L'endroit est enregistré
 Nedtællingen er stoppet|Le compte à rebours s'est arrêté
 Den kan ikke bruges i kamp|Impossible en plein combat
 Hjem om {0}|Retour dans {0}
-Stop|Arrêter`};
+Stop|Arrêter
+Rimstøv|Poussière de givre
+Se op. Himlen brænder, og den er kold.|Lève les yeux. Le ciel brûle, et il est froid.
+Min mor sagde, at det er de døde, der danser.|Ma mère disait que ce sont les morts qui dansent.
+Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Une lumière verte. Et pour une fois, elle ne nous veut aucun mal.
+Jeg har set det én gang før. Da var jeg barn.|Je l'ai déjà vue une fois. J'étais enfant.
+Stille. Bare et øjeblik.|Silence. Juste un instant.
+Så er himlen der altså endnu.|Le ciel est donc toujours là.`};

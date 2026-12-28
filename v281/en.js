@@ -6052,9 +6052,10 @@ Hønsene vinder altid.|The hens always win.
 En gammel støvle|An old boot
 Den anden støvle|The other boot
 Det umage par|The Mismatched Pair
+Den er til venstre fod.|It is for the left foot.
 De er begge til venstre fod.|They are both for the left foot.
 Test: easter eggs|Test: easter eggs
-Du spiller med en testhelt, og intet bliver gemt. De er hemmelige, så denne side forsvinder, før spillet udkommer.|You are playing a test hero, and nothing is saved. They are secret, so this page goes away before release.
+Du spiller med en testhelt, og intet bliver gemt. De er hemmelige, så denne side er kun med i testudgaven.|You play a test hero, and nothing is saved. They are secret, so this page is only in the test edition.
 De vrede høns|The angry hens
 De samler sig efter et øjeblik|They gather after a moment
 Træfiguren|The wooden figure
@@ -6088,4 +6089,25 @@ Stedet er gemt|The spot has been saved
 Nedtællingen er stoppet|The countdown has stopped
 Den kan ikke bruges i kamp|It cannot be used in combat
 Hjem om {0}|Home in {0}
-Stop|Stop`;
+Stop|Stop
+Rimstøv|Rime Dust
+Se op. Himlen brænder, og den er kold.|Look up. The sky is burning, and it is cold.
+Min mor sagde, at det er de døde, der danser.|My mother said it is the dead, dancing.
+Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Green light. And for once it means us no harm.
+Jeg har set det én gang før. Da var jeg barn.|I have seen it once before. I was a child then.
+Stille. Bare et øjeblik.|Hush. Just for a moment.
+Så er himlen der altså endnu.|So the sky is still there after all.
+Test: nordlys i Hvidvidden|Test: northern lights in the White Waste
+Test: nordlys på Krystaltinderne|Test: northern lights on the Crystal Peaks
+Test: nordlys i lejren|Test: northern lights in camp
+Nordlyset begynder om et øjeblik|The northern lights begin in a moment
+Nordlyset er slået fra|The northern lights are switched off
+Slå det til under Spil, Grafik|Switch them on under Game, Graphics
+Tast koden|Enter the code
+Forkert kode. Prøv igen.|Wrong code. Try again.
+Slet tal|Delete digit
+Testknapperne er fremme|The test buttons are showing
+Gå ind i spillet, og tryk på Menu og Spil. Knappen hedder "Test: alle testknapper".|Enter the game, then tap Menu and Game. The button is called "Test: all test buttons".
+Skjul testknapperne|Hide the test buttons
+Testknapperne er skjult|The test buttons are hidden
+Hold på udgavens nummer på forsiden for at få dem frem igen|Hold the version number on the front page to bring them back`;

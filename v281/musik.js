@@ -49,11 +49,12 @@ const MUSIK=(()=>{
   const naat=()=>typeof erNat!=='undefined'&&typeof G!=='undefined'&&G.mode==='play'&&erNat();
   const boss=()=>omr==='boss'||BOSSER.has(omr),BOSSER=new Set(['boss','slut']);
   const kampstykke=()=>KAMP2[typeof G!=='undefined'&&G.area]?'kamp2':'kamp';
-  const vil=()=>!omr?'':!boss()&&omr!=='sejr'&&kamp?kampstykke():omr;
+  const stille=()=>!kamp&&!boss()&&omr!=='sejr'&&typeof G!=='undefined'&&(G.mode==='play'||G.mode==='menu')&&window.nordMusik?nordMusik():null;   // nordlyset har sin egen stille musik (nordlys.js)
+  const vil=()=>!omr?'':!boss()&&omr!=='sejr'&&kamp?kampstykke():(stille()||[omr])[0];
   function stop(ud){if(!P)return;const p=P,t=AC.currentTime,L=STYKKE[p.n].l;P=null;if(p.n!=='sejr')pos[p.n]=(p.fra+t-p.t)%L;p.g.gain.cancelScheduledValues(t);p.g.gain.setTargetAtTime(0,t,ud);p.s.stop(t+ud*6);p.s.onended=()=>p.g.disconnect()}
   function start_(n,B,ind){const T=STYKKE[n],s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime,ring=n!=='sejr',fra=ring&&!/^(kamp|boss|slut)/.test(n)?pos[n]||0:0;s.buffer=B;
     if(ring){s.loop=true;s.loopStart=KANT;s.loopEnd=KANT+T.l}else s.onended=()=>{if(P&&P.s===s){P=null;const a=typeof G!=='undefined'&&G.area;omr=STYKKER[a]||'dyb';nu=''}};
-    g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(T.v*(fase?1.15:1),t,ind);s.connect(g);g.connect(busM);s.start(t,(ring?KANT:0)+fra);P={n,s,g,t,fra}}
+    g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(T.v*(fase?1.15:1)*((stille()||[])[0]===n?stille()[1]:1),t,ind);s.connect(g);g.connect(busM);s.start(t,(ring?KANT:0)+fra);P={n,s,g,t,fra}}
   /* skifter til det stykke, der er brug for. Det gamle toner ud, når det nye er klar */
   function skift(){const n=vil();if(!n||n===nu)return;nu=n;const ctx=AC;hent(n).then(B=>{if(AC!==ctx||nu!==n)return;if(!B){nu='';return}const br=/^(kamp|boss|slut)/.test(n);stop(br?.35:1.1);start_(n,B,br?.25:1.2);
     const behold=new Set([n,omr,...(kamp?[]:[kampstykke()])]);for(const k in bufs)if(!behold.has(k))delete bufs[k]})}
