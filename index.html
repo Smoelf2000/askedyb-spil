@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<base href="v283/">
+<base href="v285/">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../dreadfall-192.png"><link rel="apple-touch-icon" href="../dreadfall-180.png">
 <meta name="robots" content="noindex"><meta name="description" content="DREADKNELL, et mørkt hack and slash-spil">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DREADKNELL"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#04090b">
@@ -12,7 +12,7 @@
 /* Glipper nettet, og mangler bare én af spillets filer, må spillet ikke gå i gang: en helt, der læses uden alle regler, ville miste sine kræfter. Så gemmes der intet (store i save.js), og siden henter det hele igen. Prøves med tools/halvhentet.js */
 window.MANGLER=0;addEventListener('error',e=>{const t=e.target;if(t&&/^(SCRIPT|LINK)$/.test(t.tagName)&&document.readyState==='loading')window.MANGLER=1},true);
 addEventListener('DOMContentLoaded',()=>{let n=0;try{n=+sessionStorage.askedybIgen||0;if(MANGLER)sessionStorage.askedybIgen=n+1;else sessionStorage.removeItem('askedybIgen')}catch(e){n=9}if(!MANGLER)return;
-  document.getElementById('loadT').textContent=n<5?'Henter det sidste igen':'Nettet glippede. Luk spillet, og åbn det igen';if(n<5)setTimeout(()=>location.reload(),500*(n+1))});
+  document.getElementById('loadT').textContent=n<5?'Fetching the last part again':'The connection dropped. Close the game and open it again';if(n<5)setTimeout(()=>location.reload(),500*(n+1))});
 </script>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css">
 </head>
@@ -47,7 +47,7 @@ addEventListener('DOMContentLoaded',()=>{let n=0;try{n=+sessionStorage.askedybIg
 <div id="fps" data-tr hidden></div>
 <div class="screen" id="mat" hidden></div><div class="screen" id="title" hidden></div><div class="screen" id="menu" hidden></div><div class="screen" id="way" hidden></div><div class="screen" id="landkort" hidden></div><div class="screen" id="styring" hidden></div><div class="screen" id="sprogv" hidden></div><div class="screen" id="shop" hidden></div><div class="screen" id="kiste" hidden></div><div class="screen" id="hjul" hidden></div><div class="screen" id="terning" hidden></div><div class="screen" id="smith" hidden></div><div class="screen" id="talk" hidden></div><div class="screen" id="end" hidden></div>
 <div id="feed" role="status"><button id="fri" hidden><span></span><b>Stop</b></button><p id="tip" hidden></p><div id="lines"></div></div>
-<div id="load"><canvas id="studieC" aria-hidden="true"></canvas><div><i id="loadB"></i></div><p id="loadT">Tænder faklerne</p></div>
+<div id="load"><canvas id="studieC" aria-hidden="true"></canvas><div><i id="loadB"></i></div><p id="loadT">Lighting the torches</p></div>
 <script src="three.min.js"></script>
 <script src="pak.js"></script><script src="pak_ud.js"></script>
 <script src="data.js"></script><script src="en.js"></script><script src="sprog.js"></script>

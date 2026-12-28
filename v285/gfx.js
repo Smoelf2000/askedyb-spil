@@ -384,17 +384,21 @@ function kaempe(G,t,dt,light){const Z=G.kz;if(!Z)return;const k=Z.k,e=Z.e,c=e.T.
 let vaN=null;
 function vandrer(G,t){const Z=G.vandrer;if(!Z){if(vaN)vaN.g.visible=false;return}
   const N3=KAEMPE3D.til('kolos');if(!N3)return;
-  if(!vaN){const mat=N3.mat,G3=n=>N3.geo[n],g=new T.Group(),ny=(n,s=1)=>{const m=LET.net(new T.Mesh(G3(n),mat));m.frustumCulled=false;m.castShadow=false;m.scale.setScalar(s);g.add(m);return m};vaN={g,krop:ny('krop'),hoved:ny('hoved',1.15),v:ny('haand',1.12),h:ny('haand',1.12),b:ny('bryst',1.1),fv:ny('haand',1.25),fh:ny('haand',1.25),led:new T.InstancedMesh(G3('led'),mat,24)};vaN.led.frustumCulled=false;g.add(vaN.led);scene.add(g)}
+  if(!vaN){const mat=N3.mat,G3=n=>N3.geo[n],g=new T.Group(),ny=(n,s=1)=>{const m=LET.net(new T.Mesh(G3(n),mat));m.frustumCulled=false;m.castShadow=false;m.scale.setScalar(s);g.add(m);return m};vaN={g,krop:ny('krop'),hoved:ny('hoved',1.15),v:ny('haand',1.12),h:ny('haand',1.12),b:ny('bryst',1.1),fv:ny('haand',1.25),fh:ny('haand',1.25),led:new T.InstancedMesh(G3('led'),mat,28)};vaN.led.frustumCulled=false;g.add(vaN.led);scene.add(g)}
   const K=vaN,V=kzV,f=Z.gang*Math.PI,s=Z.s,sk=Z.sk/s,sf=Math.sin(f),cf=Math.cos(f),y0=5.1+Math.abs(sf)*.16;K.g.visible=true;K.g.scale.setScalar(s);K.g.position.set(Z.x,y0*s,Z.y);K.g.rotation.set(0,Z.a,sf*.045);
-  K.krop.position.set(0,0,0);K.krop.rotation.set(.16+Math.abs(sf)*.03,cf*.09,0);K.hoved.position.set(0,4.3,1.4);K.hoved.rotation.set(.22,-cf*.06+(Z.blik||0),0);K.b.position.set(0,.6,2.6);K.b.rotation.set(Math.sin(f+.6)*.24,0,cf*.13);
+  // han bærer klokken foran sig i begge hænder: kæden går fra den ene næve til den anden, og klokken svinger under dem. Han læner sig tilbage mod vægten, så der er luft mellem krop, arme og klokke, også når man kun ser omridset
+  const B=1.55,hy=3.3+Math.abs(sf)*.18,hz=5.6,sving=Math.sin(f+.6)*.13;
+  K.krop.position.set(0,0,-.3);K.krop.rotation.set(-.1+Math.abs(sf)*.03,cf*.05,0);K.hoved.position.set(0,6,.3);K.hoved.scale.setScalar(1.45);K.hoved.rotation.set(.16,-cf*.05+(Z.blik||0),0);
+  K.b.scale.setScalar(B);K.b.rotation.set(0,Math.PI/2,sving,'YXZ');V.c.set(0,-3.2*B,0).applyQuaternion(K.b.quaternion);K.b.position.set(V.c.x,hy+V.c.y,hz+V.c.z);
   let n=0;const sten=(x,y,z,dx,dy,dz,w,l)=>{V.b.set(dx,dy,dz).normalize();V.q.setFromUnitVectors(V.z,V.b);V.q2.setFromAxisAngle(V.z,n*1.7);V.q.multiply(V.q2);V.c.set(x,y,z);V.s.set(w,w,l);V.m.compose(V.c,V.q,V.s);K.led.setMatrixAt(n++,V.m)};
-  for(const[m,d]of[[K.v,-1],[K.h,1]]){const w=cf*d*.5,hy_=-2.9,hz_=Math.sin(w)*5+.6;m.position.set(d*4.4,hy_,hz_);m.rotation.set(.5+w*.5,0,0);for(let i=0;i<6;i++){const u=(i+.5)/6.4;V.c.set(d*(3+1.4*Math.sin(u*2.2)),2.2+(hy_-2.2)*u,.2+(hz_-.2)*u*u);V.q.setFromAxisAngle(V.a.set(1,0,0),1.45-w*.5);const q=1.5-u*.3;V.s.set(q,q,q);V.m.compose(V.c,V.q,V.s);K.led.setMatrixAt(n++,V.m)}}
+  for(const[m,d]of[[K.v,-1],[K.h,1]]){const x0=d*3.7,y0_=3,z0=-.1,x1=d*.55,z1=hz-.9+d*1.45*B,mx=d*3.9,my=1.5,mz=z1*.5;m.position.set(d*.15,hy+.35,z1+.35);m.rotation.set(.75,d*-.25,0);   // albuen hænger lidt, så armen ser tung ud
+    for(let i=0;i<7;i++){const u=(i+.4)/7,q=1-u,X=q*q*x0+2*q*u*mx+u*u*x1,Y=q*q*y0_+2*q*u*my+u*u*hy,Z_=q*q*z0+2*q*u*mz+u*u*z1;sten(X,Y,Z_,2*q*(mx-x0)+2*u*(x1-mx),2*q*(my-y0_)+2*u*(hy-my),2*q*(mz-z0)+2*u*(z1-mz),1.35-u*.35,.75)}}
   sten(-.9,-2.1,-.3,1,.1,0,2.1,1.6);sten(.9,-2.1,-.3,1,-.1,0,2.1,1.6);
   for(const[m,d]of[[K.fv,-1],[K.fh,1]]){const u=((Z.gang/2+(d>0?.5:0))%1+1)%1,sv=u<.5?0:(u-.5)*2,z=(u<.5?.5-u*2:-.5+sv*sv*(3-2*sv))*sk,y=-y0+.75+Math.sin(sv*Math.PI)*.95,hx=d*1.5,hy=-2.2,hz=-.2;
     const fx=d*1.75,dy=y-hy,dz=z-hz,L=Math.min(Math.hypot(dy,dz),4.18),a=2.1,h=Math.sqrt(Math.max(.02,a*a-L*L/4)),kx=(hx+fx)/2+d*.15,ky=(hy+y)/2,kz=(hz+z)/2+h;   // knæet peger fremad
     for(const[A,B,w]of[[[hx,hy,hz],[kx,ky,kz],1.75],[[kx,ky,kz],[fx,y,z],1.45]]){const D=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l=Math.hypot(...D);for(const q of[.18,.72])sten(A[0]+D[0]*q,A[1]+D[1]*q,A[2]+D[2]*q,...D,w,l*.62)}
     m.position.set(fx,y-.1,z+.35);m.rotation.set(sv?Math.sin(sv*Math.PI*2)*.35:0,0,0);m.scale.set(1.25*(d>0?1:-1),.95,1.3)}
-  K.led.count=n;K.led.instanceMatrix.needsUpdate=true;K.g.updateMatrixWorld();const p=(x,y,z,a,b,c,i)=>{V.a.set(x,y,z);K.g.localToWorld(V.a);bb.add(V.a.x,V.a.y,V.a.z,a*s,b*s,c,1,i)};p(0,4.5,3.1,1.5,.8,[.35,.65,1],.8);p(0,1.2,3.4,2.6,2.6,[1,.55,.2],.22)}
+  K.led.count=n;K.led.instanceMatrix.needsUpdate=true;K.g.updateMatrixWorld();const p=(x,y,z,a,b,c,i)=>{V.a.set(x,y,z);K.g.localToWorld(V.a);bb.add(V.a.x,V.a.y,V.a.z,a*s,b*s,c,1,i)};p(0,6.3,2.4,1.7,.9,[.35,.65,1],.8);p(0,hy-3*B,hz,2.8,2.8,[1,.55,.2],.3)}
 const kzW=(b,a)=>[24+(b+a)*Math.SQRT1_2,24+(a-b)*Math.SQRT1_2];
 function small(){if(geo.chain)return;
   // skibet: ræling af træ, mast med rå og flænset sejl, og mastens fod nede i lasten
