@@ -244,7 +244,7 @@ class Folk extends Figur{
   styr(e,t,dt){if(e.gest!==this.ge){this.ge=e.gest;if(e.gest)this.play(e.gest[0],e.gest[1],{fuld:e.gest[2]?1:0,ind:.12})}
     // skridtene følger den vej, der faktisk bliver gået, så fødderne ikke glider. Går de stærkt efter deres størrelse, løber de
     const sk=this.g.scale.x,l=this.px===undefined?0:Math.hypot(e.x-this.px,e.y-this.py);this.px=e.x;this.py=e.y;if(dt>0&&l<.5)this.v=(this.v||0)+(l/dt/sk/(this.hs||1)-(this.v||0))*(1-Math.exp(-dt*12));const v=this.v||0,lob=v>2.8;
-    this.pose({mv:!(e.mv>0)?0:Math.min(1,e.mv*3)*(lob?.95:.74),takt:e.mv?Math.max(.5,v/SKRIDT[lob?1:0]):1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0);if(this.F.ret)rank(Q,this.F.ret,this.F.bag)}},dt);this.cloth(dt,true)}
+    this.pose({mv:!(e.mv>0)?0:Math.min(1,e.mv*3)*(lob?.95:.74),takt:e.mv?Math.max(.5,v/SKRIDT[lob?1:0]):1,more:(Q,P)=>{if(this.F.stav)stavPose(Q,this,dt,0);if(this.F.ret)rank(Q,this.F.ret,this.F.bag);if(e.op>0)hovedOp(Q,P,{F:{op:e.op}})}},dt);this.cloth(dt,true)}
 }
 /* figuren til en, der skal vises, eller null, hvis den ikke er hentet endnu */
 function lav(e){if(e.pl){const X=HELT3D.til(e.look);return X&&new Helt(e,X)}

@@ -33,8 +33,8 @@ Object.assign(AREAS,{
 Object.assign(JUNK,{kyst:['kasse','toende','kasse','krukke'],vrag:['kasse','toende','saek'],by:['urn','krukke','urn','kasse'],vidde:['kasse','saek','krukke'],ulvehi:['saek','krukke'],taarn:['urn','urn','krukke']});
 Object.assign(HULER,{kyst:['Smuglernes sidste gemme','Den tørre lomme','Under kølen'],vidde:['Den sovende sprække','Jægerens sidste lejr','Under isen']});
 Object.assign(OMGIV.tema,{kyst:['gift','lyn','krudt'],vrag:['krudt','gift'],by:['lyn','frost','gift'],vidde:['frost','frost','krudt'],ulvehi:['frost'],taarn:['lyn','frost','lyn']});
-Object.assign(VEJR.hvor,{kyst:['regn','torden','taage','regn'],vidde:['sne','nordlys','sne','taage']});
-VEJR.nordlys={n:'Nordlys',t:'Du får mana hurtigere tilbage',c:'#9affd8',mana:6,amb:1.16,fog:1.35,taage:.8,ned:4};
+Object.assign(VEJR.hvor,{kyst:['regn','torden','taage','regn'],vidde:['sne','rimstoev','sne','taage']});
+VEJR.rimstoev={n:'Rimstøv',t:'Du får mana hurtigere tilbage',c:'#cfeaff',mana:6,amb:1.16,fog:1.35,taage:.8,ned:8};   // hed Nordlys til og med v278. Det rigtige nordlys er sjældent og ligger i nordlys.js
 UDE.kyst=UDE.vidde=1;VEJ.push('kyst','vidde');LANDE.push('kyst','vidde');
 /* vejen fra Slaggemarken går videre, når Stemmen er tavs, og kysten fører mod nord, når dronningen er faldet */
 LAND.slagge.veje.push([[55,38],[61,38]]);LAND.slagge.ud.push({til:'kyst',x:61,y:38});

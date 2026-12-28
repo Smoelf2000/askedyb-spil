@@ -1,14 +1,14 @@
 /* DREADKNELL: hvor flot spillet skal være. Spilleren vælger under Menu, Spil, Grafik, og DB.opt.gfx husker det: 'auto', '0' Flydende, '1' Balance eller '2' Flot.
    Hvert niveau har sine egne trin til tempo.js, som kun skruer på skarpheden, når en kamp er tung.
    Automatisk begynder på Balance, måler i kampene og skifter selv niveau. Det sker kun, når man kommer et nyt sted hen, hvor billedet alligevel er mørkt, og aldrig i kamp.
-   Skygger, effekter og fodspor følger niveauet, til spilleren selv slår dem til eller fra (DB.opt.skygger og så videre). Farefelter, fjender og skadetal rører grafikvalget aldrig.
+   Skygger, effekter, fodspor og nordlys følger niveauet, til spilleren selv slår dem til eller fra (DB.opt.skygger og så videre). Farefelter, fjender og skadetal rører grafikvalget aldrig.
    Regler: tools/t-grafik.js */
 const GRAFIK={fra:1,
   // trin: [lys og glød (2, 1 eller 0), skarphed]. Resten er, hvad der er slået til fra begyndelsen
-  niveau:[{n:'Flydende',d:'Kører lettest og sparer på batteriet',trin:[[0,1.3],[0,1.1],[0,.9]],skygger:0,effekter:0,fodspor:0},
-          {n:'Balance',d:'Næsten lige så flot, men lettere at køre',trin:[[1,1.5],[1,1.25],[1,1]],skygger:1,effekter:1,fodspor:1},
-          {n:'Flot',d:'Alt er slået til',trin:TEMPO.trin,skygger:1,effekter:1,fodspor:1}],
-  dele:{skygger:'Skygger',effekter:'Gnister og dis',fodspor:'Fodspor i sne og sand'},
+  niveau:[{n:'Flydende',d:'Kører lettest og sparer på batteriet',trin:[[0,1.3],[0,1.1],[0,.9]],skygger:0,effekter:0,fodspor:0,nordlys:0},
+          {n:'Balance',d:'Næsten lige så flot, men lettere at køre',trin:[[1,1.5],[1,1.25],[1,1]],skygger:1,effekter:1,fodspor:1,nordlys:1},
+          {n:'Flot',d:'Alt er slået til',trin:TEMPO.trin,skygger:1,effekter:1,fodspor:1,nordlys:1}],
+  dele:{skygger:'Skygger',effekter:'Gnister og dis',fodspor:'Fodspor i sne og sand',nordlys:'Nordlys'},
   /* målingen. ro: sekunder efter ankomst, før der måles. fjender: så mange vågne tæt på er en kamp. tidlig og nok: sekunders kamp, før der dømmes.
      tung: så stor en del af tiden må billedet højst være skruet i bund. let: så stor en del skal gå helt glat, før det næste niveau prøves. dage: så længe huskes det, at et niveau var for tungt */
   maal:{ro:3,fjender:2,naer:12,tidlig:10,nok:30,meget:.8,tung:.45,let:.93,dage:14}};

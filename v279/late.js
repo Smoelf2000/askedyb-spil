@@ -34,7 +34,9 @@ function loft(F,a){const D=dif(),sen=D.lv&&a!=='dag'&&H?H.lvl-SENT.fra:-1,b=Math
 function med(lv){const M=BAL.med;return H?Math.max(lv,Math.min(lv+M.op,H.lvl-M.bag)):lv}
 window.floorMods=(a,f)=>{const o={mor:0,mob:0,rules:null};if(a==='dag'){const D=daily(H.day?H.day.d:today());AREAS.dag.theme=D.theme;o.rules=D.rules;if(D.rules.includes('valgt'))o.mor=.5;if(D.rules.includes('mange'))o.mob=2}else if(a==='revne'&&revne){o.rules=revne.regler;o.mor=.06;if(rule2('valgt'))o.mor=.4;if(rule2('mange'))o.mob=2}else if(a!=='camp')o.mor=(dif().mor||0)*(a==='dyb'?0:1);return o};
 const rule2=k=>revne.regler.includes(k);
-const build0=build;build=(a,f)=>{if(a!=='dag')return build0(a,f);const r=R;R=rng(daily(H.day?H.day.d:today()).seed+f*77);try{return build0(a,f)}finally{R=r}};
+/* dagens bane er den samme for alle. Kan et rum ikke nås, bygger build sig selv om (game.js), og så skal frøet være et andet, ellers kommer den samme bane igen i det uendelige, og spillet går i stå den dag */
+let dagForsoeg=0;
+const build0=build;build=(a,f)=>{if(a!=='dag')return build0(a,f);const r=R;R=rng(daily(H.day?H.day.d:today()).seed+f*77+dagForsoeg++*7919);try{return build0(a,f)}finally{R=r;dagForsoeg--}};
 /* Efter historien vokser helten hurtigere end sine fjender, så de får mere liv og skade at stå imod med. top i DIF: så mange gange liv og skade fjenderne har, når helten er på højeste niveau. Det kommer lidt efter lidt fra SENT.fra, så rejsen begynder som før.
    Falder helten på en af de svære rejser, tager hvert fald EFTERL.fald af det ekstra væk (H.efterLet), og hver fældet boss lægger EFTERL.boss til igen, så ingen løber ind i en mur. Det gælder ikke på Bone.
    I dybet er det etagen, der tæller: DYBM.fra er den første etage med mere, og liv og skade er, hvor meget hver etage lægger til */

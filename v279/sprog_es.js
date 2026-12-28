@@ -5953,7 +5953,10 @@ Det var ikke nok.|No fue suficiente.
 Brændende fodspor|Huellas ardientes
 Sidder du fast?|¿No puedes salir?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|En 60 segundos volverás al campamento. No pierdes nada, pero no regresarás al mismo lugar.
-Spillet kører videre imens. Bliver der kæmpet, stopper nedtællingen.|El juego sigue mientras tanto. Si hay combate, la cuenta atrás se detiene.
+Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|Puedes moverte mientras tanto. Si hay combate, la cuenta atrás se detiene.
+Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|Tarda 60 segundos. No te muevas, ni siquiera en combate. Si te mueves, se cancela.
+Du rejser ikke hjem alligevel|El regreso se ha cancelado
+Stå stille, mens der tælles ned|No te muevas durante la cuenta atrás
 Ja, hjælp mig fri|Sí, sácame de aquí
 Stop nedtællingen|Detener la cuenta atrás
 Her har du siddet fast|Lugares donde no podías salir
@@ -5963,4 +5966,11 @@ Stedet er gemt|El lugar se ha guardado
 Nedtællingen er stoppet|La cuenta atrás se ha detenido
 Den kan ikke bruges i kamp|No se puede usar en combate
 Hjem om {0}|Regreso en {0}
-Stop|Parar`};
+Stop|Parar
+Rimstøv|Polvo de escarcha
+Se op. Himlen brænder, og den er kold.|Mira arriba. El cielo arde, y está frío.
+Min mor sagde, at det er de døde, der danser.|Mi madre decía que son los muertos, que bailan.
+Grønt lys. Og for én gangs skyld vil det os ikke noget ondt.|Luz verde. Y por una vez no quiere hacernos daño.
+Jeg har set det én gang før. Da var jeg barn.|Ya lo vi una vez, en mi infancia.
+Stille. Bare et øjeblik.|Silencio. Solo un momento.
+Så er himlen der altså endnu.|Así que el cielo sigue ahí.`};
