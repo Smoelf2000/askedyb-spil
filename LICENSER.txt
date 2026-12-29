@@ -1,21 +1,6 @@
 DREADKNELL bruger arbejde fra andre. Tak til dem.
 
-Licensen CC BY 4.0, som nævnes herunder, står på https://creativecommons.org/licenses/by/4.0/
 Licensen CC0 (frit at bruge) står på https://creativecommons.org/publicdomain/zero/1.0/
-
-Heltenes våben (CC BY 4.0, gjort lettere):
-  "Curved Assassin Daggers - Blued Thorn Pair" af Pigcraft
-  https://sketchfab.com/3d-models/curved-assassin-daggers-blued-thorn-pair-396892ffcff747db9d8d891f2adc125c
-  "Executioner Greataxe - Pitted Dark Steel" af Pigcraft
-  https://sketchfab.com/3d-models/executioner-greataxe-pitted-dark-steel-7b23558984dd4f76a2de5521965aa58c
-  "Crystal Tipped Sorcerer Staff - Violet Gem" af Pigcraft
-  https://sketchfab.com/3d-models/crystal-tipped-sorcerer-staff-violet-gem-d97aac6c6fab48e1a749c7b1de89f7fd
-  "Bone Carved Shortbow - Recurve Hunter" af Pigcraft
-  https://sketchfab.com/3d-models/bone-carved-shortbow-recurve-hunter-c6ddecbf1d3d4d0597402d4222023ebd
-  "Soul Reaper Scythe | Dark Fantasy Weapon" af factaforge
-  https://sketchfab.com/3d-models/soul-reaper-scythe-dark-fantasy-weapon-71b0c97bd959453cbdbad800084b0a3f
-  "Medieval Longsword - Battle-Ready Fantasy Weapon" af NicholasDeStefano
-  https://sketchfab.com/3d-models/medieval-longsword-battle-ready-fantasy-weapon-90eb329cd2fe4cb4b13ce79055826766
 
 Bevægelser: Quaternius, Universal Animation Library (CC0), https://quaternius.com
 Bevægelser: KayKit (CC0), https://kaylousberg.com
@@ -236,4 +221,4 @@ Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
   "War on Water" af yd, https://opengameart.org/content/war-on-water-tracks
   "When the Shadows Gather" af Tsorthan Grove, https://opengameart.org/content/when-the-shadows-gather
 
-Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, falken, bosserne, de fleste monstre og folk, vejstenen, portene, sarkofagerne, gravindgangene, kisterne, gravkapellet, skibsvraget, dødsporten og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner og udviklerens logo er lavet til spillet med Google Gemini.
+Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, deres våben, falken, bosserne, de fleste monstre og folk, vejstenen, portene, sarkofagerne, gravindgangene, kisterne, gravkapellet, skibsvraget, dødsporten og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner og udviklerens logo er lavet til spillet med Google Gemini.
