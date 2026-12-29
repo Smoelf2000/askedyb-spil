@@ -22,7 +22,7 @@ function trTab(k){
     const i=l.indexOf('|');if(i<1)continue;
     const da=l.slice(0,i),en=k==='en'?l.slice(i+1):pct(fast(l.slice(i+1)));
     if(/\{\d\}/.test(da)){
-      const ord=[];const re=da.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{(\d)\}/g,(m,n)=>{ord.push(+n);return'(.+?)'});
+      const ord=[];/* +40 % guld, +25 % fund er to ting: det ene stykke må ikke tage kommaet med */const re=da.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/(% )?\{(\d)\}/g,(m,pc,n)=>{ord.push(+n);return pc?pc+'([^,]+?)':'(.+?)'});
       t.pat.push({re:new RegExp('^'+re+'$','s'),en,ord,w:da.replace(/\{\d\}/g,'').length})}
     else{t.ex.set(da,en);const q=da.toLowerCase();if(!t.low.has(q))t.low.set(q,en)}}
   t.pat.sort((a,b)=>b.w-a.w);

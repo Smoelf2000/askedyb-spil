@@ -2038,6 +2038,7 @@ Høje fald|Tall falls
 Fæld {0} bosser|Defeat {0} bosses
 Tårnfald|Towerfall
 Fæld {0} forskellige kæmper|Defeat {0} different giants
+Fæld en kæmpe|Defeat a giant
 Uden at trække vejret|Without drawing breath
 Nå en kæde på {0} slag|Reach a chain of {0} hits
 Alle på én gang|All at once
@@ -2046,8 +2047,10 @@ Det så jeg komme|I saw that coming
 Lav {0} perfekte parader|Make {0} perfect parries
 Ikke en skramme|Not a scratch
 Fæld {0} bosser uden at blive ramt|Defeat {0} bosses without being hit
+Fæld en boss uden at blive ramt|Defeat a boss without being hit
 På et hængende hår|By a hair
 Fæld {0} bosser med under en tiendedel af dit liv tilbage|Defeat {0} bosses with less than a tenth of your life left
+Fæld en boss med under en tiendedel af dit liv tilbage|Defeat a boss with less than a tenth of your life left
 Nogen har muret en dør til|Someone has walled up a door
 Find {0} skjulte rum|Find {0} hidden rooms
 Svaret er nej|The answer is no
@@ -2068,16 +2071,19 @@ Den korte vej ned|The short way down
 Skub {0} fjender ud over kanten|Push {0} enemies over the edge
 Det holder nok|It will probably hold
 Lad en bro falde under dine fjender {0} gange|Let a bridge fall beneath your enemies {0} times
+Lad en bro falde under dine fjender|Let a bridge fall beneath your enemies
 Løst murværk|Loose masonry
 Vælt {0} søjler og mure|Topple {0} pillars and walls
 Husundersøgelse|House search
 Smadr {0} krukker, kasser og tønder|Smash {0} jars, crates and barrels
 Den orange stråle|The orange beam
 Saml {0} legendariske ting op|Pick up {0} legendary items
+Saml en legendarisk ting op|Pick up a legendary item
 Det passer sammen|It goes together
 Bær fire dele af samme sæt|Wear four pieces of the same set
 Rigtigt stavet|Correctly spelled
 Lav {0} runeord|Make {0} rune words
+Lav et runeord|Make a rune word
 Slidte ambolte|Worn anvils
 Forstærk udstyr {0} gange|Strengthen gear {0} times
 Det rasler|It jingles
@@ -2088,12 +2094,14 @@ Ingen efterlades|Nobody left behind
 Red {0} folk til lejren|Rescue {0} people for the camp
 Ikke alene længere|Not alone any more
 Find {0} følgesvende|Find {0} companions
+Find en følgesvend|Find a companion
 Småting er også ting|Small things are things too
 Klar {0} sideopgaver|Complete {0} side quests
 Tavshed|Silence
 Hør Stemmen holde op|Hear the Voice stop
 Hver sin dag|A day at a time
 Klar dagens prøve {0} gange|Clear the daily trial {0} times
+Klar dagens prøve|Clear the daily trial
 Flere liv|More lives
 Hav {0} helte på niveau 10|Have {0} heroes at level 10
 Den, der læser|The one who reads
@@ -4038,6 +4046,7 @@ Prøvet og bestået|Tried and Proven
 Bestå {0} styrkeprøver|Pass {0} trials of strength
 Tilbage fra de døde|Back from the Dead
 Saml {0} dødsmærker|Collect {0} death marks
+Saml et dødsmærke|Collect a death mark
 Dødsporten|The Death Gate
 Dødsport: {0}|Death Gate: {0}
 Dødsporte|Death Gates

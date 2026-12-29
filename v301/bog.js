@@ -4,7 +4,9 @@ const bogen=()=>H.bog||(H.bog={}),bogTrin=k=>BOGREG.trin[BOG[k][0]],bogSider=k=>
 const BEDF={kills:()=>H.kills||0,kaemper:()=>Object.keys(KAEMPER).filter(k=>H.boss[k]).length,sjael:()=>Object.keys((H.hemm||{}).sjael||{}).length,rev:()=>(H.rev||{}).bedst||0,dyb:()=>H.best||0,smadret:()=>H.smashed||0,folk:()=>Object.keys(FOLK).filter(folk).length,svend:()=>Object.keys(H.svende||{}).length,
   side:()=>SIDE.filter(q=>qdone(q.id)).length,hist:()=>H.end?1:0,helte:()=>Object.values(DB.heroes).filter(h=>h.lvl>=10).length,sider:bogAlle,mester:()=>mester().n};
 const bedTal=b=>BEDF[b[4]]?BEDF[b[4]]():(H.tael||{})[b[4]]||0,bedTrin=b=>(H.bedr||{})[b[0]]||0,haeder=()=>BEDR.reduce((a,b)=>{const n=bedTrin(b);return a+n*(n+1)/2},0),haederMax=BEDR.reduce((a,b)=>a+b[5].length*(b[5].length+1)/2,0),haederTrin=()=>H.hrang||0;
-const bedTekst=(b,n=Math.min(bedTrin(b),b[5].length-1))=>b[3].replace('{0}',fmt(b[5][n]));
+/* det første trin er tit kun én, og så hedder det ikke "Fæld 1 forskellige kæmper" */
+const BEDEN={kaempe:'Fæld en kæmpe',doedsport:'Saml et dødsmærke',ren:'Fæld en boss uden at blive ramt',taend:'Fæld en boss med under en tiendedel af dit liv tilbage',skat:'Grav en skat op',bro:'Lad en bro falde under dine fjender',roed:'Saml en legendarisk ting op',ord:'Lav et runeord',svend:'Find en følgesvend',dag:'Klar dagens prøve'};
+const bedTekst=(b,n=Math.min(bedTrin(b),b[5].length-1))=>b[5][n]===1&&BEDEN[b[0]]||b[3].replace('{0}',fmt(b[5][n]));
 /* ser efter, om noget er nået. Kaldes én gang i sekundet */
 function bogTjek(){const nye=[];H.bedr=H.bedr||{};for(const b of BEDR){let n=bedTrin(b);const v=bedTal(b);while(n<b[5].length&&v>=b[5][n]){n++;H.bedr[b[0]]=n;nye.push(b)}}
   if(nye.length){SFX.lvl();if(nye.length>2)besked(nye.length+' bedrifter klaret','Se dem under Opgaver','#ffd75e');else for(const b of nye)besked(b[2],bedTekst(b,bedTrin(b)-1),'#ffd75e')}

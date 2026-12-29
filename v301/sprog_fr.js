@@ -533,7 +533,7 @@ Spillet gemmer selv. Du kan stoppe når som helst.|Le jeu se sauvegarde tout seu
 Nyt|Nouveau
 Grafik|Graphismes
 Automatisk|Automatique
-Mellem|Moyen
+Mellem|Moyenne
 Flydende|Fluide
 Balance|Équilibré
 Flot|Beau
@@ -2008,6 +2008,7 @@ Høje fald|Chutes de haut
 Fæld {0} bosser|Abats {0} boss
 Tårnfald|La tour s'écroule
 Fæld {0} forskellige kæmper|Abats {0} géants différents
+Fæld en kæmpe|Abats un géant
 Uden at trække vejret|Sans reprendre son souffle
 Nå en kæde på {0} slag|Atteins un enchaînement de {0} coups
 Alle på én gang|Tous à la fois
@@ -2016,8 +2017,10 @@ Det så jeg komme|Je l'ai vu venir
 Lav {0} perfekte parader|Réussis {0} parades parfaites
 Ikke en skramme|Pas une égratignure
 Fæld {0} bosser uden at blive ramt|Abats {0} boss sans être touché
+Fæld en boss uden at blive ramt|Abats un boss sans être touché
 På et hængende hår|À un cheveu près
 Fæld {0} bosser med under en tiendedel af dit liv tilbage|Abats {0} boss avec moins d'un dixième de ta vie
+Fæld en boss med under en tiendedel af dit liv tilbage|Abats un boss avec moins d'un dixième de ta vie
 Nogen har muret en dør til|Quelqu'un a muré une porte
 Find {0} skjulte rum|Trouve {0} salles cachées
 Svaret er nej|La réponse est non
@@ -2038,16 +2041,19 @@ Den korte vej ned|Le raccourci vers le bas
 Skub {0} fjender ud over kanten|Pousse {0} ennemis dans le vide
 Det holder nok|Ça devrait tenir
 Lad en bro falde under dine fjender {0} gange|Fais s'écrouler un pont sous tes ennemis {0} fois
+Lad en bro falde under dine fjender|Fais s'écrouler un pont sous tes ennemis
 Løst murværk|Maçonnerie branlante
 Vælt {0} søjler og mure|Renverse {0} colonnes et murs
 Husundersøgelse|Perquisition
 Smadr {0} krukker, kasser og tønder|Casse {0} jarres, caisses et tonneaux
 Den orange stråle|Le rayon orange
 Saml {0} legendariske ting op|Ramasse {0} objets légendaires
+Saml en legendarisk ting op|Ramasse un objet légendaire
 Det passer sammen|Ça va ensemble
 Bær fire dele af samme sæt|Porte quatre pièces du même ensemble
 Rigtigt stavet|Sans faute d'orthographe
 Lav {0} runeord|Crée {0} mots runiques
+Lav et runeord|Crée un mot runique
 Slidte ambolte|Enclumes usées
 Forstærk udstyr {0} gange|Renforce ton équipement {0} fois
 Det rasler|Ça tinte
@@ -2058,12 +2064,14 @@ Ingen efterlades|Personne n'est oublié
 Red {0} folk til lejren|Ramène {0} personnes au camp
 Ikke alene længere|Plus jamais seul
 Find {0} følgesvende|Trouve {0} compagnons
+Find en følgesvend|Trouve un compagnon
 Småting er også ting|Il n'y a pas de petite tâche
 Klar {0} sideopgaver|Accomplis {0} quêtes annexes
 Tavshed|Silence
 Hør Stemmen holde op|Entends la Voix se taire
 Hver sin dag|Jour après jour
 Klar dagens prøve {0} gange|Réussis l'épreuve du jour {0} fois
+Klar dagens prøve|Réussis l'épreuve du jour
 Flere liv|Plusieurs vies
 Hav {0} helte på niveau 10|Amène {0} héros au niveau 10
 Den, der læser|Qui lit saura
@@ -3998,6 +4006,7 @@ Prøvet og bestået|Mis à l'épreuve
 Bestå {0} styrkeprøver|Réussis {0} épreuves de force
 Tilbage fra de døde|Retour d'entre les morts
 Saml {0} dødsmærker|Réunis {0} marques de mort
+Saml et dødsmærke|Réunis une marque de mort
 Dødsporten|La Porte de la Mort
 Dødsport: {0}|Porte de la mort : {0}
 Dødsporte|Portes de la mort
@@ -5970,9 +5979,9 @@ Vejen til Den døde skov er åben|Le passage vers la Forêt morte est ouvert
 Hele spillet er låst op|Le jeu complet est déverrouillé
 Lås hele spillet op|Débloquer le jeu complet
 Tak, spillet er dit|Merci, le jeu est à toi
-Alle lande er åbne, og dine helte har alt, hvad de havde.|Tous les pays sont ouverts, et tes héros ont gardé tout ce qu'ils avaient.
+Alle lande er åbne, og dine helte har alt, hvad de havde.|Toutes les contrées sont ouvertes, et tes héros ont gardé tout ce qu'ils avaient.
 Spil videre|Continuer à jouer
-Ni lande mere med nye fjender og bosser|Neuf pays de plus, avec de nouveaux ennemis et boss
+Ni lande mere med nye fjender og bosser|Neuf contrées de plus, avec de nouveaux ennemis et boss
 Resten af historien|La suite de l'histoire
 Niveau 40 og to veje for hver helt|Niveau 40 et deux voies pour chaque héros
 Gælder alle dine helte, nu og senere|Vaut pour tous tes héros, présents et futurs

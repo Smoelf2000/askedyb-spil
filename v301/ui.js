@@ -101,13 +101,14 @@ const BESKED={net:9,vindue:['menu','shop','kiste','hjul','smith','terning'],knap
 function beskedPlads(){const f=$('feed'),v=BESKED.vindue.map($).find(e=>e&&!e.hidden);f.style.cssText='';if(!document.elementFromPoint||!$('lines').children.length&&(v||$('fri').hidden))return;
   // uden et vindue ligger beskeden under opgaven til venstre. Fylder opgaven en linje mere, rykker den ned
   if(!v){const m=$('maal'),r=m.offsetWidth&&grect(m),q=grect(f);if(r&&q.left<r.right&&r.bottom+4>q.top&&r.top<q.top)f.style.top=Math.round(r.bottom+4)+'px';return}
-  const n=BESKED.net,K=[...v.querySelectorAll('button')].map(grect).filter(r=>r.width>0&&r.right>0&&r.left<W&&r.bottom>0&&r.top<HT),fra=Math.max(8,Math.min(...K.map(r=>r.left))),til=Math.min(W-8,Math.max(...K.map(r=>r.right))),ned=HT-14*UI,b=Math.ceil(W/n),h=Math.ceil(HT/n),S=new Float32Array((b+1)*(h+1));
+  const n=Math.min(BESKED.net,Math.max(6,W/95)),K=[...v.querySelectorAll('button')].map(grect).filter(r=>r.width>0&&r.right>0&&r.left<W&&r.bottom>0&&r.top<HT),fra=Math.max(8,Math.min(...K.map(r=>r.left))),til=Math.min(W-8,Math.max(...K.map(r=>r.right))),ned=HT-14*UI,b=Math.ceil(W/n),h=Math.ceil(HT/n),S=new Float32Array((b+1)*(h+1));
   for(let y=0;y<h;y++)for(let x=0,sum=0;x<b;x++){const gx=(x+.5)*n,gy=(y+.5)*n,e=document.elementFromPoint(rot?innerWidth-gy:gx,rot?gx:gy);
-    if(e&&v.contains(e)){const k=e.closest('button,input,select');sum+=k?k.classList.contains('none')?BESKED.tom:BESKED.knap:/^(IMG|CANVAS|SVG|PATH)$/i.test(e.tagName)||[...e.childNodes].some(t=>t.nodeType===3&&t.data.trim())?BESKED.tekst:0}
+    if(e&&v.contains(e)){const k=e.closest('button,input,select');sum+=k?k.classList.contains('none')?BESKED.tom:k.matches('input,.tog')?BESKED.knap:BESKED.knap*4:/^(IMG|CANVAS|SVG|PATH)$/i.test(e.tagName)||[...e.childNodes].some(t=>t.nodeType===3&&t.data.trim())?BESKED.tekst:0}
     S[(y+1)*(b+1)+x+1]=S[y*(b+1)+x+1]+sum}
   const paa=(l,t,w,g)=>{const x=clamp(Math.floor(l/n),0,b),X_=clamp(Math.ceil((l+w)/n),0,b),y=clamp(Math.floor(t/n),0,h),Y=clamp(Math.ceil((t+g)/n),0,h),q=(i,j)=>S[j*(b+1)+i];return q(X_,Y)-q(x,Y)-q(X_,y)+q(x,y)};
+  const m0=document.createElement('i');m0.style.cssText='position:absolute;visibility:hidden;width:var(--sl,0px);height:var(--sr,0px)';document.body.append(m0);const hul=[m0.offsetWidth,m0.offsetHeight];m0.remove();const kam=(l,t,w,g)=>t<HT*.68&&t+g>HT*.32&&(l<hul[0]||l+w>W-hul[1])?400:0;   // kameraet sidder midt på den ene side
   let bedst=null;for(const m of BESKED.smal){f.style.cssText=`left:0;bottom:auto;top:0;transform:none;margin:0;max-width:${m||Math.round(W*.6)}px`;const w=f.offsetWidth,g=f.offsetHeight;
-    for(let t=ned-g;t>=8;t-=n)for(let l=fra;l+w<=til+1;l+=n){const c=paa(l-5,t-5,w+10,g+10)+(ned-g-t)/n*.12+Math.abs(l+w/2-W/2)/n*.06+(m?1:0);if(!bedst||c<bedst.c)bedst={c,l,t,m:f.style.maxWidth}}
+    for(let t=ned-g;t>=8;t-=n)for(let l=fra;l+w<=til+1;l+=n){const c=paa(l-5,t-5,w+10,g+10)+(ned-g-t)/n*.12+Math.abs(l+w/2-W/2)/n*.06+(m?1:0)+kam(l,t,w,g);if(!bedst||c<bedst.c)bedst={c,l,t,m:f.style.maxWidth}}
     if(bedst&&bedst.c<6)break}
   if(bedst)f.style.cssText=`left:${Math.round(bedst.l)}px;top:${Math.round(bedst.t)}px;bottom:auto;transform:none;margin:0;max-width:${bedst.m}`;else f.style.cssText=''}
 
@@ -127,6 +128,12 @@ $('bane').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ban
 
 /* ---------- Tekst og joystick oven på 3D ---------- */
 let navnA=1;
+/* Opgaven til venstre og beskederne øverst er tekst oven på verden. Navne tegnes ikke hen over dem. Pladsen måles højst fire gange i sekundet */
+let ordP=[],ordPT=-9,ordB=null;
+function ordPladser(){const t=performance.now()/1000;if(t-ordPT<.25&&t>=ordPT)return ordP;ordPT=t;ordP=['maal','sted','gave','klaret','hjem'].map($).filter(e=>e&&!e.hidden&&e.offsetWidth).map(e=>{const R=document.createRange();R.selectNodeContents(e);return grect({getBoundingClientRect:()=>R.getBoundingClientRect()})}).filter(q=>q.right>q.left&&q.bottom>q.top);const b=$('hjemB');ordB=b&&!b.hidden&&b.offsetWidth?grect(b):null;if(ordB)ordP.push(ordB);return ordP}
+/* navnet på en vej, der ville stå bag portalknappen, står lige under knappen i stedet. b er den halve bredde, h højden af navnet og o det, der står under det */
+const underKnap=(x,y,b,h,o)=>ordB&&x+b>ordB.left&&x-b<ordB.right&&y+o>ordB.top&&y-h<ordB.bottom+4?ordB.bottom+6+h:y;
+const underOrd=(x,y,b,h)=>ordPladser().some(q=>x+b>q.left&&x-b<q.right&&y>q.top&&y-h<q.bottom+4);
 /* kanten er en ellipse, der følger skærmens form. Den er stærkest lige på hjerteslaget og helt væk i midten */
 function fareKant(f){if(!(f>0))return;const s=calm?.35:Math.exp(-(G.t-(G.slagT??-9))*4.5),a=.3+.22*f+(.2+.16*f)*s,r=FARE.klar-.05*f;X.save();X.translate(W/2,HT/2);X.scale(W/2,HT/2);const v=X.createRadialGradient(0,0,r,0,0,1.42);v.addColorStop(0,'rgba(200,12,30,0)');v.addColorStop(.42,`rgba(200,12,30,${(a*.62).toFixed(3)})`);v.addColorStop(1,`rgba(150,4,20,${Math.min(.92,a*1.25).toFixed(3)})`);X.fillStyle=v;X.fillRect(-1,-1,2,2);X.restore()}
 function overlay(){
@@ -134,7 +141,7 @@ function overlay(){
   const text=(s,x,y,z,c,a=1,w=700)=>{s=tr(s);X.globalAlpha=a;X.font=`${w} ${z*f}px Grenze,Georgia,serif`;X.lineWidth=3.500*f;X.strokeStyle='#07080cdd';X.strokeText(s,x,y);X.fillStyle=c;X.fillText(s,x,y);X.globalAlpha=1};
   /* navne må ikke ligge oven i hinanden: det næste rykker op, og er der heller ikke plads dér, vises det ikke */
   const navne=[],navn=(s,x,y,z,c,a,w,h=z)=>{X.font=`${w} ${z*f}px Grenze,Georgia,serif`;const b=X.measureText(tr(s)).width/2+3*f,q=h*f;for(let i=0;i<3;i++){const v=y-i*q*.9;if(navne.some(n=>Math.abs(n[0]-x)<n[2]+b&&v-q<n[1]&&v>n[1]-n[3]))continue;navne.push([x,v,b,q]);text(s,x,v,z,c,a,w);return v}return null};
-  if(!$('sted').hidden)navne.push([W/2,96*f,190*f,96*f]); // stedkortet står her
+  for(const q of ordPladser())navne.push([(q.left+q.right)/2,q.bottom+4*f,(q.right-q.left)/2+4*f,q.bottom-q.top+8*f]); // her står der allerede ord
   const on=(x,y)=>x>-60&&y>-40&&x<W+60&&y<HT+40;
   for(const l of G.loot)if(l.item&&l.t>.4&&dist(l,p)<9){const[x,y]=GFX.project(l.x,l.y,.75);if(!on(x,y))continue;const n=tr(iname(l.item));X.font=`600 ${14*f}px Grenze,Georgia,serif`;const w=X.measureText(n).width+14*f;X.fillStyle=l.q>1?'#140a22dd':'#090a10bb';X.fillRect(x-w/2,y-14*f,w,20*f);if(l.q>1){X.strokeStyle=l.c+'88';X.lineWidth=1;X.strokeRect(x-w/2,y-14*f,w,20*f)}X.fillStyle=l.c;X.fillText(n,x,y+1*f)}
   for(const o of G.things||[])if(!o.used&&dist(o,p)<9){const[x,y]=GFX.project(o.x,o.y,1.5);if(on(x,y))navn(o.lab,x,y,15,o.curse?'#ff8a8a':'#ffd75e',.95,600)}
@@ -144,7 +151,7 @@ function overlay(){
   for(const[m,x,y]of mrk)tegnMaerker(X,m,x,y,f);   // oven på de andres liv, så de altid kan ses
   for(const a of G.allies)if(a.id==='svend'){const[x,y]=GFX.project(a.x,a.y,a.look==='imp'?1.2:2.15);if(!on(x,y))continue;const w=44*f,q=clamp(a.hp/a.max,0,1);if(q<.995){X.fillStyle='#07080ccc';X.fillRect(x-w/2-1.5,y-1.5,w+3,4*f+3);X.fillStyle=q>.35?'#e0b34c':'#d8543c';X.fillRect(x-w/2,y,w*q,4*f)}else text(SVENDE[a.sid].n,x,y,13,'#ffe3a0',.8,600)}
   // heltens eget navn, når der er ro. I kamp er det væk
-  if(H.navn&&!H.laan&&!G.use&&G.mode==='play'&&!p.dead&&!p.form){const kamp=!G.safe&&G.foes.some(e=>e.awake&&e.hp>0&&dist(e,p)<11);navnA=clamp(navnA+(kamp?-.06:.04),0,1);if(navnA>.02&&!(samNu&&samNu.u)){const[x,y]=GFX.project(p.x,p.y,2.35);X.globalAlpha=navnA*.92;X.font=`700 ${15*f}px Grenze,Georgia,serif`;X.lineWidth=3.5*f;X.strokeStyle='#07080cdd';X.strokeText(H.navn,x,y);X.fillStyle='#ffe9bd';X.fillText(H.navn,x,y);X.globalAlpha=1;navne.push([x,y,X.measureText(H.navn).width/2,15*f])}}
+  if(H.navn&&!H.laan&&!G.use&&G.mode==='play'&&!p.dead&&!p.form){const kamp=!G.safe&&G.foes.some(e=>e.awake&&e.hp>0&&dist(e,p)<11);navnA=clamp(navnA+(kamp?-.06:.04),0,1);if(navnA>.02&&!(samNu&&samNu.u)){const[x,y]=GFX.project(p.x,p.y,2.35);X.font=`700 ${15*f}px Grenze,Georgia,serif`;X.globalAlpha=underOrd(x,y,X.measureText(H.navn).width/2,15*f)?0:navnA*.92;X.lineWidth=3.5*f;X.strokeStyle='#07080cdd';X.strokeText(H.navn,x,y);X.fillStyle='#ffe9bd';X.fillText(H.navn,x,y);X.globalAlpha=1;navne.push([x,y,X.measureText(H.navn).width/2,15*f])}}
   for(const n of G.npcs){if(n.tavs)continue;const[x,y]=GFX.project(n.x,n.y,n.look==='imp'?1.3:2.250);if(!on(x,y)||n.siger||n.id==='landsby'&&dist(n,p)>2.2)continue;const F=fag(n),naer=G.area==='camp'?n===navnNaermest():dist(n,p)<4.5;folkTegn(n,x,y,f,text);
     if(n.sub&&$('hjem').hidden&&(n===G.use||naer&&(F||n.act==='story')&&G.safe))text(n.sub,x,y+14*f,13,'#d6cdbd',.95,600)}
   // vejstenen og de ting, man kan røre ved: hvad de er, står ved dem, når man er der
@@ -154,7 +161,7 @@ function overlay(){
   if(G.gaade&&dist(G.gaade,p)<7){const q=G.gaade;for(const s of q.plader){const[x,y]=GFX.project(s.x,s.y,.35);if(on(x,y)&&!q.loest)text(PLADER[s.s][0],x,y,15,s.lyst?'#fff':'#d6dbe6',.95,600)}}
   if(G.mode==='play'&&!p.dead&&DB.opt.guide!==false)guide(f);
   if(G.exit&&dist(G.exit,p)<9){const[x,y]=GFX.project(G.exit.x,G.exit.y,2.500);text(G.exit.win?G.area==='revne'||G.area==='doedsport'?'Tilbage til '+AREAS[AREAS[G.area].hjem].n:'Lysporten til lejren':'Ned til næste etage',x,y,15,'#d9c2ff',.95,600)}
-  for(const q of G.gates||[]){const d=dist(q,p);if(q.grad&&G.mode==='play'){gradTekst(q,text,f,W);continue}if(q.skjult||d>6.5||G.mode!=='play')continue;const[x,y]=GFX.project(q.x,q.y,(window.nedHoejde&&nedHoejde(q))||(q.ud||q.op||q.til==='hule'?1.9:3.1));if(!on(x,y))continue;const lv=AREAS[q.til].floors&&q.til!=='camp'?floorOf(q.til,0).lv:0,l=q.lv||lv;const v=navn(q.n,x,y,18,'#efe8dc',clamp((6.5-d)*.8,0,1),700,l?32:18);if(l&&v!==null)text(q.laas?'Låst':(q.krav?'Kræver niveau '+q.krav:'Niveau '+l),x,v+15*f,q.krav?15:13,(q.krav?q.krav>H.lvl:l>H.lvl+3)?'#ff8a6a':q.krav?'#9fe0a8':'#b9c2d0',clamp((6.5-d)*.8,0,1),600)}
+  for(const q of G.gates||[]){const d=dist(q,p);if(q.grad&&G.mode==='play'){gradTekst(q,text,f,W);continue}if(q.skjult||d>6.5||G.mode!=='play')continue;const[x,y]=GFX.project(q.x,q.y,(window.nedHoejde&&nedHoejde(q))||(q.ud||q.op||q.til==='hule'?1.9:3.1));if(!on(x,y))continue;const lv=AREAS[q.til].floors&&q.til!=='camp'?floorOf(q.til,0).lv:0,l=q.lv||lv;X.font=`700 ${18*f}px Grenze,Georgia,serif`;const v=navn(q.n,x,underKnap(x,y,X.measureText(tr(q.n)).width/2+3*f,(l?32:18)*f,(l?15:0)*f),18,'#efe8dc',clamp((6.5-d)*.8,0,1),700,l?32:18);if(l&&v!==null)text(q.laas?'Låst':(q.krav?'Kræver niveau '+q.krav:'Niveau '+l),x,v+15*f,q.krav?15:13,(q.krav?q.krav>H.lvl:l>H.lvl+3)?'#ff8a6a':q.krav?'#9fe0a8':'#b9c2d0',clamp((6.5-d)*.8,0,1),600)}
   for(const t of G.txt){const[x,y]=GFX.project(t.x,t.y,t.z);const k=1-t.l,z=t.s*(t.stor?k<.16?1.85-k*5.300:1:k<.12?1.700-k*5.800:1);text(t.t,x,y,z,t.c,Math.min(1,t.l*3));if(t.sub)text(t.sub,x,y+17*f,16,'#ff9a3a',Math.min(1,t.l*3))}
   if(window.tegnOrd)tegnOrd(X,f,W,HT);
   if(!spiller())return;
@@ -408,7 +415,7 @@ function applyQ(){const n=grafNiveau();if(TT.niv!==n)return grafNy();lysstyrke()
 /* Mobilen spiller altid vandret: holdes den lodret, drejes hele siden 90 grader, og alle fingre regnes om */
 let rot=false;const gx=e=>rot?e.clientY:e.clientX,gy=e=>rot?innerWidth-e.clientX:e.clientY;
 function grect(el){const q=el.getBoundingClientRect();return rot?{left:q.top,top:innerWidth-q.right,right:q.bottom,bottom:innerWidth-q.left,width:q.height,height:q.width}:q}
-function lay(){const w=innerWidth,h=innerHeight,b=document.body,d=document.documentElement.style;rot=touch&&h>w;W=rot?h:w;HT=rot?w:h;UI=clamp(Math.min(W,HT)/390,.8,1.45);
+function lay(){const w=innerWidth,h=innerHeight,b=document.body,d=document.documentElement.style;rot=touch&&h>w;W=rot?h:w;HT=rot?w:h;UI=clamp(Math.min(W,HT,W>HT?W*.565:1e4)/390,.8,1.45);
   /* STOR: på en tablet vises menuerne større, så de fylder skærmen, og teksten kan læses på samme afstand som på telefonen. De er sat op til en mindre skærm (W/STOR gange HT/STOR) og vist forstørret (.stor i style.css) */
   STOR=HT>520?clamp(Math.min(HT/560,W/820),1,1.45):1;d.setProperty('--z',STOR);d.setProperty('--vwz',W/100/STOR+'px');d.setProperty('--vhz',HT/100/STOR+'px');d.setProperty('--sz',UI/STOR);
   d.setProperty('--s',UI);d.setProperty('--ui',UI);d.setProperty('--vw',W/100+'px');d.setProperty('--vh',HT/100+'px');b.style.cssText=rot?`width:${W}px;height:${HT}px;inset:0 auto auto ${w}px;transform:rotate(90deg);transform-origin:0 0`:'width:auto;height:auto;inset:0;transform:none';
