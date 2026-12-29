@@ -525,6 +525,9 @@ Skærm|Anzeige
 Vis skadetal|Schadenszahlen anzeigen
 Rystelser|Bildschirmwackeln
 Spar strøm (30 billeder i sekundet)|Strom sparen (30 Bilder pro Sekunde)
+Kortets størrelse|Kartengröße
+Størst|Am größten
+Rute på kortet|Route auf der Karte
 Pil, der viser vej|Pfeil, der den Weg zeigt
 Vis billeder i sekundet|Bilder pro Sekunde anzeigen
 Mål en stor kamp|Einen großen Kampf messen
@@ -5982,6 +5985,9 @@ Den næste erfaring venter i Den døde skov|Die nächste Erfahrung wartet im Tot
 Vejen til Den døde skov er åben|Der Weg in den Toten Wald ist frei
 Hele spillet er låst op|Das ganze Spiel ist freigeschaltet
 Lås hele spillet op|Ganzes Spiel freischalten
+Fuldt spil|Vollversion
+Ni lande mere, resten af historien og niveau 40|Neun weitere Länder, der Rest der Geschichte und Stufe 40
+Dit køb er på plads.|Dein Kauf ist aktiv.
 Tak, spillet er dit|Danke, das Spiel gehört dir
 Alle lande er åbne, og dine helte har alt, hvad de havde.|Alle Länder sind offen, und deine Helden haben alles, was sie hatten.
 Spil videre|Weiterspielen

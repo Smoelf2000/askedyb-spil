@@ -1,5 +1,5 @@
 /* DREADKNELL: veje, nedgange og porte, der ser ud som det sted, de fører hen, og det land, de ligger i.
-   1. FARVEN siger altid, hvad det er, i alle lande og på begge kort (PORTF): blå er vejen videre til et nyt land og vejen op eller hjem, grøn er en nedgang, rød er en dødsport, lilla er en revne, og orange er en kæmpe.
+   1. FARVEN siger altid, hvad det er, i alle lande og på begge kort (PORTF): blå er vejen videre til et nyt land og vejen op eller hjem, grøn er en nedgang, rød er en dødsport, lilla er en revne, og orange er en kæmpe. Kun en port, der åbnes med købet (q.koeb), er gylden (PORTKOEB).
       portSlags(q) er det eneste sted, der afgør det. Giv aldrig en port sin egen farve; q.c bliver sat herfra (portFarve). Rødt på jorden er fare i kamp (overblik.js), så en dødsport har aldrig rødt på jorden, kun rød røg i luften.
    2. FORMEN følger landet (NEDFORM): [navn på figuren i nedting.js, hvad der ellers hører til]. Et land uden en linje har de gamle buer. Et nyt land er en linje her og en figur i nedting.js; intet sted i landene skal ændres.
    3. PLADSEN: nedgangen står skråt, så man ser lige ned ad trappen, og kan stilles hvor som helst. NEDC er de felter, den spærrer. Er der ikke plads, hvor en tilfældig hule er lagt, rykker den hen til det nærmeste sted med plads (nedRyk).
@@ -20,7 +20,7 @@ const NEDHUL={};for(const a in NEDFORM)for(const t in NEDFORM[a])if(NEDFORM[a][t
 const NEDEKS={ned_vrag:[[1,-2],[-2,1],[1,-3],[-3,1]]},DOEDF=[[-1,0],[0,-1],[-1,-1]];
 /* felterne, nedgangen spærrer, set fra det felt, man går ind i, og hvor tæt på midten man skal være, før man er på vej ned */
 const NEDC=[[-1,0],[0,-1],[-1,-1],[-2,-1],[-1,-2],[-2,-2],[0,-2],[-2,0],[1,-1],[-1,1]],NEDT={port:.5,ryk:7,doed:3,hul:4,vand:-.52};
-const portSlags=q=>q.grad?null:q.til==='doedsport'?'doed':q.til==='revne'?'revne':q.til==='kaempe'?'kaempe':q.ud||q.op||LAND[q.til]||q.til==='camp'?'land':'ned',portFarve=q=>PORTF[portSlags(q)]||null;
+const portSlags=q=>q.grad?null:q.til==='doedsport'?'doed':q.til==='revne'?'revne':q.til==='kaempe'?'kaempe':q.ud||q.op||LAND[q.til]||q.til==='camp'?'land':'ned',PORTKOEB={c:[1,.7,.22],hex:'#ffcf6a',tx:'#ffe3a6',lc:0xffc861},portFarve=q=>q.koeb?PORTKOEB:PORTF[portSlags(q)]||null;   // en port, der hører til købet, er gylden som købsknappen, til den er låst op
 const nedForm=(q,a=G.area)=>G.land&&portSlags(q)==='ned'&&!G.laan&&NEDFORM[a]?NEDFORM[a][q.til]||null:null;
 /* et punkt set fra nedgangen: u er til siden, w er ud mod den, der kommer */
 const nedUW=(q,o)=>{const x=o.x-q.x,y=o.y-q.y;return[(x-y)*Math.SQRT1_2,(x+y)*Math.SQRT1_2]};
@@ -86,7 +86,7 @@ const nedSynk=(x,y)=>{if(G.land)for(const q of G.gates)if(q.nedA&&NEDHUL[q.ned]&
 /* ---------- Mærkerne på kortene ---------- */
 const MKORT={port:9};   // mærkets halve bredde på det lille kort
 /* samme form på det lille og det store kort: pil for en vej, trappe for en nedgang, kranie for en dødsport, revne for en revne og krone af sten for en kæmpe. r er halvdelen af mærkets bredde */
-function portMaerke(c,q,x,y,r){const s=portSlags(q),F=PORTF[s];if(!F){c.fillStyle='rgb('+(q.c||[1,.6,.3]).map(v=>Math.min(255,v*255)|0)+')';c.beginPath();c.arc(x,y,r*.75,0,TAU);c.fill();return}const a=q.laas?.5:1;c.save();c.translate(x,y);c.scale(r/10,r/10);c.globalAlpha*=a;c.lineJoin=c.lineCap='round';
+function portMaerke(c,q,x,y,r){const s=portSlags(q),F=portFarve(q);if(!F){c.fillStyle='rgb('+(q.c||[1,.6,.3]).map(v=>Math.min(255,v*255)|0)+')';c.beginPath();c.arc(x,y,r*.75,0,TAU);c.fill();return}const a=q.laas?.5:1;c.save();c.translate(x,y);c.scale(r/10,r/10);c.globalAlpha*=a;c.lineJoin=c.lineCap='round';
   const sti=(...L)=>{c.beginPath();L.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))},fyld=()=>{c.closePath();c.strokeStyle='#07090d';c.lineWidth=5;c.stroke();c.fillStyle=F.hex;c.fill()};
   if(s==='land'){sti([0,-10],[10,1],[4.5,1],[4.5,10],[-4.5,10],[-4.5,1],[-10,1]);fyld()}
   else if(s==='ned'){sti([-10,-9],[-3.5,-9],[-3.5,-3],[3,-3],[3,3],[9.5,3],[9.5,10],[-10,10]);fyld()}
@@ -123,7 +123,7 @@ function nedTegn(e,t,dt,X){if(e.til==='doedsport')return doedTegn(e,t,X);if(e.ve
   if(Math.random()<.35*k){const[x,y]=ud(Math.random()*1.4-.7,M.til+Math.random()*2);part.add(x,-M.dyb*.6+Math.random()*2.1,y,F.c,vand?.055:.07)}
   return 1}
 /* vejen til et andet land: porten ligner det land, man kommer til, og et blåt skær i åbningen siger, at man kan gå igennem */
-function vejTegn(e,t,X){const{bb,dd,part,stykke}=X,F=PORTF.land.c,k=e.laas?.3:1,[ix,iy]=e.vejR,n=stykke(e,NEDTING.byg(e.vej),t);n.g.position.set(e.x-ix*VEJP.ud,0,e.y-iy*VEJP.ud);n.g.rotation.y=Math.atan2(ix,iy);
+function vejTegn(e,t,X){const{bb,dd,part,stykke}=X,F=portFarve(e).c,k=e.laas?.3:1,[ix,iy]=e.vejR,n=stykke(e,NEDTING.byg(e.vej),t);n.g.position.set(e.x-ix*VEJP.ud,0,e.y-iy*VEJP.ud);n.g.rotation.y=Math.atan2(ix,iy);
   const v=.85+.15*Math.sin(t*1.4+e.x),px=e.x-ix*VEJP.ud,py=e.y-iy*VEJP.ud;dd.add(e.x,.05,e.y,1.2,0,F,5,.35*k,e.x);bb.add(px,1.1,py,1.5,1.7,F,1,.13*k*v);bb.add(px,1.4,py,1.1,1.6,F,2,.12*k*v,3);
   if(Math.random()<.35*k){const a=Math.random()*2.4-1.2;part.add(px-iy*a,Math.random()*2.2,py+ix*a,F,.07)}return 1}
 /* dødsporten: øjnene gløder, og rød røg vælter ud af åbningen og stiger til vejrs. Der er intet lys på jorden, for rødt på jorden er fare */

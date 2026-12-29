@@ -283,9 +283,9 @@ let hopEgte,hopFalsk=null;
 function hopKoebVaek(){if(!hopFalsk)return;const q=document.getElementById('hopbetal');if(q&&q.remove)q.remove();hopFalsk=null;if(hopEgte)window.APPKOEB=hopEgte;else delete window.APPKOEB;koebVar=laasPaa();koebNu='';if(H&&G.g)koebPorte()}
 function hopButik(foer){hopKoebVaek();hopEgte=window.APPKOEB;window.APPKOEB=hopFalsk={ejer:false,pris:HOPPRIS,koeb:hopBetal,gendan:()=>new Promise(r=>setTimeout(()=>r(foer?'ja':'intet'),900))};koebVar=true;koebNu='';if(G.g)koebPorte()}
 /* den falske betaling. "Spørg en forælder" svarer af sig selv ja efter seks sekunder, så man også kan se dét */
-function hopBetal(){return new Promise(r=>{const q=document.createElement('div'),her=hopFalsk;q.id='hopbetal';q.style.cssText='position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#000a;font-family:Grenze,Georgia,serif';
+function hopBetal(){return new Promise(r=>{const q=document.createElement('div'),her=window.APPKOEB;q.id='hopbetal';q.style.cssText='position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#000a;font-family:Grenze,Georgia,serif';
   q.innerHTML=`<div style="width:min(420px,88%);padding:16px;border-radius:14px;background:#f2f2f5;color:#111;text-align:center"><b style="font-size:var(--t4)">${tr('Test: her kommer Apples betaling')}</b><p style="margin:6px 0 10px;font-size:var(--t3)">${tr('Der bliver ikke trukket penge.')}</p><div style="display:grid;gap:7px">${[['ja','Køb'],['nej','Fortryd'],['venter','Spørg en forælder'],['fejl','Ingen forbindelse']].map(([k,n],i)=>`<button class="btn${i?' alt':''}" style="margin:0" data-svar="${k}">${tr(n)}</button>`).join('')}</div></div>`;
-  q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();q.remove();const k=b.dataset.svar;if(k==='venter')setTimeout(()=>{if(hopFalsk===her&&!her.ejer){her.ejer=true;koebNyt()}},6000);r(k)});document.body.appendChild(q)})}
+  q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();q.remove();const k=b.dataset.svar;if(k==='venter')setTimeout(()=>{if(window.APPKOEB===her&&!her.ejer){her.ejer=true;koebNyt()}},6000);r(k)});document.body.appendChild(q)})}
 /* en helt på niveau 9, der er færdig med Gravmarken og aldrig har været længere ude */
 function hopKoeb(k){if(k==='front'){title();hopButik();return drawTitle()}
   hopTil(k==='lejr'||k==='kort'?'camp':'mark',0);const h=H;h.lvl=9;h.xp=k==='niv'?KRAV(9)-1:0;h.sp=0;for(const n in HOPT.udstyr)if(!h.gear[n]||h.gear[n].lv>10)h.gear[n]=makeItem(9,{k:n==='r2'?'r':n,q:HOPT.udstyr[n]});for(const n of['koebSagt','koebV','mest'])delete h[n];h.sted={camp:1,mark:1};h.set={camp:1,mark:1};
@@ -296,8 +296,16 @@ function hopKoeb(k){if(k==='front'){title();hopButik();return drawTitle()}
 function hopKoebVindue(){show('way');$('way').innerHTML=`<div class="panel big">${head('Test: den gratis del og købet')}<div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Spillet ser ud, som når man ikke har købt det. Betalingen er kun til test. Du spiller med en testhelt, og din egen helt bliver ikke rørt.</p><div class="rejs" style="grid-column:1/-1;padding:0">${Object.keys(HOPKOEB).map(k=>`<button data-hopkoeb="${k}"><b>${HOPKOEB[k]}</b></button>`).join('')}</div></div></div>`}
 const hopTilKo=hopTil;hopTil=function(a,f){hopKoebVaek();return hopTilKo(a,f)};const hopLevelKo=hopLevel;hopLevel=function(...a){hopKoebVaek();return hopLevelKo(...a)};const hopSlutKo=hopSlut;hopSlut=function(){hopKoebVaek();return hopSlutKo()};
 if(typeof begin==='function'){const beginKo=begin;begin=function(){hopKoebVaek();return beginKo()}}   // forsiden findes ikke i prøverne
-const optHKo=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopkoeb">Test: den gratis del og købet</button>`+(optHKo?optHKo():'');
-const uiHKo=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopkoeb'){SFX.ui();hopKoebVindue();return true}if(d.hopkoeb){SFX.ui();hopKoeb(d.hopkoeb);return true}return uiHKo?uiHKo(b,d):false};
+const optHKo=window.testOpt;window.testOpt=()=>`<button class="btn" data-do="hopkoeb">Test: den gratis del og købet</button><button class="tog${store.get(HOPBUT)==='til'?' on':''}" data-do="hopbutik" role="switch" aria-checked="${store.get(HOPBUT)==='til'}">Spil, som om spillet ikke er købt<i></i></button>`+(optHKo?optHKo():'');
+const uiHKo=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopbutik'){SFX.ui();hopFast(store.get(HOPBUT)==='til'?'fra':'til');draw();return true}if(d.do==='hopkoeb'){SFX.ui();hopKoebVindue();return true}if(d.hopkoeb){SFX.ui();hopKoeb(d.hopkoeb);return true}return uiHKo?uiHKo(b,d):false};
+
+/* ---------- Spil, som om spillet ikke er købt ----------
+   Webudgaven har ingen butik, så dér ville købsknappen aldrig kunne ses med ens egne helte. Når koden er tastet på en telefon, ligger der derfor en fast, falsk butik, også efter en genstart og når knapperne er skjult igen, til man "køber" eller slår den fra.
+   Den ligger i telefonens lager: 'til' er ikke købt, 'koebt' er købt, og 'fra' er uden butik som i webudgaven. En rigtig butik fra appen går altid forud, og en telefon uden koden mærker intet */
+const HOPBUT='askedyb-butik';
+function hopFast(v){if(v)store.put(HOPBUT,v);hopKoebVaek();const s=window.APPKOEB,k=store.get(HOPBUT);if(s&&!s.fast)return;
+  if(k!=='til'&&k!=='koebt')delete window.APPKOEB;else window.APPKOEB={fast:1,pris:HOPPRIS,koeb:hopBetal,get ejer(){return store.get(HOPBUT)==='koebt'},set ejer(x){if(x)store.put(HOPBUT,'koebt')},gendan:()=>new Promise(r=>setTimeout(()=>r(store.get(HOPBUT)==='koebt'?'ja':'intet'),900))};
+  koebVar=laasPaa();koebNu='';if(H&&G.g)koebPorte()}
 
 /* ---------- Test: optag trailer ----------
    Lavet 28. december til filmen i App Store, som skal være optaget på en rigtig telefon. Ti scener spiller sig selv to gange, med mørkt imellem, mens telefonens egen skærmoptagelse kører.
@@ -381,9 +389,12 @@ function hopFaneVaek(){if(typeof optFane!=='undefined'&&optFane==='test')optFane
 function hopSkjul(){if(G.area==='bane'){G.god=G.free=0;baneM=false}hopFaneVaek();store.slet(HOPLAAS.gem);hopUdoed=0;hopGrad=null;hopDnu='';DOGNK.time=hopDtid}
 function hopLaasTryk(t){SFX.ui();if(t==='luk')return title();if(t==='skjul'){hopSkjul();return title()}
   if(t==='slet')hopTast=hopTast.slice(0,-1);else if(t!=='ok'){hopFejl=0;if(hopTast.length<HOPLAAS.max)hopTast+=t}
-  else if(hopTast){if(hopTast===HOPLAAS.kode){store.put(HOPLAAS.gem,'1');SFX.lvl()}else hopFejl=1;hopTast=''}hopLaasVindue()}
+  else if(hopTast){if(hopTast===HOPLAAS.kode){store.put(HOPLAAS.gem,'1');if(!store.get(HOPBUT))hopFast('til');SFX.lvl()}else hopFejl=1;hopTast=''}hopLaasVindue()}
 /* på forsiden er der intet spil at vende tilbage til, så krydset og Escape går til forsiden */
 document.addEventListener('click',e=>{if(G.mode!=='title'||!e.target.closest)return;const b=e.target.closest('#way button');if(!b)return;const t=b.dataset.hoplaas;if(t===undefined&&b.dataset.do!=='close')return;e.stopPropagation();hopLaasTryk(t===undefined?'luk':t)},true);
 document.addEventListener('keydown',e=>{if(G.mode!=='title'||$('way').hidden)return;if(e.key==='Escape'){e.stopPropagation();hopLaasTryk('luk')}else if(hopLaast()&&/^([0-9]|Enter|Backspace)$/.test(e.key)){e.stopPropagation();e.preventDefault();hopLaasTryk({Enter:'ok',Backspace:'slet'}[e.key]||e.key)}},true);
 const optHZ=window.testOpt;window.testOpt=()=>(optHZ?optHZ():'')+'<button class="btn alt" data-do="hopskjul">Skjul testknapperne</button>';
 const uiHZ=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopskjul'){SFX.ui();hopSkjul();if(iHop()){closeAll();hopSlut();go('camp',0)}else menu('opt');toast('Testknapperne er skjult','Hold på udgavens nummer på forsiden for at få dem frem igen','#ffb84d');return true}return uiHZ?uiHZ(b,d):false};
+/* en telefon, hvor koden allerede er tastet, får også butikken. Værktøjerne i tools/ vælger selv (webdriver) */
+if(!hopLaast()&&!store.get(HOPBUT)&&!(typeof navigator!=='undefined'&&navigator.webdriver))store.put(HOPBUT,'til');
+if(store.get(HOPBUT))hopFast();
