@@ -513,6 +513,9 @@ Skærm|Screen
 Vis skadetal|Show damage numbers
 Rystelser|Screen shake
 Spar strøm (30 billeder i sekundet)|Save power (30 frames per second)
+Kortets størrelse|Map size
+Størst|Largest
+Rute på kortet|Route on the map
 Pil, der viser vej|Arrow that shows the way
 Vis billeder i sekundet|Show frames per second
 Mål en stor kamp|Measure a big fight
@@ -6116,6 +6119,9 @@ Den næste erfaring venter i Den døde skov|More experience awaits in the Dead F
 Vejen til Den døde skov er åben|The way to the Dead Forest is open
 Hele spillet er låst op|The whole game is unlocked
 Lås hele spillet op|Unlock the full game
+Fuldt spil|Full game
+Ni lande mere, resten af historien og niveau 40|Nine more lands, the rest of the story and level 40
+Dit køb er på plads.|Your purchase is in place.
 Tak, spillet er dit|Thank you, the game is yours
 Alle lande er åbne, og dine helte har alt, hvad de havde.|All lands are open, and your heroes have everything they had.
 Spil videre|Keep playing

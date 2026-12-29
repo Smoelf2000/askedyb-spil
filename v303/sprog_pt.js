@@ -518,6 +518,9 @@ Skærm|Tela
 Vis skadetal|Mostrar números de dano
 Rystelser|Tremor da tela
 Spar strøm (30 billeder i sekundet)|Poupar bateria (30 quadros por segundo)
+Kortets størrelse|Tamanho do mapa
+Størst|Máximo
+Rute på kortet|Rota no mapa
 Pil, der viser vej|Seta que mostra o caminho
 Vis billeder i sekundet|Mostrar quadros por segundo
 Mål en stor kamp|Medir uma grande luta
@@ -5975,6 +5978,9 @@ Den næste erfaring venter i Den døde skov|A próxima experiência espera por v
 Vejen til Den døde skov er åben|O caminho para a Floresta Morta está aberto
 Hele spillet er låst op|O jogo completo está desbloqueado
 Lås hele spillet op|Desbloquear o jogo completo
+Fuldt spil|Completo
+Ni lande mere, resten af historien og niveau 40|Mais nove terras, o resto da história e o nível 40
+Dit køb er på plads.|Sua compra está ativa.
 Tak, spillet er dit|Obrigado, o jogo é seu
 Alle lande er åbne, og dine helte har alt, hvad de havde.|Todas as terras estão abertas, e seus heróis mantêm tudo o que tinham.
 Spil videre|Continuar jogando

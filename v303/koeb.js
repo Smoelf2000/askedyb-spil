@@ -32,7 +32,7 @@ const koebHelt=()=>laasPaa()&&!koebUde(H),nivTop=()=>koebHelt()?KOEB.niv:MEST.to
 const goKo=go;go=function(a,f){if(H&&koebLaast(a)){if(G.p&&G.mode!=='load')return;a='camp';f=0}return goKo(a,f)};
 const gaaKo=gaa;gaa=function(q){if(!q.ro&&koebLaast(q.til)){if(!q.sagt||G.t-q.sagt>8){q.sagt=G.t;toast('Vejen er låst','Tryk på hånden for at se, hvad der ligger bag')}return}return gaaKo(q)};
 /* portene i landet får deres lås af eller på. Kaldes, når man kommer, og når købet er gået igennem */
-function koebPorte(){for(const q of G.gates||[]){if(q.ro||!LAND[q.til])continue;const l=koebLaast(q.til)?1:0;if(l===(q.koeb||0))continue;q.koeb=l;q.laas=laast(q.til);delete q.ku;
+function koebPorte(){for(const q of G.gates||[]){if(q.ro||!LAND[q.til])continue;const l=koebLaast(q.til)?1:0;if(l===(q.koeb||0))continue;q.koeb=l;q.laas=laast(q.til);delete q.ku;const f=portFarve(q);if(f)q.c=f.c;
   if(!l&&G.p&&dist(q,G.p)<KOEB.hoer){ring(q.x,q.y,3.2,[.55,.75,1],0x8ac0ff,1,.9);burst(q,26,['#bfe0ff','#fff0c0'],3,50);SFX.frit()}}}
 /* hånden ved porten. Den kommer kun, når der er ro */
 function koebBrug(){if(!G.land||!laasPaa())return;const p=G.p,q=G.gates.find(q=>q.koeb&&dist(q,p)<KOEB.syn);if(!q||G.foes.some(e=>e.hp>0&&e.awake&&!e.passive&&!e.friend&&dist(e,p)<KOEB.fjende))return;
@@ -59,9 +59,9 @@ const koebTing=it=>it.land&&AREAS[it.land]?`<p class="pw">Stærkest i ${AREAS[it
 const giftKo=window.giftStats;window.giftStats=()=>{const o=giftKo(),w=H&&H.gear&&H.gear.w;if(w&&w.land&&w.land===landAf(G.area))o.push({ed:KOEB.fund.plus});return o};
 /* folk i lejren. Linjerne er indtalt (folkLinjer i fort_linjer.js) */
 const hilsenKo=hilsen;hilsen=function(n){const L=KOEBORD[n.id];if(L&&koebHelt()&&!rolig()&&R()<KOEB.ord){const s=pick(L.filter(x=>x!==n.sidst&&kanSiges(n,x)));if(s)return n.sidst=s}return hilsenKo(n)};
-/* lyset om porten: et roligt, blåt åndedræt */
+/* lyset om porten: et roligt, gyldent åndedræt */
 const tegnKo=window.livTegn;window.livTegn=(X,t)=>{if(tegnKo)tegnKo(X,t);if(!G||!G.land||G.mode==='title'||!G.p||!laasPaa())return;const{bb,dd,part,light}=X;
-  for(const q of G.gates||[]){if(!q.koeb||dist(q,G.p)>26)continue;const v=.55+.45*Math.sin(t*1.1+q.x),c=[.5,.72,1];bb.add(q.x,1.3,q.y,2.3,2.6,c,1,.2+.2*v,q.x);bb.add(q.x,2.2,q.y,.9,4.4,c,2,.16+.16*v,q.y);dd.add(q.x,.05,q.y,1.9,0,c,4,.25+.3*v,t*.2);light(q.x,1.4,q.y,0x8ac0ff,1.4+1.6*v);
+  for(const q of G.gates||[]){if(!q.koeb||dist(q,G.p)>26)continue;const v=.55+.45*Math.sin(t*1.1+q.x),c=PORTKOEB.c;bb.add(q.x,1.3,q.y,2.3,2.6,c,1,.2+.2*v,q.x);bb.add(q.x,2.2,q.y,.9,4.4,c,2,.16+.16*v,q.y);dd.add(q.x,.05,q.y,1.9,0,c,4,.25+.3*v,t*.2);light(q.x,1.4,q.y,PORTKOEB.lc,1.4+1.6*v);
     if(Math.random()<.18)part.add(q.x+Math.random()*2-1,Math.random()*2.4,q.y+Math.random()*2-1,c,.07)}};
 
 /* ---------- Selve købet ---------- */
@@ -69,7 +69,7 @@ const tegnKo=window.livTegn;window.livTegn=(X,t)=>{if(tegnKo)tegnKo(X,t);if(!G||
 let koebNu='',koebVar=laasPaa();
 /* kaldes af appen, og når et køb er gået igennem */
 window.koebNyt=()=>{const l=laasPaa(),nyt=l!==koebVar;koebVar=l;if(nyt){if(!l)koebNu='tak';else if(koebNu==='tak')koebNu='';if(H&&G.g)koebPorte();if(!l&&G.mode==='play'){SFX.lvl();toast('Hele spillet er låst op','Vejen til Den døde skov er åben','#ffd75e',7)}}if(window.koebTegn)koebTegn(nyt)};
-async function koebSpoerg(hvad){if(koebNu==='gang'||!laasPaa())return;koebNu='gang';koebTegn();let r='fejl';try{r=await APPKOEB[hvad]()}catch(e){}koebSvar(r)}
-function koebSvar(r){  if(r==='ja'){APPKOEB.ejer=true;koebNu='';koebNyt();return}
-  if(!laasPaa())return;   // appen nåede selv at sige til imens
+async function koebSpoerg(hvad){if(koebNu==='gang'||!window.APPKOEB||hvad==='koeb'&&!laasPaa())return;koebNu='gang';koebTegn();let r='fejl';try{r=await APPKOEB[hvad]()}catch(e){}koebSvar(r)}
+function koebSvar(r){  if(r==='ja'){if(!laasPaa()){if(koebNu==='gang'){koebNu='har';koebTegn()}return}APPKOEB.ejer=true;koebNu='';koebNyt();return}
+  if(!laasPaa()&&koebNu!=='gang')return;   // appen nåede selv at sige til imens
   koebNu=r==='nej'?'':r==='venter'||r==='intet'?r:'fejl';if(r==='nej')return koebLuk();koebTegn()}

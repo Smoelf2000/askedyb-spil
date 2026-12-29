@@ -1,9 +1,10 @@
 /* DREADFALL: det, man ser af fokus.js: ruten på kortet, mærket for de opgaver, man kan skifte mellem, belønningen, når en opgave er klaret, og knapperne under Opgaver. */
+/* RUTEK.x og y er kortets oval og følger kortets størrelse (minimap i ui.js) */
 /* ruten er det sidste lag på kortet: guldprikker fra helten til målet. Er målet uden for kortets oval, ender de i en pil i kanten */
 for(const k in OPGF){const r=document.documentElement.style;r.setProperty('--'+k,OPGF[k].c);r.setProperty('--'+k+'m',OPGF[k].m);r.setProperty('--'+k+'s',OPGF[k].s);r.setProperty('--'+k+'l',OPGF[k].l)}
 const RUTEK={x:128,y:80,skridt:13,r:2.7,start:20};
 function ruteKort(c,o,w,h){const B=G.bud;if(B){const[x,y]=o(B.x,B.y);if((x/RUTEK.x)**2+(y/RUTEK.y)**2<1){tegnQ(c,{tegn:'ny',bud:1},x,y,TEGN.kort,{gloed:0})}}
-  const R_=ruteNu();if(R_&&DB.opt.guide!==false)ruteLinje(c,R_.v.map(q=>o(q.x,q.y)),opgC(fokusQ()));if(window.mrkMini)mrkMini(c,o)}
+  const R_=ruteNu();if(R_&&ruteTil())ruteLinje(c,R_.v.map(q=>o(q.x,q.y)),opgC(fokusQ()));if(window.mrkMini)mrkMini(c,o)}
 function ruteLinje(c,P,farve='#ffd873',flag){const ude=q=>(q[0]/RUTEK.x)**2+(q[1]/RUTEK.y)**2>1;
   const prik=(x,y)=>{c.beginPath();c.arc(x,y,RUTEK.r+1.4,0,TAU);c.fillStyle='#000a';c.fill();c.beginPath();c.arc(x,y,RUTEK.r,0,TAU);c.fillStyle=farve;c.fill()};
   let l=0,n=RUTEK.start,kant=null;for(let i=1;i<P.length&&!kant;i++){const a=P[i-1],b=P[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);for(;n<=l+d;n+=RUTEK.skridt){const k=(n-l)/d,q=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];if(ude(q)){kant=[q,P[Math.max(0,i-3)]];break}if(Math.hypot(q[0]-P[P.length-1][0],q[1]-P[P.length-1][1])>11)prik(...q)}l+=d}

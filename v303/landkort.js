@@ -118,7 +118,7 @@ function lkTegn(){const cv=$('landkort').querySelector('canvas');if(!cv)return;c
   const prik=(x,y,r,farve)=>{c.fillStyle='#000b';c.beginPath();c.arc(x,y,r+1.3*f,0,TAU);c.fill();c.fillStyle=farve;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
   const linje=(v,farve)=>{const P=v.map(S),e=P[P.length-1],sk=9*f;let n=15*f,l=0;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],t=Math.hypot(b[0]-a[0],b[1]-a[1]);for(;n<=l+t;n+=sk){const k=(n-l)/t,x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k;if(Math.hypot(x-e[0],y-e[1])>14*f)prik(x,y,2*f,farve)}l+=t}};
   const rude=([x,y],r,a,k)=>{c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle='#000a';c.fillRect(-r-2.4*f,-r-2.4*f,2*r+4.8*f,2*r+4.8*f);c.fillStyle=a;c.fillRect(-r,-r,2*r,2*r);c.lineWidth=1.4*f;c.strokeStyle=k;c.strokeRect(-r,-r,2*r,2*r);c.restore()};
-  const R_=DB.opt.guide===false?null:ruteNu(),mr=mrkRute();if(R_)linje(R_.v,opgC(fokusQ()));if(mr)linje(mr,LANDK.groen);
+  const R_=ruteTil()?ruteNu():null,mr=mrkRute();if(R_)linje(R_.v,opgC(fokusQ()));if(mr)linje(mr,LANDK.groen);
   // navnene skrives til sidst, og det vigtigste først, så det altid er det mindst vigtige, der må vige
   const ord=[],V=videNu(),F=V?fundet():[],kendt=V?V.steder.filter(s=>F.includes(s.id)):[];
   for(const q of G.chests)if(!q.open&&set(q)&&!q.skjult){const[x,y]=S(q),s=f;c.fillStyle='#120c06';c.fillRect(x-6.4*s,y-5.400*s,12.8*s,10.8*s);c.fillStyle='#c98f33';c.fillRect(x-5*s,y-4*s,10*s,3.4*s);c.fillStyle='#8a5a20';c.fillRect(x-5*s,y-.1*s,10*s,4*s);c.fillStyle='#ffe9a8';c.fillRect(x-1*s,y-1.700*s,2*s,3.2*s)}
@@ -126,7 +126,7 @@ function lkTegn(){const cv=$('landkort').querySelector('canvas');if(!cv)return;c
   for(const s of window.stederPaaKort?stederPaaKort():[]){const[x,y]=S(s);if(s.f){const k=kendt.find(q=>q.x+.5===s.x&&q.y+.5===s.y);rude([x,y],4*f,'#ffe2a0','#1b1206');if(k)ord.push([3,k.n,x,y+17*f,'#f4e6c4'])}else{c.font=`700 ${19*f}px Grenze,Georgia,serif`;c.textAlign='center';c.lineWidth=4*f;c.strokeStyle='#000b';c.strokeText('?',x,y+6*f);c.fillStyle='#fff2cc';c.fillText('?',x,y+6*f)}}
   if(G.way&&(G.safe||set(G.way))){const[x,y]=S(G.way);rude([x,y],5*f,'#a978ff','#fff');ord.push([2,'Vejsten',x,y+19*f,'#dccaff'])}
   const port=([x,y],farve)=>{const r=5.6*f;c.fillStyle='#0b0908';c.strokeStyle=farve;c.lineWidth=2*f;c.beginPath();c.moveTo(x-r,y+r);c.lineTo(x-r,y-r*.3);c.arc(x,y-r*.3,r,Math.PI,0);c.lineTo(x+r,y+r);c.closePath();c.fill();c.stroke()};
-  for(const q of G.gates||[])if(!q.skjult&&set(q)){const P=S(q);portMaerke(c,q,P[0],P[1],8*f);if(q.n)ord.push([q.ud?1:2,q.n,P[0],P[1]+19*f,(PORTF[portSlags(q)]||PORTF.ned).tx])}
+  for(const q of G.gates||[])if(!q.skjult&&set(q)){const P=S(q);portMaerke(c,q,P[0],P[1],8*f);if(q.n)ord.push([q.ud?1:2,q.n,P[0],P[1]+19*f,(portFarve(q)||PORTF.ned).tx])}
   if(G.exit&&(set(G.exit)||G.reveal)){const P=S(G.exit);port(P,'#c79bff');ord.push([1,'Udgang',P[0],P[1]+19*f,'#dcc6ff'])}
   for(const n of G.npcs){if(n.skjult||n.tavs||!G.safe&&!set(n))continue;const[x,y]=S(n),t=tegnAf(n),B=fag(n);if(t)bannerQ(c,n,x,y-3*f,25*f,t==='igang'?.85:1);else if(B)bannerF(c,x,y-2*f,21*f,B);else{prik(x,y,2.2*f,'#efe8dc');continue}if(G.safe)ord.push([t?1:2.5,n.n,x,y+19*f,B?B[1]:'#efe8dc'])}
   for(const m of G.markers||[])if(!(R_&&dist(m,R_.m)<.5)&&(!m.e||m.e.hp>0)){const[x,y]=S(m);prik(x,y,3.2*f,iFokus(m)?opgKort(m):opgKort(m)+'a0');if(m.navn)ord.push([1.5,m.navn,x,y+16*f,opgKort(m)])}
