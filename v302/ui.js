@@ -129,8 +129,10 @@ $('bane').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ban
 /* ---------- Tekst og joystick oven på 3D ---------- */
 let navnA=1;
 /* Opgaven til venstre og beskederne øverst er tekst oven på verden. Navne tegnes ikke hen over dem. Pladsen måles højst fire gange i sekundet */
-let ordP=[],ordPT=-9;
-function ordPladser(){const t=performance.now()/1000;if(t-ordPT<.25&&t>=ordPT)return ordP;ordPT=t;ordP=['maal','sted','gave','klaret','hjem'].map($).filter(e=>e&&!e.hidden&&e.offsetWidth).map(e=>{const R=document.createRange();R.selectNodeContents(e);return grect({getBoundingClientRect:()=>R.getBoundingClientRect()})}).filter(q=>q.right>q.left&&q.bottom>q.top);return ordP}
+let ordP=[],ordPT=-9,ordB=null;
+function ordPladser(){const t=performance.now()/1000;if(t-ordPT<.25&&t>=ordPT)return ordP;ordPT=t;ordP=['maal','sted','gave','klaret','hjem'].map($).filter(e=>e&&!e.hidden&&e.offsetWidth).map(e=>{const R=document.createRange();R.selectNodeContents(e);return grect({getBoundingClientRect:()=>R.getBoundingClientRect()})}).filter(q=>q.right>q.left&&q.bottom>q.top);const b=$('hjemB');ordB=b&&!b.hidden&&b.offsetWidth?grect(b):null;if(ordB)ordP.push(ordB);return ordP}
+/* navnet på en vej, der ville stå bag portalknappen, står lige under knappen i stedet. b er den halve bredde, h højden af navnet og o det, der står under det */
+const underKnap=(x,y,b,h,o)=>ordB&&x+b>ordB.left&&x-b<ordB.right&&y+o>ordB.top&&y-h<ordB.bottom+4?ordB.bottom+6+h:y;
 const underOrd=(x,y,b,h)=>ordPladser().some(q=>x+b>q.left&&x-b<q.right&&y>q.top&&y-h<q.bottom+4);
 /* kanten er en ellipse, der følger skærmens form. Den er stærkest lige på hjerteslaget og helt væk i midten */
 function fareKant(f){if(!(f>0))return;const s=calm?.35:Math.exp(-(G.t-(G.slagT??-9))*4.5),a=.3+.22*f+(.2+.16*f)*s,r=FARE.klar-.05*f;X.save();X.translate(W/2,HT/2);X.scale(W/2,HT/2);const v=X.createRadialGradient(0,0,r,0,0,1.42);v.addColorStop(0,'rgba(200,12,30,0)');v.addColorStop(.42,`rgba(200,12,30,${(a*.62).toFixed(3)})`);v.addColorStop(1,`rgba(150,4,20,${Math.min(.92,a*1.25).toFixed(3)})`);X.fillStyle=v;X.fillRect(-1,-1,2,2);X.restore()}
@@ -159,7 +161,7 @@ function overlay(){
   if(G.gaade&&dist(G.gaade,p)<7){const q=G.gaade;for(const s of q.plader){const[x,y]=GFX.project(s.x,s.y,.35);if(on(x,y)&&!q.loest)text(PLADER[s.s][0],x,y,15,s.lyst?'#fff':'#d6dbe6',.95,600)}}
   if(G.mode==='play'&&!p.dead&&DB.opt.guide!==false)guide(f);
   if(G.exit&&dist(G.exit,p)<9){const[x,y]=GFX.project(G.exit.x,G.exit.y,2.500);text(G.exit.win?G.area==='revne'||G.area==='doedsport'?'Tilbage til '+AREAS[AREAS[G.area].hjem].n:'Lysporten til lejren':'Ned til næste etage',x,y,15,'#d9c2ff',.95,600)}
-  for(const q of G.gates||[]){const d=dist(q,p);if(q.grad&&G.mode==='play'){gradTekst(q,text,f,W);continue}if(q.skjult||d>6.5||G.mode!=='play')continue;const[x,y]=GFX.project(q.x,q.y,(window.nedHoejde&&nedHoejde(q))||(q.ud||q.op||q.til==='hule'?1.9:3.1));if(!on(x,y))continue;const lv=AREAS[q.til].floors&&q.til!=='camp'?floorOf(q.til,0).lv:0,l=q.lv||lv;const v=navn(q.n,x,y,18,'#efe8dc',clamp((6.5-d)*.8,0,1),700,l?32:18);if(l&&v!==null)text(q.laas?'Låst':(q.krav?'Kræver niveau '+q.krav:'Niveau '+l),x,v+15*f,q.krav?15:13,(q.krav?q.krav>H.lvl:l>H.lvl+3)?'#ff8a6a':q.krav?'#9fe0a8':'#b9c2d0',clamp((6.5-d)*.8,0,1),600)}
+  for(const q of G.gates||[]){const d=dist(q,p);if(q.grad&&G.mode==='play'){gradTekst(q,text,f,W);continue}if(q.skjult||d>6.5||G.mode!=='play')continue;const[x,y]=GFX.project(q.x,q.y,(window.nedHoejde&&nedHoejde(q))||(q.ud||q.op||q.til==='hule'?1.9:3.1));if(!on(x,y))continue;const lv=AREAS[q.til].floors&&q.til!=='camp'?floorOf(q.til,0).lv:0,l=q.lv||lv;X.font=`700 ${18*f}px Grenze,Georgia,serif`;const v=navn(q.n,x,underKnap(x,y,X.measureText(tr(q.n)).width/2+3*f,(l?32:18)*f,(l?15:0)*f),18,'#efe8dc',clamp((6.5-d)*.8,0,1),700,l?32:18);if(l&&v!==null)text(q.laas?'Låst':(q.krav?'Kræver niveau '+q.krav:'Niveau '+l),x,v+15*f,q.krav?15:13,(q.krav?q.krav>H.lvl:l>H.lvl+3)?'#ff8a6a':q.krav?'#9fe0a8':'#b9c2d0',clamp((6.5-d)*.8,0,1),600)}
   for(const t of G.txt){const[x,y]=GFX.project(t.x,t.y,t.z);const k=1-t.l,z=t.s*(t.stor?k<.16?1.85-k*5.300:1:k<.12?1.700-k*5.800:1);text(t.t,x,y,z,t.c,Math.min(1,t.l*3));if(t.sub)text(t.sub,x,y+17*f,16,'#ff9a3a',Math.min(1,t.l*3))}
   if(window.tegnOrd)tegnOrd(X,f,W,HT);
   if(!spiller())return;
@@ -239,8 +241,8 @@ function best(){const n=H.bag.findIndex(i=>iFilter(i)&&better(i));sel=n>=0?n:nul
 function menu(t,tilbage){if($('menu').hidden){smidt=[];buildFoer=null;traeTryk=[]}tab=t||tab;$('lines').textContent='';if(tab==='gear'){H.bag.sort((a,b)=>rankIt(b)-rankIt(a));taVis=Math.max(taVis,H.bag.length>=TASKEF_FRA?2:1);best()}if(tab==='tree'){const u=C.sk.find(unset);const vn=vejAf();if(vejVent())selSk='v'+VEJT.vej;else if(u)selSk=u.id;else if(vn&&vejNyt('ult'))selSk='ult';else if(vn&&[0,1,2].some(vejNyt))selSk=vn.id;else if(!H.sp&&vejTodo()&&(H.beg||[]).length<begMax())selSk='v'+VEJT.begge[0]}show('menu');if(!tilbage)$('menu').innerHTML='';draw();if(tilbage)sideSaet($('menu'),menuRul)}
 function draw(){
   const T=[['gear','bag','Udstyr'],['tree','tree','Evner'],['builds','builds','Builds'],['char','man','Karakter'],...(window.svendTab&&H.svende&&Object.keys(H.svende).length?[['svend','twin','Svend']]:[]),...(window.questTab?[['quest','quest','Opgaver']]:[]),['opt','gear','Spil']].filter(x=>faneKan(x[0]));
-  const body={gear:gearTab,tree:treeTab,builds:buildTab,char:()=>window.mesterTab(charTab,window.udTab),quest:()=>window.questTab(),opt:optTab,svend:()=>window.svendTab()}[tab]();setTimeout(billeder,0);
-  tegnVindue('menu',`<div class="panel big"><nav${T.length>6?' class="syv"':''}>${T.map(x=>`<button data-tab="${x[0]}" class="${tab===x[0]?'on':''}${x[0]==='tree'&&todo()&&!evneFri()?' new':''}">${malet('me_'+x[0],x[1],'mi')}<span>${x[2]}</span>${x[0]==='tree'&&evneFri()?`<em class="tal">${H.sp}</em>`:''}</button>`).join('')}<button class="x" data-do="close" aria-label="Luk">${kryds()}</button></nav><div class="body ${tab}">${body}</div></div>`,tab+(tab==='opt'?optFane:''));merePil();
+  const body={gear:gearTab,tree:treeTab,builds:buildTab,char:()=>window.mesterTab(charTab,window.udTab),quest:()=>window.questTab(),opt:optTab,svend:()=>window.svendTab()}[tab]();setTimeout(billeder,0);const koebF=window.koebFane?koebFane():'';   // købet står fast under fanerne, til det er købt (koeb_ui.js)
+  tegnVindue('menu',`<div class="panel big"><nav${T.length+(koebF?1:0)>6?` class="syv${T.length>6&&koebF?' otte':''}"`:''}>${T.map(x=>`<button data-tab="${x[0]}" class="${tab===x[0]?'on':''}${x[0]==='tree'&&todo()&&!evneFri()?' new':''}">${malet('me_'+x[0],x[1],'mi')}<span>${x[2]}</span>${x[0]==='tree'&&evneFri()?`<em class="tal">${H.sp}</em>`:''}</button>`).join('')}${koebF}<button class="x" data-do="close" aria-label="Luk">${kryds()}</button></nav><div class="body ${tab}">${body}</div></div>`,tab+(tab==='opt'?optFane:''));merePil();
 }
 /* Karakter: en lille pil forneden, så længe der er mere at rulle ned til */
 function merePil(){const k=$('menu').querySelector('.kr');if(k)k.classList.toggle('mere',k.scrollHeight-k.scrollTop-k.clientHeight>40)}
@@ -306,7 +308,7 @@ async function licHent(){
 const back=()=>{SFX.ui();sel=null;closeAll()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.closest('#hud')||b.closest('#title'))return;const d=b.dataset;audio();
-  if(d.do==='close')return back();if(d.tab){SFX.ui();sel=null;return menu(d.tab)}
+  if(d.do==='close')return back();if(d.tab&&!d.koeb){SFX.ui();sel=null;return menu(d.tab)}
   if(window.uiHook&&window.uiHook(b,d))return;if(!b.closest('#menu'))return;
   if(d.tasf){SFX.ui();taF=d.tasf;best();return draw()}
   if(d.i==='fisk'||d.i==='stoevle'){SFX.ui();sel=sel===d.i?null:d.i;return draw()}

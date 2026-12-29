@@ -5974,6 +5974,9 @@ Den næste erfaring venter i Den døde skov|La próxima experiencia te espera en
 Vejen til Den døde skov er åben|El camino al Bosque Muerto está abierto
 Hele spillet er låst op|El juego completo está desbloqueado
 Lås hele spillet op|Desbloquear el juego completo
+Fuldt spil|Completo
+Ni lande mere, resten af historien og niveau 40|Nueve tierras más, el resto de la historia y el nivel 40
+Dit køb er på plads.|Tu compra está activa.
 Tak, spillet er dit|Gracias, el juego es tuyo
 Alle lande er åbne, og dine helte har alt, hvad de havde.|Todas las tierras están abiertas y tus héroes conservan todo lo que tenían.
 Spil videre|Seguir jugando
