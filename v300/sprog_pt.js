@@ -530,7 +530,7 @@ Spillet gemmer selv. Du kan stoppe når som helst.|O jogo salva sozinho. Você p
 Nyt|Novo
 Grafik|Gráficos
 Automatisk|Automático
-Mellem|Médio
+Mellem|Média
 Flydende|Fluido
 Balance|Equilibrado
 Flot|Bonito
@@ -2005,6 +2005,7 @@ Høje fald|Grandes quedas
 Fæld {0} bosser|Derrote {0} chefes
 Tårnfald|A torre cai
 Fæld {0} forskellige kæmper|Derrote {0} gigantes diferentes
+Fæld en kæmpe|Derrote um gigante
 Uden at trække vejret|Sem tomar fôlego
 Nå en kæde på {0} slag|Chegue a uma sequência de {0} golpes
 Alle på én gang|Todos de uma vez
@@ -2013,8 +2014,10 @@ Det så jeg komme|Eu vi isso chegando
 Lav {0} perfekte parader|Faça {0} aparos perfeitos
 Ikke en skramme|Nem um arranhão
 Fæld {0} bosser uden at blive ramt|Derrote {0} chefes sem levar nenhum golpe
+Fæld en boss uden at blive ramt|Derrote um chefe sem levar nenhum golpe
 På et hængende hår|Por um fio
 Fæld {0} bosser med under en tiendedel af dit liv tilbage|Derrote {0} chefes com menos de um décimo da sua vida
+Fæld en boss med under en tiendedel af dit liv tilbage|Derrote um chefe com menos de um décimo da sua vida
 Nogen har muret en dør til|Alguém murou uma porta
 Find {0} skjulte rum|Encontre {0} salas ocultas
 Svaret er nej|A resposta é não
@@ -2035,16 +2038,19 @@ Den korte vej ned|O atalho para baixo
 Skub {0} fjender ud over kanten|Jogue {0} inimigos pela borda
 Det holder nok|Acho que aguenta
 Lad en bro falde under dine fjender {0} gange|Faça uma ponte cair sob seus inimigos {0} vezes
+Lad en bro falde under dine fjender|Faça uma ponte cair sob seus inimigos
 Løst murværk|Alvenaria solta
 Vælt {0} søjler og mure|Derrube {0} pilares e muros
 Husundersøgelse|Revista geral
 Smadr {0} krukker, kasser og tønder|Quebre {0} jarros, caixas e barris
 Den orange stråle|O raio laranja
 Saml {0} legendariske ting op|Pegue {0} itens lendários
+Saml en legendarisk ting op|Pegue um item lendário
 Det passer sammen|Tudo combinando
 Bær fire dele af samme sæt|Use quatro peças do mesmo conjunto
 Rigtigt stavet|Escrito certo
 Lav {0} runeord|Crie {0} palavras rúnicas
+Lav et runeord|Crie uma palavra rúnica
 Slidte ambolte|Bigornas gastas
 Forstærk udstyr {0} gange|Reforce equipamento {0} vezes
 Det rasler|Está tilintando
@@ -2055,12 +2061,14 @@ Ingen efterlades|Ninguém fica para trás
 Red {0} folk til lejren|Resgate {0} pessoas para o acampamento
 Ikke alene længere|Solidão nunca mais
 Find {0} følgesvende|Encontre {0} companheiros
+Find en følgesvend|Encontre um companheiro
 Småting er også ting|Coisa pequena também conta
 Klar {0} sideopgaver|Complete {0} missões secundárias
 Tavshed|Silêncio
 Hør Stemmen holde op|Ouça a Voz se calar
 Hver sin dag|Um dia de cada vez
 Klar dagens prøve {0} gange|Vença a provação do dia {0} vezes
+Klar dagens prøve|Vença a provação do dia
 Flere liv|Mais de uma vida
 Hav {0} helte på niveau 10|Leve {0} heróis ao nível 10
 Den, der læser|Quem lê, sabe
@@ -2920,34 +2928,11 @@ Din helt, fortælleren, folkene i lejren og de store fjender taler engelsk. Teks
 Telefonens egen stemme læser, mens du spiller.|A voz do seu celular lê enquanto você joga.
 Sæt dig. Jeg fortæller, mens du slås.|Sente-se. Eu conto enquanto você luta.
 Udmattet!|Exausto!
-Flyt helte|Mover heróis
-Send herfra|Enviar daqui
-Hent hertil|Trazer para cá
-Kode|Código
-Kopiér koden, åbn spillet det nye sted, og vælg Hent hertil.|Copie o código, abra o jogo no novo lugar e escolha Trazer para cá.
-Kopiér koden|Copiar o código
-Her er ingen helte endnu.|Ainda não há heróis aqui.
-Vælg de helte, der skal hentes.|Escolha os heróis que quer trazer.
-Erstatter din på niveau {0}|Substitui o seu no nível {0}
-Hent heltene|Trazer os heróis
 Fortryd|Desfazer
-Sæt koden fra det andet sted ind her.|Cole aqui o código do outro lugar.
-Sæt ind|Colar
-Brug koden|Usar o código
-Koden er kopieret|O código foi copiado
-Hold fingeren på koden, og vælg Kopiér|Segure o dedo no código e escolha Copiar
-Hold fingeren på feltet, og vælg Sæt ind|Segure o dedo no campo e escolha Colar
-Heltene kunne ikke gemmes på telefonen|Não foi possível salvar os heróis no celular
-Koden kunne ikke læses. Kopiér den igen, og tag det hele med|Não foi possível ler o código. Copie de novo, inteiro
-Slutningen af koden mangler. Kopiér den igen, og tag det hele med|Falta o fim do código. Copie de novo, inteiro
-Det ligner ikke en kode fra DREADKNELL|Isso não parece um código do DREADKNELL
-Der er ingen helte i koden|Não há heróis no código
-Helten er fra en nyere udgave af spillet. Luk spillet helt, og åbn det igen|O herói é de uma versão mais nova do jogo. Feche o jogo por completo e abra de novo
 Gør til app|Transformar em app
 1. Tryk på Del i Safari. Den kan ligge under de tre prikker.|1. Toque em Compartilhar no Safari. Pode estar nos três pontos.
 2. Vælg Føj til hjemmeskærm, og tryk Tilføj.|2. Escolha Adicionar à Tela de Início e toque em Adicionar.
 3. Åbn DREADKNELL fra det nye ikon.|3. Abra o DREADKNELL pelo novo ícone.
-Appen har sine egne helte. Flyt dem med Flyt helte.|O app tem seus próprios heróis. Mova-os com Mover heróis.
 Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADKNELL fra det nye ikon.|Abra o menu do navegador e escolha Adicionar à tela inicial ou Instalar app. Depois abra o DREADKNELL pelo novo ícone.
 Ny|Novo
 af Pigcraft,|de Pigcraft,
@@ -3671,7 +3656,6 @@ Fortryd sletningen|Desfazer
 Helten er slettet|O herói foi apagado
 Helten kunne ikke slettes|Não foi possível apagar o herói
 Der er plads til otte helte. Slet en for at lave en ny.|Há espaço para oito heróis. Apague um para criar outro.
-Der er plads til otte helte|Há espaço para oito heróis
 Historien er klaret|A história está concluída
 Navn|Nome
 Skriv navn|Escreva um nome
@@ -4019,6 +4003,7 @@ Prøvet og bestået|Posto à prova
 Bestå {0} styrkeprøver|Vença {0} provas de força
 Tilbage fra de døde|De volta dos mortos
 Saml {0} dødsmærker|Junte {0} marcas da morte
+Saml et dødsmærke|Junte uma marca da morte
 Dødsporten|O Portal da Morte
 Dødsport: {0}|Portal da morte: {0}
 Dødsporte|Portais da morte

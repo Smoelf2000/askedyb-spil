@@ -1,6 +1,6 @@
 /* Askedyb: alt indhold og al balance. Tal kan ændres her uden at røre resten. */
 'use strict';
-/* Spillets navn, som det står på forsiden og i slutningen. Skiftes det, så ret også index.html, en.js, app/ og flyt.js (gamle koder skal stadig kunne læses). De tekniske navne askedyb2 bliver */
+/* Spillets navn, som det står på forsiden og i slutningen. Skiftes det, så ret også index.html, en.js, og app/. De tekniske navne askedyb2 bliver */
 const SPILNAVN='DREADKNELL';
 /* ---------- Temaer (farver på afgrund, ild og sten) ---------- */
 const THEMES={

@@ -529,7 +529,7 @@ Spillet gemmer selv. Du kan stoppe når som helst.|El juego se guarda solo. Pued
 Nyt|Nuevo
 Grafik|Gráficos
 Automatisk|Automático
-Mellem|Medio
+Mellem|Media
 Flydende|Fluido
 Balance|Equilibrado
 Flot|Bonito
@@ -2004,6 +2004,7 @@ Høje fald|Grandes caídas
 Fæld {0} bosser|Derrota a {0} jefes
 Tårnfald|Cae la torre
 Fæld {0} forskellige kæmper|Derrota a {0} gigantes distintos
+Fæld en kæmpe|Derrota a un gigante
 Uden at trække vejret|Sin tomar aliento
 Nå en kæde på {0} slag|Alcanza una cadena de {0} golpes
 Alle på én gang|Todos a la vez
@@ -2012,8 +2013,10 @@ Det så jeg komme|Lo vi venir
 Lav {0} perfekte parader|Haz {0} paradas perfectas
 Ikke en skramme|Ni un rasguño
 Fæld {0} bosser uden at blive ramt|Derrota a {0} jefes sin recibir un golpe
+Fæld en boss uden at blive ramt|Derrota a un jefe sin recibir un golpe
 På et hængende hår|Por un pelo
 Fæld {0} bosser med under en tiendedel af dit liv tilbage|Derrota a {0} jefes con menos de un décimo de tu vida
+Fæld en boss med under en tiendedel af dit liv tilbage|Derrota a un jefe con menos de un décimo de tu vida
 Nogen har muret en dør til|Alguien ha tapiado una puerta
 Find {0} skjulte rum|Encuentra {0} salas ocultas
 Svaret er nej|La respuesta es no
@@ -2034,16 +2037,19 @@ Den korte vej ned|El atajo hacia abajo
 Skub {0} fjender ud over kanten|Tira a {0} enemigos por el borde
 Det holder nok|Seguro que aguanta
 Lad en bro falde under dine fjender {0} gange|Haz caer un puente bajo tus enemigos {0} veces
+Lad en bro falde under dine fjender|Haz caer un puente bajo tus enemigos
 Løst murværk|Mampostería suelta
 Vælt {0} søjler og mure|Derriba {0} pilares y muros
 Husundersøgelse|Registro domiciliario
 Smadr {0} krukker, kasser og tønder|Rompe {0} vasijas, cajas y barriles
 Den orange stråle|El rayo naranja
 Saml {0} legendariske ting op|Recoge {0} objetos legendarios
+Saml en legendarisk ting op|Recoge un objeto legendario
 Det passer sammen|Van a juego
 Bær fire dele af samme sæt|Lleva cuatro piezas del mismo conjunto
 Rigtigt stavet|Bien escrito
 Lav {0} runeord|Crea {0} palabras rúnicas
+Lav et runeord|Crea una palabra rúnica
 Slidte ambolte|Yunques gastados
 Forstærk udstyr {0} gange|Refuerza equipo {0} veces
 Det rasler|Tintinea
@@ -2054,12 +2060,14 @@ Ingen efterlades|Nadie se queda atrás
 Red {0} folk til lejren|Rescata a {0} personas para el campamento
 Ikke alene længere|Ya no hay soledad
 Find {0} følgesvende|Encuentra a {0} compañeros
+Find en følgesvend|Encuentra a un compañero
 Småting er også ting|Lo pequeño también cuenta
 Klar {0} sideopgaver|Completa {0} misiones secundarias
 Tavshed|Silencio
 Hør Stemmen holde op|Oye callar a la Voz
 Hver sin dag|Día a día
 Klar dagens prøve {0} gange|Supera la prueba del día {0} veces
+Klar dagens prøve|Supera la prueba del día
 Flere liv|Más de una vida
 Hav {0} helte på niveau 10|Lleva a {0} héroes al nivel 10
 Den, der læser|Quien lee, sabe
@@ -2919,34 +2927,11 @@ Din helt, fortælleren, folkene i lejren og de store fjender taler engelsk. Teks
 Telefonens egen stemme læser, mens du spiller.|La voz de tu teléfono lee mientras juegas.
 Sæt dig. Jeg fortæller, mens du slås.|Siéntate. Yo cuento mientras tú luchas.
 Udmattet!|¡Agotado!
-Flyt helte|Mover héroes
-Send herfra|Enviar desde aquí
-Hent hertil|Traer aquí
-Kode|Código
-Kopiér koden, åbn spillet det nye sted, og vælg Hent hertil.|Copia el código, abre el juego en el sitio nuevo y elige Traer aquí.
-Kopiér koden|Copiar el código
-Her er ingen helte endnu.|Aún no hay héroes aquí.
-Vælg de helte, der skal hentes.|Elige los héroes que quieres traer.
-Erstatter din på niveau {0}|Reemplaza al tuyo de nivel {0}
-Hent heltene|Traer los héroes
 Fortryd|Deshacer
-Sæt koden fra det andet sted ind her.|Pega aquí el código del otro sitio.
-Sæt ind|Pegar
-Brug koden|Usar el código
-Koden er kopieret|El código está copiado
-Hold fingeren på koden, og vælg Kopiér|Mantén el dedo sobre el código y elige Copiar
-Hold fingeren på feltet, og vælg Sæt ind|Mantén el dedo sobre el campo y elige Pegar
-Heltene kunne ikke gemmes på telefonen|No se pudieron guardar los héroes en el teléfono
-Koden kunne ikke læses. Kopiér den igen, og tag det hele med|No se pudo leer el código. Cópialo otra vez, entero
-Slutningen af koden mangler. Kopiér den igen, og tag det hele med|Falta el final del código. Cópialo otra vez, entero
-Det ligner ikke en kode fra DREADKNELL|Eso no parece un código de DREADKNELL
-Der er ingen helte i koden|No hay ningún héroe en el código
-Helten er fra en nyere udgave af spillet. Luk spillet helt, og åbn det igen|El héroe es de una versión más nueva del juego. Cierra el juego del todo y vuelve a abrirlo
 Gør til app|Convertir en app
 1. Tryk på Del i Safari. Den kan ligge under de tre prikker.|1. Toca Compartir en Safari. Puede estar en los tres puntos.
 2. Vælg Føj til hjemmeskærm, og tryk Tilføj.|2. Elige Añadir a pantalla de inicio (o Agregar a inicio) y confirma.
 3. Åbn DREADKNELL fra det nye ikon.|3. Abre DREADKNELL desde el nuevo icono.
-Appen har sine egne helte. Flyt dem med Flyt helte.|La app tiene sus propios héroes. Muévelos con Mover héroes.
 Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADKNELL fra det nye ikon.|Abre el menú del navegador y elige Añadir a pantalla de inicio o Instalar app. Luego abre DREADKNELL desde el nuevo icono.
 Ny|Nuevo
 af Pigcraft,|de Pigcraft,
@@ -3670,7 +3655,6 @@ Fortryd sletningen|Deshacer el borrado
 Helten er slettet|El héroe se ha borrado
 Helten kunne ikke slettes|No se pudo borrar el héroe
 Der er plads til otte helte. Slet en for at lave en ny.|Hay sitio para ocho héroes. Borra uno para crear otro.
-Der er plads til otte helte|Hay sitio para ocho héroes
 Historien er klaret|La historia está completa
 Navn|Nombre
 Skriv navn|Escribe un nombre
@@ -4018,6 +4002,7 @@ Prøvet og bestået|Puesto a prueba
 Bestå {0} styrkeprøver|Supera {0} pruebas de fuerza
 Tilbage fra de døde|De vuelta de entre los muertos
 Saml {0} dødsmærker|Reúne {0} marcas de muerte
+Saml et dødsmærke|Reúne una marca de muerte
 Dødsporten|La Puerta de la Muerte
 Dødsport: {0}|Puerta de la muerte: {0}
 Dødsporte|Puertas de la muerte

@@ -1,6 +1,6 @@
 /* Askedyb: holder spillet flydende. tempo() får tiden mellem to billeder og svarer, når billedet skal være skarpere eller lettere.
    I en tung kamp skrues der ned i små skridt, først på skarpheden, som ses mindst. Når der er ro igen, skrues der op. Tallene står i TEMPO.
-   Nederst: målingen af en stor kamp (Skærm, Mål en stor kamp). */
+   Nederst: målingen af en stor kamp (kun til test, knappen står i hop.js). */
 // trin er dem til Flot. De andre niveauer har deres egne i grafik.js. trin: [grafik (2 flot, 1 mellem, 0 let), skarphed]. tung: så mange millisekunder pr. billede er for meget. ned: billeder i træk, før der skrues ned. op: rolige billeder, før der skrues op
 const TEMPO={trin:[[2,2],[2,1.6],[2,1.25],[1,1.25],[1,1],[0,1]],tung:20,ned:40,op:480,let:17.9,let30:35,fortryd:1200,start:120,loft:40,spar:42};
 const nytTempo=(i=0,trin=TEMPO.trin)=>({trin,i,avg:16.7,s:0,o:0,n:0,vent:1,sidst:-1e9,jaevn:0,fra:i,tag:0});
@@ -12,7 +12,7 @@ function tempo(T,raw,ro,spar){const K=TEMPO;if(raw>=200||raw<=0)return 0;T.n++;T
   if(T.avg>graense){T.o=0;if(++T.s<K.ned)return 0;T.s=0;if(!spar&&!T.tag&&T.jaevn>=90&&T.i-T.fra>=Math.min(3,T.trin.length-1)){T.tag=1;T.i=T.fra;return 1}if(T.i>=T.trin.length-1){if(ro&&!spar&&!T.tag&&T.i&&T.jaevn>=90){T.tag=1;T.i=0;return 1}return 0}if(T.n-T.sidst<K.fortryd)T.vent=Math.min(16,T.vent*2);if(!T.s0||T.n-T.s0>600)T.fra=T.i;T.s0=T.n;T.i++;T.avg=16.7;return 1}
   T.s=0;if(!ro||T.i===0||T.avg>(spar||T.tag?K.let30:K.let))return 0;if(++T.o<K.op*T.vent)return 0;T.o=0;T.sidst=T.n;T.i--;return 1}
 
-/* ---------- Mål en stor kamp ---------- */
+/* ---------- Målingen af en stor kamp ---------- */
 // antal: levende fjender på banen. sek: hvor længe der måles, efter kampen har stået i varm sekunder
 const MAALT={antal:28,varm:3,sek:20,slags:['skel','imp','skel','brute','cult','imp','archer','wraith']};
 // maalVis: resultatet står på skærmen, til man går videre

@@ -8,11 +8,6 @@
   const igen=()=>{for(const t of[60,350,900])setTimeout(()=>{if(W!==(rot?innerHeight:innerWidth)||HT!==(rot?innerWidth:innerHeight)||rot!==(touch&&innerHeight>innerWidth))size()},t)};
   addEventListener('orientationchange',igen);addEventListener('pageshow',igen);document.addEventListener('visibilitychange',()=>{if(!document.hidden)igen()});igen();
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-  // i en almindelig browser viser forsiden, hvordan spillet bliver til en app
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
-  if(!app&&touch){const t=drawTitle;drawTitle=()=>{t();if(FORS.side==='front')$('title').querySelector('.seg').insertAdjacentHTML('beforeend','<button id="appB">Gør til app</button>')};
-    $('title').addEventListener('click',e=>{if(!e.target.closest('#appB'))return;SFX.ui();
-      dialog({title:'Gør til app',ask:1,text:ios?'1. Tryk på Del i Safari. Den kan ligge under de tre prikker.\n2. Vælg Føj til hjemmeskærm, og tryk Tilføj.\n3. Åbn DREADKNELL fra det nye ikon.\nAppen har sine egne helte. Flyt dem med Flyt helte.':'Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADKNELL fra det nye ikon.',opts:[['Luk',()=>title()]]})})}
   /* En ny udgave. En iPhone henter ikke siden igen, når appen kun har ligget i baggrunden, så spillet spørger selv: når det kommer frem igen, og hvert kvarter.
      Er der en nyere, hentes den på telefonen imens, og siden skiftes ud et roligt sted: på forsiden med det samme og ellers i lejren, når hele udgaven er hentet, enten lige når helten kommer hjem, eller når appen kommer frem igen, og ingen har rørt skærmen.
      Aldrig i kamp, i en samtale eller film, i den rolige begyndelse eller med en lånt helt eller testhelt, og højst én gang hvert kvarter for den samme udgave. På forsiden prøves op til fire gange med 20 sekunder imellem, for på et langsomt net kan den gamle forside komme igen (sw.js venter kun 4 sekunder). Helten står i lejren igen bagefter. Prøves med node tools/app-skift.js */

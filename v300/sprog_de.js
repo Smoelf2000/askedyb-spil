@@ -2012,6 +2012,7 @@ Høje fald|Tiefe Stürze
 Fæld {0} bosser|Besiege {0} Bosse
 Tårnfald|Turmsturz
 Fæld {0} forskellige kæmper|Besiege {0} verschiedene Riesen
+Fæld en kæmpe|Besiege einen Riesen
 Uden at trække vejret|Ohne Luft zu holen
 Nå en kæde på {0} slag|Erreiche eine Kette von {0} Schlägen
 Alle på én gang|Alle auf einmal
@@ -2020,8 +2021,10 @@ Det så jeg komme|Das habe ich kommen sehen
 Lav {0} perfekte parader|Pariere {0}-mal perfekt
 Ikke en skramme|Kein Kratzer
 Fæld {0} bosser uden at blive ramt|Besiege {0} Bosse, ohne getroffen zu werden
+Fæld en boss uden at blive ramt|Besiege einen Boss, ohne getroffen zu werden
 På et hængende hår|Um Haaresbreite
 Fæld {0} bosser med under en tiendedel af dit liv tilbage|Besiege {0} Bosse mit weniger als einem Zehntel deines Lebens
+Fæld en boss med under en tiendedel af dit liv tilbage|Besiege einen Boss mit weniger als einem Zehntel deines Lebens
 Nogen har muret en dør til|Jemand hat eine Tür zugemauert
 Find {0} skjulte rum|Finde {0} verborgene Räume
 Svaret er nej|Die Antwort ist nein
@@ -2042,16 +2045,19 @@ Den korte vej ned|Der kurze Weg nach unten
 Skub {0} fjender ud over kanten|Stoße {0} Feinde über die Kante
 Det holder nok|Das hält schon
 Lad en bro falde under dine fjender {0} gange|Lass {0}-mal eine Brücke unter deinen Feinden einstürzen
+Lad en bro falde under dine fjender|Lass eine Brücke unter deinen Feinden einstürzen
 Løst murværk|Loses Mauerwerk
 Vælt {0} søjler og mure|Stürze {0} Säulen und Mauern um
 Husundersøgelse|Hausdurchsuchung
 Smadr {0} krukker, kasser og tønder|Zerschlage {0} Krüge, Kisten und Fässer
 Den orange stråle|Der orangefarbene Strahl
 Saml {0} legendariske ting op|Sammle {0} legendäre Gegenstände ein
+Saml en legendarisk ting op|Sammle einen legendären Gegenstand ein
 Det passer sammen|Das passt zusammen
 Bær fire dele af samme sæt|Trage vier Teile desselben Sets
 Rigtigt stavet|Richtig geschrieben
 Lav {0} runeord|Erschaffe {0} Runenwörter
+Lav et runeord|Erschaffe ein Runenwort
 Slidte ambolte|Abgenutzte Ambosse
 Forstærk udstyr {0} gange|Verstärke {0}-mal Ausrüstung
 Det rasler|Es klimpert
@@ -2062,12 +2068,14 @@ Ingen efterlades|Niemand bleibt zurück
 Red {0} folk til lejren|Rette {0} Leute ins Lager
 Ikke alene længere|Nicht mehr allein
 Find {0} følgesvende|Finde {0} Gefährten
+Find en følgesvend|Finde einen Gefährten
 Småting er også ting|Kleinvieh macht auch Mist
 Klar {0} sideopgaver|Schaffe {0} Nebenquests
 Tavshed|Stille
 Hør Stemmen holde op|Höre, wie die Stimme verstummt
 Hver sin dag|Tag für Tag
 Klar dagens prøve {0} gange|Schaffe {0}-mal die Tagesprüfung
+Klar dagens prøve|Schaffe die Tagesprüfung
 Flere liv|Mehrere Leben
 Hav {0} helte på niveau 10|Bring {0} Helden auf Stufe 10
 Den, der læser|Wer liest, gewinnt
@@ -2927,34 +2935,11 @@ Din helt, fortælleren, folkene i lejren og de store fjender taler engelsk. Teks
 Telefonens egen stemme læser, mens du spiller.|Die Stimme deines Handys liest vor, während du spielst.
 Sæt dig. Jeg fortæller, mens du slås.|Setz dich. Ich erzähle, während du kämpfst.
 Udmattet!|Erschöpft!
-Flyt helte|Helden umziehen
-Send herfra|Von hier senden
-Hent hertil|Hierher holen
-Kode|Code
-Kopiér koden, åbn spillet det nye sted, og vælg Hent hertil.|Kopiere den Code, öffne das Spiel am neuen Ort und wähle Hierher holen.
-Kopiér koden|Code kopieren
-Her er ingen helte endnu.|Hier sind noch keine Helden.
-Vælg de helte, der skal hentes.|Wähle die Helden, die geholt werden sollen.
-Erstatter din på niveau {0}|Ersetzt deinen auf Stufe {0}
-Hent heltene|Helden holen
 Fortryd|Rückgängig
-Sæt koden fra det andet sted ind her.|Füge den Code vom anderen Ort hier ein.
-Sæt ind|Einfügen
-Brug koden|Code verwenden
-Koden er kopieret|Der Code ist kopiert
-Hold fingeren på koden, og vælg Kopiér|Halte den Finger auf den Code und wähle Kopieren
-Hold fingeren på feltet, og vælg Sæt ind|Halte den Finger auf das Feld und wähle Einsetzen
-Heltene kunne ikke gemmes på telefonen|Die Helden konnten auf dem Handy nicht gespeichert werden
-Koden kunne ikke læses. Kopiér den igen, og tag det hele med|Der Code konnte nicht gelesen werden. Kopiere ihn noch einmal, und zwar ganz
-Slutningen af koden mangler. Kopiér den igen, og tag det hele med|Das Ende des Codes fehlt. Kopiere ihn noch einmal, und zwar ganz
-Det ligner ikke en kode fra DREADKNELL|Das sieht nicht nach einem Code aus DREADKNELL aus
-Der er ingen helte i koden|Der Code enthält keine Helden
-Helten er fra en nyere udgave af spillet. Luk spillet helt, og åbn det igen|Der Held stammt aus einer neueren Version des Spiels. Schließ das Spiel ganz und öffne es wieder
 Gør til app|Als App ablegen
 1. Tryk på Del i Safari. Den kan ligge under de tre prikker.|1. Tippe in Safari auf Teilen. Es kann unter den drei Punkten liegen.
 2. Vælg Føj til hjemmeskærm, og tryk Tilføj.|2. Wähle Zum Home-Bildschirm und tippe auf Hinzufügen.
 3. Åbn DREADKNELL fra det nye ikon.|3. Öffne DREADKNELL über das neue Symbol.
-Appen har sine egne helte. Flyt dem med Flyt helte.|Die App hat ihre eigenen Helden. Zieh sie mit Helden umziehen um.
 Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADKNELL fra det nye ikon.|Öffne das Menü des Browsers und wähle Zum Startbildschirm hinzufügen oder App installieren. Öffne DREADKNELL dann über das neue Symbol.
 Ny|Neu
 af Pigcraft,|von Pigcraft,
@@ -3678,7 +3663,6 @@ Fortryd sletningen|Löschen rückgängig machen
 Helten er slettet|Der Held ist gelöscht
 Helten kunne ikke slettes|Der Held konnte nicht gelöscht werden
 Der er plads til otte helte. Slet en for at lave en ny.|Es ist Platz für acht Helden. Lösche einen, um einen neuen zu machen.
-Der er plads til otte helte|Es ist Platz für acht Helden
 Historien er klaret|Die Geschichte ist geschafft
 Navn|Name
 Skriv navn|Namen schreiben
@@ -4026,6 +4010,7 @@ Prøvet og bestået|Geprüft und bestanden
 Bestå {0} styrkeprøver|Bestehe {0} Kraftproben
 Tilbage fra de døde|Zurück von den Toten
 Saml {0} dødsmærker|Sammle {0} Todesmale
+Saml et dødsmærke|Sammle ein Todesmal
 Dødsporten|Das Todestor
 Dødsport: {0}|Todestor: {0}
 Dødsporte|Todestore

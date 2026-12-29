@@ -13,5 +13,3 @@ body.rot.stor .screen:not(#landkort){--sl:calc(env(safe-area-inset-top)/var(--z)
 #title,.h4 #title{padding:0;--px:calc(18px + max(var(--sl),var(--sr)));--py:calc(12px + max(var(--st),var(--sb)))}
 #film .u{padding-bottom:var(--sb)}.stor #film .o{padding-top:var(--st)}
 #filmX{padding:0 calc(16px + var(--sr)) 0 16px}
-/* Gør til app står under sprogvalget, så teksten ikke går ind over helten */
-#title #appB{position:absolute;top:100%;right:0;white-space:nowrap}

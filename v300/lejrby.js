@@ -141,7 +141,7 @@ function broendSvar(q){const B=LEJRBY.brand,f=fund('dyb')||0;let n=f;while(n<B.t
   const g=B.trin[n-1];H.gold+=g;findUd('spor','broend');(H.look=H.look||{}).spor='broend';fund('dyb',n);
   SFX.torden(1);shake=Math.max(shake,9);ring(q.x,q.y,3.2,[1,.3,.06],0xff5010,1,.9);
   for(let i=0;i<16;i++)later(i*.11,()=>{if(H!==h||G.area!=='camp')return;burst(q,5,['#ffd24a','#ffe9a0','#f0a020'],2.4,60);if(i%3===0)SFX.gold()},1);
-  later(.5,()=>{if(H===h)toast(`+${g} guld`,'','#ffd75e')},1);sig(2.6);later(2.6,()=>{if(H===h)lookNy()},1);return true}
+  later(.5,()=>{if(H===h)toast(`+${fmt(g)} guld`,'','#ffd75e')},1);sig(2.6);later(2.6,()=>{if(H===h)lookNy()},1);return true}
 /* der gemmes, når man holder en pause, og ikke for hver mønt */
 HOOK.push((t,d)=>{if(broendGem>0&&(t==='build'||t==='tick'&&(broendGem-=d)<=0)){broendGem=0;if(H)persist()}});
 /* portklokken: alle ser op, og en af dem brokker sig */

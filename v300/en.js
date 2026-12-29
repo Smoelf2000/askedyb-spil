@@ -2038,6 +2038,7 @@ Høje fald|Tall falls
 Fæld {0} bosser|Defeat {0} bosses
 Tårnfald|Towerfall
 Fæld {0} forskellige kæmper|Defeat {0} different giants
+Fæld en kæmpe|Defeat a giant
 Uden at trække vejret|Without drawing breath
 Nå en kæde på {0} slag|Reach a chain of {0} hits
 Alle på én gang|All at once
@@ -2046,8 +2047,10 @@ Det så jeg komme|I saw that coming
 Lav {0} perfekte parader|Make {0} perfect parries
 Ikke en skramme|Not a scratch
 Fæld {0} bosser uden at blive ramt|Defeat {0} bosses without being hit
+Fæld en boss uden at blive ramt|Defeat a boss without being hit
 På et hængende hår|By a hair
 Fæld {0} bosser med under en tiendedel af dit liv tilbage|Defeat {0} bosses with less than a tenth of your life left
+Fæld en boss med under en tiendedel af dit liv tilbage|Defeat a boss with less than a tenth of your life left
 Nogen har muret en dør til|Someone has walled up a door
 Find {0} skjulte rum|Find {0} hidden rooms
 Svaret er nej|The answer is no
@@ -2068,16 +2071,19 @@ Den korte vej ned|The short way down
 Skub {0} fjender ud over kanten|Push {0} enemies over the edge
 Det holder nok|It will probably hold
 Lad en bro falde under dine fjender {0} gange|Let a bridge fall beneath your enemies {0} times
+Lad en bro falde under dine fjender|Let a bridge fall beneath your enemies
 Løst murværk|Loose masonry
 Vælt {0} søjler og mure|Topple {0} pillars and walls
 Husundersøgelse|House search
 Smadr {0} krukker, kasser og tønder|Smash {0} jars, crates and barrels
 Den orange stråle|The orange beam
 Saml {0} legendariske ting op|Pick up {0} legendary items
+Saml en legendarisk ting op|Pick up a legendary item
 Det passer sammen|It goes together
 Bær fire dele af samme sæt|Wear four pieces of the same set
 Rigtigt stavet|Correctly spelled
 Lav {0} runeord|Make {0} rune words
+Lav et runeord|Make a rune word
 Slidte ambolte|Worn anvils
 Forstærk udstyr {0} gange|Strengthen gear {0} times
 Det rasler|It jingles
@@ -2088,12 +2094,14 @@ Ingen efterlades|Nobody left behind
 Red {0} folk til lejren|Rescue {0} people for the camp
 Ikke alene længere|Not alone any more
 Find {0} følgesvende|Find {0} companions
+Find en følgesvend|Find a companion
 Småting er også ting|Small things are things too
 Klar {0} sideopgaver|Complete {0} side quests
 Tavshed|Silence
 Hør Stemmen holde op|Hear the Voice stop
 Hver sin dag|A day at a time
 Klar dagens prøve {0} gange|Clear the daily trial {0} times
+Klar dagens prøve|Clear the daily trial
 Flere liv|More lives
 Hav {0} helte på niveau 10|Have {0} heroes at level 10
 Den, der læser|The one who reads
@@ -2954,34 +2962,11 @@ Din helt, fortælleren, folkene i lejren og de store fjender taler engelsk. Teks
 Telefonens egen stemme læser, mens du spiller.|Your phone's own voice reads while you play.
 Sæt dig. Jeg fortæller, mens du slås.|Sit down. I will tell the story while you fight.
 Udmattet!|Worn out!
-Flyt helte|Move heroes
-Send herfra|Send from here
-Hent hertil|Bring here
-Kode|Code
-Kopiér koden, åbn spillet det nye sted, og vælg Hent hertil.|Copy the code, open the game in the new place and choose Bring here.
-Kopiér koden|Copy the code
-Her er ingen helte endnu.|There are no heroes here yet.
-Vælg de helte, der skal hentes.|Choose the heroes to bring.
-Erstatter din på niveau {0}|Replaces yours at level {0}
-Hent heltene|Bring the heroes
 Fortryd|Undo
-Sæt koden fra det andet sted ind her.|Paste the code from the other place here.
-Sæt ind|Paste
-Brug koden|Use the code
-Koden er kopieret|The code is copied
-Hold fingeren på koden, og vælg Kopiér|Hold your finger on the code and choose Copy
-Hold fingeren på feltet, og vælg Sæt ind|Hold your finger on the field and choose Paste
-Heltene kunne ikke gemmes på telefonen|The heroes could not be saved on this phone
-Koden kunne ikke læses. Kopiér den igen, og tag det hele med|The code could not be read. Copy it again and take all of it
-Slutningen af koden mangler. Kopiér den igen, og tag det hele med|The end of the code is missing. Copy it again and take all of it
-Det ligner ikke en kode fra DREADKNELL|That does not look like a code from DREADKNELL
-Der er ingen helte i koden|There are no heroes in the code
-Helten er fra en nyere udgave af spillet. Luk spillet helt, og åbn det igen|The hero is from a newer version of the game. Close the game completely and open it again
 Gør til app|Make it an app
 1. Tryk på Del i Safari. Den kan ligge under de tre prikker.|1. Tap Share in Safari. It may be under the three dots.
 2. Vælg Føj til hjemmeskærm, og tryk Tilføj.|2. Choose Add to Home Screen, then tap Add.
 3. Åbn DREADKNELL fra det nye ikon.|3. Open DREADKNELL from the new icon.
-Appen har sine egne helte. Flyt dem med Flyt helte.|The app has its own heroes. Move them with Move heroes.
 Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADKNELL fra det nye ikon.|Open the browser menu and choose Add to Home screen or Install app. Then open DREADKNELL from the new icon.
 Ny|New
 af Pigcraft,|by Pigcraft,
@@ -3714,7 +3699,6 @@ Fortryd sletningen|Undo the deletion
 Helten er slettet|The hero is deleted
 Helten kunne ikke slettes|The hero could not be deleted
 Der er plads til otte helte. Slet en for at lave en ny.|There is room for eight heroes. Delete one to make a new one.
-Der er plads til otte helte|There is room for eight heroes
 Historien er klaret|The story is done
 Navn|Name
 Skriv navn|Write a name
@@ -4062,6 +4046,7 @@ Prøvet og bestået|Tried and Proven
 Bestå {0} styrkeprøver|Pass {0} trials of strength
 Tilbage fra de døde|Back from the Dead
 Saml {0} dødsmærker|Collect {0} death marks
+Saml et dødsmærke|Collect a death mark
 Dødsporten|The Death Gate
 Dødsport: {0}|Death Gate: {0}
 Dødsporte|Death Gates

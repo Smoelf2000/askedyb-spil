@@ -41,4 +41,4 @@ if(typeof KNAP!=='undefined'){
   const uiF=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='fri'){SFX.ui();if(friStart())closeAll();return true}if(d.do==='fristop'){SFX.ui();friStop();draw();return true}return uiF?uiF(b,d):false};
   $('fri').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();SFX.ui();friStop();last={}});
   const hudF=hud;hud=function(){hudF();set('fri',friNu?clock(friTid()):'',v=>{const b=$('fri');b.hidden=!v;b.firstChild.textContent=v?'Hjem om '+v:'';beskedPlads()});
-    if(friNu)set('friM',$('maal').offsetHeight,beskedPlads)}}   // teksten om opgaven kan få en linje mere, mens der tælles
+    if(friNu||$('lines').children.length)set('friM',$('maal').offsetHeight+(document.body.classList.contains('hvor')?'h':''),beskedPlads)}}   // teksten om opgaven kan få en linje mere, mens der tælles

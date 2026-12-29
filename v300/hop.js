@@ -349,8 +349,20 @@ async function opBegynd(){if(OPTAG.til)return;persist();audio();const m0=askedyb
 const optHOp=window.testOpt;window.testOpt=()=>'<button class="btn" data-do="optag">Test: optag trailer</button>'+(optHOp?optHOp():'');
 const uiHOp=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='optag'){SFX.ui();opVindue();return true}if(d.do==='opbegynd'){opBegynd();return true}if(d.do==='opluk'){opSkaerm('',0);return true}return uiHOp?uiHOp(b,d):false};
 
+/* ---------- Målere, genveje og Gør til app ----------
+   Det, der stod i spillets egne menuer, men ikke hører til hos spilleren. Handlingerne ligger, hvor de altid har ligget: tempo.js måler, tips.js åbner prøvebanen, og laer.js åbner alt. Her er kun knapperne, så de er væk, til koden er tastet, og helt væk i App Store-udgaven.
+   Måleren og målingen gælder den rigtige helt. "Åbn alt nu" gemmes på den. */
+window.testMaaler=()=>!hopLaast();
+window.testBane=()=>hopLaast()?'':`<button data-bane="mere" class="${baneM?'on':''}">${baneM?'Mindre':'Mere'}</button>${baneM?`<button data-bane="pots">Krukker</button><button data-bane="god" class="${G.god?'on':''}">Udødelig</button><button data-bane="free" class="${G.free?'on':''}">Frie evner</button><button data-bane="maal">Mål en stor kamp</button>`:''}`;
+const optHM2=window.testOpt;window.testOpt=()=>(optHM2?optHM2():'')+`${G.safe?'<button class="btn alt" data-do="maal">Mål en stor kamp</button><button class="btn alt" data-do="bane">Prøvebanen</button>':''}${H.aab&&!iHop()?'<button class="btn alt" data-do="aabnalt">Åbn alt nu</button>':''}<button class="tog${DB.opt.fps?' on':''}" data-tog="fps" role="switch" aria-checked="${!!DB.opt.fps}">Vis billeder i sekundet<i></i></button>${DB.maal?`<p class="hint">Sidste måling: ${maalTekst(DB.maal)}</p>`:''}`;
+/* webudgaven kan lægges på hjemmeskærmen. Knappen står på forsiden i en almindelig browser, når koden er tastet, og aldrig på Claude-linket (UDGNR) */
+if(typeof drawTitle==='function'){const app=navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1,tegn=drawTitle;
+  if(!app&&touch&&UDGAVE&&!window.UDGNR){drawTitle=()=>{tegn();if(FORS.side==='front'&&!hopLaast())$('title').querySelector('.seg').insertAdjacentHTML('beforeend','<button id="appB" style="position:absolute;top:100%;right:0;margin-top:6px;white-space:nowrap">Gør til app</button>')};
+    $('title').addEventListener('click',e=>{if(!e.target.closest('#appB'))return;SFX.ui();
+      dialog({title:'Gør til app',ask:1,text:ios?'1. Tryk på Del i Safari. Den kan ligge under de tre prikker.\n2. Vælg Føj til hjemmeskærm, og tryk Tilføj.\n3. Åbn DREADKNELL fra det nye ikon.':'Åbn browserens menu, og vælg Føj til startskærm eller Installer app. Åbn så DREADKNELL fra det nye ikon.',opts:[['Luk',()=>title()]]})})}}
+
 /* ---------- Indgangen ----------
-   Står til sidst, så "Skjul testknapperne" kommer nederst på siden. Telefonen husker, at koden er tastet, til man selv skjuler knapperne igen. Det ligger for sig selv i telefonens lager og følger hverken med helten, skyen eller flyttekoden.
+   Står til sidst, så "Skjul testknapperne" kommer nederst på siden. Telefonen husker, at koden er tastet, til man selv skjuler knapperne igen. Det ligger for sig selv i telefonens lager og følger hverken med helten eller skyen.
    Koden kan læses i filen. Den holder andre fra at falde over knapperne og er ikke en rigtig lås. */
 const HOPLAAS={kode:'666',hold:5000,rand:18,max:8,gem:'askedyb-test'};
 let hopTast='',hopFejl=0;
@@ -366,7 +378,7 @@ function hopLaasVindue(){show('way');const aaben=!hopLaast();
     <div style="display:grid;grid-template-columns:repeat(3,84px);gap:7px">${[1,2,3,4,5,6,7,8,9,'ok',0,'slet'].map(t=>`<button class="btn alt" style="margin:0;min-height:46px;padding:0;font-size:var(--t4)" data-hoplaas="${t}"${t==='slet'?' aria-label="Slet tal"':''}>${t==='slet'?'←':t==='ok'?'OK':t}</button>`).join('')}</div></div>`}</div>`}
 /* Indstillinger åbner på den side, man sidst så, og det må ikke være testsiden, når der ingen helt er i gang, eller når knapperne er skjult */
 function hopFaneVaek(){if(typeof optFane!=='undefined'&&optFane==='test')optFane='spil'}
-function hopSkjul(){hopFaneVaek();store.slet(HOPLAAS.gem);hopUdoed=0;hopGrad=null;hopDnu='';DOGNK.time=hopDtid}
+function hopSkjul(){if(G.area==='bane'){G.god=G.free=0;baneM=false}hopFaneVaek();store.slet(HOPLAAS.gem);hopUdoed=0;hopGrad=null;hopDnu='';DOGNK.time=hopDtid}
 function hopLaasTryk(t){SFX.ui();if(t==='luk')return title();if(t==='skjul'){hopSkjul();return title()}
   if(t==='slet')hopTast=hopTast.slice(0,-1);else if(t!=='ok'){hopFejl=0;if(hopTast.length<HOPLAAS.max)hopTast+=t}
   else if(hopTast){if(hopTast===HOPLAAS.kode){store.put(HOPLAAS.gem,'1');SFX.lvl()}else hopFejl=1;hopTast=''}hopLaasVindue()}

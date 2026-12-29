@@ -2,7 +2,7 @@
    Dag 1 til 6 er guld i faste trin, ens på alle niveauer. Dag 7 er en god ting, men kun når alle syv dage er taget i streg. Bagefter begynder det forfra.
    En glemt dag: den dags pose er tabt, og man rykker én dag tilbage for hver dag, man var væk. Så giver dag 7 kun en jævn ting. Er man helt tilbage på dag 1, begynder en ny, ren uge.
    DB.ravn  {d: dagens nummer, da den sidste pose blev taget, n: hvilken pose det var (1 til 7), glip: 1 når en dag er glemt i denne uge}. Én for hele spillet og ikke én pr. helt, ellers kunne guldet hentes fem gange. Guldet og tingen følger den helt, der tager posen.
-            Den gemmes i samme skrivning som guldet, følger med i skyen (cloud.js), i koden til en anden telefon (flyt.js) og mellem to åbne sider (andenSide i save.js), hvor den nyeste altid vinder (ravnNyest)
+            Den gemmes i samme skrivning som guldet, følger med i skyen (cloud.js) og mellem to åbne sider (andenSide i save.js), hvor den nyeste altid vinder (ravnNyest)
    G.ravn   det, man ser: st 'ind' flyver ind, 'sid' venter, 'ud' flyver væk, 'vaek' er der ikke. ravn3d.js tegner den. Ingen vinduer, og posen bliver hængende, hvis tasken er fuld.
    Prøves i tools/t-ravn.js og node tools/ravn.js. Testknappen står i hop.js */
 const RAVNE={sted:[20.92,22.4],guld:[50,100,150,250,400,600],   // faste beløb på dag 1 til 6, ens på alle niveauer. Det er undtagelsen fra reglen om gaveGuld

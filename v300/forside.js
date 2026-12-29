@@ -53,7 +53,7 @@ const SIDER={
   front(){const har=!H.proeve;return`<h1 class="logo" data-tr>${SPILNAVN}</h1>
     <div class="fbund">${har?`<div class="fhelt"><b data-tr>${esc(heltNavn())}</b><p>${linjen(tilstand(H))}</p></div>`:''}
     <div class="fvalg">${har?`<button class="btn" id="play" data-f="spil">Fortsæt</button>`:`<button class="btn" id="play" data-f="ny">Ny helt</button>`}</div>
-    <div class="fmenu">${har?'<button data-f="ny">Ny helt</button><button data-f="helte">Mine helte</button>':'<button data-f="flyt">Flyt helte</button>'}<button data-f="indst">Indstillinger</button>${har||!FORS.fortryd?'':'<button data-f="fortryd">Fortryd sletningen</button>'}</div>${window.koebForside?koebForside():''}</div>${UDGAVE?`<small class="udg">${udgTekst()}</small>`:''}${sprogKnap()}`},
+    <div class="fmenu">${har?'<button data-f="ny">Ny helt</button><button data-f="helte">Mine helte</button>':''}<button data-f="indst">Indstillinger</button>${har||!FORS.fortryd?'':'<button data-f="fortryd">Fortryd sletningen</button>'}</div>${window.koebForside?koebForside():''}</div>${UDGAVE?`<small class="udg">${udgTekst()}</small>`:''}${sprogKnap()}`},
   helte(){const L=FORS.liste,b=spalte();
     return`${fHoved('Mine helte')}<div class="fmin"><div class="fhelt"><b data-tr>${esc(heltNavn())}</b>${FORS.besked?`<p class="bes">${FORS.besked}</p>`:`<p>${linjen(tilstand(H))}</p>`}</div>
     <div class="fvalg"><button class="btn" data-f="spil">Fortsæt</button></div><div class="fmenu"><button data-f="omdoeb">${H.navn?'Skift navn':'Giv navn'}</button><button data-f="slet"${FORS.sikker?' class="fare"':''}>${FORS.sikker?'Slet helt? Tryk igen':'Slet'}</button>${FORS.fortryd?'<button data-f="fortryd">Fortryd</button>':''}</div></div>
@@ -69,7 +69,7 @@ $('title').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   const f=d.f;if(!f)return;if(f!=='slet')FORS.sikker=0;
   if(f==='spil'||f==='begynd'){SFX.lvl();return begin()}SFX.ui();if(f!=='fortryd'&&f!=='slet')FORS.fortryd=0,FORS.besked='';
   if(f==='front')title();else if(f==='helte')tilHelte();else if(f==='ny')tilNy();
-  else if(f==='indst')aabnIndst();else if(f==='sprog')sprogVindue('front');else if(f==='koeb')koebVindue('front');else if(f==='flyt')aabnFlyt('ind');
+  else if(f==='indst')aabnIndst();else if(f==='sprog')sprogVindue('front');else if(f==='koeb')koebVindue('front');
   else if(f==='forrige'||f==='naeste'){const K=Object.keys(CLS);tilNy(K[(K.indexOf(H.cls)+(f==='naeste'?1:K.length-1))%K.length])}
   else if(f==='tern'){H.navn=forslag(H.navn);drawTitle()}
   else if(f==='navn')skriv(H.navn,n=>{H.navn=n;drawTitle()});
