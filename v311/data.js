@@ -338,6 +338,7 @@ const BAL={
   champ:{fra:2,p:.28,per:.012,loft:22,xp:3.5},      // chance for udvalgte fjender og deres erfaring
   xpDrop:{per:.2,min:.06,max:1.15},                // erfaring falder, når helten er højere end banen
   slag:[{mul:.75,t:.78,w:.7},{mul:.75,t:.78,w:.7},{mul:1.35,t:1,w:1.9,arc:.35,reach:.2,kb:1.5,big:1}],slagTid:.7,ram:.16, // tre slag i træk: skade, tid, vægt. Det tredje er tungt. ram: hvor tidligt i slaget det rammer
+  foerst:{vaagen:9,sover:4,efter:.8},   // slaaFoerst i game.js: så tæt på en vågen og en sovende fjende slår knappen i stedet for at tale (felter), og så længe efter den sidste (sekunder)
   husk:.3,dobbelt:.45,                              // så længe huskes et tryk, der kom lidt for tidligt. dobbelt: så længe efter blinker knappen ikke, hvis man trykker en gang til
   vakl:{t:.6,ro:1.6,el:1.7,boss:2.6,bossRo:9,aaben:1.25}, // vaklen, ro bagefter, udvalgtes ekstra ro, bossens åbning og skaden i den
   weight:{spin:.5,proj:.8,leap:2,nova:1.8,cone:2.8,charge:2.2,zone:.2,rain:1.6,chain:.7,summon:.4},

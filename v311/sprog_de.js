@@ -898,6 +898,12 @@ Din gemte helt er fundet|Dein gespeicherter Held wurde gefunden
 En {0} på niveau {1} ligger gemt fra sidst.|Vom letzten Mal ist noch ein Held gespeichert: {0}, Stufe {1}.
 Hent den|Laden
 Behold den nye|Den neuen behalten
+Hvilken helt vil du beholde?|Welchen Helden willst du behalten?
+Helten er spillet på to enheder. Vælg den, du vil beholde.|Dieser Held wurde auf zwei Geräten gespielt. Wähle, welchen du behalten willst.
+På denne enhed|Auf diesem Gerät
+På den anden enhed|Auf dem anderen Gerät
+Behold den her|Diesen behalten
+Brug den anden|Den anderen nehmen
 Købmand|Händlerin
 Smed|Schmied
 Henrettet|Hingerichtet

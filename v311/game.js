@@ -371,6 +371,9 @@ function hands(dt){
   if(!G.safe){if(held.hit)attack();for(let i=0;i<3;i++)if(held['s'+i])evne(i)}
 }
 const held={},joy={id:null,x:0,y:0,dx:0,dy:0},mouse={on:0,x:0,y:0};
+/* Slagknappen slår altid, når der er fjender: en vågen tæt på, en sovende lige ved siden af eller en vågen boss. Så venter folk, vejstenen og alt andet, man kan røre ved, og lidt længere endnu, så et hurtigt slag efter den sidste fjende ikke åbner en samtale */
+function slaaFoerst(dt){const p=G.p,F=BAL.foerst;if(G.safe)return false;
+  if(G.boss&&G.boss.awake&&G.boss.hp>0||G.foes.some(e=>{if(!(e.hp>0)||e.passive||e.friend||e.born>0)return false;const d=dist(e,p);return e.awake?d<F.vaagen:d<F.sover&&los(e,p)}))G.foerstT=F.efter;else if(G.foerstT>0)G.foerstT-=dt;return G.foerstT>0}
 function update(dt){
   const p=G.p;G.t+=dt;H.time+=dt;ev('tick',dt);if(G.mode!=='play'||G.p!==p)return;if(G.acts.length){runActs(dt);if(G.p!==p)return}   // gik helten gennem en port, er resten af billedet det nye steds. p er stadig den gamle helt, der stod ved porten
   for(const k of['cd','dashCd','potCd','guardCd','ulT','hurt','atk','cast'])p[k]=Math.max(0,p[k]-dt);for(const k in p.cds)p.cds[k]=Math.max(0,p.cds[k]-dt);
@@ -420,6 +423,7 @@ function update(dt){
   G.use=null;if(G.safe){let b=1.5;for(const n of G.npcs){const d=dist(n,p);if(d<b){b=d;G.use=n}if(d<3&&!n.hund&&!(n.mv>.05))n.a=Math.atan2(p.y-n.y,p.x-n.x)}if(G.way&&dist(G.way,p)<1.5&&dist(G.way,p)<b)G.use={way:1,n:'Vejstenen',sub:'Vælg, hvor du vil hen'};if(G.pletter)pletBrug()}else{for(const n of G.npcs)if(dist(n,p)<1.5&&n.act)G.use=n;if(!G.use&&G.way&&dist(G.way,p)<1.6&&!G.foes.some(e=>e.awake&&dist(e,p)<8))G.use={way:1,n:'Vejstenen',sub:'Rejs til et andet sted'}}
   if(G.fiskS&&(!G.use||p.fisk))fiskBrug();   // fiskeri.js
   if(!G.use)koebBrug();   // koeb.js
+  if(slaaFoerst(dt)&&!(G.use&&G.use.fisk))G.use=null;   // fiskeriet har sin egen regel om fjender
   if(G.exit&&!p.dead){if(G.exit.wait>0)G.exit.wait-=dt;else if(dist(G.exit,p)<.75)leave()}
   for(const f of G.fx){f.l-=dt;if(f.ring||f.bolt||f.stjerne||f.lyn)continue;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;f.vz-=330*dt;if(f.z<0){f.z=0;f.vx*=.5;f.vy*=.5;f.vz=0}}G.fx=G.fx.filter(f=>f.l>0);
   for(const t of G.txt){t.l-=dt*1.15;t.z+=dt*(.5+t.l*1.2)}G.txt=G.txt.filter(t=>t.l>0);

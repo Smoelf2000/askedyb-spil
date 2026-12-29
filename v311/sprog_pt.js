@@ -891,6 +891,12 @@ Din gemte helt er fundet|O seu herói salvo foi encontrado
 En {0} på niveau {1} ligger gemt fra sidst.|Há um herói salvo da última vez: {0}, nível {1}.
 Hent den|Carregar
 Behold den nye|Ficar com o novo
+Hvilken helt vil du beholde?|Qual herói você quer manter?
+Helten er spillet på to enheder. Vælg den, du vil beholde.|Este herói foi jogado em dois aparelhos. Escolha qual você quer manter.
+På denne enhed|Neste aparelho
+På den anden enhed|No outro aparelho
+Behold den her|Manter este
+Brug den anden|Usar o outro
 Købmand|Mercadora
 Smed|Ferreiro
 Henrettet|Executado

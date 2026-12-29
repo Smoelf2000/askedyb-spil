@@ -890,6 +890,12 @@ Din gemte helt er fundet|Se ha encontrado tu héroe guardado
 En {0} på niveau {1} ligger gemt fra sidst.|Hay un héroe guardado de la última vez: {0}, nivel {1}.
 Hent den|Cargarlo
 Behold den nye|Quedarme con el nuevo
+Hvilken helt vil du beholde?|¿Qué héroe quieres conservar?
+Helten er spillet på to enheder. Vælg den, du vil beholde.|Este héroe se ha jugado en dos dispositivos. Elige cuál quieres conservar.
+På denne enhed|En este dispositivo
+På den anden enhed|En el otro dispositivo
+Behold den her|Conservar este
+Brug den anden|Usar el otro
 Købmand|Mercader
 Smed|Herrero
 Henrettet|Ejecutado

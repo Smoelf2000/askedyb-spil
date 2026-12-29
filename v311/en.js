@@ -889,6 +889,12 @@ Din gemte helt er fundet|Your saved hero was found
 En {0} på niveau {1} ligger gemt fra sidst.|A {0} at level {1} was saved last time.
 Hent den|Load it
 Behold den nye|Keep the new one
+Hvilken helt vil du beholde?|Which hero do you want to keep?
+Helten er spillet på to enheder. Vælg den, du vil beholde.|This hero was played on two devices. Choose the one to keep.
+På denne enhed|On this device
+På den anden enhed|On the other device
+Behold den her|Keep this one
+Brug den anden|Use the other one
 Købmand|Merchant
 Smed|Smith
 Henrettet|Executed
