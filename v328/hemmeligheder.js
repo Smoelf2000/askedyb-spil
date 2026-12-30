@@ -67,7 +67,7 @@ HOOK.push((t,d)=>{if(!H||G.area==='bane'||G.area==='start')return;
   if(t==='chest'&&!d.skjult&&R()<HEMM.kort.kiste*fundK(d.lv||G.lv))faaKort();if(t==='chest'&&d.skjult)spill(d,'hemrum')});
 
 /* ---------- Samlingen under Opgaver ---------- */
-const fane0=window.questTab;window.questTab=()=>{if(opgFane!=='side')return fane0();const h=hem(),K=Object.keys(SJAELDNE),k={};for(const a of h.kort)k[a]=(k[a]||0)+1;
+const fane0=window.questTab;window.questTab=()=>{if(opgFane!=='side'||opgVis==='hos'&&!rolig())return fane0();const h=hem(),K=Object.keys(SJAELDNE),k={};for(const a of h.kort)k[a]=(k[a]||0)+1;
   return fane0().replace(/<\/section>\s*$/,'')+`<h3>Hemmeligheder</h3><ul class="ql"><li><b>Skjulte rum</b><span>${h.rum} fundet</span></li><li><b>Gåder</b><span>${h.gaader} løst</span></li><li><b>Skatte</b><span>${h.skatte} gravet op</span></li></ul>
   ${h.kort.length?`<h3>Skattekort</h3><ul class="ql">${Object.keys(k).map(a=>`<li><b>${esc(AREAS[a].n)}</b><span>${k[a]>1?k[a]+' kort. ':''}Krydset står på det lille kort, når du er der</span></li>`).join('')}</ul>`:''}
   <h3>Sjældne væsner</h3><p class="hint">${Object.keys(h.sjael).length} af ${K.length} fældet</p><ul class="ql">${K.map(i=>h.sjael[i]?`<li><b>${esc(SJAELDNE[i].n)}</b><span>${esc(SJAELDNE[i].ord)}</span></li>`:`<li class="ukendt"><b>???</b><span>${SJAELDNE[i].omr.length?'Set ved '+esc(AREAS[SJAELDNE[i].omr[0]].n)+(SJAELDNE[i].nat?', kun om natten':''):'Bor i noget, der kan gå i stykker'}</span></li>`).join('')}</ul></section>`};

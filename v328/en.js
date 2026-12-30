@@ -1265,9 +1265,6 @@ Farvel|Goodbye
 ædelsten|gem
 en ædelsten|a gem
 et bedre våben|a better weapon
-ringe med klokken|ring the bell
-knuse knebelen|crush the clapper
-Klokken venter på dig.|The bell awaits you.
 Du har ingen opgaver lige nu. Folk med et udråbstegn i lejren har brug for hjælp.|You have no quests right now. People with an exclamation mark in camp need help.
 Lysporten til lejren|Gate of light to camp
 Ned til næste etage|Down to the next floor
@@ -1295,10 +1292,15 @@ Sted: {0}. Belønning: {1}.|Place: {0}. Reward: {1}.
 {0} eliksirer|{0} potions
 Du har reddet {0} fange|You have rescued {0} captive
 Du har reddet {0} fanger|You have rescued {0} captives
-Akt {0}, kapitel {1} af {2}, {3}. Følg den, når du har lyst.|Act {0}, chapter {1} of {2}, {3}. Follow it when you feel like it.
-Historien er slut. Du valgte at {0}.|The story is over. You chose to {0}.
+{0} af {1} kapitler|{0} of {1} chapters
+Akt {0}, kapitel {1}, {2}|Act {0}, chapter {1}, {2}
+Du klarede|You did
+Dit valg|Your choice
+Hjulpet|Helped
+Dem, du har hjulpet|People you have helped
+{0} mangler endnu|{0} more to go
+Når du har klaret en sideopgave, står den, du hjalp, her.|When you finish a side quest, the person you helped appears here.
 Historien|The Story
-Fortalt indtil nu|Told so far
 Sideopgaver|Side Quests
 Tal med {0} i lejren|Talk to {0} in camp
 Tal med {0}|Talk to {0}
@@ -3540,6 +3542,13 @@ Løb ind i lyset. Kun dér er du i sikkerhed|Run into the light. Only there are 
 Løb væk, til den holder op med at snurre|Run away until it stops spinning
 Han dukker op bag dig. Gå ud af ringen, og slå så|He appears behind you. Leave the ring, then strike
 Død munk|Dead Monk
+Hun lander, hvor du står. Gå ud af ringen, og bliv ved med at gå|She lands where you stand. Leave the ring and keep walking
+Gå ud af ringen, og bliv væk, til frosten har bredt sig|Leave the ring and stay away until the frost has spread
+Gå ud af ringen, og bliv ved med at gå. Rødderne følger efter|Leave the ring and keep walking. The roots follow you
+Krusene falder, hvor du står. Bliv ved med at gå|The mugs land where you stand. Keep walking
+Nyklækket unge|Hatchling
+Halds vagt|Hald's Guard
+Stamgæst|Regular
 Fæld dem, den kalder på, først|Slay those it calls first
 Ild og fælder gør ondt, så længe du står i dem|Fire and traps hurt as long as you stand in them
 Gå til siden, når nogen sigter på dig|Step aside when someone aims at you
@@ -6183,4 +6192,113 @@ Helten samler alting op.|Your hero picks up everything.
 Almindeligt og blåt udstyr bliver liggende.|Plain and blue gear is left on the ground.
 Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Tap the name if you want it anyway. Gold, potions, gems and anything better than your own gear are always picked up.
 Grønne og bedre|Green and better
-Kun sæt og legendariske ting samles op.|Only set and legendary items are picked up.`;
+Kun sæt og legendariske ting samles op.|Only set and legendary items are picked up.
+Harpunjæger|Harpooner
+Kaster harpunen, trækker fjenderne hen til sig og svinger sig selv hen til dem, der ikke kan flyttes.|Throws the harpoon, drags enemies in and swings over to those that will not budge.
+Harpunen|The Harpoon
+Kæden|The Chain
+Havet|The Sea
+Harpunkast|Harpoon Throw
+Kast harpunen. Den første, den rammer, bliver trukket hen til dig. Bosser står fast og tager mere skade i stedet.|Throw the harpoon. The first enemy it hits is dragged to you. Bosses stand firm and take more damage instead.
+Fire på linen|Four on the Line
+Harpunen går videre og trækker op til fire fjender med hjem.|The harpoon goes on and drags up to four enemies home.
+Tungt træk|Heavy Haul
+Den, der bliver trukket ind, slår alle omkring dig omkuld.|The one dragged in knocks down everyone around you.
+Entring|Boarding
+Sæt harpunen fast, og sving dig hen til fjenden. Alle, hvor du lander, bliver ramt.|Hook the harpoon and swing over to the enemy. Everyone where you land is hit.
+Fra dæk til dæk|Deck to Deck
+Du kan svinge dig tre gange i træk.|You can swing three times in a row.
+Ryd dækket|Clear the Deck
+Når du lander, bliver alle slynget væk, og du tager mindre skade i tre sekunder.|When you land, everyone is flung away, and you take less damage for three seconds.
+Kædesving|Chain Swing
+Sving harpunen i kæden hele vejen rundt om dig.|Swing the harpoon on its chain all the way around you.
+Malstrøm|Maelstrom
+Alle, kæden rammer, bliver trukket helt ind til dig.|Everyone the chain hits is dragged right in to you.
+Lang kæde|Long Chain
+Kæden når længere ud og går rundt to gange.|The chain reaches further and goes around twice.
+Gennemstik|Run Through
+Et langt stød, der går gennem alle på række.|A long thrust that goes through everyone in a line.
+Naglet fast|Nailed Down
+De, der bliver ramt, sidder fast et øjeblik.|Those hit are stuck for a moment.
+Gennembrud|Breakthrough
+Du følger selv med stødet og kommer ud på den anden side.|You follow the thrust and come out on the other side.
+Modhager|Barbs
+Hvalfangeren|The Whaler
+Et enkelt, tungt kast. Jo mere liv fjenden har tilbage, jo hårdere rammer det. Linen bliver siddende og river i såret.|A single heavy throw. The more life the enemy has left, the harder it hits. The line stays in and tears at the wound.
+Slæbelinen|Tow Line
+Fjenden kan ikke komme væk fra dig, så længe linen sidder, og den river dobbelt så hårdt.|The enemy cannot get away from you while the line holds, and it tears twice as hard.
+Fangstens ret|Right of Catch
+Fælder du fjenden, mens linen sidder, er kastet klar igen, og du heles.|If you kill the enemy while the line holds, the throw is ready again and you are healed.
+Stærke arme|Strong Arms
++4 % skade og +8 % kritisk skade pr. rang.|+4% damage and +8% critical damage per rank.
+Ankerslag|Anchor Drop
+Et anker falder ned. Det trækker fjenderne ind under sig, før det rammer.|An anchor drops from above. It drags enemies in beneath it before it lands.
+For anker|At Anchor
+Ankeret bliver stående i fire sekunder og holder fjenderne fast i kæder.|The anchor stays for four seconds and holds enemies in chains.
+Hiv op|Heave Ho
+Du river ankeret hjem til dig, og alle på vejen kommer med.|You wrench the anchor back to you, and everyone in its way comes along.
+Bølgebrud|Breaker
+En bølge ruller frem, skubber fjenderne foran sig og gør dem langsomme.|A wave rolls forward, pushes enemies ahead of it and slows them.
+Tre dønninger|Three Swells
+Tre bølger efter hinanden.|Three waves, one after another.
+Tilbageløb|Undertow
+Bølgen løber tilbage og tager fjenderne med hen til dig.|The wave runs back and brings the enemies to you.
+Søben|Sea Legs
++2 % fart og +3 % angrebsfart pr. rang.|+2% speed and +3% attack speed per rank.
+Saltet hud|Salted Skin
+Blod i vandet|Blood in the Water
+Vandet farves rødt, og hajerne kommer. I seks sekunder bider de i fjenderne i blodet.|The water turns red, and the sharks come. For six seconds they bite the enemies in the blood.
+Flere finner|More Fins
+To hajer bider på samme tid.|Two sharks bite at the same time.
+Rødt hav|Red Sea
+Blodet følger med dig, og hvert bid heler dig lidt.|The blood follows you, and every bite heals you a little.
+Rusten harpun|Rusty Harpoon
+Hvalharpun|Whaling Harpoon
+Dybets harpun|Harpoon of the Deep
+Stram line|Taut Line
+Hold linen stram foran dig. Den, der slår, bliver rykket omkuld og trukket helt hen til dig, også skytter.|Hold the line taut in front of you. Whoever strikes is yanked off their feet and dragged right to you, archers too.
+Dybets kæber|Jaws of the Deep
+Et hvirvlende dyb åbner sig under fjenderne og trækker dem ind mod midten. Så smækker kæberne sammen, to gange.|A swirling deep opens beneath the enemies and drags them to the middle. Then the jaws snap shut, twice.
+Hvaldræber|Whale Slayer
+Få, tunge stød mod de største|Few, heavy thrusts at the biggest
+Gå efter den største først. Dine stød er bedst mod bosser og fjender med meget liv.|Go for the biggest first. Your thrusts are best against bosses and enemies with a lot of life.
+Storvildt|Big Game
+Du gør 12 % mere skade mod bosser og tunge fjender, og op til 15 % mere mod dem, der har meget liv tilbage.|You deal 12% more damage to bosses and heavy enemies, and up to 15% more to those with a lot of life left.
+Skade mod store fjender|Damage to big enemies
+Hjertestik|Heartpiercer
+Du samler alle kræfter i ét stød. Det rammer kun den første, men endnu hårdere, hvis det er en boss eller en tung fjende.|You put all your strength into one thrust. It only hits the first enemy, but even harder if it is a boss or a heavy enemy.
+Den hvide hval|The White Whale
+Den hvide hval følger dig i otte sekunder. Den bryder op af jorden dér, hvor der er flest fjender.|The white whale follows you for eight seconds. It breaks out of the ground where the enemies are thickest.
+Sørøver|Pirate
+Fart og kæder midt i flokken|Speed and chains amid the pack
+Træk hele flokken ind, og bliv i bevægelse. Jo flere du får fat i, jo hurtigere bliver du.|Drag the whole pack in and keep moving. The more you catch, the faster you get.
+Medvind|Tailwind
+Hver fjende, du trækker til dig, giver 4 % hurtigere slag og 2 % mere fart i fire sekunder, op til otte gange.|Every enemy you drag in gives 4% faster attacks and 2% more speed for four seconds, up to eight times.
+Angrebsfart, otte gange|Attack speed, eight times
+Entrehager|Grappling Hooks
+Otte hager flyver ud på én gang og trækker fjenderne ind til dig. Så slår du dem alle.|Eight hooks fly out at once and drag the enemies in to you. Then you strike them all.
+Storm om bord|Storm Aboard
+Kæden går rundt om dig i otte sekunder, mens du løber hurtigere. Hagerne bliver ved med at trække nye fjender ind.|The chain whirls around you for eight seconds while you run faster. The hooks keep dragging in new enemies.
+Harpunen trækker op til fire fjender med hjem, og hver af dem slår alle omkring dig omkuld.|The harpoon drags up to four enemies home, and each of them knocks down everyone around you.
+Du kan svinge dig tre gange i træk, og hver gang bliver alle slynget væk.|You can swing three times in a row, and each time everyone is flung away.
+Den lange kæde går rundt to gange og trækker alle ind til dig.|The long chain goes around twice and drags everyone in to you.
+Du følger med stødet, og de, der bliver ramt, sidder fast.|You follow the thrust, and those hit are stuck.
+Fjenden kan ikke komme væk, og fælder du den, er kastet klar igen.|The enemy cannot get away, and if you kill it, the throw is ready again.
+Ankeret holder fjenderne fast, og til sidst river du det hjem med dem alle.|The anchor holds the enemies, and at the end you wrench it home with all of them.
+Tre bølger, og hver af dem løber tilbage med fjenderne.|Three waves, and each of them runs back with the enemies.
+Blodet følger med dig, og to hajer bider på samme tid.|The blood follows you, and two sharks bite at the same time.
+Har du trukket en fjende ind, flyver harpunen selv ud efter den næste.|Once you have dragged an enemy in, the harpoon flies out after the next one by itself.
+Når du lander, trækker linen alle i nærheden med hen til dig.|When you land, the line drags everyone nearby to you.
+Dør en fjende i blodet, bider hajen straks igen.|If an enemy dies in the blood, the shark bites again at once.
+Der falder et anker mere lige bagefter.|Another anchor falls right after.
+Den, der aldrig slipper|The One That Never Lets Go
+Støvler fra det døde skib|Boots from the Dead Ship
+Hajtand på en snor|Shark Tooth on a String
+Kaptajnens frakke|The Captain's Coat
+Fanget!|Caught!
+Alle evner er åbne|All skills are unlocked
+Evner på højere rang|Skills at higher rank
+Vælg mellem de to veje|Choose between the two paths
+Vejens evne og ultimative|The path's skill and ultimate
+Test: Harpunjægeren|Test: the Harpooner
+Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|The first hero for part 2. The figure is borrowed until the real one is made. You play with a test hero, and nothing is saved. You land by a pack that stands still until you strike.`;
