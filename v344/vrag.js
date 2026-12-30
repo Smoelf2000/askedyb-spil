@@ -69,7 +69,7 @@ del2Med(()=>{
   STREJF.land.vragkyst={gaar:['vk_mand','druknet'],par:['vk_mand','druknet'],ved:/^(vk_|Q_spant)/,rejs:1};
   GAVELYS.vragkyst={hpp:3};
   if(typeof AFTRYK!=='undefined')AFTRYK.land.vragkyst='sand';if(typeof SLIDR!=='undefined')SLIDR.farve.vragkyst=[.3,.28,.22];   // skærmens filer er ikke med i prøverne
-  if(typeof LKFARVE!=='undefined')LKFARVE.vragkyst=[[146,142,112],[118,120,98],[186,174,138],[104,96,80],[66,104,86]];
+  if(typeof LKFARVE!=='undefined')Object.assign(LKFARVE,{vragkyst:[[146,142,112],[118,120,98],[186,174,138],[104,96,80],[66,104,86]],hval:[[112,66,60],[134,82,72],[168,130,116],[86,44,42],[70,86,84]],flaaden:[[98,80,60],[120,98,72],[150,132,108],[70,58,46],[58,96,90]]});
   if(typeof KORTV!=='undefined'){KORTV.sted.vragkyst=[1740,770];KORTV.klar.vragkyst=190}
 });
 
@@ -114,9 +114,12 @@ HOOK.push((t,d)=>{if(!H||!G)return;
   for(const e of G.foes){const k=e.T.vk;if(!k||e.hp<=0)continue;
     if(k==='anker')e.vkFast=vkHer()&&G.vkT.fase!==''||!vkHer()&&e.wind>0;
     else if(k==='lygte'&&!e.vkVist){if(e.vkSkjul===undefined){e.vkSkjul=G.area!=='kaempe'&&!e.el&&!e.hjaelp&&!(e.born>0);if(!e.vkSkjul){e.vkVist=1;continue}}
-      if(dist(e,G.p)<VKF.lys||e.hurt>0){e.vkVist=1;e.usyn=0;e.awake=true;e.stun=.35;SFX.roar&&SFX.roar();burst(e,14,['#ffd890','#ffffff'],3,30);ring(e.x,e.y,1.6,[1,.8,.4],0xffc060,6,.4)}else{e.usyn=1;e.awake=false;e.wind=0}}}});
+      if(dist(e,G.p)<VKF.lys||e.hurt>0)vkVis(e);else{e.usyn=1;e.awake=false;e.wind=0}}}});
+/* lanternefisken viser sig, når man kommer tæt på eller rammer den. Det, der er usynligt, tager ellers ingen skade (fjender.js), og så kunne man skyde på den i det uendelige */
+function vkVis(e){e.vkVist=1;e.usyn=0;e.awake=true;e.stun=.35;SFX.roar&&SFX.roar();burst(e,14,['#ffd890','#ffffff'],3,30);ring(e.x,e.y,1.6,[1,.8,.4],0xffc060,6,.4)}
 /* skallen på vragmanden og ankerkravleren, der sidder fast */
 const hitFoeVk=hitFoe;hitFoe=function(e,mul,fx=0,fy=0,o={}){const k=e.T&&e.T.vk;if(!k)return hitFoeVk(e,mul,fx,fy,o);
+  if(k==='lygte'&&e.vkSkjul&&!e.vkVist&&e.hp>0)vkVis(e);
   if(k==='anker'&&e.vkFast){if(!(e.vkS>G.t)){e.vkS=G.t+1.4;say(e,'Sidder fast','#bfe6ff',17,2.2)}const kx=e.kx,ky=e.ky,h=hitFoeVk(e,mul*VKF.fast,0,0,o);e.kx=kx;e.ky=ky;return h}
   if(k==='skal'&&!e.vkBar){const h=hitFoeVk(e,mul*VKF.skal,fx*.4,fy*.4,o);if(e.hp>0&&e.hp<e.max*VKF.skalTab){e.vkBar=1;e.spd*=VKF.fart;e.sc=(e.sc||1)*.86;e.stun=Math.max(e.stun||0,.5);SFX.crack();burst(e,20,['#6a4a30','#3a2a1c','#a08060'],4,20);say(e,'Skallen er af!','#ffd75e',20,2.6)}return h}
   return hitFoeVk(e,mul,fx,fy,o)};
