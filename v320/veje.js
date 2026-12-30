@@ -74,7 +74,7 @@ const BEGGE={
   bash:{d:'Stødet løber som en bølge gennem jorden, og skjoldet flyver ud og springer mellem fjenderne.'},
   charge:{d:'Tre stormløb lige efter hinanden, og hvert af dem efterlader et spor af ild.'},
   quake:{d:'En lang, brændende revne åbner sig, og jorden ryster tre gange mere, hvor du slog.',m:{mul:3.5}},
-  holy:{d:'Viet jord brænder og heler dig, mens tre sole kredser om dig.',m:{mul:.5}},
+  holy:{d:'Viet jord brænder og heler dig, mens tre sole kredser om dig.',m:{mul:.65}},
   cry:{d:'To riddere af lys rejser sig, og fjenderne stivner, mens du heles for hver af dem.'},
   pillar:{d:'Søjlerne marcherer ud i et kors, og jorden bliver ved med at brænde bag dem.',m:{num:6,area:3,r:1.35,mul:1.9,delay:.3,straale:2.6}},
   ball:{d:'En stor, langsom sol ruller fremad, kaster ildkugler efter fjenderne og springer til sidst i otte mere.',m:{klynge:8,mul:.52,cd:1.5}},
@@ -140,7 +140,7 @@ function vejIgenNy(L=['ult','ev']){const v=vejAf(),N=H.vejNy||[];L=L.filter(k=>k
 /* efter en nulstilling af evnerne er vejens evne der stadig, og den tæller ikke med i de point, man får igen */
 const vejIgen=()=>{if(vejGiv())H.sp--};
 /* der er noget at vælge: en vej, eller en plads til begge former */
-const vejTodo=()=>!!(H&&(H.lvl>=VEJT.vej&&vejeFor().length&&!H.vej||(H.beg||[]).length<begMax()&&C.sk.some(k=>k.valg&&(H.sk[k.id]||0)>=VALGRANG&&!begge(k))));
+const vejMgl=()=>!!(H&&H.lvl>=VEJT.vej&&vejeFor().length&&!H.vej),begMgl=()=>!!(H&&(H.beg||[]).length<begMax()&&C.sk.some(k=>k.valg&&(H.sk[k.id]||0)>=VALGRANG&&!begge(k))),vejTodo=()=>vejMgl()||begMgl();
 /* det næste, der venter: [niveau, navn]. Bruges af linjen med det næste mål */
 const vejKommer=lv=>lv===VEJT.vej&&vejeFor().length?'Vælg din vej':lv===VEJT.evne&&H.vej?'Vejens evne':VEJT.begge.includes(lv)?'Begge former':lv===VEJT.ult&&H.vej?'Vejens ultimative evne':lv===MEST.top?'Mesterpoint':'';
 /* et niveau, der åbner noget, viser det som et kort øverst på skærmen: billedet, navnet og hvad man gør. Det er det samme kort som gaverne (gaveVis i laer_ui.js), så intet standser, og der er intet vindue.

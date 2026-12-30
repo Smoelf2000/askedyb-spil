@@ -109,7 +109,7 @@ function andenSide(){const raw=store.get(SAVED);if(!raw||gemSidst===null||raw===
   if(d.skab)DB.skab={...d.skab,...DB.skab};if(!DB.heroes[DB.last])DB.last=(helteListe()[0]||{}).id||null;
   return bytte}
 /* Godt bytte, der ligger på jorden, når spillet lukkes. Det ligger i tasken næste gang (trygt.js) */
-const jordNu=()=>G.p&&!G.p.dead&&G.area!=='bane'&&!H.hop?[...G.loot||[],...typeof rejseNu==='function'&&rejseNu()?rejse.s.loot:[]].filter(l=>l.item&&!l.got&&(l.item.q>1||l.item.k==='gem')).map(l=>l.item).slice(0,40):[];
+const jordNu=()=>G.p&&!G.p.dead&&G.area!=='bane'&&!H.hop?[...G.loot||[],...typeof rejseNu==='function'&&rejseNu()?rejse.s.loot:[]].filter(l=>l.item&&!l.got&&!springOver(l)&&(l.item.q>1||l.item.k==='gem')).map(l=>l.item).slice(0,40):[];
 function persist(){if(!H||H.laan)return;   // en lånt helt (magt.js) gemmes aldrig
   if(H.proeve||G.mode==='title'){gemDB();return}   // på forsiden er der ikke spillet, så helten bliver ikke nyere end den på en anden telefon. En prøvehelt er slet ikke lavet endnu
   if(andenSide()){if(window.nyereHelt)nyereHelt();return}

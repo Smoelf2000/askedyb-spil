@@ -105,6 +105,7 @@ const IC={
   builds:'<path d="M12 2l10 5-10 5L2 7zM4.300 10.700L12 14.500l7.700-3.800L22 12l-10 5L2 12zM4.300 15.700L12 19.500l7.700-3.800L22 17l-10 5L2 17z"/>',
   bag:'<path d="M8 7a4 4 0 0 1 8 0h3l2 12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2L5 7zm2 0h4a2 2 0 0 0-4 0z"/>',
   tree:'<path d="M12 1l4 5-4 5-4-5zM5 13l3.500 4.500L5 22l-3.500-4.500zM19 13l3.500 4.500L19 22l-3.500-4.500zM11 11h2v3l5 0v2h-5v-1h-2v1H6v-2h5z"/>',
+  valg:'<path d="M2 2.500h8.500L7.700 5.300 12 9.600l4.300-4.300L13.500 2.500H22V11l-2.800-2.800-5.500 5.500V22h-3.400v-8.300L4.800 8.200 2 11z"/>',
   man:'<path d="M12 2a4 4 0 1 1-.1 8zM4 22c0-7 3-10 8-10s8 3 8 10z"/>',
   gear:'<path d="M10 1h4l.6 3 2 1 2.700-1.500 2.800 2.800L20.500 9l1 2 3 .6v4l-3 .6-1 2 1.600 2.700-2.800 2.800-2.700-1.600-2 1L14 24h-4l-.6-3-2-1-2.700 1.600L2 18.800 3.500 16l-1-2-3-.6v-4l3-.6 1-2L2 4.300 4.700 1.500 7.500 3l2-1zM12 8.500a4 4 0 1 0 .1 8z" transform="scale(.92) translate(1 0)"/>',
   map:'<path d="M2 5l6-3 8 3 6-3v17l-6 3-8-3-6 3zm7 0v12l6 2.300V7.300z"/>',
@@ -160,7 +161,7 @@ const CLS={
       {n:'Revnen',d:'Slaget åbner en lang, brændende revne foran dig.',m:{revne:7,mul:2.1}}]},
     {id:'power',b:0,t:1,n:'Tunge slag',ic:'blade',p:{ed:8},d:'+8 % skade pr. rang.'},{id:'rage',b:0,t:2,n:'Kampraseri',ic:'wind',p:{as:5,crit:2},d:'+5 % angrebsfart og +2 % kritisk pr. rang.'},
     {id:'holy',b:1,t:0,n:'Hellig ild',ic:'fire',cost:18,cd:6,use:'zone',r:2.1,dur:4,mul:.42,c:[1,.55,.14],flames:10,follow:1,d:'Flammer brænder omkring dig og følger med.',valg:[
-      {n:'Viet jord',d:'Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den.',m:{follow:0,r:3,dur:7,vier:.022,flames:16,mul:.5}},
+      {n:'Viet jord',d:'Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den. Den er længere om at blive klar igen.',m:{cd:14,cdMin:11,follow:0,r:3,dur:7,vier:.022,flames:16,mul:.5}},
       {n:'Tre sole',d:'Tre kugler af ild kredser om dig og brænder alt, de rører.',m:{sole:3,dur:7,mul:.62}}]},
     {id:'cry',b:1,t:2,n:'Krigsråb',ic:'shout',cost:20,cd:16,use:'buff',dur:9,bf:{ed:30,arm:30,as:10},d:'Mere skade, rustning og fart i 9 sekunder.',valg:[
       {n:'Skrækråb',d:'Fjenderne omkring dig stivner i to sekunder, og du heles for hver af dem.',m:{skraek:2}},

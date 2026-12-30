@@ -446,6 +446,10 @@ Ultimativ|Suprema
 Altid med|Sempre pronta
 Du kan vælge én af de to fra rang {0}. Tryk på dem for at se dem.|Você pode escolher uma das duas a partir do grau {0}. Toque nelas para vê-las.
 Vælg én af de to. Du kan altid skifte.|Escolha uma das duas. Você pode trocar quando quiser.
+{0} valg venter. Tryk på det, der lyser|{0} escolhas esperam. Toque no que brilha
+Vælg en udgave:|Escolha uma versão:
+Du har fået en ny skikkelse|Você tem uma nova forma
+En evne kan få begge former|Uma habilidade pode ter as duas formas
 Koster ikke mana. Ventetid {0} sek., kortere når du parerer|Não custa mana. Recarga {0} s, menor quando você apara
 Fyldes, når du slår, dræber og parerer|Enche quando você acerta, mata e apara
 Åbner på niveau {0}|Libera no nível {0}
@@ -528,7 +532,6 @@ Mål igen|Medir de novo
 Sidste måling: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Última medição: {0} quadros por segundo, {1} no pior momento, {2} engasgos, {3}
 Store kampe: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Grandes lutas: {0} quadros por segundo, {1} no pior momento, {2} engasgos, {3}
 Måler. {0} sekunder igen|Medindo. Faltam {0} segundos
-Rejs hjem til lejren|Voltar ao acampamento
 Spillet gemmer selv. Du kan stoppe når som helst.|O jogo salva sozinho. Você pode parar quando quiser.
 Nyt|Novo
 Grafik|Gráficos
@@ -1333,7 +1336,7 @@ Jorden ryster tre gange mere på det samme sted.|O chão treme mais três vezes 
 Revnen|A fenda
 Slaget åbner en lang, brændende revne foran dig.|O golpe abre uma longa fenda em chamas à sua frente.
 Viet jord|Solo consagrado
-Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den.|O fogo fica no lugar, ocupa mais espaço e cura você enquanto estiver nele.
+Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den. Den er længere om at blive klar igen.|O fogo fica no lugar, ocupa mais espaço e cura você enquanto estiver nele. Demora mais para ficar pronto de novo.
 Tre sole|Três sóis
 Tre kugler af ild kredser om dig og brænder alt, de rører.|Três bolas de fogo giram à sua volta e queimam tudo o que tocam.
 Skrækråb|Grito de terror
@@ -1740,6 +1743,17 @@ Kisten|O baú
 Tasken|A bolsa
 Tag op|Retirar
 Læg i kisten|Pôr no baú
+Vælg flere|Escolher vários
+Vælg alle|Escolher todos
+Annuller|Cancelar
+Ingen valgt|Nada escolhido
+Tag {0} op|Retirar {0}
+Læg {0} i kisten|Pôr {0} no baú
+Der er kun plads til {0} af de {1} valgte|Só há espaço para {0} dos {1} escolhidos
+{0} valgt|Escolhidos: {0}
+Tryk på de ting, du vil flytte.|Toque nos itens que você quer mover.
+Vælg kun ting fra én side ad gangen|Escolha itens de um lado só por vez
+{0} af {1} flyttet|Movidos: {0} de {1}
 6 pladser: {0} guld|6 espaços: {0} de ouro
 Betal {0} guld?|Pagar {0} de ouro?
 Du har {0} af {1} guld|Você tem {0} de {1} de ouro
@@ -4358,8 +4372,6 @@ Du kan tage én af dem.|Você pode levar uma delas.
 Tryk på en ting for at se den.|Toque em um item para vê-lo.
 Sådan ser du ud med den|Assim você fica com ele
 Du har valgt et andet udseende under Karakter. Det skjuler den her, til du vælger det fra.|Você escolheu outra aparência em Personagem. Ela esconde esta até você tirá-la.
-Du kan ikke rejse hjem nu|Você não pode ir para casa agora
-Portalen hviler. Rejser du hjem nu, kommer du ikke tilbage til samme sted.|O portal está descansando. Se for para casa agora, você não volta ao mesmo lugar.
 Ikke midt i en prøve|Não no meio de uma provação
 Ikke, mens ritualet er i gang|Não durante o ritual
 Ikke, mens der er fjender på dig|Não enquanto houver inimigos em cima de você
@@ -5940,9 +5952,6 @@ Brændende fodspor|Pegadas em chamas
 Sidder du fast?|Não consegue sair?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|Em 60 segundos você volta ao acampamento. Você não perde nada, mas não volta ao mesmo lugar.
 Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|Você pode se mover enquanto isso. Se houver combate, a contagem para.
-Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|Leva 60 segundos. Não se mova, nem em combate. Se você se mover, a volta é cancelada.
-Du rejser ikke hjem alligevel|A volta foi cancelada
-Stå stille, mens der tælles ned|Não se mova durante a contagem
 Ja, hjælp mig fri|Sim, me tire daqui
 Stop nedtællingen|Parar a contagem
 Her har du siddet fast|Lugares de onde você não conseguia sair
@@ -6000,4 +6009,11 @@ Jeg solgte engang en sten fra Krystaltinderne. Den sang hele vejen.|Uma vez vend
 Når vinden står rigtigt, kan jeg høre Sangskoven hertil.|Quando o vento ajuda, ouço a Floresta Cantante daqui.
 Der er så stille i Hvidvidden, at man kan høre sneen falde.|Na Vastidão Branca é tão quieto que se ouve a neve cair.
 Klostret sendte brød til kroen i Tågemosen. Nu svarer ingen.|O mosteiro mandava pão para a estalagem do Pântano da Névoa. Agora ninguém responde.
-Mine brødre gik mod Den døde skov. De bad mig ikke vente.|Meus irmãos foram para a Floresta Morta. Disseram para eu não esperar.`};
+Mine brødre gik mod Den døde skov. De bad mig ikke vente.|Meus irmãos foram para a Floresta Morta. Disseram para eu não esperar.
+Saml op|Recolher
+Gule og bedre|Amarelo e melhor
+Helten samler alting op.|Seu herói recolhe tudo.
+Almindeligt og blåt udstyr bliver liggende.|O equipamento comum e o azul ficam no chão.
+Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Toque no nome se quiser o item mesmo assim. Ouro, poções, gemas e tudo que for melhor que o seu equipamento são sempre recolhidos.
+Grønne og bedre|Verde e melhor
+Kun sæt og legendariske ting samles op.|Só itens de conjunto e lendários são recolhidos.`};

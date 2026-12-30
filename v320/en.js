@@ -441,6 +441,10 @@ Ultimativ|Ultimate
 Altid med|Always ready
 Du kan vælge én af de to fra rang {0}. Tryk på dem for at se dem.|You can pick one of the two from rank {0}. Tap them to see them.
 Vælg én af de to. Du kan altid skifte.|Pick one of the two. You can always switch.
+{0} valg venter. Tryk på det, der lyser|{0} choices await. Tap what glows
+Vælg en udgave:|Pick a version:
+Du har fået en ny skikkelse|You have a new form
+En evne kan få begge former|One skill can have both forms
 Koster ikke mana. Ventetid {0} sek., kortere når du parerer|Costs no mana. Cooldown {0} s, shorter when you parry
 Fyldes, når du slår, dræber og parerer|Fills when you hit, kill and parry
 Åbner på niveau {0}|Unlocks at level {0}
@@ -523,7 +527,6 @@ Mål igen|Measure again
 Sidste måling: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Last result: {0} frames per second, {1} at the heaviest, {2} stutters, {3}
 Store kampe: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Big fights: {0} frames per second, {1} at the heaviest, {2} stutters, {3}
 Måler. {0} sekunder igen|Measuring. {0} seconds left
-Rejs hjem til lejren|Travel home to camp
 Spillet gemmer selv. Du kan stoppe når som helst.|The game saves by itself. You can stop at any time.
 Nyt|New
 Grafik|Graphics
@@ -1331,7 +1334,7 @@ Jorden ryster tre gange mere på det samme sted.|The ground shakes three more ti
 Revnen|The Rift
 Slaget åbner en lang, brændende revne foran dig.|The blow opens a long, burning rift in front of you.
 Viet jord|Consecrated Ground
-Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den.|The fire stays in place, covers more ground and heals you while you stand in it.
+Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den. Den er længere om at blive klar igen.|The fire stays in place, covers more ground and heals you while you stand in it. It takes longer to be ready again.
 Tre sole|Three Suns
 Tre kugler af ild kredser om dig og brænder alt, de rører.|Three balls of fire circle you and burn everything they touch.
 Skrækråb|Cry of Terror
@@ -1773,6 +1776,17 @@ Kisten|The chest
 Tasken|The bag
 Tag op|Take out
 Læg i kisten|Put in the chest
+Vælg flere|Select several
+Vælg alle|Select all
+Annuller|Cancel
+Ingen valgt|Nothing selected
+Tag {0} op|Take out {0}
+Læg {0} i kisten|Put {0} in the chest
+Der er kun plads til {0} af de {1} valgte|Only room for {0} of the {1} selected
+{0} valgt|{0} selected
+Tryk på de ting, du vil flytte.|Tap the items you want to move.
+Vælg kun ting fra én side ad gangen|Select items from one side at a time
+{0} af {1} flyttet|{0} of {1} moved
 6 pladser: {0} guld|6 slots: {0} gold
 Betal {0} guld?|Pay {0} gold?
 Du har {0} af {1} guld|You have {0} of {1} gold
@@ -4401,8 +4415,6 @@ Du kan tage én af dem.|You can take one of them.
 Tryk på en ting for at se den.|Tap an item to see it.
 Sådan ser du ud med den|How you look with it
 Du har valgt et andet udseende under Karakter. Det skjuler den her, til du vælger det fra.|You have chosen another look under Character. It hides this one until you turn it off.
-Du kan ikke rejse hjem nu|You cannot travel home now
-Portalen hviler. Rejser du hjem nu, kommer du ikke tilbage til samme sted.|The portal is resting. If you travel home now, you will not return to the same spot.
 Ikke midt i en prøve|Not in the middle of a trial
 Ikke, mens ritualet er i gang|Not while the ritual is going on
 Ikke, mens der er fjender på dig|Not while enemies are on you
@@ -6061,9 +6073,6 @@ Slå dem til under Spil, Grafik|Turn them on under Game, Graphics
 Sidder du fast?|Stuck?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|In 60 seconds the hero returns to camp. You lose nothing, but you will not come back to the same spot.
 Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|You can move around meanwhile. If there is fighting, the countdown stops.
-Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|It takes 60 seconds. Stand still, even in combat. If you move, it stops.
-Du rejser ikke hjem alligevel|You are not travelling home after all
-Stå stille, mens der tælles ned|Stand still during the countdown
 Ja, hjælp mig fri|Yes, get me out
 Stop nedtællingen|Stop the countdown
 Her har du siddet fast|Places where you got stuck
@@ -6157,4 +6166,11 @@ Der bliver ikke trukket penge.|No money is taken.
 Spørg en forælder|Ask a parent
 Ingen forbindelse|No connection
 Fæld én fjende|Defeat one enemy
-Så når testhelten niveau 10|Then the test hero reaches level 10`;
+Så når testhelten niveau 10|Then the test hero reaches level 10
+Saml op|Pick up
+Gule og bedre|Yellow and better
+Helten samler alting op.|Your hero picks up everything.
+Almindeligt og blåt udstyr bliver liggende.|Plain and blue gear is left on the ground.
+Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Tap the name if you want it anyway. Gold, potions, gems and anything better than your own gear are always picked up.
+Grønne og bedre|Green and better
+Kun sæt og legendariske ting samles op.|Only set and legendary items are picked up.`;

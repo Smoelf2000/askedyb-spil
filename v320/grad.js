@@ -4,13 +4,13 @@
    Det er noget andet end rejserne i late.js (Første rejse, Mareridt, Askens dom), som lægges oven i. Alle tal står i GRAD.
    liv, skade, fart: fjendernes, ganget på. sent: så stor en del af skaden er væk på de sidste niveauer (GRADR.sent: fra og til), hvor fjenderne ellers vokser fra en helt uden det bedste udstyr. slag: tiden mellem deres slag. loft: så stor en del af heltens liv ét slag højst tager. held, erf: bedre bytte og mere erfaring. mor: flere udvalgte
    flok: flokkenes størrelse. samle: så mange kan højst være vågne om helten på én gang. De andre venter, til der er plads, eller til man går helt hen til dem eller rammer dem. tur: flere eller færre, der må slå på samme tid
-   ro: så stor en del af livet kommer igen hvert sekund, når man ikke er ramt i GRADR.ro sekunder
+   ro: så stor en del af livet kommer igen hvert sekund, når man ikke er ramt i GRADR.ro sekunder, og ingen vågne fjender er nærmere end GRADR.naer. Med roKamp (Iron) er det nok ikke at være ramt
    naade: falder man flere gange samme sted, slår fjenderne så meget mildere dér for hver gang fra den anden, dog aldrig mere end GRADR.naade. På Bone er det kun lidt ad gangen
    helt: en klasse, der har det sværere end de andre på graden, får lidt hjælp dér: skade er det, helten tager, og liv er fjendernes, ganget på. Heksen faldt omkring dobbelt så tit som de andre på Bone (målt med tools/klasser.js)
    boss: {liv, skade, varsel: hvor meget længere varslerne er, pause: hvor meget længere bossen venter mellem angreb} */
 const GRADR={sent:[7,24],ro:6,naade:.5,taet:2.6,naer:9};
 const GRAD={
-  iron:{sug:2,n:'Iron',u:'Nem',d:['Fjender slår mildere','og falder hurtigere'],liv:.65,skade:.42,sent:.5,loft:.3,fart:1,slag:1.15,held:1,erf:1,mor:0,flok:.55,samle:6,tur:-1,ro:.03,naade:.15,boss:{liv:.6,skade:.85,varsel:1.3,pause:1.4},c:[.16,.42,1],tx:'#b9d4f2'},
+  iron:{sug:2,n:'Iron',u:'Nem',d:['Fjender slår mildere','og falder hurtigere'],liv:.65,skade:.42,sent:.5,loft:.3,fart:1,slag:1.15,held:1,erf:1,mor:0,flok:.55,samle:6,tur:-1,ro:.03,roKamp:1,naade:.15,boss:{liv:.6,skade:.85,varsel:1.3,pause:1.4},c:[.16,.42,1],tx:'#b9d4f2'},
   blood:{n:'Blood',u:'Mellem',d:['Sådan er spillet tænkt'],liv:.75,skade:.52,sent:.55,loft:.35,fart:1,slag:1.05,held:1,erf:1,mor:0,flok:.65,samle:7,tur:0,ro:.02,naade:.12,boss:{liv:.75,skade:.85,varsel:1.2,pause:1.25},c:[1,.07,.05],tx:'#ff7a6a'},
   bone:{n:'Bone',u:'Svær',d:['Fjender er langt farligere,','men giver bedre bytte'],liv:.95,skade:.75,sent:.5,loft:.42,fart:1.05,slag:.95,held:1.35,erf:1.15,mor:.05,flok:.8,samle:10,tur:0,ro:.01,naade:.12,helt:{witch:{skade:.8,liv:.9}},boss:{liv:.9,skade:.95,varsel:1.05,pause:1.05},c:[.3,1,.5],tx:'#e9efcf'}};
 const grad=()=>GRAD[H&&!H.laan&&H.grad]||GRAD.blood;
@@ -35,7 +35,7 @@ window.gradVarsel=()=>grad().boss.varsel;window.gradPause=()=>grad().boss.pause;
 /* er der allerede nok vågne om helten, venter resten. De tælles én gang pr. billede */
 let taltT=-1,taltG=null,talt=0;
 window.traengsel=(e,d)=>{if(d<GRADR.taet)return false;if(G.t!==taltT||G!==taltG){taltT=G.t;taltG=G;talt=0;for(const o of G.foes)if(o.awake&&o.hp>0&&!o.passive&&!o.friend&&!o.boss&&dist(o,G.p)<GRADR.naer)talt++}if(talt>=grad().samle)return true;talt++;return false};
-HOOK.push((t,d)=>{const p=G&&G.p;if(t!=='tick'||!p||G.safe||p.dead||!H)return;const r=grad().ro;if(r&&G.t-(p.ramtT??-9)>GRADR.ro)p.hp=Math.min(S.hp,p.hp+S.hp*r*d)});
+HOOK.push((t,d)=>{const p=G&&G.p;if(t!=='tick'||!p||G.safe||p.dead||!H)return;const r=grad().ro;if(r&&G.t-(p.ramtT??-9)>GRADR.ro&&(grad().roKamp||!vaagne(p,GRADR.naer).length))p.hp=Math.min(S.hp,p.hp+S.hp*r*d)});
 const xpG=xpBonus;window.xpBonus=()=>xpG()*grad().erf;
 window.flokXp=()=>1/grad().flok;   // når flokkene er mindre, giver hver lille fjende tilsvarende mere, så helten følger med
 const modsG=floorMods;window.floorMods=(a,f)=>{const o=modsG(a,f);if(a!=='camp'&&a!=='dag'&&a!=='start')o.mor=(o.mor||0)+grad().mor;return o};
