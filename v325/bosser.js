@@ -71,7 +71,8 @@ const bossSig=(e,t)=>{if(t&&typeof tale==='function'&&G.area!=='bane')tale(e.nam
 const bossDef=e=>window.laerBoss&&laerBoss(e)||BOSS[e.k]||BOSS.boss,bossFase=e=>{const F=bossDef(e).faser,h=e.hp/e.max;let f=0;F.forEach((q,i)=>{if(h<=q.ned)f=i});return f};
 /* vælger næste angreb. Aldrig det samme to gange i træk, hvis der er andet at vælge */
 bossPick=function(e,d){const D=bossDef(e),F=D.faser[e.fase||0],n=F.t.length;let k=null;for(let i=0;i<n;i++){const q=F.t[e.n++%n],T=TRAEK[q];if((!T.krav||T.krav(e,d))&&(q!==e.mode||i===n-1)){k=q;break}}
-  k=k||F.t.find(q=>!TRAEK[q].krav)||F.t[0];const T=TRAEK[k],g=G.p;e.mode=k;e.klip=T.klip;e.wm=e.wind=T.v*(window.gradVarsel?gradVarsel():1)*(H.dif>0?BOSS.regler.mareridt:1)*(1-.06*(e.fase||0));e.tele=0;T.start(e,g);ev('varsel',e)};
+  bossAngreb(e,k||F.t.find(q=>!TRAEK[q].krav)||F.t[0])};
+function bossAngreb(e,k){const T=TRAEK[k],g=G.p;e.mode=k;e.klip=T.klip;e.wm=e.wind=T.v*(window.gradVarsel?gradVarsel():1)*(H.dif>0?BOSS.regler.mareridt:1)*(1-.06*(e.fase||0));e.tele=0;T.start(e,g);ev('varsel',e)}
 const strikeFoer=strike;strike=function(e,g,d){if(!e.T.boss)return strikeFoer(e,g,d);const T=TRAEK[e.mode];if(!T)return;e.sw=.2;T.slut(e,g);const D=bossDef(e);e.efter=T.aaben||D.aaben&&D.aaben[e.mode]||0};
 const thinkFoer=think;think=function(e,dt){
   if(!e.T.boss)return thinkFoer(e,dt);

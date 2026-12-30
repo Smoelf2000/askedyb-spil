@@ -1760,6 +1760,9 @@ Læg {0} i kisten|En mettre {0} au coffre
 Der er kun plads til {0} af de {1} valgte|De la place pour {0} seulement, sur {1} choisis
 {0} valgt|Choisis : {0}
 Tryk på de ting, du vil flytte.|Touche les objets que tu veux déplacer.
+Tryk på de ting, du vil sælge.|Touche les objets que tu veux vendre.
+Vælg alle tager ikke det med, der er låst eller bedre end dit eget.|« Tout choisir » laisse de côté ce qui est verrouillé ou meilleur que ton équipement.
+Sælg {0} for {1} guld|En vendre {0} pour {1} or
 Vælg kun ting fra én side ad gangen|Choisis des objets d'un seul côté à la fois
 {0} af {1} flyttet|Déplacés : {0} sur {1}
 6 pladser: {0} guld|6 emplacements : {0} or
@@ -3495,6 +3498,8 @@ Stil dig mellem strålerne, og følg dem rundt|Place-toi entre les rayons et tou
 To af dem er billeder. De falder for ét slag|Deux d'entre eux sont des images. Un seul coup suffit
 Løb ind i lyset. Kun dér er du i sikkerhed|Cours dans la lumière. Ce n'est que là que tu es à l'abri
 Løb væk, til den holder op med at snurre|Fuis jusqu'à ce qu'il cesse de tournoyer
+Han dukker op bag dig. Gå ud af ringen, og slå så|Il surgit derrière toi. Sors du cercle, puis frappe
+Død munk|Moine mort
 Fæld dem, den kalder på, først|Abats d'abord ceux qu'il appelle
 Ild og fælder gør ondt, så længe du står i dem|Le feu et les pièges font mal tant que tu es dedans
 Gå til siden, når nogen sigter på dig|Écarte-toi quand quelqu'un te vise

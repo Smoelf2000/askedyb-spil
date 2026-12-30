@@ -1790,6 +1790,9 @@ Læg {0} i kisten|Put {0} in the chest
 Der er kun plads til {0} af de {1} valgte|Only room for {0} of the {1} selected
 {0} valgt|{0} selected
 Tryk på de ting, du vil flytte.|Tap the items you want to move.
+Tryk på de ting, du vil sælge.|Tap the items you want to sell.
+Vælg alle tager ikke det med, der er låst eller bedre end dit eget.|Select all leaves out what is locked or better than your own.
+Sælg {0} for {1} guld|Sell {0} for {1} gold
 Vælg kun ting fra én side ad gangen|Select items from one side at a time
 {0} af {1} flyttet|{0} of {1} moved
 6 pladser: {0} guld|6 slots: {0} gold
@@ -3535,6 +3538,8 @@ Stil dig mellem strålerne, og følg dem rundt|Stand between the beams and follo
 To af dem er billeder. De falder for ét slag|Two of them are images. They fall to a single blow
 Løb ind i lyset. Kun dér er du i sikkerhed|Run into the light. Only there are you safe
 Løb væk, til den holder op med at snurre|Run away until it stops spinning
+Han dukker op bag dig. Gå ud af ringen, og slå så|He appears behind you. Leave the ring, then strike
+Død munk|Dead Monk
 Fæld dem, den kalder på, først|Slay those it calls first
 Ild og fælder gør ondt, så længe du står i dem|Fire and traps hurt as long as you stand in them
 Gå til siden, når nogen sigter på dig|Step aside when someone aims at you

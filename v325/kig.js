@@ -26,7 +26,7 @@ const kigTing=(i,slot)=>{const u=kigBillede(i,slot),l=H.look||{},skjult=u&&i.k!=
 
 /* ---------- Det, en gæst har med ---------- */
 let udst=null;
-function udstil(o){udst=o;butFane='gaest';sSel=0;$('shop').innerHTML='';show('shop');drawShop()}
+function udstil(o){udst=o;butFane='gaest';bFl=null;sSel=0;$('shop').innerHTML='';show('shop');drawShop()}
 const udstKnap=(o,i)=>o.pris&&H.gold<o.pris?`<button class="btn" disabled>Du mangler ${fmt(o.pris-H.gold)} guld</button>`:!o.paa&&!plads(i)?`<button class="btn" disabled>${i.k==='gem'?'Pungen er fuld':'Tasken er fuld. Sælg noget først'}</button>`:`<button class="btn" data-do="gtag">${o.pris?`Køb for ${fmt(o.pris)} guld`:o.knap}</button>`;
 BUT.gaest=()=>{const o=udst,i=o.L[sSel],s=o.slot&&o.slot[sSel];
   return[`<div class="varer en">${o.L.map((v,n)=>vare(v,n,o.pris||0,'',o.pris?'':'<em class="gratis">Gratis</em>')).join('')}</div>${o.L.length>1?'<p class="hint">Du kan tage én af dem.</p>':''}`,
