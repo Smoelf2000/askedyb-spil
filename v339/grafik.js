@@ -15,15 +15,13 @@ const GRAFIK={fra:1,
 const autoG=()=>!['0','1','2'].includes(String(DB.opt.gfx)),
   /* det, Automatisk er nået til: n er niveauet, loft det højeste, telefonen har kunnet holde til, og til er, hvornår loftet glemmes */
   grafA=()=>{const g=DB.graf;return g&&g.n>=0&&g.n<=2?g:DB.graf={n:GRAFIK.fra,loft:2,til:0}},
-  grafNiveau=()=>autoG()?grafA().n:+DB.opt.gfx,
-  grafDel=k=>{const v=DB.opt[k];return v===undefined?!!GRAFIK.niveau[grafNiveau()][k]:!!v};
+  grafNiveau=()=>sparNu()?0:autoG()?grafA().n:+DB.opt.gfx,   // batterispareren (spar.js) er altid som Flydende
+  grafDel=k=>{const v=DB.opt[k];return v===undefined||sparNu()?!!GRAFIK.niveau[grafNiveau()][k]:!!v};
 /* prøven: skarpheden sættes op til det næste niveaus, mens man spiller videre på sit eget. Holder det i kamp, er der kræfter til at skifte */
 const grafTrin=(n,proev)=>proev&&n<2?[[GRAFIK.niveau[n].trin[0][0],GRAFIK.niveau[n+1].trin[0][1]],...GRAFIK.niveau[n].trin]:GRAFIK.niveau[n].trin;
 const nytMaal=()=>({t:0,tung:0,let:0});
-/* ét billede i kamp. T er tempo.js' tal. 30 jævne billeder i sekundet kan være telefonens strømsparing, og så siger de intet om, hvad den kan.
-   spar: spilleren har selv låst spillet til 30. Så er det 30, der skal holdes, og telefonen har dobbelt så lang tid til hvert billede */
-function grafMaal(M,T,raw,spar){if(raw<=0||raw>200)return;const s=raw/1000;
-  if(spar){M.t+=s;if(T.i/(T.trin.length-1)>=.6||raw>42)M.tung+=s;else if(T.i===0&&raw<38)M.let+=s;return}
+/* ét billede i kamp. T er tempo.js' tal. 30 jævne billeder i sekundet kan være telefonens strømsparing, og så siger de intet om, hvad den kan */
+function grafMaal(M,T,raw){if(raw<=0||raw>200)return;const s=raw/1000;
   if(T.tag){M.t+=s;if(raw>45)M.tung+=s;return}if(T.jaevn>=30)return;
   M.t+=s;if(T.i/(T.trin.length-1)>=.6||raw>30)M.tung+=s;else if(T.i===0&&raw<22)M.let+=s}
 /* dommen: -1 er et niveau ned, 1 et op, 'proev' er at prøve det næste, 'nej' at prøven ikke holdt, og 0 er at blive */
@@ -32,18 +30,17 @@ function grafDom(M,n,loft,proev){const K=GRAFIK.maal;if(M.t<K.tidlig)return 0;co
   if(M.let/M.t>=K.let&&n<loft)return proev?1:'proev';return proev?'nej':0}
 let grafM=nytMaal(),grafP=0,grafRo=0;
 /* kaldes, når man kommer et nyt sted hen. Svaret er 1, når billedet skal stilles om */
-function grafAnkomst(nu=Date.now()){grafRo=0;if(!autoG())return 0;const A=grafA();if(A.loft<2&&nu>A.til){A.loft=2;A.til=0}
+function grafAnkomst(nu=Date.now()){grafRo=0;if(!autoG()||sparNu())return 0;const A=grafA();if(A.loft<2&&nu>A.til){A.loft=2;A.til=0}
   const d=grafDom(grafM,A.n,A.loft,grafP);if(!d){if(grafM.t>=GRAFIK.maal.nok)grafM=nytMaal();return 0}
   grafM=nytMaal();grafP=d==='proev'?1:0;if(d==='nej'||d===-1){if(d===-1)A.n--;A.loft=A.n;A.til=nu+GRAFIK.maal.dage*864e5}else if(d===1)A.n++;return 1}
-function grafTik(T,raw){if(!autoG()||G.mode!=='play'||maalNu||typeof FILM!=='undefined'&&FILM||M3.venter)return;if((grafRo+=raw/1000)<GRAFIK.maal.ro)return;
-  let n=0;for(const e of G.foes||[])if(e.awake&&e.hp>0&&!e.friend&&dist(e,G.p)<GRAFIK.maal.naer)n++;if(n>=GRAFIK.maal.fjender)grafMaal(grafM,T,raw,DB.opt.spar)}
-/* 30 eller 60 billeder i sekundet er to forskellige opgaver for telefonen, så målingen begynder forfra. Niveauet bliver, hvor det er, til den er færdig */
-function grafLaas(){grafM=nytMaal();grafP=0;const A=grafA();A.loft=2;A.til=0}
+function grafTik(T,raw){if(!autoG()||sparNu()||G.mode!=='play'||maalNu||typeof FILM!=='undefined'&&FILM||M3.venter)return;if((grafRo+=raw/1000)<GRAFIK.maal.ro)return;
+  let n=0;for(const e of G.foes||[])if(e.awake&&e.hp>0&&!e.friend&&dist(e,G.p)<GRAFIK.maal.naer)n++;if(n>=GRAFIK.maal.fjender)grafMaal(grafM,T,raw)}
 HOOK.push(t=>{if(t==='enter'&&grafAnkomst()&&typeof grafNy==='function')grafNy()});
 /* spillere fra før v261 beholder det, de har set hele tiden: Flot. Nye begynder på Automatisk */
 function grafFlyt(gammel){const o=DB.opt;if(o.grafV)return;o.grafV=1;if(gammel&&autoG())o.gfx='2';else if(autoG())o.gfx='auto'}
 /* ---------- Siden i menuen ---------- */
-const grafValg=()=>{const nu=autoG()?'auto':String(DB.opt.gfx),k=(id,n,d,x='')=>`<button data-gfx="${id}" class="${nu===id?'on':''}" aria-pressed="${nu===id}"><b>${n}</b><span>${d}</span>${x}</button>`;
-  return`<div class="grafv" role="group" aria-label="Grafik">${k('auto','Automatisk','Måler din telefon og vælger selv',nu==='auto'?`<em><i>Lige nu:</i> <i>${GRAFIK.niveau[grafNiveau()].n}</i></em>`:'')}${GRAFIK.niveau.map((q,i)=>k(String(i),q.n,q.d)).join('')}</div>${Object.keys(GRAFIK.dele).map(k=>`<button class="tog${grafDel(k)?' on':''}" data-graf="${k}" role="switch" aria-checked="${grafDel(k)}">${GRAFIK.dele[k]}<i></i></button>`).join('')}<p class="hint">Fjender og farefelter er lige tydelige på dem alle.</p>`};
+/* mens batterispareren er tændt, bestemmer den, og spillerens eget valg venter */
+const grafValg=()=>{const L=sparNu()?' disabled':'',nu=autoG()?'auto':String(DB.opt.gfx),k=(id,n,d,x='')=>`<button${L} data-gfx="${id}" class="${nu===id?'on':''}" aria-pressed="${nu===id}"><b>${n}</b><span>${d}</span>${x}</button>`;
+  return`<div class="grafv${L?' laast':''}" role="group" aria-label="Grafik">${k('auto','Automatisk','Måler din telefon og vælger selv',nu==='auto'&&!L?`<em><i>Lige nu:</i> <i>${GRAFIK.niveau[grafNiveau()].n}</i></em>`:'')}${GRAFIK.niveau.map((q,i)=>k(String(i),q.n,q.d)).join('')}</div>${Object.keys(GRAFIK.dele).map(k=>`<button${L} class="tog${grafDel(k)?' on':''}" data-graf="${k}" role="switch" aria-checked="${grafDel(k)}">${GRAFIK.dele[k]}<i></i></button>`).join('')}<p class="hint">${L?'Dit eget valg gælder igen, når batterispareren er slukket.':'Fjender og farefelter er lige tydelige på dem alle.'}</p>`};
 /* et nyt valg begynder forfra med det, der hører til niveauet */
 function grafVaelg(k){DB.opt.gfx=k;for(const d of Object.keys(GRAFIK.dele))delete DB.opt[d];grafM=nytMaal();grafP=0}

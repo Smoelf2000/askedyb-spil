@@ -521,7 +521,12 @@ Slå al lyd fra|Mute all sound
 Skærm|Screen
 Vis skadetal|Show damage numbers
 Rystelser|Screen shake
-Spar strøm (30 billeder i sekundet)|Save power (30 frames per second)
+Batterisparer|Battery saver
+Roligere billede og færre effekter. Skærmen hviler, når du holder pause.|Calmer picture and fewer effects. The screen rests when you take a break.
+Tændt, fordi din telefon sparer på strømmen.|On because your phone is saving power.
+Tænder selv, når telefonen sparer på strømmen.|Turns on by itself when the phone is saving power.
+Dit eget valg gælder igen, når batterispareren er slukket.|Your own choice applies again when the battery saver is off.
+Hviler. Tryk for at fortsætte|Resting. Tap to continue
 Kortets størrelse|Map size
 Størst|Largest
 Rute på kortet|Route on the map
@@ -3104,6 +3109,7 @@ Den falske købmand|The false merchant
 Den falske købmand er faldet|The false merchant has fallen
 Varerne var ægte nok|The goods were real enough
 Vibration ved store slag|Vibration on heavy hits
+Holder pause, mens batterispareren er tændt.|Paused while the battery saver is on.
 Vejen til Askeporten|The Road to Ashgate
 Følg vejen op til lejren|Follow the road up to the camp
 Vejen op|The way up
@@ -6302,4 +6308,464 @@ Evner på højere rang|Skills at higher rank
 Vælg mellem de to veje|Choose between the two paths
 Vejens evne og ultimative|The path's skill and ultimate
 Test: Harpunjægeren|Test: the Harpooner
-Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|The first hero for part 2. The figure is borrowed until the real one is made. You play with a test hero, and nothing is saved. You land by a pack that stands still until you strike.`;
+Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|The first hero for part 2. The figure is borrowed until the real one is made. You play with a test hero, and nothing is saved. You land by a pack that stands still until you strike.
+Test: del 2|Test: part 2
+Fortsættelsen af historien, akt for akt. Figurerne er lånt, og stemmerne mangler endnu. Du spiller med en testhelt, og intet bliver gemt.|The next part of the story, act by act. The figures are borrowed, and the voices are still missing. You play with a test hero, and nothing is saved.
+Svaret|The Answer
+Klokkeblomst|Bellflower
+Støvsværmer|Dust Swarm
+Vandbærer|Water Bearer
+Dugkryb|Dew Creeper
+Drømmerest|Remnant of a Dream
+Den sover, til nogen larmer. Så slår den tre slag og ét, og alt i nærheden rejser sig.|It sleeps until someone makes noise. Then it tolls three strokes and one, and everything nearby rises.
+Gå stille forbi, eller fæld den før det fjerde slag. Så når den ikke at kalde.|Walk past quietly, or defeat it before the fourth stroke. Then it never gets to call.
+Små møl, der bærer søvnen rundt på vingerne.|Small moths that carry sleep around on their wings.
+Støvet gør alle tunge i kroppen, også dens egne. Lok de andre ind i skyen.|The dust makes every body heavy, its own kind included. Lure the others into the cloud.
+Den vander haven med det sidste af havet. Den har glemt, at den må sætte krukken fra sig.|It waters the garden with the last of the sea. It has forgotten that it is allowed to put the jar down.
+Slå krukken i stykker, og gå så væk. Alt omkring den begynder at gro.|Break the jar, then step away. Everything around it starts to grow.
+Den drikker dug og bider dem, der træder på bladene.|It drinks dew and bites anyone who treads on the leaves.
+En drøm, som ingen vågnede fra.|A dream that nobody woke from.
+Nattens have|The Garden of Night
+Gå stille. De er lige faldet i søvn.|Walk softly. They have only just fallen asleep.
+Nogen har redt op til flere, end der er kommet.|Someone has made more beds than there are guests.
+Her gemmer den alt det lys, den har slugt.|This is where it hides all the light it has swallowed.
+Det, der gror i stilhed|What Grows in Silence
+Klokken er væk, men den nåede at så noget. Gå ned, hvor havet løb hen.|The bell is gone, but it had time to sow something. Go down where the sea ran off to.
+Søvngængernes lejr|The Sleepwalkers' Camp
+De slog telt. Så lagde de sig et andet sted|They pitched tents. Then they lay down somewhere else
+Modertræet|The Mother Tree
+De andre er groet fra det. Læg øret til stammen|The others grew from it. Put your ear to the trunk
+Dykkerens tårn|The Diver's Tower
+Han byggede nedad. Det var den forkerte vej|He built downwards. It was the wrong way
+Slyngbedet|The Bramble Bed
+Planterne holder fast i den, der sover uroligt|The plants hold on to those who sleep uneasily
+Det dybe rodhul|The Deep Root Hole
+Rødderne har drukket sig vej|The roots have drunk their way through
+Gartnerens vogn|The Gardener's Cart
+Frø, spader og en liste med navne|Seeds, spades and a list of names
+Den stille dam|The Quiet Pond
+Her er ingen klokker. Du må gerne sukke|There are no bells here. You may sigh if you like
+Rodens lomme|The Root's Pocket
+Den druknede vinkælder|The Drowned Wine Cellar
+Under bladene|Beneath the Leaves
+Havdryp|Sea Drip
+Havet drypper fra loftet, og dryppene dækker dine skridt|The sea drips from the ceiling, and the drops cover your footsteps
+Bedet|The Bed
+Række efter række af små senge.|Row upon row of small beds.
+Stien med lygter|The Lantern Path
+Sovesalen|The Dormitory
+Drivhuset|The Greenhouse
+Det store bed|The Great Bed
+Lygtekælderen|The Lantern Cellar
+Alt lys, der er blevet væk, er her.|All the light that ever went missing is here.
+Rodtrappen|The Root Stair
+Den slugte lygte|The Swallowed Lantern
+Vejen er et hul fuldt af hav|The way is a hole full of sea
+Vandet løber væk, når Lodsen er faldet|The water runs off once the Pilot has fallen
+Dugdronningen|The Dew Queen
+Alle dugkryb i haven er hendes børn. Hun kender dem ikke fra hinanden.|Every dew creeper in the garden is her child. She cannot tell them apart.
+Haven sover stadig. Men nu er det kun planterne.|The garden is still asleep. But now it is only the plants.
+Haven, som ingen passer|The garden nobody tends
+Tavs!|Silence!
+De vågner!|They're waking!
+Krukken!|The jar!
+Natsværmeren|The Night Moth
+Gør det ondt? Er det snart forbi?|Does it hurt? Will it be over soon?
+Hvor mange senge? Hvor mange senge? Hvor mange senge?|How many beds? How many beds? How many beds?
+Hvem er du? Hvem er du? Hvem er du?|Who are you? Who are you? Who are you?
+Den henter spørgsmålene ud af munden på dem, der sover. Den har aldrig selv haft et.|It takes the questions out of the mouths of those who sleep. It has never had one of its own.
+Når den slår tre slag og ét, så løb ind i lyset, før det fjerde.|When it tolls three strokes and one, run into the light before the fourth.
+Den Ældste Kande|The Eldest Pitcher
+Den bøjer sig og suger. Alt, der lyser, læner sig ind mod den.|It bends down and sucks. Everything that shines leans in towards it.
+Den slugte sin første lygte, før der var nogen, der tændte dem. Den er stadig sulten.|It swallowed its first lantern before there was anyone to light them. It is still hungry.
+Sluk dens lygter én ad gangen. I mørke tør den ikke lukke låget.|Put out its lanterns one by one. In the dark it dares not close its lid.
+Børnene sover igen. De snorker bare.|The children are sleeping again. Just snoring.
+Du har støv på skuldrene. Det glimter.|There is dust on your shoulders. It glitters.
+Jeg drømte om ingenting i nat. Det var dejligt.|I dreamed about nothing at all last night. It was lovely.
+Alle lygterne i lejren brænder klarere i aften. Er det dig?|All the lanterns in the camp burn brighter tonight. Is that your doing?
+En plante, der spiser lys. Og jeg, der troede, at jeg havde set det hele.|A plant that eats light. And here I thought I had seen everything.
+Hvem er du?|Who are you?
+Tre slag og ét|Three Strokes and One
+Tæt på, langt fra, tæt på. Løb så ind i lyset, før det fjerde slag|Close, far, close. Then run into the light before the fourth stroke
+Alt lys på én gang|All the Light at Once
+Stil dig mellem strålerne, og gå ét skridt til siden|Stand between the beams, then take one step to the side
+Hvert sjette slag drysser støv af vingerne ud foran dig, og fjenderne i skyen bliver langsomme.|Every sixth hit scatters wing dust in front of you, and enemies in the cloud are slowed.
+Vingeskæret|The Wing's Edge
+Det fjerde slag|The Fourth Stroke
+Følehornet|The Antenna
+Den, der høster søvnen|The One That Reaps Sleep
+Støv på strengen|Dust on the String
+Lygten, der blev slugt|The Lantern That Was Swallowed
+Ét|One
+To|Two
+Tre|Three
+En slugt lygte|A swallowed lantern
+Slukket|Out
+Mørkt|Dark
+Lyset beskytter den|The light protects it
+Ja.|Yes.
+Et barn, der sover|A sleeping child
+Er der noget under min seng?|Is there something under my bed?
+Ikke endnu.|Not yet.
+Broder Aske, der sover|Brother Ash, asleep
+Kunne jeg have reddet dem?|Could I have saved them?
+Én af dem.|One of them.
+Den tredje blomst er tom. Der ligger kun lidt blåt støv på bunden.|The third flower is empty. There is only a little blue dust at the bottom.
+Brok, der sover|Brok, asleep
+Sagde min bror noget?|Did my brother say anything?
+Han spurgte, om du levede.|He asked if you were alive.
+Sylve|Sylve
+Støv på læberne|Dust on Their Lips
+Tal med Edda i lejren|Talk to Edda in the camp
+Klokken nåede at så noget, før den forsvandt.|The bell had time to sow something before it vanished.
+Børnene talte i søvne i nat. Alle sammen, på samme tid. De stillede spørgsmål.|The children talked in their sleep last night. All of them, at the same time. They were asking questions.
+I morges havde de blåt støv på læberne. Det har jeg også. Jeg kan ikke huske, hvad jeg spurgte om. Det er det værste ved det.|This morning they had blue dust on their lips. So do I. I can't remember what I asked about. That is the worst of it.
+Spørgsmål, der ikke var til dig|Questions Not Meant for You
+Luk de tre store klokkeblomster i Nattens have|Close the three great bellflowers in the Garden of Night
+Stor klokkeblomst|Great bellflower
+De gemmer på det, lejren spurgte om i søvne.|They hold what the camp asked in its sleep.
+Den kom også til mig i nat. Jeg havde ikke noget at spørge om. Det fik jeg svar på af dig.|It came to me last night too. I had nothing to ask. You had already given me the answer.
+Jeg skulle have hørt det af dig.|I should have heard it from you.
+Gartneren|The Gardener
+Find den, der passer haven|Find the one who tends the garden
+Nogen har redt op til alle dem, der sover.|Someone has made beds for all those who sleep.
+Væk de tre sovende|Wake the three sleepers
+En sovende|A sleeper
+De vågner ikke af sig selv.|They don't wake by themselves.
+De fryser ikke.|They are not cold.
+Jo, de drømmer. Om det, de spurgte om.|Yes, they dream. About what they asked.
+Jeg har tegnet haven, sådan som du fortalte om den. Lygter på række, og en lys plet i midten.|I have drawn the garden the way you described it. Lanterns in rows, and a bright spot in the middle.
+Nede fra jorden ligner det en have. Ser man det oppefra, er det et fyr.|From the ground it looks like a garden. Seen from above, it is a lighthouse.
+Og stjernen over porten, den jeg ikke har givet et navn. Den er blevet større.|And the star above the gate, the one I haven't named. It has grown larger.
+Tænd ilden i Drivhuset, og hold den i gang, til Natsværmeren kommer|Light the fire in the Greenhouse, and keep it burning until the Night Moth comes
+Ildstedet i Drivhuset|The hearth in the Greenhouse
+Et møl kan ikke lade en ild være i fred.|A moth can't leave a fire alone.
+Jeg har talt på klokken hele natten. Tre slag, og så ét. Det er ikke en melodi. Det er en samtale.|I counted the bell all night. Three strokes, then one. It isn't a melody. It is a conversation.
+“Er der nogen?” Tre ord. Det var det første, Lytteren sagde.|“Is anyone there?” Three words. That was the first thing the Listener ever said.
+Og så ét ord til. “Ja.” Den svarer ikke os. Den svarer på et gammelt spørgsmål. Svaret har bare haft lang vej.|And then one more word. “Yes.” It isn't answering us. It is answering an old question. The answer just had a long way to come.
+Fæld Natsværmeren i Det store bed|Defeat the Night Moth in the Great Bed
+Den henter spørgsmålene hos dem, der sover.|It gathers the questions from those who sleep.
+Nogen hos jer spurgte, om der var nogen. Det har ingen andre spurgt mig om.|One of you asked if anyone was there. No one else has ever asked me that.
+Jeg gik med det samme. Der er langt.|I set out at once. It is a long way.
+Den sidste blomst|The Last Flower
+Én blomst står stadig åben. Den venter på ét spørgsmål, og den vil svare sandt.|One flower is still open. It is waiting for one question, and it will answer truthfully.
+Man kan også lukke den.|You can also close it.
+Spørg, hvor langt der er igen|Ask how far there is left to go
+Der går lang tid. Så siger den: “Ikke så langt, som der var.”|A long time passes. Then it says: “Not as far as it was.”
+Blomsten visner, men svaret bliver i dig: +15 % chance for sjældne fund, og dine evner er 6 % hurtigere klar, for altid.|The flower withers, but the answer stays with you: +15% chance of rare finds, and your skills recharge 6% faster, forever.
+Luk blomsten|Close the flower
+Du folder bladene om den, ét ad gangen. Den når at sige det halve af et ord. Så er der mørkt i haven, og for første gang er det bare almindeligt mørke.|You fold the petals around it, one by one. It manages to say half a word. Then the garden is dark, and for the first time it is just ordinary darkness.
+Almindeligt mørke: +8 % skade og +2 liv i sekundet for altid.|Ordinary darkness: +8% damage and +2 life per second forever.
+Klokken var et frø. Den drak havet for at vande noget, der gror under bunden.|The bell was a seed. It drank the sea to water something that grows beneath the bottom.
+Den hører, hvad vi spørger om, når vi sover. Den svarer altid sandt.|It hears what we ask when we sleep. It always answers truthfully.
+Haven er passet af en, der spurgte, hvor mange senge hun skulle rede.|The garden is tended by someone who asked how many beds she should make.
+Set oppefra er haven ikke en have. Den er et fyr.|Seen from above, the garden is not a garden. It is a lighthouse.
+“Er der nogen?” spurgte Lytteren engang. Det her er svaret. Det har haft lang vej.|“Is anyone there?” the Listener once asked. This is the answer. It had a long way to come.
+Det er på vej. Der er langt endnu, men ikke så langt, som der var.|It is on its way. It is still a long way off, but not as far as it was.
+Lys på glas|Light in a Jar
+Der gror svampe dernede, der lyser, også når de er plukket. Skaf mig fire. Så slipper jeg for at købe olie til min lygte, og du slipper for at høre på mig.|There are mushrooms down there that glow, even after they are picked. Get me four. Then I won't have to buy oil for my lantern, and you won't have to listen to me.
+En lyssvamp|A glowing mushroom
+Pluk lyssvampe i Nattens have|Pick glowing mushrooms in the Garden of Night
+De lyser stadig. Den ene lyser ad mig, tror jeg.|They are still glowing. One of them is glowing at me, I think.
+Den tungeste krukke|The Heaviest Jar
+En af vandbærerne er dobbelt så stor som de andre. Den har båret i så lang tid, at krukken er groet fast. Nogen skal tage den af ryggen på den.|One of the water bearers is twice as big as the others. It has carried for so long that the jar has grown fast. Someone has to take it off its back.
+Den, der aldrig satte fra sig|The One That Never Put It Down
+Ler. Bare brændt ler. Jeg troede, at det var noget særligt. Det var det måske også.|Clay. Just fired clay. I thought it was something special. Maybe it was that, too.
+Ikke en lyd|Not a Sound
+En jæger, der larmer, er bare en, der går tur. Fæld fem klokkeblomster, før de når det fjerde slag. Så ved jeg, at du kan gå stille.|A noisy hunter is just someone out for a walk. Defeat five bellflowers before they reach the fourth stroke. Then I'll know you can walk quietly.
+Fæld klokkeblomster, før de slår det fjerde slag|Defeat bellflowers before they toll the fourth stroke
+Fem. Jeg hørte ingenting. Det er det pæneste, jeg kan sige om nogen.|Five. I didn't hear a thing. That is the nicest thing I can say about anyone.
+Silje|Silje
+Hvisk. Nej, det gør ikke noget, hun hører det alligevel ikke.|Whisper. No, never mind, she can't hear it anyway.
+Jeg samler urter. Dernede hvor de andre sover, tør jeg ikke plukke.|I gather herbs. Down there where the others sleep, I don't dare pick any.
+Hun skælder ud over, at jeg har ladet hende sove. Hele dagen. Det er det bedste, jeg har hørt.|She is scolding me for letting her sleep. All day long. It is the best thing I have ever heard.
+Hun spørger stadig om alt. Nu spørger hun bare mig.|She still asks about everything. Now she just asks me.
+Det rigtige svar|The Right Answer
+Min søster ligger i et af bedene, og hun vil ikke vågne. Jeg har rusket i hende og råbt og sunget. Hun mumler det samme igen og igen.|My sister is lying in one of the beds, and she won't wake up. I have shaken her and shouted and sung. She mumbles the same thing over and over.
+Jeg kan ikke høre, hvad det er. Jeg er for tæt på til at høre det.|I can't hear what it is. I am too close to hear it.
+Find ud af, hvad hun spurgte om. Og giv hende så et bedre svar end det, hun fik.|Find out what she asked. And then give her a better answer than the one she got.
+Hun ligger i nærheden af modertræet. Læg øret helt ned til munden.|She is lying near the mother tree. Put your ear right down to her mouth.
+Så bliver jeg siddende. Hun skal ikke ligge her alene.|Then I'll stay sitting here. She shouldn't lie here alone.
+Hører du hende? Hun mumler stadig.|Can you hear her? She is still mumbling.
+Læg øret til Siljes søster|Put your ear to Silje's sister
+Siljes søster|Silje's sister
+Hun mumler uden at åbne øjnene: “Kommer jeg til at savne hende hele livet?” Og så, med en anden stemme: “Ja.”|She mumbles without opening her eyes: “Will I miss her my whole life?” And then, in another voice: “Yes.”
+Fortæl Silje, hvad hendes søster fik at vide|Tell Silje what her sister was told
+Vores mor døde i vinter. Så det var dét, hun spurgte om.|Our mother died this winter. So that was what she asked.
+Det er jo sandt. Hvad skal jeg sige, der er bedre end sandt?|It is true, after all. What can I say that is better than true?
+Ja, men ikke alene|Yes, but not alone
+“Ja. Og det gør jeg også. Så er vi to om det.” Det hviskede jeg. Hun åbnede øjnene og spurgte, om der var mere suppe. Tag det her. Jeg fandt det i hendes seng, og ingen af os vil have det.|“Yes. And so will I. Then there are two of us.” That is what I whispered. She opened her eyes and asked if there was any more soup. Take this. I found it in her bed, and neither of us wants it.
+Nej, det går over|No, it will pass
+Jeg sagde, at det går over. Hun åbnede øjnene med det samme og sagde, at jeg lyver. Så skændtes vi, til hun græd, og så grinede hun. Det virkede. Tag det her, og gør aldrig sådan igen.|I told her it will pass. She opened her eyes at once and said I was lying. Then we argued until she cried, and then she laughed. It worked. Take this, and never do that again.
+Lauge|Lauge
+Sssh! Nej, tal bare. Du er alligevel en halv tone for lav.|Shh! No, go ahead and talk. You are half a tone flat anyway.
+Jeg har stemt klokker i fyrre år. En ren tone er en ærlig tone. Det troede jeg.|I have tuned bells for forty years. A pure note is an honest note. That is what I believed.
+Jeg har smidt gaffelen i dammen. Den sagde plask. Det var rent.|I threw the fork in the pond. It said splash. That was pure.
+Så de lyver ikke. Det gør det kun værre, det, de siger.|So they don't lie. That only makes it worse, the things they say.
+Den falske tone|The False Note
+Jeg stemmer klokker. De her blomster er klokker, og de påstår, at de aldrig lyver.|I tune bells. These flowers are bells, and they claim that they never lie.
+En løgner kan høres. Der er altid én tone, der er falsk. Jeg har ledt i elleve år, og de er rene, hver eneste. Det kan ikke passe!|You can hear a liar. There is always one note that is false. I have searched for eleven years, and they are pure, every single one. It can't be right!
+Slå på tre af dem for mig. Dine ører er friske.|Strike three of them for me. Your ears are fresh.
+Her er min stemmegaffel. Hold den op til øret, og slå så på blomsten.|Here is my tuning fork. Hold it to your ear, then strike the flower.
+Elleve år. Så kan det vel vente til i morgen.|Eleven years. I suppose it can wait until tomorrow.
+Slå blidt. Og hold gaffelen tæt på.|Strike gently. And hold the fork close.
+Slå på de syngende blomster|Strike the singing flowers
+Syngende blomst|Singing flower
+Blomsten synger klart. Gaffelen ved dit øre synger næsten det samme.|The flower sings clearly. The fork at your ear sings almost the same.
+Igen er der lidt imellem de to. Altid lige meget, og altid til samme side.|Again there is a small gap between the two. Always the same, and always to the same side.
+Tre blomster har samme rene tone. Kun gaffelen er for sig selv.|Three flowers share the same pure note. Only the fork stands alone.
+Fortæl Lauge, hvad du hørte|Tell Lauge what you heard
+Nå? Sig det. Var der én? Bare én, der var falsk?|Well? Out with it. Was there one? Just one that was false?
+Det er din stemmegaffel|It's your tuning fork
+Giv mig den. Nej. Nej! Den har jeg stemt hver klokke i tre sogne efter. Elleve år. Så var det mig. Hør, hvor pænt de synger, når man lader være med at rette på dem. Tag min amulet. Den larmer heldigvis ikke.|Give it to me. No. No! I have tuned every bell in three parishes by this. Eleven years. So it was me. Hear how nicely they sing when you stop correcting them. Take my amulet. It makes no noise, thankfully.
+De er alle sammen rene|They are all pure
+Alle sammen. Så er der ikke en løgn i hele haven. Jeg slog selv gaffelen mod knæet bagefter, bare for at høre noget, der var forkert. Og ved du hvad? Det var den. Det var min egen! Tag min amulet. Jeg må sidde lidt.|All of them. Then there isn't a lie in the whole garden. Afterwards I struck the fork on my own knee, just to hear something that was wrong. And you know what? It was. It was my own! Take my amulet. I need to sit down for a bit.
+Tal med hende|Talk to her
+Den ene lille står stadig tom.|The little one still stands empty.
+Læg dig ikke. Du ser træt ud, men læg dig ikke.|Don't lie down. You look tired, but don't lie down.
+Træd ikke på dem. De er lige faldet i søvn.|Don't step on them. They have only just fallen asleep.
+Min mand sejlede ud med vores tre børn. Jeg spurgte, hvor mange senge jeg skulle rede. Den sagde fire. Den ene lille. Så jeg redte op.|My husband sailed out with our three children. I asked how many beds I should make. It said four. One of them small. So I made them.
+Så skulle den bruge flere. Nu har jeg redt så mange, at jeg ikke kan tælle dem.|Then it needed more. Now I have made so many that I can't count them.
+Sover jeres børn tungt for tiden?|Do your children sleep heavily these days?
+Ja. Jeg vækker dem|Yes. I will wake them
+Jeg kommer tilbage|I'll be back
+Det er dit hjerte. Det kan man godt høre.|That is your heart. I can hear it, you know.
+Der er plads. Der er altid plads.|There is room. There is always room.
+Den er ikke ond. Den er sulten.|It is not evil. It is hungry.
+Nej. Ikke endnu.|No. Not yet.
+Du rejser dig igen.|You will get up again.
+Det gjorde ondt. Ja.|That hurt. Yes.
+De sovende er vågnet og gået hjem. Kun de fire første senge i haven var aldrig blevet brugt.|The sleepers have woken and gone home. Only the first four beds in the garden had never been used.
+Svaret havde sagt, hvor mange Sylve skulle rede. Det havde aldrig sagt, at nogen kom.|The Answer had told Sylve how many to make. It had never said that anyone was coming.
+Nu sidder hun ved bålet, og Gerda rækker hende en skål suppe uden at spørge om noget.|Now she sits by the fire, and Gerda hands her a bowl of soup without asking anything.
+Hør.|Listen.
+Tre slag. Og så ét.|Three strokes. And then one.
+Den kommer ikke fra havet denne gang.|It isn't coming from the sea this time.
+Runa går fra kikkerten uden at tørre linsen af. Hun siger ikke noget. Hun peger på jorden.|Runa walks away from the telescope without wiping the lens. She says nothing. She points at the ground.
+Alle ved bålet har to skygger. Kun den ene kommer fra ilden.|Everyone by the fire has two shadows. Only one of them comes from the fire.
+Der er langt endnu. Men der er ikke så langt, som der var.|It is still a long way off. But not as far as it was.
+Langt mod nord står tårnet. Øjet er lukket. Noget løber ned fra det, og sneen smelter, hvor det falder.|Far to the north stands the tower. The eye is closed. Something runs down from it, and the snow melts where it falls.
+Langt mod nord løfter nogen hovedet i mørket. Og for første gang siger det noget med sine egne ord: “Er det til mig?”|Far to the north, someone lifts their head in the dark. And for the first time it says something in its own words: “Is that for me?”
+Gartner fra Nattens have|Gardener from the Garden of Night
+Jeg har sået noget bag muren. Gulerødder. Helt almindelige gulerødder.|I have sown something behind the wall. Carrots. Perfectly ordinary carrots.
+De siger ingenting. Jeg har lyttet hele morgenen.|They don't say anything. I have been listening all morning.
+Jeg har redt fire senge i mit telt. Det er bare en vane.|I have made four beds in my tent. It is just a habit.
+Akt 5 fra begyndelsen|Act 5 from the beginning
+Edda har støv på læberne|Edda has dust on her lips
+Luk de tre store klokkeblomster|Close the three great bellflowers
+Hold ilden i gang|Keep the fire burning
+Bossen i Det store bed|The boss in the Great Bed
+Slutningen|The ending
+Den sidste blomst, og det, der kommer|The last flower, and what comes after
+Vragmand|Wreckman
+Lanternefisk|Lantern Fish
+Ankerkravler|Anchor Crawler
+Vragkysten|The Wreck Coast
+Havet er gået. Skibene er blevet.|The sea has left. The ships have stayed.
+Kaptajnens sidste kahyt|The Captain's Last Cabin
+Vragrøvernes lejr|The Wreckers' Camp
+De venter på det næste skib. Det gør de aldrig længe|They are waiting for the next ship. They never wait long
+Galionshaven|The Figurehead Garden
+De blev savet af og stillet op. De ser stadig samme vej|They were sawn off and set up here. They still look the same way
+Det tørre fyr|The Dry Lighthouse
+Det lyser over et hav, der ikke er der|It shines over a sea that is not there
+Ankerkæden|The Anchor Chain
+Bundet på bunden. Vandet kommer igen|Bound on the bottom. The water will be back
+Den åbne lastluge|The Open Hatch
+Skibet er væk. Lugen er her endnu|The ship is gone. The hatch is still here
+Fiskerens kutter|The Fisherman's Cutter
+Nettet er fuldt. Af sand|The net is full. Of sand
+Den sidste pyt|The Last Puddle
+Her samler havet sig, når det er træt|This is where the sea gathers when it is tired
+Hvalens bug|The Belly of the Whale
+Den strandede ikke. Den tørstede.|It did not run aground. It died of thirst.
+Mellem ribbenene|Between the Ribs
+Skibet i maven|The Ship in the Stomach
+Flåden|The Fleet
+Ni skibe, der er kædet sammen til ét.|Nine ships chained together into one.
+Kølgangen|The Keel Passage
+Kahytterne|The Cabins
+Det nederste dæk|The Lowest Deck
+Klokkens ror|The Bell's Helm
+Man går på havets bund. Alle skibene vender samme vej.|You are walking on the bottom of the sea. All the ships face the same way.
+Ni skibe, der er kædet sammen til ét. Kæden går ned.|Nine ships chained together into one. The chain leads down.
+Den kom op for at trække vejret, og så var der ikke mere hav.|It came up for air, and then there was no more sea.
+Den lange ebbe|The Long Ebb
+Klokken i lejren ringer hver aften. I aftes var der én, der svarede.|The bell in camp rings every evening. Last night, something answered.
+Tidevandet|The Tide
+Vandet kommer|The water is coming
+Hold dig væk fra de røde render. Skibene løfter sig, mens det er her|Stay out of the red channels. The ships lift while it is here
+Sidder fast|Holding on
+Skallen er af!|The shell is off!
+Lodsen|The Pilot
+Du er kommet uden skib. Det er der ikke mange, der gør.|You came without a ship. Not many do.
+Hold kursen! Hold kursen, og hold op med at spørge!|Hold your course! Hold your course, and stop asking!
+Jeg har fået dem alle sammen i havn. Alle sammen!|I brought them all to harbour. All of them!
+Hun spurgte om vej hundrede gange, og hundrede gange fik hun et svar, der passede.|She asked the way a hundred times, and a hundred times she got an answer that was true.
+Når havet står over gulvet, så følg lyset. Det går langsommere end dig.|When the sea covers the floor, follow the light. It moves slower than you.
+Skibsormen|The Shipworm
+Træet knager. Det er ikke skibet, der bevæger sig.|The wood creaks. It is not the ship that is moving.
+Den har spist et helt skib indefra. Sømmene spyttede den ud.|It has eaten a whole ship from the inside. It spat out the nails.
+Når den er gået gennem gulvet, så gå væk fra de røde ringe. Den kommer op i den sidste.|When it goes through the floor, move away from the red rings. It comes up in the last one.
+Lodsens kurs|The Pilot's Course
+Gå med lyset. Prikkerne viser, hvor det er på vej hen|Walk with the light. The dots show where it is going
+Gennem kølen|Through the Keel
+Gå væk fra hver rød ring. Den kommer op i den sidste|Move away from each red ring. It comes up in the last one
+Bliv ved med at gå. Ankrene falder, hvor du lige stod|Keep walking. The anchors fall where you just stood
+Skibene kommer ét ad gangen. Gå hen, hvor det første lige er sejlet|The ships come one at a time. Go where the first one has just sailed
+Bådsmand Torleif|Boatswain Torleif
+Klokken, der svarede|The Bell That Answered
+Der er ingen knebel i vores klokke. I aftes ringede det alligevel.|There is no clapper in our bell. Last night it rang all the same.
+Vi ringede i aftes, som vi plejer. Da rebet hang stille, blev det ved med at ringe.|We rang last night, as we always do. When the rope hung still, the ringing went on.
+Hør. Tre slag, og så ét. Det kommer ude fra havet, og der hænger ingen klokke derude. Ysras klokke ligger på bunden, og den klinger dybere.|Listen. Three strokes, and then one. It comes from out at sea, and no bell hangs out there. Ysra's bell lies on the bottom, and it rings deeper.
+Maren var nede ved vandet i morges. Der var ikke noget vand.|Maren was down by the water this morning. There was no water.
+Det plejer at spørge dig hver morgen. Spurgte det i dag?|It usually asks you every morning. Did it ask today?
+Du gav det kronen tilbage, og det holdt sin del af aftalen. Indtil i nat.|You gave it back the crown, and it kept its side of the bargain. Until last night.
+Noget ude på havet svarer klokken.|Something out at sea is answering the bell.
+Hundrede stævne|A Hundred Bows
+Læs de tre skibsbøger på Vragkysten|Read the three ship's logs on the Wreck Coast
+En skibsbog|A ship's log
+Tæt tåge. Kaptajnen råbte og spurgte om vej. Noget svarede: Ligeud. Det passede. Der var vand nok hele vejen.|Thick fog. The captain called out and asked the way. Something answered: Straight ahead. It was true. There was water enough all the way.
+Styrmanden spurgte, om vi nogensinde ser land igen. Den sagde ja. Vi ser det hver dag. Vi kan bare ikke komme fra borde.|The mate asked if we would ever see land again. It said yes. We see it every day. We just cannot get off the ship.
+Ingen storm. Ingen skær. Hvorfor vender alle skibene samme vej?|No storm. No rocks. Why do all the ships face the same way?
+Fire. Den ene er lille.|Four. One of them is small.
+De er ikke forlist. De er sejlet hertil. Hundrede skibe, og hvert eneste peger på klokken.|They were not wrecked. They sailed here. A hundred ships, and every single one points at the bell.
+Spørg den ikke om noget. Heller ikke for sjov.|Do not ask it anything. Not even as a joke.
+Skibene ved, hvem der kaldte på dem.|The ships know who called them.
+Fæld Bådsmand Torleif ved landgangen til Flåden|Slay Boatswain Torleif at the gangway to the Fleet
+Er min vagt forbi?|Is my watch over?
+Tak. Jeg har spurgt i tres år.|Thank you. I have been asking for sixty years.
+Han vogter landgangen til Flåden.|He guards the gangway to the Fleet.
+De falske fyr|The False Beacons
+Sluk de tre fyr i Flåden|Put out the three beacons in the Fleet
+Et falsk fyr|A false beacon
+Lad dem brænde! Der er flere på vej ind.|Let them burn! There are more on their way in.
+Jeg har fået hvert eneste skib sikkert i havn. Spørg dem selv.|I brought every single ship safely to harbour. Ask them yourself.
+Det her er ikke støbt. Se. Der er årer i det.|This was never cast. Look. There are veins in it.
+Nogen har ikke hængt den klokke op. Den er groet.|Nobody hung that bell up. It grew.
+Fyrene viser flere skibe vej hertil.|The beacons guide more ships here.
+Mellem to slag|Between Two Strokes
+Hold ankerspillet, og hold stand, mens havet vælter ind|Hold the windlass, and stand your ground while the sea pours in
+Ankerspillet|The windlass
+Jeg så det herfra. Havet kom ind som en mur, og så løb det ned.|I saw it from here. The sea came in like a wall, and then it ran down.
+Lige under klokken er der et hul, og alt vandet forsvinder i det. Et helt hav. Hvad i alverden er så tørstigt?|Right under the bell there is a hole, and all the water vanishes into it. A whole sea. What in the world is that thirsty?
+Kun ankeret holder Flåden, når vandet kommer.|Only the anchor holds the Fleet when water comes.
+Fæld Lodsen ved klokken|Slay the Pilot by the bell
+Jeg spurgte kun om én ting. Hvordan får jeg dem alle sammen sikkert i havn?|I only asked one thing. How do I bring them all safely to harbour?
+Den løj ikke. Her ligger de. Ikke ét af dem er sunket. Var det min skyld?|It did not lie. Here they are. Not one of them sank. Was it my fault?
+Nej.|No.
+Klokken falder, og havet kommer hjem. Nu går det ud og ind igen, som et hav skal. Men nede i hullet, hvor vandet løb hen, er der lys.|The bell falls, and the sea comes home. Now it goes out and in again, as a sea should. But down in the hole, where the water went, there is light.
+Så kunne jeg jo have ladet være.|Then I could have just not done it.
+Hun leder skibene derhen, hvor klokken kalder.|She guides the ships to where the bell calls.
+Lodsens bog|The Pilot's Book
+Hun skrev det hele ned. Hvert spørgsmål og hvert svar, hundrede skibe.|She wrote it all down. Every question and every answer, a hundred ships.
+Der sidder folk i hele landet og venter på at vide det. Nogle af svarene er slemme.|All over the land people are waiting to know. Some of the answers are bad.
+Læs bogen højt ved bålet|Read the book aloud by the fire
+Det tager tre aftener. Nogle går, før du er færdig. Den fjerde aften er der færre lys i vinduerne, for der er ingen, de skal vise hjem mere. Senere hilser fremmede på dig ude i landene og siger tak.|It takes three evenings. Some leave before you finish. On the fourth evening there are fewer lights in the windows, for there is no one left to guide home. Later, strangers out in the lands greet you and say thank you.
+Tak fra hundrede huse: +10 % liv og +15 % guld for altid.|Thanks from a hundred homes: +10% life and +15% gold forever.
+Lad havet få bogen|Let the sea have the book
+Den synker langsomt. Hjemme siger du, at der ikke stod noget. Edda kan høre, når folk lyver. Hun nikker alligevel. Lysene i vinduerne bliver ved med at brænde.|It sinks slowly. Back home you say there was nothing in it. Edda can hear when people lie. She nods all the same. The lights in the windows keep burning.
+Det, du bærer alene: +10 % skade og +3 % kritisk chance for altid.|What you carry alone: +10% damage and +3% critical chance, forever.
+En klokke ude på havet svarer lejrens. Den slår tre slag og så ét.|A bell out at sea is answering the one in camp. It strikes three times, and then once.
+Den, der svarer, taler sandt. Skibene fik præcis det, de spurgte om.|The one that answers speaks the truth. The ships got exactly what they asked for.
+Skibsbøgerne|The Ship's Logs
+Klokken på havet er ikke støbt. Der er årer i den. Den er groet.|The bell at sea was never cast. There are veins in it. It grew.
+Havet løb ned i et hul under klokken. Nede i hullet er der lys.|The sea ran down into a hole beneath the bell. Down in the hole there is light.
+Kokken fra Haabet|The Cook from the Hope
+Der går en kok rundt derude med halvdelen af en kabys på ryggen. Han hed Vilhelm, og han lavede den bedste suppe på kysten.|There is a cook walking about out there with half a galley on his back. His name was Vilhelm, and he made the best soup on the coast.
+Han ville ikke have brudt sig om at se sig selv sådan. Gør det hurtigt.|He would not have liked to see himself that way. Make it quick.
+Kok Vilhelm|Cook Vilhelm
+Fæld Kok Vilhelm på Vragkysten|Slay Cook Vilhelm on the Wreck Coast
+Han havde en grydeske i støvlen. Den hænger over min dør nu.|He had a ladle in his boot. It hangs above my door now.
+Grå guld|Grey Gold
+Der ligger en hval på Vragkysten, og inde i den ligger der noget, der dufter så godt, at konger har solgt slotte for det.|There is a whale on the Wreck Coast, and inside it lies something that smells so good that kings have sold castles for it.
+Det ser forfærdeligt ud. Tag alt det, du kan finde. Hold vejret imens.|It looks dreadful. Take all you can find. Hold your breath while you do.
+En klump ambra|A lump of ambergris
+Find ambra i Hvalens bug|Find ambergris in the Belly of the Whale
+Puha. Ja. Det er den ægte vare. Du skal bade, før du går hen til de andre.|Phew. Yes. That is the real thing. Have a bath before you go near the others.
+Vandet er kommet tilbage! Min bror står i det til livet og griner.|The water is back! My brother is standing in it up to his waist, laughing.
+Hundrede skibe. Og hun kendte dem alle ved navn.|A hundred ships. And she knew them all by name.
+Spiste den et helt skib? Hvad gjorde den af sømmene?|It ate a whole ship? What did it do with the nails?
+Eskild|Eskild
+Du har tørre støvler på! Kommer du oppe fra land?|Your boots are dry! Do you come from up on land?
+Kaptajnen sagde, at jeg skulle blive ved skibet. Så det gør jeg.|The captain told me to stay with the ship. So I do.
+Sand. Rigtigt sand, der er varmt. Det havde jeg glemt.|Sand. Real sand, and it is warm. I had forgotten that.
+Jeg er stadig tolv. Men i morges havde jeg fået en bumse!|I am still twelve. But this morning I had a pimple!
+Er der andre børn der, hvor du bor? Hvad leger de?|Are there other children where you live? What do they play?
+Tolv år|Twelve Years Old
+Jeg spurgte engang, hvor længe man er tolv. Det var bare for sjov. Der var en, der svarede: "Så længe du bliver her."|I once asked how long you stay twelve. It was only a joke. Someone answered: "As long as you stay here."
+Det er tres år siden. De andre blev gamle, og jeg vaskede dækket.|That was sixty years ago. The others grew old, and I scrubbed the deck.
+Jeg tror godt, jeg må gå nu. Men jeg har ikke gået på land i så lang tid. Går du med?|I think I am allowed to go now. But I have not walked on land for so long. Will you come with me?
+Jeg skal bare have min pibe! Den ligger i kisten. Så går vi.|I just need my whistle! It is in the chest. Then we go.
+Det gør ikke noget. Jeg er her jo i morgen også.|That is all right. I will be here tomorrow too.
+Er du klar? Jeg har aldrig været mere klar.|Shall we? I have never been more ready.
+Mine fødder er tunge! Mærk selv. Er det sådan, det er at blive ældre? Tag min kniv. Kaptajnen sagde, at jeg fik den, når jeg blev stor.|My feet are heavy! Feel them. Is this what growing older is like? Take my knife. The captain said I would get it when I was big.
+En skibskiste|A sea chest
+Hent Eskilds pibe i skibskisten|Fetch Eskild's whistle from the sea chest
+En fløjte af ben, og et stykke papir med tolv streger på. Under dem står der: igen, igen, igen.|A whistle made of bone, and a piece of paper with twelve marks on it. Beneath them it says: again, again, again.
+Følg Eskild op på land|Walk Eskild up to dry land
+Der kommer nogen! Jeg løber ikke. Jeg står bare meget stille!|Someone is coming! I am not running. I am just standing very still!
+Det dér er Haabet. Og det dér er Marie. Jeg kan dem alle sammen.|That one is the Hope. And that one is the Marie. I know them all.
+Man må ikke spørge om noget heroppe, vel? Er det dét? Hov.|You are not allowed to ask anything up here, right? Is that it? Oops.
+Det lugter af græs! Kan du lugte det?|It smells of grass! Can you smell it?
+Dorthea|Dorthea
+Undskyld. Du har vel ikke set et brev? Et lille et. Med blåt lak.|Excuse me. You have not seen a letter, have you? A small one. With blue wax.
+Han skrev et brev fra hvert skib, han sejlede med. Elleve skibe. Jeg har ti breve.|He wrote a letter from every ship he sailed on. Eleven ships. I have ten letters.
+Nu har jeg elleve. De ligger i rækkefølge.|Now I have eleven. They are in order.
+Jeg bliver her lidt endnu. Det er rart at sidde ved siden af hans skib.|I will stay here a little longer. It is nice to sit beside his ship.
+Man kan godt være vred på en, man savner. Det går fint sammen.|You can be angry with someone you miss. The two go well together.
+Det ellevte brev|The Eleventh Letter
+Min mand sejlede i enogtyve år. Han skrev et brev til mig fra hvert skib, og han havde elleve skibe.|My husband sailed for twenty-one years. He wrote me a letter from every ship, and he had eleven ships.
+Jeg har ti breve. Det sidste skib ligger derovre, og jeg kan ikke få mig selv til at gå ind i hans kahyt.|I have ten letters. The last ship lies over there, and I cannot bring myself to go into his cabin.
+Vil du hente det? Og læse det for mig? Mine øjne er ikke til den slags mere.|Will you fetch it? And read it to me? My eyes are no good for that sort of thing any more.
+Skibet hedder Dorthea. Det var hans idé. Jeg syntes, det var for meget.|The ship is called the Dorthea. That was his idea. I thought it was too much.
+Nej. Det er også mange år at vente på et brev. Et par dage mere gør ikke noget.|No. It is many years to wait for a letter. A few more days will not matter.
+Var der et brev? Du må gerne sige det, hvis der ikke var.|Was there a letter? You may tell me if there was not.
+Et brev med blåt lak|A letter with blue wax
+Find brevet i kahytten på Dorthea|Find the letter in the cabin of the Dorthea
+"Kære Dorthea. I nat spurgte jeg, om du sidder hjemme og venter på mig. Den sagde nej. Så ved jeg det. Pas godt på dig selv."|"Dear Dorthea. Last night I asked if you are sitting at home, waiting for me. It said no. Now I know. Take good care of yourself."
+Læs brevet for Dorthea|Read the letter to Dorthea
+Du har det. Jeg kan se det på dig. Læs det for mig. Hele brevet, også hvis det er slemt.|You have it. I can see it on your face. Read it to me. The whole letter, even if it is bad.
+Læs hele brevet|Read the whole letter
+Nej, siger den? Nej. Jeg sad ikke hjemme. Jeg var ude at lede efter ham! Hver eneste dag, i alle havne. Åh, din dumme mand. Det skulle du have spurgt om.|It said no? No. I was not sitting at home. I was out looking for him! Every single day, in every harbour. Oh, you foolish man. That is what you should have asked.
+Læs kun det første og det sidste|Read only the beginning and the end
+"Kære Dorthea. Pas godt på dig selv." Er det alt? Det ligner ham. Han var aldrig god til lange breve. Men du holdt en pause, dér i midten. Det gør ikke noget. Du mente det godt.|"Dear Dorthea. Take good care of yourself." Is that all? That is just like him. He was never good at long letters. But you paused, there in the middle. It does not matter. You meant well.
+Børge|Børge
+Rør ikke ved damerne! De er talt.|Do not touch the ladies! They are counted.
+Galionsfigurer. Fireogtredive af dem. Folk giver gode penge for et ansigt.|Figureheads. Thirty-four of them. People pay good money for a face.
+Hun står, hvor hun skal. Jeg har bundet hende. For en sikkerheds skyld.|She stands where she should. I have tied her down. Just to be safe.
+De vender sig stadig om natten. Alle sammen samme vej. Jeg er holdt op med at rette på dem.|They still turn at night. All of them the same way. I have stopped putting them straight.
+Jeg har tænkt på noget. Måske er de ikke til salg.|I have been thinking. Maybe they are not for sale.
+Damen, der gik|The Lady Who Walked
+Jeg samler galionsfigurer. Saver dem af, sætter dem på række, sover godt om natten. Fireogtredive damer.|I collect figureheads. Saw them off, line them up, sleep well at night. Thirty-four ladies.
+I morges var der treogtredive, og der går spor herfra. Store spor. Jeg er skrothandler, jeg er ikke dum. Træ går ikke.|This morning there were thirty-three, and there are tracks leading off. Big tracks. I deal in scrap, I am not stupid. Wood does not walk.
+Find hende. Og find ud af, hvem der har taget hende.|Find her. And find out who took her.
+Hun har et blåt tørklæde og en revne i kinden. Man kan ikke tage fejl.|She has a blue scarf and a crack in her cheek. You cannot mistake her.
+Nej, nej. Det er jo også bare et stykke træ. Det siger jeg også til mig selv.|No, no. It is only a piece of wood. That is what I tell myself too.
+Er hun fundet? Jeg har talt de andre tre gange, mens du var væk.|Has she been found? I have counted the others three times while you were gone.
+Der er hun jo! En krabbe? Med min dame på ryggen? Så er det, fordi de alle sammen vil derhen. Mod den klokke. Tag det her. Det sad i hendes hånd, og jeg vil ikke have det liggende.|There she is! A crab? With my lady on its back? Then it is because they all want to go there. Towards that bell. Take this. It was in her hand, and I do not want it lying around.
+Følg sporene fra Børges galionsfigurer|Follow the tracks from Børge's figureheads
+Brede furer i sandet, og mellem dem et langt, lige slæb. Nogen har trukket noget tungt.|Broad furrows in the sand, and between them one long, straight drag mark. Someone has been hauling something heavy.
+En kvinde af træ står med ryggen til. Så rejser hun sig, og der er ben under hende.|A woman of wood stands with her back to you. Then she rises, and there are legs beneath her.
+Den nye galionsfigur|The New Figurehead
+Få galionsfiguren tilbage|Get the figurehead back
+Skibsdreng fra Vragkysten|Ship's boy from the Wreck Coast
+Jeg er tretten nu! Det blev jeg i går. Den her er til dig, for den er blevet for lille til mig.|I am thirteen now! I turned thirteen yesterday. This is for you, because it is too small for me now.
+Maren lærer mig at dykke. Jeg må ikke spørge hende om mere end ti ting om dagen.|Maren is teaching me to dive. I am not allowed to ask her more than ten things a day.
+Jeg har fået en seng, der ikke gynger. Det er meget svært at sove i den.|I got a bed that does not rock. It is very hard to sleep in.
+Der er en hund her! En rigtig hund!|There is a dog here! A real dog!
+Ni. Men det er ikke det, du skulle have talt.|Nine. But that is not what you should have counted.
+Nej. De har ikke spist siden.|No. They have not eaten since.
+Vandet kommer tilbage. Det siger ikke, hvor længe det bliver.|The water will come back. It does not say how long it will stay.
+Hun er lige foran dig.|She is right in front of you.
+Den døde af tørst.|It died of thirst.
+Det dér er min kaptajns skib. Det er mindre, end jeg husker.|That is my captain's ship. It is smaller than I remember.
+Jeg spurgte også engang. Jeg har fortrudt svaret, ikke spørgsmålet.|I asked too, once. I regret the answer, not the question.
+Eskild er flyttet ind|Eskild moved in
+Begyndelsen|The beginning
+Klokken svarer. Tal med Edda|The bell answers. Talk to Edda
+Landet, tidevandet og skibsbøgerne|The land, the tide and the ship's logs
+Ved landgangen til Flåden|At the gangway to the Fleet
+De falske fyr i Kahytterne|The false beacons in the Cabins
+Hold ankerspillet|Hold the windlass
+Bossen ved Klokkens ror|The boss at the Bell's Helm`;
