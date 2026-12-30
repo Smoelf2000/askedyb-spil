@@ -1760,6 +1760,9 @@ Læg {0} i kisten|En mettre {0} au coffre
 Der er kun plads til {0} af de {1} valgte|De la place pour {0} seulement, sur {1} choisis
 {0} valgt|Choisis : {0}
 Tryk på de ting, du vil flytte.|Touche les objets que tu veux déplacer.
+Tryk på de ting, du vil sælge.|Touche les objets que tu veux vendre.
+Vælg alle tager ikke det med, der er låst eller bedre end dit eget.|« Tout choisir » laisse de côté ce qui est verrouillé ou meilleur que ton équipement.
+Sælg {0} for {1} guld|En vendre {0} pour {1} or
 Vælg kun ting fra én side ad gangen|Choisis des objets d'un seul côté à la fois
 {0} af {1} flyttet|Déplacés : {0} sur {1}
 6 pladser: {0} guld|6 emplacements : {0} or
@@ -6026,4 +6029,113 @@ Helten samler alting op.|Ton héros ramasse tout.
 Almindeligt og blåt udstyr bliver liggende.|L'équipement commun et bleu reste au sol.
 Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Touche le nom si tu veux quand même l'objet. L'or, les potions, les gemmes et tout ce qui est meilleur que ton équipement sont toujours ramassés.
 Grønne og bedre|Vert et mieux
-Kun sæt og legendariske ting samles op.|Seuls les objets d'ensemble et légendaires sont ramassés.`};
+Kun sæt og legendariske ting samles op.|Seuls les objets d'ensemble et légendaires sont ramassés.
+Harpunjæger|Harponneuse
+Kaster harpunen, trækker fjenderne hen til sig og svinger sig selv hen til dem, der ikke kan flyttes.|Lance le harpon, attire les ennemis et se balance jusqu'à ceux qui ne bougent pas.
+Harpunen|Le harpon
+Kæden|La chaîne
+Havet|La mer
+Harpunkast|Lancer de harpon
+Kast harpunen. Den første, den rammer, bliver trukket hen til dig. Bosser står fast og tager mere skade i stedet.|Lance le harpon. Le premier ennemi touché est tiré jusqu'à toi. Les boss tiennent bon et subissent plus de dégâts à la place.
+Fire på linen|Quatre sur la ligne
+Harpunen går videre og trækker op til fire fjender med hjem.|Le harpon continue sa course et ramène jusqu'à quatre ennemis.
+Tungt træk|Lourde prise
+Den, der bliver trukket ind, slår alle omkring dig omkuld.|L'ennemi ramené renverse tous ceux qui t'entourent.
+Entring|Abordage
+Sæt harpunen fast, og sving dig hen til fjenden. Alle, hvor du lander, bliver ramt.|Plante le harpon et balance-toi jusqu'à l'ennemi. Tous ceux qui se trouvent où tu atterris sont touchés.
+Fra dæk til dæk|De pont en pont
+Du kan svinge dig tre gange i træk.|Tu peux te balancer trois fois de suite.
+Ryd dækket|Nettoyer le pont
+Når du lander, bliver alle slynget væk, og du tager mindre skade i tre sekunder.|Quand tu atterris, tout le monde est projeté, et tu subis moins de dégâts pendant trois secondes.
+Kædesving|Moulinet de chaîne
+Sving harpunen i kæden hele vejen rundt om dig.|Fais tournoyer le harpon au bout de sa chaîne tout autour de toi.
+Malstrøm|Maelström
+Alle, kæden rammer, bliver trukket helt ind til dig.|Tous ceux que la chaîne touche sont attirés tout contre toi.
+Lang kæde|Longue chaîne
+Kæden når længere ud og går rundt to gange.|La chaîne porte plus loin et fait deux tours.
+Gennemstik|Transpercer
+Et langt stød, der går gennem alle på række.|Un long coup d'estoc qui traverse tous les ennemis alignés.
+Naglet fast|Cloués sur place
+De, der bliver ramt, sidder fast et øjeblik.|Ceux qui sont touchés restent bloqués un instant.
+Gennembrud|Percée
+Du følger selv med stødet og kommer ud på den anden side.|Tu suis ton coup et ressors de l'autre côté.
+Modhager|Barbillons
+Hvalfangeren|La baleinière
+Et enkelt, tungt kast. Jo mere liv fjenden har tilbage, jo hårdere rammer det. Linen bliver siddende og river i såret.|Un seul lancer, très lourd. Plus il reste de vie à l'ennemi, plus il frappe fort. La ligne reste plantée et déchire la plaie.
+Slæbelinen|Ligne de remorque
+Fjenden kan ikke komme væk fra dig, så længe linen sidder, og den river dobbelt så hårdt.|L'ennemi ne peut pas s'éloigner de toi tant que la ligne tient, et elle déchire deux fois plus.
+Fangstens ret|Droit de prise
+Fælder du fjenden, mens linen sidder, er kastet klar igen, og du heles.|Si tu abats l'ennemi tant que la ligne tient, le lancer est de nouveau prêt et tu récupères de la vie.
+Stærke arme|Bras puissants
++4 % skade og +8 % kritisk skade pr. rang.|+4 % de dégâts et +8 % de dégâts critiques par rang.
+Ankerslag|Coup d'ancre
+Et anker falder ned. Det trækker fjenderne ind under sig, før det rammer.|Une ancre tombe du ciel. Elle attire les ennemis sous elle avant de frapper.
+For anker|À l'ancre
+Ankeret bliver stående i fire sekunder og holder fjenderne fast i kæder.|L'ancre reste plantée quatre secondes et retient les ennemis par des chaînes.
+Hiv op|Hisse et ho
+Du river ankeret hjem til dig, og alle på vejen kommer med.|Tu arraches l'ancre vers toi, et tous ceux qui sont sur son chemin suivent.
+Bølgebrud|Déferlante
+En bølge ruller frem, skubber fjenderne foran sig og gør dem langsomme.|Une vague déferle, pousse les ennemis devant elle et les ralentit.
+Tre dønninger|Trois houles
+Tre bølger efter hinanden.|Trois vagues à la suite.
+Tilbageløb|Ressac
+Bølgen løber tilbage og tager fjenderne med hen til dig.|La vague se retire et ramène les ennemis vers toi.
+Søben|Pied marin
++2 % fart og +3 % angrebsfart pr. rang.|+2 % de vitesse et +3 % de vitesse d'attaque par rang.
+Saltet hud|Peau salée
+Blod i vandet|Du sang dans l'eau
+Vandet farves rødt, og hajerne kommer. I seks sekunder bider de i fjenderne i blodet.|L'eau devient rouge, et les requins arrivent. Pendant six secondes, ils mordent les ennemis dans le sang.
+Flere finner|Plus d'ailerons
+To hajer bider på samme tid.|Deux requins mordent en même temps.
+Rødt hav|Mer rouge
+Blodet følger med dig, og hvert bid heler dig lidt.|Le sang te suit, et chaque morsure te soigne un peu.
+Rusten harpun|Harpon rouillé
+Hvalharpun|Harpon à baleine
+Dybets harpun|Harpon des profondeurs
+Stram line|Ligne tendue
+Hold linen stram foran dig. Den, der slår, bliver rykket omkuld og trukket helt hen til dig, også skytter.|Tends la ligne devant toi. Quiconque frappe est renversé et tiré jusqu'à toi, même les archers.
+Dybets kæber|Mâchoires des profondeurs
+Et hvirvlende dyb åbner sig under fjenderne og trækker dem ind mod midten. Så smækker kæberne sammen, to gange.|Un gouffre tourbillonnant s'ouvre sous les ennemis et les attire vers le centre. Puis les mâchoires se referment, deux fois.
+Hvaldræber|Tueuse de baleines
+Få, tunge stød mod de største|Peu de coups, mais lourds, contre les plus gros
+Gå efter den største først. Dine stød er bedst mod bosser og fjender med meget liv.|Vise d'abord le plus gros. Tes coups sont les meilleurs contre les boss et les ennemis qui ont beaucoup de vie.
+Storvildt|Gros gibier
+Du gør 12 % mere skade mod bosser og tunge fjender, og op til 15 % mere mod dem, der har meget liv tilbage.|Tu infliges 12 % de dégâts en plus aux boss et aux ennemis lourds, et jusqu'à 15 % de plus à ceux à qui il reste beaucoup de vie.
+Skade mod store fjender|Dégâts aux gros ennemis
+Hjertestik|Perce-cœur
+Du samler alle kræfter i ét stød. Det rammer kun den første, men endnu hårdere, hvis det er en boss eller en tung fjende.|Tu mets toutes tes forces dans un seul coup. Il ne touche que le premier ennemi, mais encore plus fort si c'est un boss ou un ennemi lourd.
+Den hvide hval|La baleine blanche
+Den hvide hval følger dig i otte sekunder. Den bryder op af jorden dér, hvor der er flest fjender.|La baleine blanche te suit pendant huit secondes. Elle jaillit du sol là où il y a le plus d'ennemis.
+Sørøver|Pirate
+Fart og kæder midt i flokken|Vitesse et chaînes au milieu de la meute
+Træk hele flokken ind, og bliv i bevægelse. Jo flere du får fat i, jo hurtigere bliver du.|Attire toute la meute et reste en mouvement. Plus tu en attrapes, plus tu vas vite.
+Medvind|Vent arrière
+Hver fjende, du trækker til dig, giver 4 % hurtigere slag og 2 % mere fart i fire sekunder, op til otte gange.|Chaque ennemi que tu attires donne 4 % de vitesse d'attaque et 2 % de vitesse pendant quatre secondes, jusqu'à huit fois.
+Angrebsfart, otte gange|Vitesse d'attaque, huit fois
+Entrehager|Grappins
+Otte hager flyver ud på én gang og trækker fjenderne ind til dig. Så slår du dem alle.|Huit grappins partent d'un coup et ramènent les ennemis vers toi. Puis tu les frappes tous.
+Storm om bord|Tempête à bord
+Kæden går rundt om dig i otte sekunder, mens du løber hurtigere. Hagerne bliver ved med at trække nye fjender ind.|La chaîne tourne autour de toi pendant huit secondes tandis que tu cours plus vite. Les grappins ne cessent d'attirer de nouveaux ennemis.
+Harpunen trækker op til fire fjender med hjem, og hver af dem slår alle omkring dig omkuld.|Le harpon ramène jusqu'à quatre ennemis, et chacun renverse tous ceux qui t'entourent.
+Du kan svinge dig tre gange i træk, og hver gang bliver alle slynget væk.|Tu peux te balancer trois fois de suite, et chaque fois tout le monde est projeté.
+Den lange kæde går rundt to gange og trækker alle ind til dig.|La longue chaîne fait deux tours et attire tout le monde vers toi.
+Du følger med stødet, og de, der bliver ramt, sidder fast.|Tu suis ton coup, et ceux qui sont touchés restent bloqués.
+Fjenden kan ikke komme væk, og fælder du den, er kastet klar igen.|L'ennemi ne peut pas s'éloigner, et si tu l'abats, le lancer est de nouveau prêt.
+Ankeret holder fjenderne fast, og til sidst river du det hjem med dem alle.|L'ancre retient les ennemis, et à la fin tu l'arraches vers toi avec eux tous.
+Tre bølger, og hver af dem løber tilbage med fjenderne.|Trois vagues, et chacune se retire avec les ennemis.
+Blodet følger med dig, og to hajer bider på samme tid.|Le sang te suit, et deux requins mordent en même temps.
+Har du trukket en fjende ind, flyver harpunen selv ud efter den næste.|Quand tu as ramené un ennemi, le harpon repart tout seul vers le suivant.
+Når du lander, trækker linen alle i nærheden med hen til dig.|Quand tu atterris, la ligne attire vers toi tous ceux qui sont proches.
+Dør en fjende i blodet, bider hajen straks igen.|Si un ennemi meurt dans le sang, le requin mord aussitôt de nouveau.
+Der falder et anker mere lige bagefter.|Une autre ancre tombe juste après.
+Den, der aldrig slipper|Celui qui ne lâche jamais
+Støvler fra det døde skib|Bottes du navire mort
+Hajtand på en snor|Dent de requin sur un cordon
+Kaptajnens frakke|Manteau du capitaine
+Fanget!|Attrapé !
+Alle evner er åbne|Toutes les compétences sont ouvertes
+Evner på højere rang|Compétences de rang supérieur
+Vælg mellem de to veje|Choisis entre les deux voies
+Vejens evne og ultimative|Compétence et ultime de la voie
+Test: Harpunjægeren|Test : la Harponneuse
+Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|La première héroïne de la partie 2. La figurine est empruntée en attendant la vraie. Tu joues avec une héroïne de test, et rien n'est sauvegardé. Tu arrives près d'une meute immobile jusqu'à ce que tu frappes.`};

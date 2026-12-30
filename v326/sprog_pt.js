@@ -1757,6 +1757,9 @@ Læg {0} i kisten|Pôr {0} no baú
 Der er kun plads til {0} af de {1} valgte|Só há espaço para {0} dos {1} escolhidos
 {0} valgt|Escolhidos: {0}
 Tryk på de ting, du vil flytte.|Toque nos itens que você quer mover.
+Tryk på de ting, du vil sælge.|Toque nos itens que você quer vender.
+Vælg alle tager ikke det med, der er låst eller bedre end dit eget.|“Escolher todos” deixa de fora o que está bloqueado ou é melhor que o seu.
+Sælg {0} for {1} guld|Vender {0} por {1} de ouro
 Vælg kun ting fra én side ad gangen|Escolha itens de um lado só por vez
 {0} af {1} flyttet|Movidos: {0} de {1}
 6 pladser: {0} guld|6 espaços: {0} de ouro
@@ -6023,4 +6026,113 @@ Helten samler alting op.|Seu herói recolhe tudo.
 Almindeligt og blåt udstyr bliver liggende.|O equipamento comum e o azul ficam no chão.
 Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Toque no nome se quiser o item mesmo assim. Ouro, poções, gemas e tudo que for melhor que o seu equipamento são sempre recolhidos.
 Grønne og bedre|Verde e melhor
-Kun sæt og legendariske ting samles op.|Só itens de conjunto e lendários são recolhidos.`};
+Kun sæt og legendariske ting samles op.|Só itens de conjunto e lendários são recolhidos.
+Harpunjæger|Arpoadora
+Kaster harpunen, trækker fjenderne hen til sig og svinger sig selv hen til dem, der ikke kan flyttes.|Lança o arpão, puxa os inimigos e se balança até os que não saem do lugar.
+Harpunen|O arpão
+Kæden|A corrente
+Havet|O mar
+Harpunkast|Lançamento de arpão
+Kast harpunen. Den første, den rammer, bliver trukket hen til dig. Bosser står fast og tager mere skade i stedet.|Lance o arpão. O primeiro inimigo atingido é puxado até você. Os chefes não se movem e sofrem mais dano em troca.
+Fire på linen|Quatro na linha
+Harpunen går videre og trækker op til fire fjender med hjem.|O arpão segue em frente e traz de volta até quatro inimigos.
+Tungt træk|Puxão pesado
+Den, der bliver trukket ind, slår alle omkring dig omkuld.|O inimigo puxado derruba todos ao seu redor.
+Entring|Abordagem
+Sæt harpunen fast, og sving dig hen til fjenden. Alle, hvor du lander, bliver ramt.|Prenda o arpão e se balance até o inimigo. Todos onde você cai são atingidos.
+Fra dæk til dæk|De convés em convés
+Du kan svinge dig tre gange i træk.|Você pode se balançar três vezes seguidas.
+Ryd dækket|Limpar o convés
+Når du lander, bliver alle slynget væk, og du tager mindre skade i tre sekunder.|Ao cair, todos são arremessados e você sofre menos dano por três segundos.
+Kædesving|Giro da corrente
+Sving harpunen i kæden hele vejen rundt om dig.|Gire o arpão na corrente ao seu redor.
+Malstrøm|Redemoinho
+Alle, kæden rammer, bliver trukket helt ind til dig.|Todos que a corrente atinge são puxados até você.
+Lang kæde|Corrente longa
+Kæden når længere ud og går rundt to gange.|A corrente vai mais longe e dá duas voltas.
+Gennemstik|Trespassar
+Et langt stød, der går gennem alle på række.|Uma longa estocada que atravessa todos em linha.
+Naglet fast|Pregados
+De, der bliver ramt, sidder fast et øjeblik.|Os atingidos ficam presos por um momento.
+Gennembrud|Investida total
+Du følger selv med stødet og kommer ud på den anden side.|Você acompanha a estocada e sai do outro lado.
+Modhager|Farpas
+Hvalfangeren|A baleeira
+Et enkelt, tungt kast. Jo mere liv fjenden har tilbage, jo hårdere rammer det. Linen bliver siddende og river i såret.|Um único lançamento pesado. Quanto mais vida o inimigo ainda tem, mais forte ele acerta. A linha fica presa e rasga a ferida.
+Slæbelinen|Linha de reboque
+Fjenden kan ikke komme væk fra dig, så længe linen sidder, og den river dobbelt så hårdt.|O inimigo não consegue se afastar de você enquanto a linha segurar, e ela rasga em dobro.
+Fangstens ret|Direito de captura
+Fælder du fjenden, mens linen sidder, er kastet klar igen, og du heles.|Se você matar o inimigo enquanto a linha segurar, o lançamento fica pronto de novo e você se cura.
+Stærke arme|Braços fortes
++4 % skade og +8 % kritisk skade pr. rang.|+4% de dano e +8% de dano crítico por grau.
+Ankerslag|Golpe de âncora
+Et anker falder ned. Det trækker fjenderne ind under sig, før det rammer.|Uma âncora cai. Ela puxa os inimigos para baixo de si antes de bater.
+For anker|Ancorados
+Ankeret bliver stående i fire sekunder og holder fjenderne fast i kæder.|A âncora fica por quatro segundos e prende os inimigos em correntes.
+Hiv op|Içar âncora
+Du river ankeret hjem til dig, og alle på vejen kommer med.|Você arranca a âncora de volta, e todos no caminho vêm junto.
+Bølgebrud|Arrebentação
+En bølge ruller frem, skubber fjenderne foran sig og gør dem langsomme.|Uma onda avança, empurra os inimigos à frente e os deixa lentos.
+Tre dønninger|Três ondas
+Tre bølger efter hinanden.|Três ondas seguidas.
+Tilbageløb|Refluxo
+Bølgen løber tilbage og tager fjenderne med hen til dig.|A onda recua e traz os inimigos até você.
+Søben|Pernas de marinheiro
++2 % fart og +3 % angrebsfart pr. rang.|+2% de velocidade e +3% de velocidade de ataque por grau.
+Saltet hud|Pele salgada
+Blod i vandet|Sangue na água
+Vandet farves rødt, og hajerne kommer. I seks sekunder bider de i fjenderne i blodet.|A água fica vermelha e os tubarões chegam. Por seis segundos, mordem os inimigos no sangue.
+Flere finner|Mais barbatanas
+To hajer bider på samme tid.|Dois tubarões mordem ao mesmo tempo.
+Rødt hav|Mar vermelho
+Blodet følger med dig, og hvert bid heler dig lidt.|O sangue segue você, e cada mordida cura você um pouco.
+Rusten harpun|Arpão enferrujado
+Hvalharpun|Arpão baleeiro
+Dybets harpun|Arpão das profundezas
+Stram line|Linha tensa
+Hold linen stram foran dig. Den, der slår, bliver rykket omkuld og trukket helt hen til dig, også skytter.|Mantenha a linha tensa à sua frente. Quem ataca é derrubado e puxado até você, até os arqueiros.
+Dybets kæber|Mandíbulas das profundezas
+Et hvirvlende dyb åbner sig under fjenderne og trækker dem ind mod midten. Så smækker kæberne sammen, to gange.|Um abismo rodopiante se abre sob os inimigos e os puxa para o centro. Então as mandíbulas se fecham, duas vezes.
+Hvaldræber|Matadora de baleias
+Få, tunge stød mod de største|Poucas estocadas pesadas contra os maiores
+Gå efter den største først. Dine stød er bedst mod bosser og fjender med meget liv.|Vá primeiro no maior. Suas estocadas são melhores contra chefes e inimigos com muita vida.
+Storvildt|Caça grossa
+Du gør 12 % mere skade mod bosser og tunge fjender, og op til 15 % mere mod dem, der har meget liv tilbage.|Você causa 12% mais dano a chefes e inimigos pesados, e até 15% mais aos que ainda têm muita vida.
+Skade mod store fjender|Dano a inimigos grandes
+Hjertestik|Perfura-coração
+Du samler alle kræfter i ét stød. Det rammer kun den første, men endnu hårdere, hvis det er en boss eller en tung fjende.|Você põe toda a força em uma única estocada. Ela só atinge o primeiro, mas ainda mais forte se for um chefe ou um inimigo pesado.
+Den hvide hval|A baleia branca
+Den hvide hval følger dig i otte sekunder. Den bryder op af jorden dér, hvor der er flest fjender.|A baleia branca segue você por oito segundos. Ela irrompe do chão onde há mais inimigos.
+Sørøver|Pirata
+Fart og kæder midt i flokken|Velocidade e correntes no meio do bando
+Træk hele flokken ind, og bliv i bevægelse. Jo flere du får fat i, jo hurtigere bliver du.|Puxe o bando inteiro e continue em movimento. Quanto mais você pegar, mais velocidade ganha.
+Medvind|Vento a favor
+Hver fjende, du trækker til dig, giver 4 % hurtigere slag og 2 % mere fart i fire sekunder, op til otte gange.|Cada inimigo que você puxa dá 4% de velocidade de ataque e 2% de velocidade por quatro segundos, até oito vezes.
+Angrebsfart, otte gange|Velocidade de ataque, oito vezes
+Entrehager|Ganchos de abordagem
+Otte hager flyver ud på én gang og trækker fjenderne ind til dig. Så slår du dem alle.|Oito ganchos voam de uma vez e puxam os inimigos até você. Então você acerta todos.
+Storm om bord|Tempestade a bordo
+Kæden går rundt om dig i otte sekunder, mens du løber hurtigere. Hagerne bliver ved med at trække nye fjender ind.|A corrente gira ao seu redor por oito segundos enquanto você corre mais rápido. Os ganchos continuam puxando novos inimigos.
+Harpunen trækker op til fire fjender med hjem, og hver af dem slår alle omkring dig omkuld.|O arpão traz de volta até quatro inimigos, e cada um derruba todos ao seu redor.
+Du kan svinge dig tre gange i træk, og hver gang bliver alle slynget væk.|Você pode se balançar três vezes seguidas, e a cada vez todos são arremessados.
+Den lange kæde går rundt to gange og trækker alle ind til dig.|A corrente longa dá duas voltas e puxa todos até você.
+Du følger med stødet, og de, der bliver ramt, sidder fast.|Você acompanha a estocada, e os atingidos ficam presos.
+Fjenden kan ikke komme væk, og fælder du den, er kastet klar igen.|O inimigo não consegue se afastar, e se você o matar, o lançamento fica pronto de novo.
+Ankeret holder fjenderne fast, og til sidst river du det hjem med dem alle.|A âncora prende os inimigos, e no fim você a arranca de volta com todos eles.
+Tre bølger, og hver af dem løber tilbage med fjenderne.|Três ondas, e cada uma recua com os inimigos.
+Blodet følger med dig, og to hajer bider på samme tid.|O sangue segue você, e dois tubarões mordem ao mesmo tempo.
+Har du trukket en fjende ind, flyver harpunen selv ud efter den næste.|Depois de puxar um inimigo, o arpão sai sozinho atrás do próximo.
+Når du lander, trækker linen alle i nærheden med hen til dig.|Ao cair, a linha puxa até você todos que estão por perto.
+Dør en fjende i blodet, bider hajen straks igen.|Se um inimigo morre no sangue, o tubarão morde de novo na hora.
+Der falder et anker mere lige bagefter.|Logo depois cai outra âncora.
+Den, der aldrig slipper|Aquele que nunca solta
+Støvler fra det døde skib|Botas do navio morto
+Hajtand på en snor|Dente de tubarão num cordão
+Kaptajnens frakke|Casaco do capitão
+Fanget!|Fisgado!
+Alle evner er åbne|Todas as habilidades estão abertas
+Evner på højere rang|Habilidades de grau mais alto
+Vælg mellem de to veje|Escolha entre os dois caminhos
+Vejens evne og ultimative|Habilidade e suprema do caminho
+Test: Harpunjægeren|Teste: a Arpoadora
+Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|A primeira heroína da parte 2. A figura é emprestada até a definitiva ficar pronta. Você joga com uma heroína de teste, e nada é salvo. Você aparece perto de um bando que fica parado até você atacar.`};

@@ -59,8 +59,10 @@ const DYBFORM=[0,'grotte','ring',0,0,'oeer','labyrint','sal',0,0];
 const DYBMIX=['skel','imp','imp','cult','archer','wraith','brute','golem'];
 function floorOf(a,f){if(a==='camp')return{n:'Askeporten',lv:1};if(a==='bane')return{n:'Prøvebanen',lv:H?H.lvl:1,rooms:1,mix:['skel','imp','cult']};if(a!=='dyb'){const q=AREAS[a].floors[f];return{...q,boss:q.boss?AREAS[a].boss:0}}const b=(f+1)%5===0,s=[...DYBMIX.slice(0,Math.min(8,4+f))];return{n:'Etage '+(f+1),lv:1+Math.round(f*1.05),rooms:b?5:6+Math.min(2,f>>2),mix:s,form:DYBFORM[f%10],boss:b?((f+1)%10===0?'demon':'boss'):0}}
 const HPM=l=>1.15*(1+.5*(l-1)+.11*(l-1)**2),DMM=l=>1.55*(1+.34*(l-1)+.034*(l-1)**2),DMB=l=>1.55*(1+.29*(l-1)+.022*(l-1)**2),XPM=l=>1+.42*(l-1),NEED=l=>Math.round(50*Math.pow(l,1.65));
-/* KRAV er den erfaring, der skal til for at forlade et niveau. NEED er målestokken, belønninger regnes i. De er ens til SENT.fra, og derefter koster hvert niveau mere, så vejen fra 30 til 40 tager omtrent lige så lang tid som fra 1 til 30 */
-const SENT={fra:30,krav:4.2},KRAV=l=>Math.round(NEED(l)*(l<SENT.fra?1:SENT.krav));
+/* KRAV er den erfaring, der skal til for at forlade et niveau. NEED er målestokken, belønninger regnes i, og den røres ikke.
+   NIVT er farten: [til og med niveau, så mange gange NEED koster et niveau]. De første tre er hurtige, så begyndelsen er fuld af belønninger, og niveau 10 kommer omkring Abbed Morvar, hvor den gratis del slutter. Fra SENT.fra ganges også med SENT.krav, så 30 til 40 tager omtrent lige så lang tid som 1 til 30. Mål med tools/niveautid.js.
+   Ændres tallene, skal save.js have et trin, så en helt, der er i gang, beholder sit stykke af vejen til næste niveau */
+const NIVT=[[3,1],[4,1.4],[5,2],[9,3.2],[29,2.2],[99,1.5]],nivFart=l=>NIVT.find(q=>l<=q[0])[1],SENT={fra:30,krav:4.2},KRAV=l=>Math.round(NEED(l)*nivFart(l)*(l<SENT.fra?1:SENT.krav));
 
 /* ---------- Ikoner til evner (24x24) ---------- */
 const IC={
