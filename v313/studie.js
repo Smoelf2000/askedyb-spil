@@ -44,10 +44,10 @@ const lag=(c,k,a)=>{for(;a>.004;a-=1){c.globalAlpha=Math.min(1,a);c.drawImage(B[
   function tegn(t){sidst=t;const q=el(),d=Math.min(2.5,devicePixelRatio||1);b=q.clientWidth;h=q.clientHeight;if(!b)return;const w=Math.round(b*d),l=Math.round(h*d);if(c.width!==w||c.height!==l){c.width=w;c.height=l}x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high';billede(x,b,h,t)}
   const igen=()=>{if(!el().hidden)tegn(sidst)};
   function begynd(){c=document.getElementById('studieC');x=c.getContext('2d');const f=vis();if(f){STUDIE.paa=1;el().addEventListener('click',lyd)}return hent().then(()=>{if(el().hidden)return;el().classList.toggle('kold',f);tegn(f?0:SLUT);c.classList.add('ind');addEventListener('resize',igen)}).catch(()=>{})}
-  /* spillet er klar: allerførste gang kommer hugget, når man rører skærmen, eller af sig selv efter fire sekunder. Siden går den i gang med det samme. Telefonen tillader kun lyd efter et tryk, og et tryk, mens der hentes, tæller med */
+  /* spillet er klar: allerførste gang kommer hugget, når man rører skærmen, eller af sig selv efter fire sekunder. Siden går den i gang med det samme. Telefonen tillader kun lyd efter et tryk, og et tryk, mens der hentes, tæller med. I iPhone-appen er lyden tændt fra starten (boot i ui.js), så dér ventes der ikke */
   const lyd=()=>audio();
   async function intro(){try{if(!vis()){STUDIE.paa=0;return}await Promise.race([hent(),new Promise((_,nej)=>setTimeout(nej,5000))])}catch(e){STUDIE.paa=0;return}
-    const q=el(),nyt=!foer()&&!AC;STUDIE.klar=1;q.classList.add('klar');document.getElementById('loadT').textContent=nyt?'Rør skærmen':'';
+    const q=el(),nyt=!foer()&&!(AC&&AC.state==='running');STUDIE.klar=1;q.classList.add('klar');document.getElementById('loadT').textContent=nyt?'Rør skærmen':'';
     await new Promise(ok=>{let t0=0,n=0;const slut=()=>{if(!t0)return;t0=0;STUDIE.paa=0;q.removeEventListener('pointerdown',ned);q.removeEventListener('click',lyd);removeEventListener('resize',igen);try{sessionStorage.setItem('askedybStudie','1');localStorage.setItem('askedybStudie','1')}catch(e){}tegn(VARER);ok()},
       gaa=()=>{if(t0)return;clearTimeout(ur);t0=performance.now();q.classList.remove('kold');q.classList.add('intro');requestAnimationFrame(f)},
       f=()=>{if(!t0)return;const t=(performance.now()-t0)/1000;while(n<LYDE_.length&&t>=LYDE_[n][0]){const[ved,navn,v]=LYDE_[n++];if(AC&&AC.state==='running'&&!DB.opt.mute&&t-ved<.3)LYDBANK.spil(navn,{v})}if(t>=VARER)return slut();tegn(t);requestAnimationFrame(f)},

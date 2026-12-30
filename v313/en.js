@@ -6128,6 +6128,7 @@ Du betaler én gang. Der er ingen reklamer og intet andet at købe.|You pay once
 Købet venter på en godkendelse. Spillet åbner af sig selv, når den er givet.|The purchase is waiting for approval. The game unlocks by itself once it is given.
 Der er intet køb på denne Apple-konto.|There is no purchase on this Apple Account.
 App Store svarede ikke. Prøv igen lidt senere.|The App Store did not answer. Try again a little later.
+Testudgaven slutter her. Resten kan ikke købes endnu, og dine helte bliver gemt.|The test version ends here. The rest can't be bought yet, and your heroes are kept.
 Venter på App Store|Waiting for the App Store
 Gendan køb|Restore purchase
 Stærkest i {0}: {1} % mere skade dér.|Strongest in {0}: {1}% more damage there.

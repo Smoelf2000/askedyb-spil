@@ -49,9 +49,12 @@ function arkflade(a,I){if(tex[a])return tex[a];const T=THREE,t=new T.Texture(B[a
 const bytteark=()=>Object.keys(ARK).filter(a=>a[0]!=='e'&&B[a]);
 const billeder=I=>bytteark().map(a=>arkflade(a,I).map);
 let flade=null;const proever=I=>bytteark().map(a=>new THREE.Mesh(flade=flade||new THREE.PlaneGeometry(1,1),arkflade(a,I))).map(m=>(m.castShadow=true,m));
+/* hvor stor en ting er på jorden. Billederne fylder deres felt helt forskelligt: et sværd er en tynd streg, en hjelm fylder næsten det hele. Derfor får hver slags sit eget mål,
+   så ingen ting ser større ud end helten, der skal have den på. Uden ting er det guld og eliksirer */
+const JORD={w:1.35,a:.88,h:.76,b:.78,g:.74,m:.62,r:.55,gem:.55},jordmaal=it=>it?JORD[it.k]||.7:.6;
 /* på jorden ligger billedet som en flad ting, der hælder lidt mod kameraet */
 function ting(l,I){const it=l.item,n=her(l.gold?'coins':l.pot?'potion':navn(it));if(!n)return null;const T=THREE,[a,x,y]=PLADS[n];
   if(!geo[n]){const g=geo[n]=new T.PlaneGeometry(1,1),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,(x+u.getX(i))/N,1-(y+1-u.getY(i))/N)}
-  const m=new T.Mesh(geo[n],arkflade(a,I));m.rotation.order='YXZ';m.scale.setScalar(!it?.65:it.k==='w'?1.6:it.k==='gem'?.6:/[mr]/.test(it.k)?.75:1.2);m.castShadow=true;return m}
+  const m=new T.Mesh(geo[n],arkflade(a,I));m.rotation.order='YXZ';m.scale.setScalar(jordmaal(it));m.castShadow=true;return m}
 for(const a in ARK){const i=new Image();i.onload=()=>{B[a]=i;if(IKON.nyt)IKON.nyt()};i.src=`ikoner_${a}.webp`}
-return{ARK,PLADS,trin,navn,til,bil,felt,farve,ting,billeder,proever,nyt:null}})();
+return{ARK,PLADS,trin,navn,til,bil,felt,farve,ting,JORD,jordmaal,billeder,proever,nyt:null}})();

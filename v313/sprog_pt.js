@@ -5987,6 +5987,7 @@ Du betaler én gang. Der er ingen reklamer og intet andet at købe.|Você paga u
 Købet venter på en godkendelse. Spillet åbner af sig selv, når den er givet.|A compra aguarda uma aprovação. O jogo abre sozinho assim que ela for dada.
 Der er intet køb på denne Apple-konto.|Não há nenhuma compra nesta Conta Apple.
 App Store svarede ikke. Prøv igen lidt senere.|A App Store não respondeu. Tente de novo mais tarde.
+Testudgaven slutter her. Resten kan ikke købes endnu, og dine helte bliver gemt.|A versão de teste termina aqui. O resto ainda não pode ser comprado, e seus heróis ficam guardados.
 Venter på App Store|Aguardando a App Store
 Gendan køb|Restaurar compra
 Stærkest i {0}: {1} % mere skade dér.|Mais forte aqui: {0}. Causa {1}% mais dano.
