@@ -440,7 +440,12 @@ Forsvar|Defence
 Ultimativ|Ultimate
 Altid med|Always ready
 Du kan vælge én af de to fra rang {0}. Tryk på dem for at se dem.|You can pick one of the two from rank {0}. Tap them to see them.
-Vælg én af de to. Du kan altid skifte.|Pick one of the two. You can always switch.
+Vælg én af de to. Siden kan du skifte i lejren.|Pick one of the two. Later you can switch in camp.
+Låst herude. Skift gratis i lejren.|Locked until you are in camp. Switching is free there.
+Her i lejren kan du skifte gratis.|Here in camp you can switch for free.
+Her kan du skifte frit.|You can switch freely here.
+Du kan skifte, til du lukker menuen.|You can switch until you close the menu.
+Udgaver skiftes i lejren|Versions are switched in camp
 {0} valg venter. Tryk på det, der lyser|{0} choices await. Tap what glows
 Vælg en udgave:|Pick a version:
 Du har fået en ny skikkelse|You have a new form
@@ -1785,6 +1790,9 @@ Læg {0} i kisten|Put {0} in the chest
 Der er kun plads til {0} af de {1} valgte|Only room for {0} of the {1} selected
 {0} valgt|{0} selected
 Tryk på de ting, du vil flytte.|Tap the items you want to move.
+Tryk på de ting, du vil sælge.|Tap the items you want to sell.
+Vælg alle tager ikke det med, der er låst eller bedre end dit eget.|Select all leaves out what is locked or better than your own.
+Sælg {0} for {1} guld|Sell {0} for {1} gold
 Vælg kun ting fra én side ad gangen|Select items from one side at a time
 {0} af {1} flyttet|{0} of {1} moved
 6 pladser: {0} guld|6 slots: {0} gold
@@ -3530,6 +3538,8 @@ Stil dig mellem strålerne, og følg dem rundt|Stand between the beams and follo
 To af dem er billeder. De falder for ét slag|Two of them are images. They fall to a single blow
 Løb ind i lyset. Kun dér er du i sikkerhed|Run into the light. Only there are you safe
 Løb væk, til den holder op med at snurre|Run away until it stops spinning
+Han dukker op bag dig. Gå ud af ringen, og slå så|He appears behind you. Leave the ring, then strike
+Død munk|Dead Monk
 Fæld dem, den kalder på, først|Slay those it calls first
 Ild og fælder gør ondt, så længe du står i dem|Fire and traps hurt as long as you stand in them
 Gå til siden, når nogen sigter på dig|Step aside when someone aims at you
@@ -5320,8 +5330,8 @@ Tryk på dit billede, og vælg evnen|Tap your picture and choose the skill
 Begge former til en evne mere|Both forms for one more skill
 Ny ultimativ: {0}|New ultimate: {0}
 Du spiller med en testhelt, og intet bliver gemt. Din egen helt venter uændret. Du lander ved en flok, der står stille, til du slår, og testhelten husker sin vej.|You play a test hero, and nothing is saved. Your own hero waits unchanged. You land by a pack that stands still until you strike, and the test hero remembers its path.
-Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Choose a skill that gets both its forms at once. Until now you could only have one. You can always move it.
-Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Choose two skills that get both their forms at once. Until now you could only have one. You can always move it.
+Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Choose a skill that gets both its forms at once. Until now you could only have one. You can move it in camp.
+Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Choose two skills that get both their forms at once. Until now you could only have one. You can move it in camp.
 Begge former igen|Both forms again
 Helt|Hero
 Udgave {0}|Version {0}

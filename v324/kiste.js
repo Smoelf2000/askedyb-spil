@@ -37,9 +37,11 @@ function kisteVaelg(s){const i=kisteL(s)[+s.slice(1)];if(!i)return'';const A=kis
   if(A.includes(i))A.splice(A.indexOf(i),1);else{kFl.s=s[0];A.push(i)}const x=A[A.length-1];if(!x)kFl.s='';kSel=x?kFl.s+kisteL(kFl.s).indexOf(x):null;return''}
 function kisteKoeb(){const p=kistePris();if(!p||!betalt(p))return false;H.kisteN=(H.kisteN||0)+1;persist();return true}
 function kisteOrd(){const gl=H.kisteGl;return`<p class="hint">${gl===1?'Tingene fra den gamle fælles kiste ligger her nu.':gl===2?'Tingene fra den gamle fælles kiste ligger hos den af dine helte, du har spillet mest.':'Kun denne helt kan åbne kisten.'}</p><p class="hint">Træk en ting over i den anden side. Du kan også trykke på den to gange.</p>`}
+// en rude med flueben. Den og knappen bruges også, når man sælger hos købmanden (butik.js)
+const flCelle=c=>c.replace('class="it','class="it flv').replace('</button>','<i class="flm"></i></button>');
 const kFlKnap='<button class="btn alt" data-do="kfl">Vælg flere</button>';
 function tegnKiste(){const K=H.kiste,A=kisteValgt(),i=kisteTing(),p=kistePris(),raad=H.gold>=p,nej=kisteNej(),n=kistePl();
-  const celler=(L,b,fra)=>Array.from({length:Math.max(fra,L.length)},(_,j)=>{const c=cell(L[j],b+j,kSel===b+j);return L[j]&&A.includes(L[j])?c.replace('class="it','class="it flv').replace('</button>','<i class="flm"></i></button>'):c}).join('');
+  const celler=(L,b,fra)=>Array.from({length:Math.max(fra,L.length)},(_,j)=>{const c=cell(L[j],b+j,kSel===b+j);return L[j]&&A.includes(L[j])?flCelle(c):c}).join('');
   const lukket=s=>kFl&&kFl.s&&kFl.s!==s?' class="flx"':'',rum=A.length?kisteRum(kFl.s,A):null,m=rum?rum.ud.length:0,
     knapper=kFl?`<div class="row flr"><button class="btn alt" data-do="kalle" ${A.length&&A.length<kisteL(kFl.s).length?'':'disabled'}>Vælg alle</button><button class="btn alt" data-do="kstop">Annuller</button><button class="btn" data-do="kflyt" ${m?'':'disabled'}>${!rum?'Ingen valgt':!m?rum.nej[0]:kFl.s==='k'?`Tag ${m} op`:`Læg ${m} i kisten`}</button></div>`
       :i?`<div class="row">${kFlKnap}<button class="btn" data-do="kflyt" ${nej?'disabled':''}>${nej||(kSel[0]==='k'?'Tag op':'Læg i kisten')}</button></div>`:K.length+H.bag.length?`<div class="row">${kFlKnap}</div>`:'';

@@ -55,7 +55,9 @@ const STEPS=[
   // toppen er flyttet fra niveau 30 til 40 (veje.js). Mesterpointene bliver, hvor de er, og virker stadig. Det stykke, helten var nået mod det næste point, bliver det samme stykke mod niveau 31
   h=>{h.vej=null;h.beg=[];if(h.lvl>=30){const n=(h.mest||{}).n||0;h.xp=Math.floor(clamp((h.xp||0)/(NEED(30)*(1+MEST.vokser*n)),0,.99)*KRAV(30))}},
   // hver helt har sin egen kiste (kiste.js). Det, der er betalt for hos Gamle Ib, bliver til købte pladser. Tingene i den fælles kiste deler delKiste ud
-  h=>{const n=(h.folk||{}).ib||0;h.kiste=[];h.kisteN=Math.max(0,n-1);if(n>1)h.folk.ib=1}];
+  h=>{const n=(h.folk||{}).ib||0;h.kiste=[];h.kisteN=Math.max(0,n-1);if(n>1)h.folk.ib=1},
+  // liv i sekundet på almindeligt udstyr er halveret (AFF.reg i data.js), også på det, helten allerede har. De legendariske ting har faste tal og beholder dem
+  h=>{for(const i of new Set(altHos({...h,bag:h.bag||[],gear:h.gear||{}})))if(i&&i.s&&i.s.reg>0&&i.q!==4)i.s.reg=Math.max(.1,Math.round(i.s.reg*5)/10)}];
 const HV=STEPS.length,KISTEV=24;   // KISTEV: den første udgave af en helt, der har sin egen kiste
 /* ---------- Pladser og navne ---------- */
 const PLADSER=8,NAVNL=14;

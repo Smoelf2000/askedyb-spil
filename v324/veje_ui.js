@@ -14,7 +14,7 @@ function vejRaekke(){const V=vejeFor().length&&H.lvl>=VEJT.vis,v=vejAf(),m=begMa
 function vejNode(){const v=vejAf();if(!v||H.lvl<VEJT.evne)return'';const r=H.sk[v.id]||0;return`<button class="node act has${selSk===v.id?' sel':''}${H.sp&&r<RANK?' kan':''}" data-sk="${v.id}" aria-label="${v.ev.n}">${vejBil('ev_'+v.id)}</button><small>Din vej</small>`}
 /* siden for de evner, der får begge former */
 function vejDet(){const m=begMax(),n=(H.beg||[]).slice(0,m).length,K=C.sk.filter(k=>k.valg&&(H.sk[k.id]||0)>=VALGRANG);
-  return`<h3>Begge former</h3><p class="detx">Vælg ${m===2?'to evner, der':'en evne, der'} skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.</p><p class="sub">${n} af ${m} brugt</p>${K.length?`<div class="begl">${K.map(k=>`<button data-begge="${k.id}" class="${begge(k)?'on':''}">${KNAP.maleri(k,k.ic)[0]}<span><b>${k.n}</b>${(BEGGE[k.id]||{}).d||k.d}</span></button>`).join('')}</div>`:`<p class="ny">Ingen af dine evner har rang ${VALGRANG} endnu.</p>`}`}
+  return`<h3>Begge former</h3><p class="detx">Vælg ${m===2?'to evner, der':'en evne, der'} skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.</p><p class="sub">${n} af ${m} brugt</p>${K.some(k=>!begFri(k))?laasLinje():''}${K.length?`<div class="begl">${K.map(k=>`<button data-begge="${k.id}" class="${begge(k)?'on':begFri(k)?'':'laas'}">${KNAP.maleri(k,k.ic)[0]}<span><b>${k.n}</b>${(BEGGE[k.id]||{}).d||k.d}</span></button>`).join('')}</div>`:`<p class="ny">Ingen af dine evner har rang ${VALGRANG} endnu.</p>`}`}
 /* valget af vej fylder hele siden: de to veje ved siden af hinanden med et billede, én sætning og det, man får på 32 og 36.
    Der kører ét klip ad gangen. Et tryk på det, man får, viser det i vejens eget billede. Et tryk på billedet går tilbage til evnerne ligesom Tilbage og vælger ikke noget. Man vælger én gang, og resten kommer af sig selv */
 function vejSide(){const L=vejeFor(),h=vejAf(),ok=H.lvl>=VEJT.vej,pris=vejPris(),ro=calm||!window.KLIP||KLIP.gik,A=vejSe||(ro?'':(h||L[0]).id);
@@ -25,13 +25,13 @@ function vejSide(){const L=vejeFor(),h=vejAf(),ok=H.lvl>=VEJT.vej,pris=vejPris()
     ${nu?'<p class="vejn">Din vej</p>':`<button class="btn${h?' alt':''}" data-vejvalg="${v.id}" ${ok&&(!h||vejSkift()&&H.gold>=pris)?'':'disabled'}>${!ok?'Åbner på niveau '+VEJT.vej:!h?'Vælg '+v.n:!vejSkift()?'Skiftes i lejren':pris?`Skift for ${fmt(pris)} guld`:'Vælg '+v.n}</button>`}</article>`};
   return`<section class="vejs"><header><button class="link" data-vejud="1">Tilbage</button><p>${h?'Det nye kommer af sig selv.':'Vælg én. Du beholder alle dine evner, og det nye kommer af sig selv.'}</p></header><div class="vejto">${L.map(kort).join('')}</div></section>`}
 /* det tredje kort under en evnes to former, fra niveau 34 */
-function beggeKort(k,r){if(H.lvl<VEJT.begge[0])return'';const paa=begge(k),n=(H.beg||[]).slice(0,begMax()).length,fuld=!paa&&n>=begMax();
-  return`<button data-begge="${k.id}" class="beg${paa?' on':r<VALGRANG?seKlip(k.id,2)?' laas vis':' laas':''}">${vejBil('begge')}<span><b>Begge på én gang</b> <small>${n} af ${begMax()} brugt</small><br>${(BEGGE[k.id]||{}).d||''}${fuld?` <em>Flyttes hertil fra ${C.sk.find(s=>s.id===H.beg[0]).n}.</em>`:''}</span></button>`}
+function beggeKort(k,r){if(H.lvl<VEJT.begge[0])return'';const paa=begge(k),n=(H.beg||[]).slice(0,begMax()).length,fuld=!paa&&n>=begMax(),fri=begFri(k);
+  return`<button data-begge="${k.id}" class="beg${paa?' on':r<VALGRANG||!fri?seKlip(k.id,2)?' laas vis':' laas':''}">${vejBil('begge')}<span><b>Begge på én gang</b> <small>${n} af ${begMax()} brugt</small><br>${(BEGGE[k.id]||{}).d||''}${fuld&&fri?` <em>Flyttes hertil fra ${C.sk.find(s=>s.id===H.beg[0]).n}.</em>`:''}</span>${!fri&&!paa&&r>=VALGRANG?`<i class="laast">${svg('laas')}</i>`:''}</button>`}
 const uiV=window.uiHook;window.uiHook=(b,d)=>{
   if(d.vejse){SFX.ui();vejSe=d.vejse;if(window.KLIP&&!KLIP.gik)KLIP.aabn(vejSe);draw();return true}
   if(d.vejud){SFX.ui();vejSe=null;selSk=null;vejSenere=1;draw();return true}
   if(d.vejvalg){if(vejVaelg(d.vejvalg)){SFX.lvl();last={};persist();vejSe=null;selSk=H.sk[H.vej]?H.vej:null;draw()}return true}   // valget er taget: tilbage til evnerne, hvor det nye ligger
   if(d.vejult!==undefined){H.vejU=+d.vejult;H.form=null;formSel=null;last={};SFX.lvl();persist();draw();return true}
   if(d.begge&&(H.sk[d.begge]||0)<VALGRANG){SFX.ui();KLIP.aabn(d.begge,2);draw();return true}
-  if(d.begge){if(!begge(C.sk.find(k=>k.id===d.begge))||selSk===d.begge||/^v/.test(selSk)){begVaelg(d.begge);SFX.lvl();calc();last={};persist();draw()}return true}
+  if(d.begge){if(!begge(C.sk.find(k=>k.id===d.begge))||selSk===d.begge||/^v/.test(selSk)){if(!begTryk(d.begge)){SFX.ui();if(!/^v/.test(selSk))KLIP.aabn(d.begge,2);draw();return true}SFX.lvl();calc();last={};persist();draw()}return true}
   return uiV?uiV(b,d):false};

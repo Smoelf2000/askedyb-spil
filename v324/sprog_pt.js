@@ -445,7 +445,12 @@ Forsvar|Defesa
 Ultimativ|Suprema
 Altid med|Sempre pronta
 Du kan vælge én af de to fra rang {0}. Tryk på dem for at se dem.|Você pode escolher uma das duas a partir do grau {0}. Toque nelas para vê-las.
-Vælg én af de to. Du kan altid skifte.|Escolha uma das duas. Você pode trocar quando quiser.
+Vælg én af de to. Siden kan du skifte i lejren.|Escolha uma das duas. Depois você pode trocar no acampamento.
+Låst herude. Skift gratis i lejren.|Bloqueado aqui fora. Troque de graça no acampamento.
+Her i lejren kan du skifte gratis.|Aqui no acampamento você pode trocar de graça.
+Her kan du skifte frit.|Aqui você pode trocar à vontade.
+Du kan skifte, til du lukker menuen.|Você pode trocar até fechar o menu.
+Udgaver skiftes i lejren|As versões são trocadas no acampamento
 {0} valg venter. Tryk på det, der lyser|{0} escolhas esperam. Toque no que brilha
 Vælg en udgave:|Escolha uma versão:
 Du har fået en ny skikkelse|Você tem uma nova forma
@@ -1752,6 +1757,9 @@ Læg {0} i kisten|Pôr {0} no baú
 Der er kun plads til {0} af de {1} valgte|Só há espaço para {0} dos {1} escolhidos
 {0} valgt|Escolhidos: {0}
 Tryk på de ting, du vil flytte.|Toque nos itens que você quer mover.
+Tryk på de ting, du vil sælge.|Toque nos itens que você quer vender.
+Vælg alle tager ikke det med, der er låst eller bedre end dit eget.|“Escolher todos” deixa de fora o que está bloqueado ou é melhor que o seu.
+Sælg {0} for {1} guld|Vender {0} por {1} de ouro
 Vælg kun ting fra én side ad gangen|Escolha itens de um lado só por vez
 {0} af {1} flyttet|Movidos: {0} de {1}
 6 pladser: {0} guld|6 espaços: {0} de ouro
@@ -3487,6 +3495,8 @@ Stil dig mellem strålerne, og følg dem rundt|Fique entre os raios e gire com e
 To af dem er billeder. De falder for ét slag|Dois deles são imagens. Caem com um só golpe
 Løb ind i lyset. Kun dér er du i sikkerhed|Corra para a luz. Só ali é seguro
 Løb væk, til den holder op med at snurre|Corra até ele parar de girar
+Han dukker op bag dig. Gå ud af ringen, og slå så|Ele aparece atrás de você. Saia do círculo e então ataque
+Død munk|Monge morto
 Fæld dem, den kalder på, først|Derrote primeiro os que ele chama
 Ild og fælder gør ondt, så længe du står i dem|Fogo e armadilhas machucam enquanto você está neles
 Gå til siden, når nogen sigter på dig|Saia para o lado quando alguém mirar em você
@@ -5229,8 +5239,8 @@ Tryk på dit billede, og se de to veje|Toque no seu retrato para ver os dois cam
 Tryk på dit billede, og vælg evnen|Toque no seu retrato e escolha a habilidade
 Begge former til en evne mere|As duas formas para mais uma habilidade
 Ny ultimativ: {0}|Nova suprema: {0}
-Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Escolha uma habilidade que terá as duas formas de uma vez. Até agora só dava para ter uma. Você pode mudar quando quiser.
-Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Escolha duas habilidades que terão as duas formas de uma vez. Até agora só dava para ter uma. Você pode mudar quando quiser.
+Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Escolha uma habilidade que terá as duas formas de uma vez. Até agora só dava para ter uma. Você pode mudar no acampamento.
+Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Escolha duas habilidades que terão as duas formas de uma vez. Até agora só dava para ter uma. Você pode mudar no acampamento.
 Begge former igen|As duas formas de novo
 Helt|Herói
 Udgave {0}|Versão {0}
