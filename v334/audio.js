@@ -77,7 +77,7 @@ const LYDBANK=(()=>{
   function hent(n,i){const id=n+i;if(klar[id]||gang[id])return gang[id]||Promise.resolve(klar[id]);const q=kilde(n,i);if(!q||!q[0])return Promise.resolve(null);
     return gang[id]=frist(pakUd(tekst(q[0]))).then(B=>{const L=i==='ring'?{B:ring(B),fra:0}:{B,fra:start(B)};q[0]=null;delete gang[id];return klar[id]=L},()=>{delete gang[id];delete rum[HZ];return null})}
   function afspil(L,o){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=L.B;s.playbackRate.value=o.r||1;g.gain.value=o.v??1;s.connect(g);g.connect(o.bus||busS);let w=null;if(o.rum){w=AC.createGain();w.gain.value=o.rum;g.connect(w);w.connect(verb)}s.onended=()=>{g.disconnect();if(w)w.disconnect()};s.start(o.t||AC.currentTime,L.fra)}
-  return{hent,pakUd,
+  return{hent,pakUd,er:(n,i)=>!!klar[n+i],
     /* n navn, o: {v styrke, r hastighed, t hvornår, bus, rum, i bestemt udgave, sen: må gerne komme lidt senere} */
     spil(n,o={}){const U=bank(n);if(!U)return false;let i=o.i??(Math.random()*U.length|0);if(o.i==null&&i===sidst[n]&&U.length>1)i=(i+1)%U.length;sidst[n]=i=Math.min(i,U.length-1);
       const L=klar[n+i],ctx=AC,t=AC.currentTime;if(L){afspil(L,o);return true}

@@ -25,6 +25,8 @@ const tegnAnsigt=c=>{if(KAEMPER[c]&&KAEMPER[c].land){const X=KAEMPE3D.til(c);ret
   const l=k=>(FOES[k]||{}).fig||(FOES[k]||{}).ny||(FOES[k]||{}).look||k,s=SLAEGT[c],n=M3.til(M3.navn(c,PPL[c]?PPL[c].look:M3.TIL[c]||!s?l(c):l(s))),F=n&&M3.FIG[n];return F?GFX.icon('',{size:192,rot:[.08,F.drej||-.35,0],at:F.hoved,span:F.span,m3:n}):null};
 const portrait=c=>{if(h3d(c))return h3bil(face,c,()=>GFX.icon('',{size:192,rot:[.04,-.35,0],at:[0,1.62,0],span:.72,h3:h3d(c)}));if(HELT3D.har(c))return`helt_${HELT3D.FIG[c].id}_a.webp`;
   if(face[c])return face[c];const u=klipAnsigt(c)||!ANSIGTER.l.includes(c)&&tegnAnsigt(c);return u?face[c]=u:TUR};
+/* portrætter, der er tegnet før, sættes på med det samme, så de ikke blinker, når siden bygges igen. Resten tegner billeder() i bog.js ét ad gangen */
+const kendteAnsigter=()=>{for(const q of $('menu').querySelectorAll('img[data-face]:not([src])')){const s=face[q.dataset.face];if(typeof s==='string'){q.decoding='sync';q.src=s}}};
 const full={},stor={},figure=(c,s)=>h3d(c)?h3bil(s?stor:full,c,()=>GFX.icon('',{size:s||320,rot:[.04,-.4,0],h3:h3d(c)})):`helt_${HELT3D.FIG[c].id}_a.webp`;
 
 /* et rundt mærke med et billede i, tegnet på et lærred */
@@ -252,7 +254,7 @@ function menu(t,tilbage){valgOppe='';if($('menu').hidden){opgForfra();valgNy.cle
 function draw(){
   const T=[['gear','bag','Udstyr'],['tree','tree','Evner'],['builds','builds','Builds'],['char','man','Karakter'],...(window.svendTab&&H.svende&&Object.keys(H.svende).length?[['svend','twin','Svend']]:[]),...(window.questTab?[['quest','quest','Opgaver']]:[]),['opt','gear','Spil']].filter(x=>faneKan(x[0]));
   const body={gear:gearTab,tree:treeTab,builds:buildTab,char:()=>window.mesterTab(charTab,window.udTab),quest:()=>window.questTab(),opt:optTab,svend:()=>window.svendTab()}[tab]();setTimeout(billeder,0);const koebF=window.koebFane?koebFane():'';   // købet står fast under fanerne, til det er købt (koeb_ui.js)
-  kapHusk();tegnVindue('menu',`<div class="panel big"><nav${T.length+(koebF?1:0)>6?` class="syv${T.length>6&&koebF?' otte':''}"`:''}>${T.map(x=>`<button data-tab="${x[0]}" class="${tab===x[0]?'on':''}">${malet('me_'+x[0],x[1],'mi')}<span>${x[2]}</span>${x[0]==='tree'&&evneFri()?`<em class="tal">${H.sp}</em>`:x[0]==='tree'&&todo()?`<em class="tal vtegn">${svg('valg')}</em>`:''}</button>`).join('')}${koebF}<button class="x" data-do="close" aria-label="Luk">${kryds()}</button></nav><div class="body ${tab}">${body}</div></div>`,tab+(tab==='opt'?optFane:tab==='quest'?opgVis:''));kapRul();merePil();
+  kapHusk();tegnVindue('menu',`<div class="panel big"><nav${T.length+(koebF?1:0)>6?` class="syv${T.length>6&&koebF?' otte':''}"`:''}>${T.map(x=>`<button data-tab="${x[0]}" class="${tab===x[0]?'on':''}">${malet('me_'+x[0],x[1],'mi')}<span>${x[2]}</span>${x[0]==='tree'&&evneFri()?`<em class="tal">${H.sp}</em>`:x[0]==='tree'&&todo()?`<em class="tal vtegn">${svg('valg')}</em>`:''}</button>`).join('')}${koebF}<button class="x" data-do="close" aria-label="Luk">${kryds()}</button></nav><div class="body ${tab}">${body}</div></div>`,tab+(tab==='opt'?optFane:tab==='quest'?opgVis:''));kendteAnsigter();kapRul();merePil();
 }
 /* Karakter: en lille pil forneden, så længe der er mere at rulle ned til */
 function merePil(){const k=$('menu').querySelector('.kr');if(k)k.classList.toggle('mere',k.scrollHeight-k.scrollTop-k.clientHeight>40)}
@@ -373,10 +375,10 @@ const uiFoer=window.uiHook;window.uiHook=(b,d)=>{
   if(d.rejs){closeAll();ankom=d.rejs==='camp'?null:'sten';go(d.rejs,0);return true}
   if(b.closest('#shop'))return butikTryk(b,d);
   if(b.closest('#smith'))return smedTryk(b,d);
-  if(b.closest('#end')){if(d.do==='again'){closeAll();G.mode='play';go(G.area,G.f)}else if(d.do==='camp'){closeAll();G.mode='play';go('camp',0)}return true}
+  if(b.closest('#end')){if(d.do==='again'){closeAll();G.mode='play';igenGo()}else if(d.do==='camp'){closeAll();G.mode='play';go('camp',0)}return true}
   return window.moreHook&&window.moreHook(b,d)||(uiFoer?uiFoer(b,d):false)};
 function interact(){if(samNu){samVidere();return true}const u=G.use;if(!u)return false;SFX.ui();if(u.way)way();else if(window.talkTo&&window.talkTo(u));else if(u.act==='shop')shop();else if(u.act==='smith')smith();return true}
-function died(){if(window.faldVagt&&faldVagt())return;if(G.area==='bane'){const p=G.p;p.dead=0;p.hp=S.hp;p.mp=S.mp;G.foes=[];G.shots=[];G.zones=[];G.boss=null;toast('Du faldt','Du er på benene igen');music('kloster');return}G.mode='end';const lost=Math.round(H.gold*.1);H.gold-=lost;persist();show('end');$('end').innerHTML=`<div class="panel"><h2>Du faldt</h2><p>${lost?`Dybet tog ${fmt(lost)} guld. `:''}Dit udstyr og dit niveau beholder du.</p>${doedKort()}<dl><dt>Sted</dt><dd>${esc(G.F.n)}</dd><dt>Niveau</dt><dd>${H.lvl}</dd><dt>Længste rus</dt><dd>x${G.combo.best}</dd></dl><div class="row"><button class="btn" data-do="again">Prøv igen</button><button class="btn alt" data-do="camp">Tilbage til lejren</button></div></div>`}
+function died(){if(window.faldVagt&&faldVagt())return;if(G.area==='bane'){const p=G.p;p.dead=0;p.hp=S.hp;p.mp=S.mp;G.foes=[];G.shots=[];G.zones=[];G.boss=null;toast('Du faldt','Du er på benene igen');music('kloster');return}G.mode='end';const lost=Math.round(H.gold*.1);H.gold-=lost;persist();const ved=igenFald();show('end');$('end').innerHTML=`<div class="panel"><h2>Du faldt</h2><p>${lost?`Dybet tog ${fmt(lost)} guld. `:''}Dit udstyr og dit niveau beholder du.</p>${ved?'<p class="ved">Prøver du igen, starter du lige uden for bossens rum.</p>':''}${doedKort()}<dl><dt>Sted</dt><dd>${esc(G.F.n)}</dd><dt>Niveau</dt><dd>${H.lvl}</dd><dt>Længste rus</dt><dd>x${G.combo.best}</dd></dl><div class="row"><button class="btn" data-do="again">Prøv igen</button><button class="btn alt" data-do="camp">Tilbage til lejren</button></div></div>`}
 
 /* ---------- Styring ---------- */
 /* pind: fingeren ligger der stadig (et vindue, en samtale eller et nyt sted), så helten løber videre uden at stoppe. Løftes den, siger pointerup og fingre() til */

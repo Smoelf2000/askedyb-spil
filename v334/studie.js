@@ -46,11 +46,23 @@ const lag=(c,k,a)=>{for(;a>.004;a-=1){c.globalAlpha=Math.min(1,a);c.drawImage(B[
   function begynd(){c=document.getElementById('studieC');x=c.getContext('2d');const f=vis();if(f){STUDIE.paa=1;el().addEventListener('click',lyd)}return hent().then(()=>{if(el().hidden)return;el().classList.toggle('kold',f);tegn(f?0:SLUT);c.classList.add('ind');addEventListener('resize',igen)}).catch(()=>{})}
   /* spillet er klar: allerførste gang kommer hugget, når man rører skærmen, eller af sig selv efter fire sekunder. Siden går den i gang med det samme. Telefonen tillader kun lyd efter et tryk, og et tryk, mens der hentes, tæller med. I iPhone-appen er lyden tændt fra starten (boot i ui.js), så dér ventes der ikke */
   const lyd=()=>audio();
+  /* Lyden til hugget. Lydfilen hentes for sig selv, lydene skal pakkes ud, og telefonen er lidt om at tænde sin lyd, så introen venter på dem (højst ms) med det kolde W på skærmen. Er der ingen lyd at vente på, venter den ikke.
+     Alle seks lægges på lydens eget ur på én gang, så et billede, der hakker, ikke rykker dem. Altid udgave 0, for det er den, der er pakket ud */
+  const hoeres=()=>!!AC&&!DB.opt.mute&&DB.opt.vol>.01;
+  let gaar=null,gaarT=-1;   // lyden, der er set gå. Telefonen kan sige "running", mens uret står stille
+  const lydKlar=()=>{if(!hoeres())return false;const t=AC.currentTime;if(gaar!==AC){if(gaarT>=0&&t>gaarT&&AC.state==='running')gaar=AC;gaarT=t}let k=gaar===AC&&AC.state==='running';for(const[,n]of LYDE_)if(!LYDBANK.er(n,0)){LYDBANK.hent(n,0);k=false}return k};
+  async function ventLyd(ms){const t0=performance.now();let naeste=300,ny=0;gaarT=-1;
+    while(!lydKlar()){const t=performance.now()-t0;if(!hoeres()||t>ms)return;
+      if(gaar!==AC&&t>naeste){naeste+=300;if(window.appSend&&t>900&&!ny){ny=1;LYDVAGT.ret(1)}else audio()}
+      await new Promise(r=>setTimeout(r,40))}}
   async function intro(){try{if(!vis()){STUDIE.paa=0;return}await Promise.race([hent(),new Promise((_,nej)=>setTimeout(nej,5000))])}catch(e){STUDIE.paa=0;return}
     const q=el(),nyt=!foer()&&!(AC&&AC.state==='running');STUDIE.klar=1;q.classList.add('klar');document.getElementById('loadT').textContent=nyt?'Rør skærmen':'';
-    await new Promise(ok=>{let t0=0,n=0;const slut=()=>{if(!t0)return;t0=0;STUDIE.paa=0;q.removeEventListener('pointerdown',ned);q.removeEventListener('click',lyd);removeEventListener('resize',igen);try{sessionStorage.setItem('askedybStudie','1');localStorage.setItem('askedybStudie','1')}catch(e){}tegn(VARER);ok()},
-      gaa=()=>{if(t0)return;clearTimeout(ur);t0=performance.now();q.classList.remove('kold');q.classList.add('intro');requestAnimationFrame(f)},
-      f=()=>{if(!t0)return;const t=(performance.now()-t0)/1000;while(n<LYDE_.length&&t>=LYDE_[n][0]){const[ved,navn,v]=LYDE_[n++];if(AC&&AC.state==='running'&&!DB.opt.mute&&t-ved<.3)LYDBANK.spil(navn,{v})}if(t>=VARER)return slut();tegn(t);requestAnimationFrame(f)},
-      ned=()=>{if(!t0){LYDE_.forEach(l=>LYDBANK.hent(l[1],0));gaa()}else if(performance.now()-t0>500)slut()},ur=setTimeout(gaa,nyt?4000:0);
-      if(!nyt)LYDE_.forEach(l=>LYDBANK.hent(l[1],0));q.addEventListener('pointerdown',ned)})}
+    if(!nyt)await ventLyd(window.appSend?2500:1200);
+    await new Promise(ok=>{let t0=0,bus=null,paaVej=0;const slut=()=>{if(!t0)return;if(bus&&performance.now()-t0<VARER*1000-50)bus.gain.setTargetAtTime(0,bus.context.currentTime,.06);t0=0;STUDIE.paa=0;q.removeEventListener('pointerdown',ned);q.removeEventListener('click',lyd);removeEventListener('resize',igen);try{sessionStorage.setItem('askedybStudie','1');localStorage.setItem('askedybStudie','1')}catch(e){}tegn(VARER);ok()},
+      // er lyden først klar midt i introen, kommer resten med
+      laeg=t=>{if(bus||!lydKlar())return;bus=AC.createGain();bus.connect(busS);for(const[ved,navn,v]of LYDE_)if(ved>t-.1)LYDBANK.spil(navn,{v,i:0,bus,t:AC.currentTime+Math.max(0,ved-t)})},
+      gaa=()=>{if(t0)return;clearTimeout(ur);t0=performance.now();q.classList.remove('kold');q.classList.add('intro');laeg(0);requestAnimationFrame(f)},
+      f=()=>{if(!t0)return;const t=(performance.now()-t0)/1000;laeg(t);if(t>=VARER)return slut();tegn(t);requestAnimationFrame(f)},
+      ned=()=>{if(!t0){if(!paaVej){paaVej=1;clearTimeout(ur);setTimeout(()=>ventLyd(700).then(gaa),60)}}else if(performance.now()-t0>500)slut()},ur=setTimeout(gaa,nyt?4000:0);
+      q.addEventListener('pointerdown',ned)})}
   return{hent,begynd,intro,billede,vis,SLUT,VARER,LYDE:LYDE_,paa:0}})();

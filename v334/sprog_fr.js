@@ -3528,6 +3528,7 @@ Ny evne|Nouvelle compétence
 1 drab til en ny skikkelse|Encore 1 ennemi pour une nouvelle forme
 {0} drab til en ny skikkelse|Encore {0} ennemis pour une nouvelle forme
 Dit udstyr og dit niveau beholder du.|Tu gardes ton équipement et ton niveau.
+Prøver du igen, starter du lige uden for bossens rum.|Si tu réessaies, tu repars juste devant la salle du boss.
 Knoglelejren|Le Camp d'Os
 De døde har slået lejr og venter på nogen|Les morts ont dressé un camp et attendent quelqu'un
 Hængetræet|L'Arbre aux Pendus
@@ -6147,4 +6148,219 @@ Evner på højere rang|Compétences de rang supérieur
 Vælg mellem de to veje|Choisis entre les deux voies
 Vejens evne og ultimative|Compétence et ultime de la voie
 Test: Harpunjægeren|Test : la Harponneuse
-Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|La première héroïne de la partie 2. La figurine est empruntée en attendant la vraie. Tu joues avec une héroïne de test, et rien n'est sauvegardé. Tu arrives près d'une meute immobile jusqu'à ce que tu frappes.`};
+Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|La première héroïne de la partie 2. La figurine est empruntée en attendant la vraie. Tu joues avec une héroïne de test, et rien n'est sauvegardé. Tu arrives près d'une meute immobile jusqu'à ce que tu frappes.
+Svaret|La Réponse
+Vragmand|Homme-épave
+Lanternefisk|Poisson-lanterne
+Ankerkravler|Rampeur d'ancre
+Vragkysten|La Côte des Épaves
+Havet er gået. Skibene er blevet.|La mer est partie. Les navires sont restés.
+Kaptajnens sidste kahyt|La Dernière Cabine du capitaine
+Vragrøvernes lejr|Le Camp des pilleurs d'épaves
+De venter på det næste skib. Det gør de aldrig længe|Ils attendent le prochain navire. Jamais bien longtemps
+Galionshaven|Le Jardin des figures de proue
+De blev savet af og stillet op. De ser stadig samme vej|On les a sciées et dressées ici. Elles regardent toujours du même côté
+Det tørre fyr|Le Phare à sec
+Det lyser over et hav, der ikke er der|Il éclaire une mer qui n'est pas là
+Ankerkæden|La Chaîne d'ancre
+Bundet på bunden. Vandet kommer igen|Des captifs enchaînés au fond. L'eau reviendra
+Den åbne lastluge|L'Écoutille ouverte
+Skibet er væk. Lugen er her endnu|Le navire a disparu. L'écoutille est toujours là
+Fiskerens kutter|Le Cotre du pêcheur
+Nettet er fuldt. Af sand|Le filet est plein. De sable
+Den sidste pyt|La Dernière Flaque
+Her samler havet sig, når det er træt|C'est ici que la mer se rassemble quand elle est lasse
+Hvalens bug|Le Ventre de la baleine
+Den strandede ikke. Den tørstede.|Elle ne s'est pas échouée. Elle est morte de soif.
+Mellem ribbenene|Entre les côtes
+Skibet i maven|Le Navire dans l'estomac
+Flåden|La Flotte
+Ni skibe, der er kædet sammen til ét.|Neuf navires enchaînés en un seul.
+Kølgangen|Le Passage de la quille
+Kahytterne|Les Cabines
+Det nederste dæk|Le Pont le plus bas
+Klokkens ror|La Barre de la cloche
+Man går på havets bund. Alle skibene vender samme vej.|On marche au fond de la mer. Tous les navires sont tournés du même côté.
+Ni skibe, der er kædet sammen til ét. Kæden går ned.|Neuf navires enchaînés en un seul. La chaîne descend.
+Den kom op for at trække vejret, og så var der ikke mere hav.|Elle est remontée pour respirer, et il n'y avait plus de mer.
+Den lange ebbe|Le Long Reflux
+Klokken i lejren ringer hver aften. I aftes var der én, der svarede.|La cloche du camp sonne chaque soir. Hier soir, quelqu'un a répondu.
+Tidevandet|La marée
+Vandet kommer|L'eau arrive
+Hold dig væk fra de røde render. Skibene løfter sig, mens det er her|Évite les chenaux rouges. Les navires se soulèvent tant qu'elle est là
+Sidder fast|S'agrippe
+Skallen er af!|La carapace a sauté !
+Lodsen|La Pilote
+Du er kommet uden skib. Det er der ikke mange, der gør.|Tu es là sans navire. C'est rare.
+Hold kursen! Hold kursen, og hold op med at spørge!|Garde le cap ! Garde le cap, et cesse de demander !
+Jeg har fået dem alle sammen i havn. Alle sammen!|Je les ai tous menés au port. Tous !
+Hun spurgte om vej hundrede gange, og hundrede gange fik hun et svar, der passede.|Cent fois elle a demandé son chemin, et cent fois la réponse était juste.
+Når havet står over gulvet, så følg lyset. Det går langsommere end dig.|Quand la mer couvre le sol, suis la lumière. Elle va moins vite que toi.
+Skibsormen|Le Ver de coque
+Træet knager. Det er ikke skibet, der bevæger sig.|Le bois craque. Ce n'est pas le navire qui bouge.
+Den har spist et helt skib indefra. Sømmene spyttede den ud.|Il a mangé tout un navire de l'intérieur. Il a recraché les clous.
+Når den er gået gennem gulvet, så gå væk fra de røde ringe. Den kommer op i den sidste.|Quand il passe sous le plancher, éloigne-toi des cercles rouges. Il ressort dans le dernier.
+Lodsens kurs|Le Cap de la Pilote
+Gå med lyset. Prikkerne viser, hvor det er på vej hen|Marche avec la lumière. Les points montrent où elle va
+Gennem kølen|À travers la quille
+Gå væk fra hver rød ring. Den kommer op i den sidste|Éloigne-toi de chaque cercle rouge. Il ressort dans le dernier
+Bliv ved med at gå. Ankrene falder, hvor du lige stod|Ne t'arrête pas. Les ancres tombent là où tu étais
+Skibene kommer ét ad gangen. Gå hen, hvor det første lige er sejlet|Les navires passent un par un. Va là où le premier vient de passer
+Bådsmand Torleif|Le bosco Torleif
+Klokken, der svarede|La cloche qui a répondu
+Tal med Edda i lejren|Parle à Edda au camp
+Der er ingen knebel i vores klokke. I aftes ringede det alligevel.|Notre cloche n'a plus de battant. Hier soir, ça a sonné quand même.
+Vi ringede i aftes, som vi plejer. Da rebet hang stille, blev det ved med at ringe.|Hier soir, on a sonné comme d'habitude. Quand la corde s'est immobilisée, ça sonnait encore.
+Hør. Tre slag, og så ét. Det kommer ude fra havet, og der hænger ingen klokke derude. Ysras klokke ligger på bunden, og den klinger dybere.|Écoute. Trois coups, puis un seul. Ça vient du large, et aucune cloche n'est suspendue là-bas. Celle d'Ysra gît au fond, et sa voix est plus grave.
+Maren var nede ved vandet i morges. Der var ikke noget vand.|Maren est descendue au bord de l'eau ce matin. Il n'y avait pas d'eau.
+Det plejer at spørge dig hver morgen. Spurgte det i dag?|D'habitude, elle te pose sa question chaque matin. Et aujourd'hui ?
+Du gav det kronen tilbage, og det holdt sin del af aftalen. Indtil i nat.|Tu lui as rendu la couronne, et elle a tenu parole. Jusqu'à cette nuit.
+Noget ude på havet svarer klokken.|Quelque chose, au large, répond à la cloche.
+Hundrede stævne|Cent étraves
+Læs de tre skibsbøger på Vragkysten|Lis les trois journaux de bord sur la Côte des Épaves
+En skibsbog|Un journal de bord
+Tæt tåge. Kaptajnen råbte og spurgte om vej. Noget svarede: Ligeud. Det passede. Der var vand nok hele vejen.|Brouillard épais. Le capitaine a crié pour demander la route. Quelque chose a répondu : Tout droit. C'était vrai. Il y avait assez d'eau jusqu'au bout.
+Styrmanden spurgte, om vi nogensinde ser land igen. Den sagde ja. Vi ser det hver dag. Vi kan bare ikke komme fra borde.|Le second a demandé si nous reverrions un jour la terre. Elle a dit oui. Nous la voyons tous les jours. Nous ne pouvons pas quitter le bord, voilà tout.
+Ingen storm. Ingen skær. Hvorfor vender alle skibene samme vej?|Pas de tempête. Pas d'écueils. Pourquoi tous les navires sont-ils tournés du même côté ?
+Fire. Den ene er lille.|Quatre. L'un d'eux est petit.
+De er ikke forlist. De er sejlet hertil. Hundrede skibe, og hvert eneste peger på klokken.|Ils n'ont pas fait naufrage. Ils ont navigué jusqu'ici. Cent navires, et chacun pointe vers la cloche.
+Spørg den ikke om noget. Heller ikke for sjov.|Ne lui demande rien. Même pas pour rire.
+Skibene ved, hvem der kaldte på dem.|Les navires savent qui les a appelés.
+Fæld Bådsmand Torleif ved landgangen til Flåden|Abats le bosco Torleif à la passerelle de la Flotte
+Er min vagt forbi?|Mon quart est-il fini ?
+Ja.|Oui.
+Tak. Jeg har spurgt i tres år.|Merci. Je le demande depuis soixante ans.
+Han vogter landgangen til Flåden.|Il garde la passerelle de la Flotte.
+De falske fyr|Les faux phares
+Sluk de tre fyr i Flåden|Éteins les trois phares de la Flotte
+Et falsk fyr|Un faux phare
+Lad dem brænde! Der er flere på vej ind.|Laisse-les brûler ! D'autres arrivent encore.
+Jeg har fået hvert eneste skib sikkert i havn. Spørg dem selv.|J'ai mené chaque navire à bon port. Demande-leur.
+Det her er ikke støbt. Se. Der er årer i det.|Ça n'a pas été fondu. Regarde. Il y a des veines dedans.
+Nogen har ikke hængt den klokke op. Den er groet.|Personne n'a accroché cette cloche. Elle a poussé.
+Fyrene viser flere skibe vej hertil.|Les phares guident d'autres navires ici.
+Mellem to slag|Entre deux coups
+Hold ankerspillet, og hold stand, mens havet vælter ind|Tiens le guindeau et résiste pendant que la mer déferle
+Ankerspillet|Le guindeau
+Jeg så det herfra. Havet kom ind som en mur, og så løb det ned.|Je l'ai vu d'ici. La mer est arrivée comme un mur, puis elle s'est écoulée vers le bas.
+Lige under klokken er der et hul, og alt vandet forsvinder i det. Et helt hav. Hvad i alverden er så tørstigt?|Juste sous la cloche, il y a un trou, et toute l'eau y disparaît. Une mer entière. Qu'est-ce qui peut bien avoir aussi soif ?
+Kun ankeret holder Flåden, når vandet kommer.|Seule l'ancre retient la Flotte.
+Fæld Lodsen ved klokken|Abats la Pilote près de la cloche
+Jeg spurgte kun om én ting. Hvordan får jeg dem alle sammen sikkert i havn?|Je n'ai demandé qu'une chose. Comment les mener tous à bon port ?
+Den løj ikke. Her ligger de. Ikke ét af dem er sunket. Var det min skyld?|Elle n'a pas menti. Ils sont là. Pas un seul n'a coulé. Était-ce ma faute ?
+Nej.|Non.
+Klokken falder, og havet kommer hjem. Nu går det ud og ind igen, som et hav skal. Men nede i hullet, hvor vandet løb hen, er der lys.|La cloche tombe, et la mer rentre chez elle. Elle va et vient de nouveau, comme il se doit. Mais au fond du trou où l'eau s'est écoulée, il y a de la lumière.
+Så kunne jeg jo have ladet være.|Alors j'aurais pu m'abstenir.
+Hun leder skibene derhen, hvor klokken kalder.|Elle mène les navires où la cloche appelle.
+Lodsens bog|Le livre de la Pilote
+Hun skrev det hele ned. Hvert spørgsmål og hvert svar, hundrede skibe.|Elle a tout noté. Chaque question et chaque réponse, cent navires.
+Der sidder folk i hele landet og venter på at vide det. Nogle af svarene er slemme.|Partout dans le pays, des gens attendent de savoir. Certaines réponses sont terribles.
+Læs bogen højt ved bålet|Lire le livre à voix haute près du feu
+Det tager tre aftener. Nogle går, før du er færdig. Den fjerde aften er der færre lys i vinduerne, for der er ingen, de skal vise hjem mere. Senere hilser fremmede på dig ude i landene og siger tak.|Il faut trois soirées. Certains partent avant la fin. Le quatrième soir, il y a moins de lumières aux fenêtres, car il n'y a plus personne à guider jusqu'à la maison. Plus tard, sur les routes, des inconnus te saluent et te disent merci.
+Tak fra hundrede huse: +10 % liv og +15 % guld for altid.|Merci de cent foyers : +10 % de vie et +15 % d'or pour toujours.
+Lad havet få bogen|Laisser le livre à la mer
+Den synker langsomt. Hjemme siger du, at der ikke stod noget. Edda kan høre, når folk lyver. Hun nikker alligevel. Lysene i vinduerne bliver ved med at brænde.|Il coule lentement. Au camp, tu dis qu'il n'y avait rien d'écrit. Edda entend quand on ment. Elle hoche la tête quand même. Les lumières aux fenêtres continuent de brûler.
+Det, du bærer alene: +10 % skade og +3 % kritisk chance for altid.|Ce que tu portes en secret : +10 % de dégâts et +3 % de chances de critique, pour toujours.
+En klokke ude på havet svarer lejrens. Den slår tre slag og så ét.|Une cloche au large répond à celle du camp. Elle sonne trois coups, puis un seul.
+Den, der svarer, taler sandt. Skibene fik præcis det, de spurgte om.|Celui qui répond dit vrai. Les navires ont eu exactement ce qu'ils demandaient.
+Skibsbøgerne|Les journaux de bord
+Klokken på havet er ikke støbt. Der er årer i den. Den er groet.|La cloche du large n'a pas été fondue. Elle a des veines. Elle a poussé.
+Havet løb ned i et hul under klokken. Nede i hullet er der lys.|La mer s'est écoulée dans un trou sous la cloche. Au fond du trou, il y a de la lumière.
+Kokken fra Haabet|Le cuisinier de l'Espoir
+Der går en kok rundt derude med halvdelen af en kabys på ryggen. Han hed Vilhelm, og han lavede den bedste suppe på kysten.|Il y a un cuisinier qui erre là-bas avec la moitié d'une cambuse sur le dos. Il s'appelait Vilhelm, et il faisait la meilleure soupe de la côte.
+Han ville ikke have brudt sig om at se sig selv sådan. Gør det hurtigt.|Il n'aurait pas aimé se voir ainsi. Fais vite.
+Kok Vilhelm|Le cuisinier Vilhelm
+Fæld Kok Vilhelm på Vragkysten|Abats le cuisinier Vilhelm sur la Côte des Épaves
+Han havde en grydeske i støvlen. Den hænger over min dør nu.|Il avait une louche dans sa botte. Elle est accrochée au-dessus de ma porte, maintenant.
+Grå guld|Or gris
+Der ligger en hval på Vragkysten, og inde i den ligger der noget, der dufter så godt, at konger har solgt slotte for det.|Il y a une baleine sur la Côte des Épaves, et dans son ventre se trouve une chose qui sent si bon que des rois ont vendu des châteaux pour l'avoir.
+Det ser forfærdeligt ud. Tag alt det, du kan finde. Hold vejret imens.|C'est affreux à voir. Prends tout ce que tu trouves. Et retiens ta respiration.
+En klump ambra|Un morceau d'ambre gris
+Find ambra i Hvalens bug|Trouve de l'ambre gris dans le Ventre de la baleine
+Puha. Ja. Det er den ægte vare. Du skal bade, før du går hen til de andre.|Pouah. Oui. C'est du vrai. Prends un bain avant d'aller voir les autres.
+Vandet er kommet tilbage! Min bror står i det til livet og griner.|L'eau est revenue ! Mon frère est dedans jusqu'à la taille et il rit.
+Hundrede skibe. Og hun kendte dem alle ved navn.|Cent navires. Et elle les connaissait tous par leur nom.
+Spiste den et helt skib? Hvad gjorde den af sømmene?|Il a mangé un navire entier ? Et les clous, il en a fait quoi ?
+Eskild|Eskild
+Du har tørre støvler på! Kommer du oppe fra land?|Tes bottes sont sèches ! Tu viens de là-haut, de la terre ?
+Kaptajnen sagde, at jeg skulle blive ved skibet. Så det gør jeg.|Le capitaine m'a dit de rester près du navire. Alors je reste.
+Sand. Rigtigt sand, der er varmt. Det havde jeg glemt.|Du sable. Du vrai sable, tout chaud. J'avais oublié.
+Jeg er stadig tolv. Men i morges havde jeg fået en bumse!|J'ai toujours douze ans. Mais ce matin, j'avais un bouton !
+Er der andre børn der, hvor du bor? Hvad leger de?|Il y a d'autres enfants, là où tu habites ? À quoi ils jouent ?
+Tolv år|Douze ans
+Jeg spurgte engang, hvor længe man er tolv. Det var bare for sjov. Der var en, der svarede: "Så længe du bliver her."|Un jour, j'ai demandé combien de temps on a douze ans. C'était pour rire. Quelqu'un a répondu : "Aussi longtemps que tu resteras ici."
+Det er tres år siden. De andre blev gamle, og jeg vaskede dækket.|C'était il y a soixante ans. Les autres ont vieilli, et moi, je lavais le pont.
+Jeg tror godt, jeg må gå nu. Men jeg har ikke gået på land i så lang tid. Går du med?|Je crois que j'ai le droit de partir, maintenant. Mais ça fait si longtemps que je n'ai pas marché sur la terre. Tu viens avec moi ?
+Jeg skal bare have min pibe! Den ligger i kisten. Så går vi.|Il me faut juste mon sifflet ! Il est dans le coffre. Après, on y va.
+Det gør ikke noget. Jeg er her jo i morgen også.|Ce n'est pas grave. Demain aussi, je serai là.
+Er du klar? Jeg har aldrig været mere klar.|On y va ? Je n'ai jamais été aussi prêt.
+Mine fødder er tunge! Mærk selv. Er det sådan, det er at blive ældre? Tag min kniv. Kaptajnen sagde, at jeg fik den, når jeg blev stor.|Mes pieds sont lourds ! Touche. C'est ça, grandir ? Prends mon couteau. Le capitaine disait que je l'aurais quand je serais grand.
+En skibskiste|Un coffre de marin
+Hent Eskilds pibe i skibskisten|Va chercher le sifflet d'Eskild dans le coffre de marin
+En fløjte af ben, og et stykke papir med tolv streger på. Under dem står der: igen, igen, igen.|Un sifflet en os, et un bout de papier avec douze traits. En dessous, il est écrit : encore, encore, encore.
+Følg Eskild op på land|Accompagne Eskild jusqu'à la terre ferme
+Der kommer nogen! Jeg løber ikke. Jeg står bare meget stille!|Quelqu'un vient ! Je ne me sauve pas. Je reste juste très immobile !
+Det dér er Haabet. Og det dér er Marie. Jeg kan dem alle sammen.|Celui-là, c'est l'Espoir. Et celui-là, c'est la Marie. Je les connais tous.
+Man må ikke spørge om noget heroppe, vel? Er det dét? Hov.|On n'a pas le droit de poser de questions, ici, hein ? C'est ça ? Oups.
+Det lugter af græs! Kan du lugte det?|Ça sent l'herbe ! Tu sens ?
+Dorthea|Dorthea
+Undskyld. Du har vel ikke set et brev? Et lille et. Med blåt lak.|Pardon. Tu n'aurais pas vu une lettre ? Une petite. Avec de la cire bleue.
+Han skrev et brev fra hvert skib, han sejlede med. Elleve skibe. Jeg har ti breve.|Il écrivait une lettre de chaque navire où il servait. Onze navires. J'ai dix lettres.
+Nu har jeg elleve. De ligger i rækkefølge.|Maintenant, j'en ai onze. Elles sont rangées dans l'ordre.
+Jeg bliver her lidt endnu. Det er rart at sidde ved siden af hans skib.|Je reste encore un peu. C'est agréable d'être assise à côté de son navire.
+Man kan godt være vred på en, man savner. Det går fint sammen.|On peut être fâchée contre quelqu'un qui nous manque. Ça va très bien ensemble.
+Det ellevte brev|La onzième lettre
+Min mand sejlede i enogtyve år. Han skrev et brev til mig fra hvert skib, og han havde elleve skibe.|Mon mari a navigué vingt et un ans. Il m'a écrit une lettre de chaque navire, et il en a eu onze.
+Jeg har ti breve. Det sidste skib ligger derovre, og jeg kan ikke få mig selv til at gå ind i hans kahyt.|J'ai dix lettres. Le dernier navire est là-bas, et je n'arrive pas à me décider à entrer dans sa cabine.
+Vil du hente det? Og læse det for mig? Mine øjne er ikke til den slags mere.|Tu veux bien aller la chercher ? Et me la lire ? Mes yeux ne sont plus bons à ça.
+Skibet hedder Dorthea. Det var hans idé. Jeg syntes, det var for meget.|Le navire s'appelle la Dorthea. C'était son idée. Moi, je trouvais que c'était trop.
+Nej. Det er også mange år at vente på et brev. Et par dage mere gør ikke noget.|Non. Ça fait déjà bien des années que j'attends cette lettre. Quelques jours de plus n'y changeront rien.
+Var der et brev? Du må gerne sige det, hvis der ikke var.|Y avait-il une lettre ? Tu peux me le dire, s'il n'y en avait pas.
+Et brev med blåt lak|Une lettre à la cire bleue
+Find brevet i kahytten på Dorthea|Trouve la lettre dans la cabine de la Dorthea
+"Kære Dorthea. I nat spurgte jeg, om du sidder hjemme og venter på mig. Den sagde nej. Så ved jeg det. Pas godt på dig selv."|"Chère Dorthea. Cette nuit, j'ai demandé si tu étais assise à la maison à m'attendre. La réponse a été non. Maintenant, je sais. Prends bien soin de toi."
+Læs brevet for Dorthea|Lis la lettre à Dorthea
+Du har det. Jeg kan se det på dig. Læs det for mig. Hele brevet, også hvis det er slemt.|Tu l'as. Ça se voit. Lis-la-moi. Toute la lettre, même si c'est terrible.
+Læs hele brevet|Lire toute la lettre
+Nej, siger den? Nej. Jeg sad ikke hjemme. Jeg var ude at lede efter ham! Hver eneste dag, i alle havne. Åh, din dumme mand. Det skulle du have spurgt om.|La réponse a été non ? Non. Je n'étais pas assise à la maison. J'étais partie le chercher ! Chaque jour, dans tous les ports. Oh, quel idiot. C'est ça que tu aurais dû demander.
+Læs kun det første og det sidste|Lire seulement le début et la fin
+"Kære Dorthea. Pas godt på dig selv." Er det alt? Det ligner ham. Han var aldrig god til lange breve. Men du holdt en pause, dér i midten. Det gør ikke noget. Du mente det godt.|"Chère Dorthea. Prends bien soin de toi." C'est tout ? C'est bien lui. Il n'a jamais été doué pour les longues lettres. Mais tu as marqué une pause, là, au milieu. Ce n'est rien. Tu voulais bien faire.
+Børge|Børge
+Rør ikke ved damerne! De er talt.|Ne touche pas aux dames ! Elles sont comptées.
+Galionsfigurer. Fireogtredive af dem. Folk giver gode penge for et ansigt.|Des figures de proue. Trente-quatre. Les gens paient bien pour un visage.
+Hun står, hvor hun skal. Jeg har bundet hende. For en sikkerheds skyld.|Elle est à sa place. Je l'ai attachée. Par précaution.
+De vender sig stadig om natten. Alle sammen samme vej. Jeg er holdt op med at rette på dem.|Elles se tournent encore la nuit. Toutes du même côté. J'ai arrêté de les redresser.
+Jeg har tænkt på noget. Måske er de ikke til salg.|J'ai réfléchi. Peut-être qu'elles ne sont pas à vendre.
+Damen, der gik|La dame qui marchait
+Jeg samler galionsfigurer. Saver dem af, sætter dem på række, sover godt om natten. Fireogtredive damer.|Je collectionne les figures de proue. Je les scie, je les aligne, je dors bien la nuit. Trente-quatre dames.
+I morges var der treogtredive, og der går spor herfra. Store spor. Jeg er skrothandler, jeg er ikke dum. Træ går ikke.|Ce matin, il y en avait trente-trois, et des traces partent d'ici. De grandes traces. Je suis ferrailleur, pas idiot. Le bois, ça ne marche pas.
+Find hende. Og find ud af, hvem der har taget hende.|Retrouve-la. Et découvre qui l'a prise.
+Hun har et blåt tørklæde og en revne i kinden. Man kan ikke tage fejl.|Elle a un foulard bleu et une fente dans la joue. Impossible de se tromper.
+Nej, nej. Det er jo også bare et stykke træ. Det siger jeg også til mig selv.|Non, non. Ce n'est qu'un bout de bois. C'est ce que je me dis aussi.
+Er hun fundet? Jeg har talt de andre tre gange, mens du var væk.|On l'a retrouvée ? J'ai compté les autres trois fois pendant ton absence.
+Der er hun jo! En krabbe? Med min dame på ryggen? Så er det, fordi de alle sammen vil derhen. Mod den klokke. Tag det her. Det sad i hendes hånd, og jeg vil ikke have det liggende.|La voilà ! Un crabe ? Avec ma dame sur le dos ? C'est donc qu'ils veulent tous aller là-bas. Vers cette cloche. Prends ça. Elle le tenait dans sa main, et je ne veux pas le garder ici.
+Følg sporene fra Børges galionsfigurer|Suis les traces depuis les figures de proue de Børge
+Brede furer i sandet, og mellem dem et langt, lige slæb. Nogen har trukket noget tungt.|De larges sillons dans le sable, et entre eux une longue traînée bien droite. Quelqu'un a tiré quelque chose de lourd.
+En kvinde af træ står med ryggen til. Så rejser hun sig, og der er ben under hende.|Une femme de bois te tourne le dos. Puis elle se dresse, et il y a des pattes sous elle.
+Den nye galionsfigur|La Nouvelle Figure de proue
+Få galionsfiguren tilbage|Récupère la figure de proue
+Skibsdreng fra Vragkysten|Mousse de la Côte des Épaves
+Jeg er tretten nu! Det blev jeg i går. Den her er til dig, for den er blevet for lille til mig.|J'ai treize ans, maintenant ! Depuis hier. Ça, c'est pour toi, parce que c'est devenu trop petit pour moi.
+Maren lærer mig at dykke. Jeg må ikke spørge hende om mere end ti ting om dagen.|Maren m'apprend à plonger. Je n'ai pas le droit de lui poser plus de dix questions par jour.
+Jeg har fået en seng, der ikke gynger. Det er meget svært at sove i den.|On m'a donné un lit qui ne tangue pas. C'est très dur de dormir dedans.
+Der er en hund her! En rigtig hund!|Il y a un chien ici ! Un vrai chien !
+Ni. Men det er ikke det, du skulle have talt.|Neuf. Mais ce n'est pas cela qu'il fallait compter.
+Nej. De har ikke spist siden.|Non. Ils n'ont pas mangé depuis.
+Vandet kommer tilbage. Det siger ikke, hvor længe det bliver.|L'eau reviendra. Elle ne dit pas combien de temps elle restera.
+Hun er lige foran dig.|Elle est juste devant toi.
+Den døde af tørst.|Elle est morte de soif.
+Det dér er min kaptajns skib. Det er mindre, end jeg husker.|C'est le navire de mon capitaine. Il est plus petit que dans mon souvenir.
+Jeg spurgte også engang. Jeg har fortrudt svaret, ikke spørgsmålet.|Moi aussi, j'ai demandé, un jour. Je regrette la réponse, pas la question.
+Eskild er flyttet ind|Eskild s'installe au camp
+Begyndelsen|Le début
+Klokken svarer. Tal med Edda|La cloche répond. Parle à Edda
+Landet, tidevandet og skibsbøgerne|Le pays, la marée et les journaux de bord
+Ved landgangen til Flåden|À la passerelle de la Flotte
+De falske fyr i Kahytterne|Les faux phares des Cabines
+Hold ankerspillet|Tiens le guindeau
+Bossen ved Klokkens ror|Le boss à la Barre de la cloche`};

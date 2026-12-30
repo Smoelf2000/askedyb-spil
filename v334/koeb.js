@@ -7,7 +7,8 @@
      APPKOEB.koeb()  åbner Apples betaling og svarer 'ja', 'nej' (fortrudt) eller 'venter' (en forælder skal godkende). En fejl kastes
      APPKOEB.gendan() svarer 'ja' eller 'intet'. En fejl kastes
      Appen kalder window.koebNyt(), når ejer eller pris har ændret sig af sig selv.
-   INTET GÅR TABT: en helt, der allerede har været ude i de andre lande eller er over KOEB.niv, spiller videre, som om købet var der (koebUde). Niveau, udstyr og fundne steder røres aldrig.
+   INTET GÅR TABT: niveau, udstyr og fundne steder røres aldrig. Men er pengene betalt tilbage, er kun den gratis del åben igen, også for en helt, der har været længere ude. Står han i et låst land, fører næste vej hjem til lejren.
+   Kun i udgaver med testknapperne (hop.js sætter KOEB.gamle) spiller helte, der er længere fremme, videre, som om købet var der (koebUde).
    Vinduerne ligger i koeb_ui.js. Intet vindue åbner af sig selv, og intet kommer, mens der kæmpes. Reglerne prøves i tools/t-koeb.js */
 const KOEB={niv:10,fri:['camp','mark'],
   syn:3.6,fjende:9,                    // så tæt på porten kommer hånden frem, og så langt væk skal fjenderne være
@@ -26,12 +27,12 @@ const KOEBORD={tove:['I Den døde skov går sporene op ad træerne. Aldrig ned i
 const laasPaa=()=>!!window.APPKOEB&&!APPKOEB.ejer;
 const koebDel=a=>!KOEB.fri.includes(landAf(a));
 /* en helt, der har været længere ude */
-const koebUde=h=>!h||h.lvl>KOEB.niv||((h.q||{}).n2||{}).s===3||VEJ.some(a=>koebDel(a)&&((h.sted||{})[a]||(h.set||{})[a]));
+const koebUde=h=>!h||!!KOEB.gamle&&(h.lvl>KOEB.niv||((h.q||{}).n2||{}).s===3||VEJ.some(a=>koebDel(a)&&((h.sted||{})[a]||(h.set||{})[a])));
 function koebLaast(a){return laasPaa()&&koebDel(a)&&!koebUde(H)}
 const koebHelt=()=>laasPaa()&&!koebUde(H),nivTop=()=>koebHelt()?KOEB.niv:MEST.top;
 /* sidste sikring: går noget uden om porten, bliver helten, hvor han er */
-const goKo=go;go=function(a,f){if(H&&koebLaast(a)){if(G.p&&G.mode!=='load')return;a='camp';f=0}return goKo(a,f)};
-const gaaKo=gaa;gaa=function(q){if(!q.ro&&koebLaast(q.til)){if(!q.sagt||G.t-q.sagt>8){q.sagt=G.t;toast('Vejen er låst','Tryk på hånden for at se, hvad der ligger bag')}return}return gaaKo(q)};
+const goKo=go;go=function(a,f){if(H&&koebLaast(a)){if(G.p&&G.mode!=='load'&&!koebLaast(G.area))return;a='camp';f=0}return goKo(a,f)};
+const gaaKo=gaa;gaa=function(q){if(!q.ro&&koebLaast(q.til)){if(koebLaast(G.area))return go('camp',0);if(!q.sagt||G.t-q.sagt>8){q.sagt=G.t;toast('Vejen er låst','Tryk på hånden for at se, hvad der ligger bag')}return}return gaaKo(q)};
 /* portene i landet får deres lås af eller på. Kaldes, når man kommer, og når købet er gået igennem */
 function koebPorte(){for(const q of G.gates||[]){if(q.ro||!LAND[q.til])continue;const l=koebLaast(q.til)?1:0;if(l===(q.koeb||0))continue;q.koeb=l;q.laas=laast(q.til);delete q.ku;const f=portFarve(q);if(f)q.c=f.c;
   if(!l&&G.p&&dist(q,G.p)<KOEB.hoer){ring(q.x,q.y,3.2,[.55,.75,1],0x8ac0ff,1,.9);burst(q,26,['#bfe0ff','#fff0c0'],3,50);SFX.frit()}}}
