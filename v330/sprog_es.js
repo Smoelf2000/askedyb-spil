@@ -1266,9 +1266,6 @@ Farvel|Adiós
 ædelsten|gema
 en ædelsten|una gema
 et bedre våben|un arma mejor
-ringe med klokken|tocar la campana
-knuse knebelen|romper el badajo
-Klokken venter på dig.|La campana te espera.
 Du har ingen opgaver lige nu. Folk med et udråbstegn i lejren har brug for hjælp.|Ahora no tienes misiones. La gente del campamento con un signo de exclamación necesita ayuda.
 Lysporten til lejren|Puerta de luz al campamento
 Ned til næste etage|Bajar al siguiente piso
@@ -1296,10 +1293,15 @@ Sted: {0}. Belønning: {1}.|Lugar: {0}. Recompensa: {1}.
 {0} eliksirer|{0} pociones
 Du har reddet {0} fange|Has rescatado a {0} cautivo
 Du har reddet {0} fanger|Has rescatado a {0} cautivos
-Akt {0}, kapitel {1} af {2}, {3}. Følg den, når du har lyst.|Acto {0}, capítulo {1} de {2}, {3}. Síguela cuando te apetezca.
-Historien er slut. Du valgte at {0}.|La historia ha terminado. Elegiste {0}.
+{0} af {1} kapitler|{0} de {1} capítulos
+Akt {0}, kapitel {1}, {2}|Acto {0}, capítulo {1}, {2}
+Du klarede|Lo que hiciste
+Dit valg|Tu elección
+Hjulpet|Ayudados
+Dem, du har hjulpet|A quienes has ayudado
+{0} mangler endnu|Aún faltan {0}
+Når du har klaret en sideopgave, står den, du hjalp, her.|Cuando completes una misión secundaria, aquí aparecerá a quién ayudaste.
 Historien|La historia
-Fortalt indtil nu|Contado hasta ahora
 Sideopgaver|Misiones secundarias
 Tal med {0} i lejren|Habla con {0} en el campamento
 Tal med {0}|Habla con {0}
@@ -3496,6 +3498,13 @@ Løb ind i lyset. Kun dér er du i sikkerhed|Corre hacia la luz. Solo ahí está
 Løb væk, til den holder op med at snurre|Aléjate hasta que deje de girar
 Han dukker op bag dig. Gå ud af ringen, og slå så|Aparece detrás de ti. Sal del círculo y luego golpea
 Død munk|Monje muerto
+Hun lander, hvor du står. Gå ud af ringen, og bliv ved med at gå|Cae donde estás. Sal del círculo y sigue caminando
+Gå ud af ringen, og bliv væk, til frosten har bredt sig|Sal del círculo y no te acerques hasta que la escarcha se extienda
+Gå ud af ringen, og bliv ved med at gå. Rødderne følger efter|Sal del círculo y sigue caminando. Las raíces te siguen
+Krusene falder, hvor du står. Bliv ved med at gå|Las jarras caen donde estás. Sigue caminando
+Nyklækket unge|Cría recién nacida
+Halds vagt|Guardia de Hald
+Stamgæst|Parroquiano
 Fæld dem, den kalder på, først|Derrota primero a los que llama
 Ild og fælder gør ondt, så længe du står i dem|El fuego y las trampas hacen daño mientras estés en ellos
 Gå til siden, når nogen sigter på dig|Apártate cuando alguien te apunte
@@ -6025,4 +6034,113 @@ Helten samler alting op.|Tu héroe lo recoge todo.
 Almindeligt og blåt udstyr bliver liggende.|El equipo común y el azul se quedan en el suelo.
 Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Toca el nombre si lo quieres de todos modos. El oro, las pociones, las gemas y todo lo que sea mejor que tu equipo se recogen siempre.
 Grønne og bedre|Verde y mejor
-Kun sæt og legendariske ting samles op.|Solo se recogen los objetos de conjunto y legendarios.`};
+Kun sæt og legendariske ting samles op.|Solo se recogen los objetos de conjunto y legendarios.
+Harpunjæger|Arponera
+Kaster harpunen, trækker fjenderne hen til sig og svinger sig selv hen til dem, der ikke kan flyttes.|Lanza el arpón, arrastra a los enemigos y se balancea hasta los que no se pueden mover.
+Harpunen|El arpón
+Kæden|La cadena
+Havet|El mar
+Harpunkast|Lanzamiento de arpón
+Kast harpunen. Den første, den rammer, bliver trukket hen til dig. Bosser står fast og tager mere skade i stedet.|Lanza el arpón. El primer enemigo alcanzado es arrastrado hasta ti. Los jefes no se mueven y reciben más daño a cambio.
+Fire på linen|Cuatro en la cuerda
+Harpunen går videre og trækker op til fire fjender med hjem.|El arpón sigue adelante y trae de vuelta hasta cuatro enemigos.
+Tungt træk|Tirón pesado
+Den, der bliver trukket ind, slår alle omkring dig omkuld.|El enemigo arrastrado derriba a todos a tu alrededor.
+Entring|Abordaje
+Sæt harpunen fast, og sving dig hen til fjenden. Alle, hvor du lander, bliver ramt.|Engancha el arpón y balancéate hasta el enemigo. Todos los que estén donde caes reciben el golpe.
+Fra dæk til dæk|De cubierta en cubierta
+Du kan svinge dig tre gange i træk.|Puedes balancearte tres veces seguidas.
+Ryd dækket|Despejar la cubierta
+Når du lander, bliver alle slynget væk, og du tager mindre skade i tre sekunder.|Al caer, todos salen despedidos y recibes menos daño durante tres segundos.
+Kædesving|Giro de cadena
+Sving harpunen i kæden hele vejen rundt om dig.|Haz girar el arpón con su cadena a tu alrededor.
+Malstrøm|Vorágine
+Alle, kæden rammer, bliver trukket helt ind til dig.|Todos los que golpea la cadena son arrastrados hasta ti.
+Lang kæde|Cadena larga
+Kæden når længere ud og går rundt to gange.|La cadena llega más lejos y da dos vueltas.
+Gennemstik|Atravesar
+Et langt stød, der går gennem alle på række.|Una larga estocada que atraviesa a todos los que están en línea.
+Naglet fast|Clavados
+De, der bliver ramt, sidder fast et øjeblik.|Los alcanzados quedan atrapados un momento.
+Gennembrud|Irrupción
+Du følger selv med stødet og kommer ud på den anden side.|Sigues la estocada y sales por el otro lado.
+Modhager|Lengüetas
+Hvalfangeren|La ballenera
+Et enkelt, tungt kast. Jo mere liv fjenden har tilbage, jo hårdere rammer det. Linen bliver siddende og river i såret.|Un único lanzamiento pesado. Cuanta más vida le quede al enemigo, más fuerte golpea. La cuerda queda clavada y desgarra la herida.
+Slæbelinen|Cuerda de remolque
+Fjenden kan ikke komme væk fra dig, så længe linen sidder, og den river dobbelt så hårdt.|El enemigo no puede alejarse de ti mientras la cuerda aguante, y desgarra el doble.
+Fangstens ret|Derecho de captura
+Fælder du fjenden, mens linen sidder, er kastet klar igen, og du heles.|Si matas al enemigo mientras la cuerda aguanta, el lanzamiento vuelve a estar listo y te curas.
+Stærke arme|Brazos fuertes
++4 % skade og +8 % kritisk skade pr. rang.|+4 % de daño y +8 % de daño crítico por rango.
+Ankerslag|Golpe de ancla
+Et anker falder ned. Det trækker fjenderne ind under sig, før det rammer.|Cae un ancla. Arrastra a los enemigos debajo de ella antes de golpear.
+For anker|Anclados
+Ankeret bliver stående i fire sekunder og holder fjenderne fast i kæder.|El ancla permanece cuatro segundos y sujeta a los enemigos con cadenas.
+Hiv op|Levar anclas
+Du river ankeret hjem til dig, og alle på vejen kommer med.|Arrancas el ancla hacia ti, y todos los que están en su camino vienen con ella.
+Bølgebrud|Rompiente
+En bølge ruller frem, skubber fjenderne foran sig og gør dem langsomme.|Una ola avanza, empuja a los enemigos y los ralentiza.
+Tre dønninger|Tres oleadas
+Tre bølger efter hinanden.|Tres olas seguidas.
+Tilbageløb|Resaca
+Bølgen løber tilbage og tager fjenderne med hen til dig.|La ola retrocede y trae a los enemigos hasta ti.
+Søben|Piernas de marinero
++2 % fart og +3 % angrebsfart pr. rang.|+2 % de velocidad y +3 % de velocidad de ataque por rango.
+Saltet hud|Piel salada
+Blod i vandet|Sangre en el agua
+Vandet farves rødt, og hajerne kommer. I seks sekunder bider de i fjenderne i blodet.|El agua se tiñe de rojo y llegan los tiburones. Durante seis segundos muerden a los enemigos en la sangre.
+Flere finner|Más aletas
+To hajer bider på samme tid.|Dos tiburones muerden a la vez.
+Rødt hav|Mar rojo
+Blodet følger med dig, og hvert bid heler dig lidt.|La sangre te sigue, y cada mordisco te cura un poco.
+Rusten harpun|Arpón oxidado
+Hvalharpun|Arpón ballenero
+Dybets harpun|Arpón de las profundidades
+Stram line|Cuerda tensa
+Hold linen stram foran dig. Den, der slår, bliver rykket omkuld og trukket helt hen til dig, også skytter.|Mantén la cuerda tensa ante ti. Quien golpee cae y es arrastrado hasta ti, incluso los arqueros.
+Dybets kæber|Fauces de las profundidades
+Et hvirvlende dyb åbner sig under fjenderne og trækker dem ind mod midten. Så smækker kæberne sammen, to gange.|Un abismo giratorio se abre bajo los enemigos y los arrastra al centro. Luego las fauces se cierran, dos veces.
+Hvaldræber|Matadora de ballenas
+Få, tunge stød mod de største|Pocas estocadas pesadas contra los más grandes
+Gå efter den største først. Dine stød er bedst mod bosser og fjender med meget liv.|Ve primero a por el más grande. Tus estocadas son mejores contra jefes y enemigos con mucha vida.
+Storvildt|Caza mayor
+Du gør 12 % mere skade mod bosser og tunge fjender, og op til 15 % mere mod dem, der har meget liv tilbage.|Haces un 12 % más de daño a jefes y enemigos pesados, y hasta un 15 % más a los que tienen mucha vida restante.
+Skade mod store fjender|Daño a enemigos grandes
+Hjertestik|Perforacorazones
+Du samler alle kræfter i ét stød. Det rammer kun den første, men endnu hårdere, hvis det er en boss eller en tung fjende.|Pones todas tus fuerzas en una sola estocada. Solo alcanza al primero, pero aún más fuerte si es un jefe o un enemigo pesado.
+Den hvide hval|La ballena blanca
+Den hvide hval følger dig i otte sekunder. Den bryder op af jorden dér, hvor der er flest fjender.|La ballena blanca te sigue durante ocho segundos. Emerge del suelo donde hay más enemigos.
+Sørøver|Pirata
+Fart og kæder midt i flokken|Velocidad y cadenas en medio del grupo
+Træk hele flokken ind, og bliv i bevægelse. Jo flere du får fat i, jo hurtigere bliver du.|Arrastra a todo el grupo y no dejes de moverte. Cuantos más atrapes, más velocidad ganas.
+Medvind|Viento de popa
+Hver fjende, du trækker til dig, giver 4 % hurtigere slag og 2 % mere fart i fire sekunder, op til otte gange.|Cada enemigo que arrastras da un 4 % de velocidad de ataque y un 2 % de velocidad durante cuatro segundos, hasta ocho veces.
+Angrebsfart, otte gange|Velocidad de ataque, ocho veces
+Entrehager|Garfios de abordaje
+Otte hager flyver ud på én gang og trækker fjenderne ind til dig. Så slår du dem alle.|Ocho garfios salen a la vez y arrastran a los enemigos hasta ti. Luego los golpeas a todos.
+Storm om bord|Tormenta a bordo
+Kæden går rundt om dig i otte sekunder, mens du løber hurtigere. Hagerne bliver ved med at trække nye fjender ind.|La cadena gira a tu alrededor durante ocho segundos mientras corres más rápido. Los garfios siguen arrastrando nuevos enemigos.
+Harpunen trækker op til fire fjender med hjem, og hver af dem slår alle omkring dig omkuld.|El arpón trae de vuelta hasta cuatro enemigos, y cada uno derriba a todos a tu alrededor.
+Du kan svinge dig tre gange i træk, og hver gang bliver alle slynget væk.|Puedes balancearte tres veces seguidas, y cada vez todos salen despedidos.
+Den lange kæde går rundt to gange og trækker alle ind til dig.|La cadena larga da dos vueltas y arrastra a todos hasta ti.
+Du følger med stødet, og de, der bliver ramt, sidder fast.|Sigues la estocada, y los alcanzados quedan atrapados.
+Fjenden kan ikke komme væk, og fælder du den, er kastet klar igen.|El enemigo no puede alejarse, y si lo matas, el lanzamiento vuelve a estar listo.
+Ankeret holder fjenderne fast, og til sidst river du det hjem med dem alle.|El ancla sujeta a los enemigos, y al final la arrancas hacia ti con todos ellos.
+Tre bølger, og hver af dem løber tilbage med fjenderne.|Tres olas, y cada una retrocede con los enemigos.
+Blodet følger med dig, og to hajer bider på samme tid.|La sangre te sigue, y dos tiburones muerden a la vez.
+Har du trukket en fjende ind, flyver harpunen selv ud efter den næste.|Cuando has arrastrado a un enemigo, el arpón sale solo a por el siguiente.
+Når du lander, trækker linen alle i nærheden med hen til dig.|Al caer, la cuerda arrastra hasta ti a todos los que están cerca.
+Dør en fjende i blodet, bider hajen straks igen.|Si un enemigo muere en la sangre, el tiburón vuelve a morder al instante.
+Der falder et anker mere lige bagefter.|Justo después cae otra ancla.
+Den, der aldrig slipper|El que nunca suelta
+Støvler fra det døde skib|Botas del barco muerto
+Hajtand på en snor|Diente de tiburón en un cordel
+Kaptajnens frakke|Abrigo del capitán
+Fanget!|¡Atrapado!
+Alle evner er åbne|Todas las habilidades están abiertas
+Evner på højere rang|Habilidades de mayor rango
+Vælg mellem de to veje|Elige entre los dos caminos
+Vejens evne og ultimative|Habilidad y definitiva del camino
+Test: Harpunjægeren|Prueba: la Arponera
+Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|La primera heroína de la parte 2. La figura es prestada hasta que esté la definitiva. Juegas con una heroína de prueba y no se guarda nada. Apareces junto a un grupo que no se mueve hasta que golpeas.`};

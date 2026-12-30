@@ -3,7 +3,7 @@
 for(const k in SVENDE)PPL[k]={n:SVENDE[k].n,look:SVENDE[k].look,tint:SVENDE[k].tint};
 const svende=()=>H.svende||(H.svende={}),svNu=()=>H&&H.svend&&svende()[H.svend]?H.svend:null,svUd=id=>(svende()[id]||{}).gear||{};
 /* den slags våben, en ting er. Et våben kan kun bruges af den klasse, det er lavet til */
-const vaabenSlags=it=>it&&it.k==='w'?Object.keys(CLS).map(c=>CLS[c].wp).find(w=>BASES[w].some(b=>b[1]===it.ic)):null,egen=it=>!it||it.k!=='w'||vaabenSlags(it)===CLS[H.cls].wp;
+const vaabenSlags=it=>it&&it.k==='w'?[...Object.keys(CLS),...(H&&CLS[H.cls]?[H.cls]:[])].map(c=>CLS[c].wp).find(w=>BASES[w].some(b=>b[1]===it.ic)):null,egen=it=>!it||it.k!=='w'||vaabenSlags(it)===CLS[H.cls].wp;
 const svKan=(id,it)=>!!it&&it.k!=='gem'&&SVENDE[id].plads.includes(it.k)&&(it.k!=='w'||vaabenSlags(it)===SVENDE[id].wp);
 const svScore=it=>{if(!it)return 0;const s=istat(it);let a=0;for(const k in s)a+=s[k]*(SVVAL[k]||0);return a+(it.q>=4?40:0)};
 const svBedre=(it,id=svNu())=>!!id&&svKan(id,it)&&svScore(it)>svScore(svUd(id)[it.k])*1.02+.5;
