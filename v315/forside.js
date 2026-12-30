@@ -102,3 +102,5 @@ function skriv(nu,faerdig){if(skrivF)return;const q=document.createElement('form
   f.addEventListener('input',e=>{if(e.isComposing)return;const v=rensNavn(f.value+'|').length?f.value:'';const r=[...v.replace(/[^\p{L}\p{M}\p{N} '’-]/gu,'')].slice(0,NAVNL).join('');if(r!==f.value)f.value=r});
   f.focus();f.setSelectionRange(0,f.value.length)}
 addEventListener('resize',()=>{if(G.mode==='title'&&!indst&&!skrivF&&!$('title').hidden)setTimeout(drawTitle,0)});
+/* Musikken på forsiden. I iPhone-appen er lyden tændt fra starten (boot i ui.js). En browser tillader kun lyd efter et tryk, så dér tænder det første tryk den, også et, der ikke rammer en knap. Prøves med node tools/forsidemusik.js */
+for(const n of['pointerup','click'])document.addEventListener(n,()=>{if(G.mode==='title'&&!AC)audio()},true);

@@ -535,7 +535,6 @@ Mål igen|Noch einmal messen
 Sidste måling: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Letzte Messung: {0} Bilder pro Sekunde, {1} im schwersten Moment, {2} Ruckler, {3}
 Store kampe: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Große Kämpfe: {0} Bilder pro Sekunde, {1} im schwersten Moment, {2} Ruckler, {3}
 Måler. {0} sekunder igen|Messung läuft. Noch {0} Sekunden
-Rejs hjem til lejren|Zurück ins Lager reisen
 Spillet gemmer selv. Du kan stoppe når som helst.|Das Spiel speichert selbst. Du kannst jederzeit aufhören.
 Nyt|Neu
 Grafik|Grafik
@@ -1340,7 +1339,7 @@ Jorden ryster tre gange mere på det samme sted.|Die Erde bebt noch dreimal an d
 Revnen|Der Riss
 Slaget åbner en lang, brændende revne foran dig.|Der Schlag öffnet einen langen, brennenden Riss vor dir.
 Viet jord|Geweihter Boden
-Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den.|Das Feuer bleibt an Ort und Stelle, breitet sich aus und heilt dich, solange du darin stehst.
+Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den. Den er længere om at blive klar igen.|Das Feuer bleibt an Ort und Stelle, breitet sich aus und heilt dich, solange du darin stehst. Es dauert länger, bis es wieder bereit ist.
 Tre sole|Drei Sonnen
 Tre kugler af ild kredser om dig og brænder alt, de rører.|Drei Feuerkugeln umkreisen dich und verbrennen alles, was sie berühren.
 Skrækråb|Schreckensschrei
@@ -4365,8 +4364,6 @@ Du kan tage én af dem.|Du kannst eins davon nehmen.
 Tryk på en ting for at se den.|Tippe auf einen Gegenstand, um ihn anzusehen.
 Sådan ser du ud med den|So siehst du damit aus
 Du har valgt et andet udseende under Karakter. Det skjuler den her, til du vælger det fra.|Du hast unter „Charakter“ ein anderes Aussehen gewählt. Es verdeckt dieses, bis du es abwählst.
-Du kan ikke rejse hjem nu|Du kannst jetzt nicht nach Hause reisen
-Portalen hviler. Rejser du hjem nu, kommer du ikke tilbage til samme sted.|Das Portal ruht. Reist du jetzt nach Hause, kommst du nicht an dieselbe Stelle zurück.
 Ikke midt i en prøve|Nicht mitten in einer Prüfung
 Ikke, mens ritualet er i gang|Nicht während des Rituals
 Ikke, mens der er fjender på dig|Nicht, solange dich Gegner angreifen
@@ -5947,9 +5944,6 @@ Brændende fodspor|Brennende Fußspuren
 Sidder du fast?|Steckst du fest?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|In 60 Sekunden kommt dein Held zurück ins Lager. Du verlierst nichts, kommst aber nicht an dieselbe Stelle zurück.
 Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|Du kannst dich dabei bewegen. Wird gekämpft, stoppt der Countdown.
-Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|Es dauert 60 Sekunden. Bleib so lange stehen, auch im Kampf. Bewegst du dich, wird abgebrochen.
-Du rejser ikke hjem alligevel|Du reist doch nicht zurück
-Stå stille, mens der tælles ned|Bleib während des Countdowns stehen
 Ja, hjælp mig fri|Ja, hol mich hier raus
 Stop nedtællingen|Countdown stoppen
 Her har du siddet fast|Hier hast du festgesteckt
@@ -5994,6 +5988,7 @@ Du betaler én gang. Der er ingen reklamer og intet andet at købe.|Du zahlst ei
 Købet venter på en godkendelse. Spillet åbner af sig selv, når den er givet.|Der Kauf wartet auf eine Genehmigung. Danach öffnet sich das Spiel von selbst.
 Der er intet køb på denne Apple-konto.|Auf diesem Apple Account gibt es keinen Kauf.
 App Store svarede ikke. Prøv igen lidt senere.|Der App Store hat nicht geantwortet. Versuch es etwas später noch einmal.
+Testudgaven slutter her. Resten kan ikke købes endnu, og dine helte bliver gemt.|Die Testversion endet hier. Der Rest kann noch nicht gekauft werden, und deine Helden bleiben erhalten.
 Venter på App Store|Warte auf den App Store
 Gendan køb|Kauf wiederherstellen
 Stærkest i {0}: {1} % mere skade dér.|Am stärksten hier: {0}. Dort {1} % mehr Schaden.

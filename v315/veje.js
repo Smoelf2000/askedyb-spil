@@ -74,7 +74,7 @@ const BEGGE={
   bash:{d:'Stødet løber som en bølge gennem jorden, og skjoldet flyver ud og springer mellem fjenderne.'},
   charge:{d:'Tre stormløb lige efter hinanden, og hvert af dem efterlader et spor af ild.'},
   quake:{d:'En lang, brændende revne åbner sig, og jorden ryster tre gange mere, hvor du slog.',m:{mul:3.5}},
-  holy:{d:'Viet jord brænder og heler dig, mens tre sole kredser om dig.',m:{mul:.5}},
+  holy:{d:'Viet jord brænder og heler dig, mens tre sole kredser om dig.',m:{mul:.65}},
   cry:{d:'To riddere af lys rejser sig, og fjenderne stivner, mens du heles for hver af dem.'},
   pillar:{d:'Søjlerne marcherer ud i et kors, og jorden bliver ved med at brænde bag dem.',m:{num:6,area:3,r:1.35,mul:1.9,delay:.3,straale:2.6}},
   ball:{d:'En stor, langsom sol ruller fremad, kaster ildkugler efter fjenderne og springer til sidst i otte mere.',m:{klynge:8,mul:.52,cd:1.5}},

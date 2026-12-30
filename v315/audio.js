@@ -16,10 +16,41 @@ function lydnet(){
   lysere=AC.createBiquadFilter();lysere.type='lowshelf';lysere.frequency.value=230;lysere.gain.value=-9;lysere.connect(varme); // dybden dæmpes lidt, så slaget ligger højere oppe
   volume();
 }
+const stille_=p=>{if(p&&p.catch)p.catch(()=>{});return p};   // telefonen kan sige nej til at tænde lyden. Det er ikke en fejl, vagten prøver igen
+function lydNy(){const c=AC=new(window.AudioContext||window.webkitAudioContext)();lydnet();c.addEventListener('statechange',()=>{if(c!==AC)return;if(c.state!=='running')LYDVAGT.brudt();if(c.state==='interrupted'&&!document.hidden&&!G.safe)PAUSE.stop(1)});stille_(c.resume())}
 function audio(){
-  if(AC){if(AC.state!=='running')AC.resume();return}
-  try{AC=new(window.AudioContext||window.webkitAudioContext)();lydnet();AC.addEventListener('statechange',()=>{if(AC.state==='interrupted'&&!document.hidden&&!G.safe)PAUSE.stop(1)});setInterval(()=>{if(!STUDIE.paa)MUSIK.tik()},90)}catch(e){AC=null}
+  if(AC){if(AC.state!=='running')stille_(AC.resume());return}
+  try{lydNy();setInterval(()=>{if(!STUDIE.paa)MUSIK.tik()},90);LYDVAGT.begynd()}catch(e){AC=null}
 }
+/* Vagten over lyden. Går man ud af spillet og ind igen, eller kommer der et opkald, kan iPhone lade lyden ligge død: den siger måske "running", men uret (currentTime) står stille, og resume() hjælper ikke (WebKit-fejl 240646, 263627, 281566, 243727).
+   Derfor ser vagten på uret. Står det, slukkes og tændes lyden, og er den stadig død, laves den helt forfra med de samme optagelser, så intet hentes igen.
+   I iPhone-appen laves den altid forfra, når man har været ude af spillet. Appen siger til med lydAktiv(), når den er helt fremme (App.swift), og når høretelefoner sættes i eller tages fra. En browser kræver et tryk til en ny lyd.
+   Prøves med node tools/lydvagt.js. Selve telefonens fejl kan kun prøves på en telefon */
+const LYDV={hvert:500,staar:3,fremme:700,loft:30000};   // ms mellem hvert kig, antal kig med stille ur før der gøres noget, ms der højst ventes på appen, ms der højst går mellem to forsøg
+const LYDVAGT=(()=>{
+  let ur=-1,staar=0,gang=0,igen=0,forsoeg=0,tidligst=0,doed=0,brud=0,ude=0,fremme=null;
+  const vent=ms=>new Promise(r=>setTimeout(r,ms)),frist=(p,ms)=>Promise.race([Promise.resolve(p).catch(()=>{}),vent(ms)]),app=()=>!!window.appSend;
+  const gaar=async ms=>{const c=AC,t=c.currentTime;for(let n=0;n<ms;n+=50){await vent(50);if(c.currentTime>t)return true}return false};
+  const rask=()=>{forsoeg=tidligst=doed=brud=staar=0};
+  /* en helt ny lyd. Alt, der husker det gamle ur eller den gamle lyds dele, skal glemme dem her */
+  function forfra(){const g=AC;if(typeof FORTAEL!=='undefined')FORTAEL.stop();MUSIK.glem();try{lydNy()}catch(e){AC=g;return}for(const k in lastS)delete lastS[k];stoenT=-9;ur=-1;stille_(g.close())}
+  async function ret(ny){
+    if(!AC)return;if(gang){igen=Math.max(igen,ny?2:1);return}gang=1;
+    try{do{const n=ny||igen===2;igen=0;ny=0;if(document.hidden)return;
+      if(!(n&&app())){await frist(AC.suspend(),400);await vent(200);if(document.hidden)return;await frist(AC.resume(),600);if(await gaar(500)){rask();continue}}
+      if(document.hidden)return;if(!app()){doed=1}else{forfra();if(await gaar(1200)){rask();continue}}
+      tidligst=performance.now()+Math.min(LYDV.loft,1000*2**forsoeg++)}while(igen)}finally{gang=0;staar=0}}
+  function kig(){if(!AC||document.hidden||gang||ude)return;const t=AC.currentTime;if(t!==ur){ur=t;staar=doed=forsoeg=tidligst=0;return}if(++staar>=LYDV.staar&&performance.now()>=tidligst)ret()}
+  return{begynd(){setInterval(kig,LYDV.hvert)},ret,brudt(){if(!gang&&!ude)brud=1},
+    /* siden bliver skjult og vist igen (ui.js) */
+    skjul(){ude=1;clearTimeout(fremme);if(AC)stille_(AC.suspend())},
+    vis(){if(!ude)return;const f=()=>{clearTimeout(fremme);if(document.hidden||!ude)return;ude=0;tidligst=forsoeg=0;ret(1)};if(app())fremme=setTimeout(f,LYDV.fremme);else f()},
+    /* appen er fremme. ny: lyden har fået en anden højttaler */
+    aktiv(ny){if(document.hidden)return;if(ude){clearTimeout(fremme);ude=0;tidligst=forsoeg=0;ret(1)}else if(ny||brud||staar>1)ret(1)},
+    /* et tryk: i en browser er det kun her, en ny lyd må laves */
+    tryk(){if(!AC||gang)return;if(doed){doed=0;forfra()}else if(AC.state!=='running')stille_(AC.resume());tidligst=0}}})();
+window.lydAktiv=ny=>LYDVAGT.aktiv(ny);
+for(const n of['pointerup','click'])document.addEventListener(n,()=>LYDVAGT.tryk(),true);
 /* al styrke sættes her. glid: sekunder, skiftet tager */
 const talerNu=new Set();
 function volume(glid){if(!AC)return;const o=DB.opt,m=o.mute?0:1,d=talerNu.size?DAEMP:{s:1,m:1,o:1},t=AC.currentTime;

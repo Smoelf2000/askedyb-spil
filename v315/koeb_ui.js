@@ -20,16 +20,16 @@ function koebFilm(){const f=$('koeb').querySelector('.koebg figure');if(!f||!laa
 /* nyt: købet er lige kommet eller gået */
 function koebTegn(nyt){const v=$('koeb');
   if(v.hidden){if(nyt){if(G.mode==='title'&&!$('title').hidden)drawTitle();else if(!$('menu').hidden)draw();else if(!$('way').hidden&&$('way').querySelector('.vk'))kvOpdater()}return}
-  const tak=koebNu==='tak'&&!laasPaa(),gang=koebNu==='gang',pris=(window.APPKOEB||{}).pris;
+  const tak=koebNu==='tak'&&!laasPaa(),gang=koebNu==='gang',{pris,mangler}=window.APPKOEB||{};
   if(!tak&&!laasPaa()&&!koebNu)return koebLuk();
   /* købt i forvejen, og man har bedt om at få købet gendannet */
   if(!tak&&!laasPaa())return tegnVindue('koeb',`<div class="panel big koebp">${head('Gendan køb')}<div class="koebg"><figure><i style="${koebBil('lund')}"></i></figure><section><div class="koebr"><p class="koebs" role="status">${gang?'Venter på App Store':KOEBSVAR[koebNu]||'Dit køb er på plads.'}</p>${koebNu==='har'?'<p class="hint">Alle lande er åbne, og dine helte har alt, hvad de havde.</p>':''}</div><div class="koebk"><button class="btn" data-koeb="luk"${gang?' disabled':''}>Spil videre</button></div></section></div></div>`);
   tegnVindue('koeb',`<div class="panel big koebp">${head(tak?'Tak, spillet er dit':'Lås hele spillet op')}<div class="koebg"><figure><i style="${koebBil(koebLand||'lund')}"></i>${tak?'':`<figcaption>${koebLand?AREAS[koebLand].n:''}</figcaption>`}</figure><section>
     <div class="koebr">${tak?`<p class="koebs">Alle lande er åbne, og dine helte har alt, hvad de havde.</p></div><div class="koebk"><button class="btn" data-koeb="luk">Spil videre</button></div>`
     :`<ul><li>Ni lande mere med nye fjender og bosser</li><li>Resten af historien</li><li>Niveau 40 og to veje for hver helt</li><li>Gælder alle dine helte, nu og senere</li></ul>
-    ${KOEBSVAR[koebNu]?`<p class="koebs" role="status">${KOEBSVAR[koebNu]}</p>`:'<p class="hint">Du betaler én gang. Der er ingen reklamer og intet andet at købe.</p>'}</div>
-    <div class="koebk"><button class="btn" data-koeb="koeb"${gang?' disabled':''}><span>${gang?'Venter på App Store':'Lås op'}</span>${pris&&!gang?`<b data-tr>${esc(pris)}</b>`:''}</button><button class="btn alt" data-koeb="luk"${gang?' disabled':''}>Ikke nu</button></div>
-    <button class="link" data-koeb="gendan"${gang?' disabled':''}>Gendan køb</button>`}</section></div></div>`);koebFilm()}
+    ${KOEBSVAR[koebNu]?`<p class="koebs" role="status">${KOEBSVAR[koebNu]}</p>`:mangler?'<p class="koebs">Testudgaven slutter her. Resten kan ikke købes endnu, og dine helte bliver gemt.</p>':'<p class="hint">Du betaler én gang. Der er ingen reklamer og intet andet at købe.</p>'}</div>
+    ${mangler?'<div class="koebk"><button class="btn" data-koeb="luk">Spil videre</button></div>':`<div class="koebk"><button class="btn" data-koeb="koeb"${gang?' disabled':''}><span>${gang?'Venter på App Store':'Lås op'}</span>${pris&&!gang?`<b data-tr>${esc(pris)}</b>`:''}</button><button class="btn alt" data-koeb="luk"${gang?' disabled':''}>Ikke nu</button></div>
+    <button class="link" data-koeb="gendan"${gang?' disabled':''}>Gendan køb</button>`}`}</section></div></div>`);koebFilm()}
 document.addEventListener('click',e=>{const b=e.target.closest('#koeb button');if(!b)return;e.stopPropagation();audio();SFX.ui();const k=b.dataset.koeb;if(k==='koeb'||k==='gendan')koebSpoerg(k);else if(koebNu!=='gang')koebLuk()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('koeb').hidden){e.stopPropagation();if(koebNu!=='gang')koebLuk()}},true);
 /* øverst under Spil, så længe der er noget at låse op */
