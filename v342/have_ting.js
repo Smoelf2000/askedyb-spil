@@ -86,3 +86,9 @@ window.hvModeller=()=>{let brug=0;for(const n in KOE)brug+=KOE[n].length;if(!bru
     k.forEach(([x,h,y,v,vip,s,b,rul,gl],i)=>{O.position.set(x,h,y);O.rotation.set(vip,v,rul);O.scale.set(s*b,s,s*Math.abs(b));O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,C.setRGB(gl,gl,gl))});m.count=k.length;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;k.length=0}};
 window.hvForm=n=>D[n];
 })();
+/* porten på Vragkysten ud til haven: to bundter rødder, der mødes over hovedet, med lysende svampe ved foden og dråber af lys i toppen. Uden den går billedet i stå, når porten kommer i syne */
+del2Med(()=>{if(typeof NEDFORMER==='undefined'||NEDFORMER.vej_have)return;NEDFORMER.vej_have=h=>{const{r,ton}=h,B=[.05,.075,.078],LYS=[.12,.85,.78],gl=[90,0,170,0];
+  for(const sd of[-1,1]){for(let i=0;i<4;i++)h.gren([[sd*(1.8+i*.24),-.2,(i-1.5)*.24],[sd*(2.1-i*.1),.8,(1.5-i)*.16],[sd*(1.8+i*.15),1.8,(i-1.5)*.16],[sd*(1.5+i*.06),2.6,0]],.17,.09,ton(B),null,7);
+    for(let i=0;i<5;i++){const x=sd*r(1.75,2.9),z=r(-.5,.6),y=r(.25,.65);h.s([x,-.1,z],[x,y,z],.05,.035,[.2,.32,.32]);h.o(r(.15,.26),x,y,z,1,.5,1,LYS,gl)}
+    h.gren([[sd*1.6,2.4,0],[sd*2.3,2.9,.05],[sd*2.9,2.7,0]],.08,.025,B);h.o(.12,sd*2.9,2.55,0,1,1.35,1,LYS,gl)}
+  if(h.over){h.gren([[-1.55,2.5,0],[-.8,3.15,.05],[0,3.3,0],[.8,3.15,-.05],[1.55,2.5,0]],.13,.13,B,null,7);for(let i=0;i<5;i++){const x=-1+i*.5,y=2.95-Math.abs(i-2)*.14-(i%2)*.12;h.s([x,3.2,0],[x,y,0],.014,.014,B,null,4);h.o(.075,x,y,0,1,1.4,1,LYS,gl)}}}});

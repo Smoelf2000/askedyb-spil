@@ -3074,6 +3074,7 @@ Den falske købmand|El falso mercader
 Den falske købmand er faldet|El falso mercader ha caído
 Varerne var ægte nok|La mercancía sí era auténtica
 Vibration ved store slag|Vibración con golpes fuertes
+Holder pause, mens batterispareren er tændt.|En pausa mientras el ahorro de batería está activado.
 Vejen til Askeporten|El camino a Puerta Ceniza
 Følg vejen op til lejren|Sigue el camino que sube al campamento
 Vejen op|El camino de subida
@@ -6607,4 +6608,171 @@ Landet, tidevandet og skibsbøgerne|La región, la marea y las bitácoras
 Ved landgangen til Flåden|En la pasarela de la Flota
 De falske fyr i Kahytterne|Los falsos faros de los Camarotes
 Hold ankerspillet|Sujeta el molinete
-Bossen ved Klokkens ror|El jefe del Timón de la Campana`};
+Bossen ved Klokkens ror|El jefe del Timón de la Campana
+Hvert syvende slag kaster et anker ned over den, du rammer.|Uno de cada siete golpes deja caer un ancla sobre el enemigo al que golpeas.
+Kommer du under halvt liv, lukker en skal sig om dig i tre sekunder. Den er klar igen efter tyve.|Cuando bajas de la mitad de la vida, un caparazón se cierra a tu alrededor durante tres segundos. Vuelve a estar listo a los veinte.
+Har du stået eller gået stille et øjeblik, rammer dit næste slag en ekstra gang, og fjenden svimler.|Tras un momento sin moverte o andando en silencio, tu siguiente golpe acierta una vez más y aturde al enemigo.
+Hver fjerde fjende, du fælder, slår en klokke. Klangen rammer alle i nærheden og gør dem svimle.|Uno de cada cuatro enemigos que matas hace sonar una campana. El sonido golpea a todos los que están cerca y los aturde.
+Hver tredje fjende, du fælder, efterlader et frø. Det springer ud, når den næste kommer for tæt på.|Uno de cada tres enemigos que matas deja una semilla. Estalla cuando el siguiente se acerca demasiado.
+Når du ruller, bliver der et falsk lys tilbage. Det trækker fjenderne til sig, og så brister det.|Cuando ruedas, dejas atrás una luz falsa. Atrae a los enemigos y luego estalla.
+Hver fjerde evne sender en bølge ud til alle sider og giver dig noget af din mana igen.|Una de cada cuatro habilidades lanza una ola hacia todos lados y te devuelve parte del maná.
+Lodsens kniv|El Cuchillo de la Piloto
+Ankeret, der aldrig kom op|El Ancla que nunca subió
+Pejlestaven|La Vara de Sondeo
+Kølens krumning|La Curva de la Quilla
+Den sidste kurs|El Último Rumbo
+Den, der fandt havn|El que encontró puerto
+Sugesnablen|La Trompa Sedienta
+Den udhulede skal|El Caparazón Hueco
+Det falske fyr|El Faro Falso
+Hætten fra havets bund|La Capucha del fondo del mar
+Klokkens tunge|La Lengua de la Campana
+Listesko|Zapatos Sigilosos
+Gartnerens fingre|Los Dedos del Jardinero
+Kappen, der holder vejret|La Capa que contiene el aliento
+Den sidste udkig|El Último Vigía
+Han råbte, at der var land. Så blev der for meget af det.|Gritó que había tierra. Luego hubo demasiada.
+Fyrpigen|La Niña del Faro
+Hun holdt lyset tændt hver nat. Hun sagde aldrig til nogen, at det stod det forkerte sted.|Mantenía la luz encendida cada noche. Nunca le dijo a nadie que estaba en el lugar equivocado.
+Ankerkongen|El Rey de las Anclas
+Hvert skib, der sank, gav den et anker mere at bære.|Cada barco que se hundía le daba un ancla más que cargar.
+Den våde brudgom|El Novio Empapado
+Han sejlede hjem til sit bryllup. Nogen venter på ham i mosen.|Navegaba a casa para su boda. Alguien lo espera en la ciénaga.
+Den, der vandede for meget|El que regaba demasiado
+Den får besked på at stoppe, når haven siger til. Haven siger aldrig til.|Debe parar cuando el jardín se lo diga. El jardín nunca se lo dice.
+Drømmen uden ejer|El Sueño sin Dueño
+Den leder efter den, der drømte den. De skiltes på et godt sted.|Busca a quien lo soñó. Se separaron en un buen momento.
+Den hvide sværm|El Enjambre Blanco
+De fandt et lys, der ikke brændte dem. Nu passer de på det.|Encontraron una luz que no los quemaba. Ahora la protegen.
+Den øverste rå|La Verga más Alta
+Der er lys langs vejen på Vragkysten. Nogen har bygget huse af skibene.|Hay luces junto al camino en la Costa de los Naufragios. Alguien ha hecho casas con los barcos.
+Vi spurgte, om der var land forude. Det var der. Jeg har gravet min løn ned ved ankeret.|Preguntamos si había tierra delante. La había. He enterrado mi paga junto al ancla.
+Til den, der finder den her: Havet venter ikke på mig. Tag det, der ligger ved ankeret.|A quien encuentre esto: el mar no me espera. Toma lo que hay junto al ancla.
+Kaptajnen siger, at klokken kalder os hjem. Jeg graver min ring ned ved ankeret, til jeg er sikker.|El capitán dice que la campana nos llama a casa. Entierro mi anillo junto al ancla hasta tener la certeza.
+Kære mor. Jeg kan gå hele vejen hjem nu. Jeg skal bare hente det, jeg gemte ved ankeret.|Querida madre. Ahora puedo ir andando hasta casa. Solo me falta recoger lo que escondí junto al ancla.
+Lydløst|Sin ruido
+Skallen lukker sig|El caparazón se cierra
+Ankeret står på dit lille kort|El ancla está en tu mapa pequeño
+Kisten er groet til|El cofre está cubierto de algas
+Den åbner sig, når vandet kommer|Se abrirá cuando venga el agua
+Havet har åbnet kisten|El mar ha abierto el cofre
+Den bliver ved med at være åben|Seguirá abierto
+Det lå her endnu|Seguía aquí
+Ingen har hentet det|Nadie vino a buscarlo
+Klokkerne sover|Las campanas duermen
+Gå helt stille hen til kisten. Så giver den mere|Acércate al cofre en silencio. Así dará más
+Lysfrø|Semillas de luz
+De flyver fra larm. Saml alle fem|Huyen del ruido. Reúne las cinco
+Alle fem lysfrø|Las cinco semillas de luz
+De slår rod i din hånd, og så er de væk|Echan raíces en tu mano y luego desaparecen
+Klokkerne sover endnu|Las campanas siguen dormidas
+Lodsens lampeglas|El vidrio de lámpara de la Piloto
+Nektarkolben|El matraz de néctar
+Alkymist|Alquimista
+Kaster flasker, der reagerer med hinanden på jorden: ild tænder olie, og gift springer i luften. Hver tredje flaske er ild.|Lanza frascos que reaccionan entre sí en el suelo: el fuego prende el aceite y el veneno estalla. Uno de cada tres frascos es de fuego.
+Ildkolbe|Frasco de fuego
+En kolbe med ild. Den tænder olie og sprænger giftskyer.|Un frasco de fuego. Prende el aceite y hace estallar las nubes de veneno.
+Tre kolber|Tres frascos
+Du kaster tre kolber i en vifte.|Lanzas tres frascos en abanico.
+Vedvarende ild|Fuego persistente
+Ilden bliver liggende og brænder i fire sekunder.|El fuego se queda en el suelo y arde durante cuatro segundos.
+Tre kolber i en vifte, og ilden bliver liggende efter dem alle.|Tres frascos en abanico, y todos dejan fuego en el suelo.
+Giftsky|Nube de veneno
+En sky af gift, der bliver hængende. Rammer du den med ild, springer den. Rammer du den med frost, bliver den til krystaller.|Una nube de veneno que se queda flotando. Si la alcanzas con fuego, estalla. Si la alcanzas con escarcha, se vuelve cristales.
+Krybende tåge|Niebla reptante
+Skyen er større og kryber selv efter fjenderne.|La nube es más grande y se arrastra sola tras los enemigos.
+Hosteanfald|Ataque de tos
+Fjender i skyen hoster og må stå stille igen og igen.|Los enemigos dentro de la nube tosen y tienen que pararse una y otra vez.
+Den store sky kryber efter fjenderne, og de hoster i den.|La gran nube se arrastra tras los enemigos, y dentro de ella tosen.
+Frostkolbe|Frasco de escarcha
+En kolbe med frost. Den gør fjenderne stive af kulde et øjeblik og derefter langsomme.|Un frasco de escarcha. Deja tiesos a los enemigos un momento y luego los ralentiza.
+Glasskår|Esquirlas de vidrio
+Kolben splintres, og ti skår flyver ud til alle sider.|El frasco se hace añicos, y diez esquirlas salen volando en todas direcciones.
+Rimtæppe|Manto de escarcha
+Jorden bliver liggende frossen i fem sekunder.|El suelo queda congelado durante cinco segundos.
+Skårene flyver ud til alle sider, og jorden bliver liggende frossen.|Las esquirlas salen volando en todas direcciones, y el suelo queda congelado.
+Oliekolbe|Frasco de aceite
+En pøl af olie, som fjenderne går langsomt i. Tænd den med ild.|Un charco de aceite que ralentiza a los enemigos. Préndelo con fuego.
+Den store dunk|El bidón grande
+Pølen er meget større og ligger længere.|El charco es mucho más grande y dura más.
+Klæbrig olie|Aceite pegajoso
+Fjenderne hænger fast i olien, og den brænder hårdere.|Los enemigos se quedan pegados en el aceite, y arde con más fuerza.
+En stor pøl, som fjenderne hænger fast i.|Un gran charco en el que los enemigos se quedan pegados.
+Stærkere bryg|Brebaje más fuerte
++7 % skade og +2 % brændende skade pr. rang.|+7 % de daño y +2 % de daño de quemadura por rango.
+Fyrværkeri|Fuegos artificiales
+En kasse med raketter. De finder selv fjenderne og tænder alt, de rammer.|Una caja de cohetes. Encuentran solos a los enemigos y prenden todo lo que alcanzan.
+Kanonslag|Gran petardo
+Til sidst springer hele kassen.|Al final estalla la caja entera.
+Lang lunte|Mecha larga
+Der er seks raketter mere i kassen.|Hay seis cohetes más en la caja.
+Seks raketter mere, og til sidst springer hele kassen.|Seis cohetes más, y al final estalla la caja entera.
+Syrebad|Baño de ácido
+Syre, der æder rustningen. De, der bliver ramt, tager 18 % mere skade i fem sekunder.|Ácido que corroe la armadura. Los alcanzados reciben un 18 % más de daño durante cinco segundos.
+Kongevand|Agua regia
+De tager 30 % mere skade i stedet.|Reciben un 30 % más de daño en su lugar.
+Syreregn|Lluvia ácida
+Det regner med syre på stedet tre gange.|Llueve ácido en el sitio tres veces.
+Kongevand regner ned tre gange.|Llueve agua regia tres veces.
+Koncentrat|Concentrado
++4 % skade og +1,5 % kritisk chance pr. rang.|+4 % de daño y +1,5 % de probabilidad de crítico por rango.
+De, der bliver ramt, er forgiftet i seks sekunder. Dør en af dem, springer smitten til tre andre.|Los alcanzados quedan envenenados durante seis segundos. Si uno muere, el contagio salta a otros tres.
+Epidemi|Epidemia
+Smitten springer også, mens de lever.|El contagio también salta mientras siguen vivos.
+Bristefærdig|A punto de reventar
+De smittede brister, når de dør, og rammer alle omkring sig.|Los infectados revientan al morir y golpean a todos los que tienen alrededor.
+Smitten springer, mens de lever, og de brister, når de dør.|El contagio salta mientras viven, y revientan al morir.
+Øvede fingre|Dedos expertos
++3 % angrebsfart og 1,5 % kortere ventetid pr. rang.|+3 % de velocidad de ataque y 1,5 % menos de espera por rango.
+Hærdet mave|Estómago curtido
++5 % liv og +4 rustning pr. rang.|+5 % de vida y +4 de armadura por rango.
+Styrkebryg|Brebaje de fuerza
+Du tømmer flasken i én slurk og kaster den efter den nærmeste. I otte sekunder gør du 22 % mere skade og løber hurtigere.|Vacías el frasco de un trago y se lo lanzas al enemigo más cercano. Durante ocho segundos haces un 22 % más de daño y corres más rápido.
+Bjørneblod|Sangre de oso
+Du tager også 25 % mindre skade, så længe brygget virker.|También recibes un 25 % menos de daño mientras dura el brebaje.
+Kviksølv|Azogue
+Du kaster også hurtigere, og dine evner er hurtigere klar.|También lanzas más rápido, y tus habilidades están listas antes.
+Du tager mindre skade, kaster hurtigere, og dine evner er hurtigere klar.|Recibes menos daño, lanzas más rápido, y tus habilidades están listas antes.
+Krudttønde|Barril de pólvora
+En tønde krudt med tændt lunte. Rammer du den med ild, før den selv springer, slår den endnu hårdere.|Un barril de pólvora con la mecha encendida. Si lo alcanzas con fuego antes de que estalle solo, golpea aún más fuerte.
+Pestkolbe|Frasco de peste
+En tung, grøn tåge, der jager fjenderne og smitter alle, den rører.|Una niebla verde y densa que persigue a los enemigos e infecta a todo el que toca.
+Pyroman|Pirómano
+Læg olie og gift ud, og sæt ild til det hele. Dine reaktioner når længere ud.|Reparte aceite y veneno, y préndele fuego a todo. Tus reacciones llegan más lejos.
+Tønder, flammer og store brag|Barriles, llamas y grandes explosiones
+Kort lunte|Mecha corta
+Du gør 12 % mere skade mod det, der brænder, og dine tre reaktioner er 25 % større.|Haces un 12 % más de daño a lo que arde, y tus tres reacciones son un 25 % más grandes.
+Hele hylden|La estantería entera
+I otte sekunder kaster du alt på hylden. Kolber med ild regner ned over fjenderne, og til sidst kommer det store brag.|Durante ocho segundos lanzas todo lo que hay en la estantería. Llueven frascos de fuego sobre los enemigos, y al final llega la gran explosión.
+Skade mod brændende fjender|Daño a enemigos en llamas
+Giftmester|Maestro del veneno
+Smit den første, og lad resten klare sig selv. Forgiftede fjender er svage.|Infecta al primero y deja que el resto se haga solo. Los enemigos envenenados son débiles.
+Gift, der breder sig af sig selv|Veneno que se extiende solo
+Langsom gift|Veneno lento
+Forgiftede fjender tager 10 % mere skade og slår 12 % svagere.|Los enemigos envenenados reciben un 10 % más de daño y golpean un 12 % más flojo.
+Den grønne time|La hora verde
+Tågen følger dig i otte sekunder. Alle, der kommer nær, bliver forgiftet, og til sidst bliver tågen til krystal og springer.|La niebla te sigue durante ocho segundos. Todo el que se acerca queda envenenado, y al final la niebla se vuelve cristal y estalla.
+Skade mod forgiftede fjender|Daño a enemigos envenenados
+Røgbombe|Bomba de humo
+Knus en røgbombe for dine fødder lige før et slag. Fjenderne kan ikke se dig i røgen, og du løber hurtigere. Skud flyver tilbage.|Rompe una bomba de humo a tus pies justo antes de un golpe. Los enemigos no te ven en el humo, y corres más rápido. Los disparos salen rebotados.
+Den store blanding|La gran mezcla
+Alt, hvad du har i tasken, på én gang. Først frost, så gift, og til sidst ild.|Todo lo que llevas en la bolsa, de una vez. Primero escarcha, luego veneno y al final fuego.
+Skrabet kolbe|Frasco rayado
+Blyglas|Vidrio de plomo
+Den sorte retort|La retorta negra
+Flasken uden bund|El frasco sin fondo
+Et øjeblik efter falder der en ildkolbe mere det samme sted.|Un momento después cae otro frasco de fuego en el mismo sitio.
+Det plettede forklæde|El delantal manchado
+Når en giftsky reagerer, bliver der en mindre sky tilbage.|Cuando una nube de veneno reacciona, deja una nube más pequeña.
+Støvler med svedne såler|Botas de suelas chamuscadas
+Når du ruller, taber du en pøl olie bag dig.|Cuando ruedas, dejas un charco de aceite detrás de ti.
+Den sidste patients navneskilt|La placa del último paciente
+Smitten springer til dobbelt så mange.|El contagio salta al doble de enemigos.
+Flammehav!|¡Mar de llamas!
+Brag!|¡Bum!
+Krystal!|¡Cristal!
+Træd et skridt tilbage. Nej, to.|Da un paso atrás. No, dos.
+Hver eneste plante her står i mine bøger. Som gift.|Cada una de estas plantas está en mis libros. Como veneno.
+Den svarede også mig. Den er meget præcis. Det er det værste ved den.|A mí también me respondió. Es muy precisa. Eso es lo peor que tiene.
+Test: Alkymisten|Prueba: el Alquimista
+Den anden helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Prøv at kaste ild på olie og på gift, og frost på gift. Du spiller med en testhelt, og intet bliver gemt.|El segundo héroe de la parte 2. La figura es prestada hasta que esté hecha la de verdad. Prueba a lanzar fuego al aceite y al veneno, y escarcha al veneno. Juegas con un héroe de prueba, y nada se guarda.`};
