@@ -105,6 +105,7 @@ const IC={
   builds:'<path d="M12 2l10 5-10 5L2 7zM4.300 10.700L12 14.500l7.700-3.800L22 12l-10 5L2 12zM4.300 15.700L12 19.500l7.700-3.800L22 17l-10 5L2 17z"/>',
   bag:'<path d="M8 7a4 4 0 0 1 8 0h3l2 12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2L5 7zm2 0h4a2 2 0 0 0-4 0z"/>',
   tree:'<path d="M12 1l4 5-4 5-4-5zM5 13l3.500 4.500L5 22l-3.500-4.500zM19 13l3.500 4.500L19 22l-3.500-4.500zM11 11h2v3l5 0v2h-5v-1h-2v1H6v-2h5z"/>',
+  valg:'<path d="M2 2.500h8.500L7.700 5.300 12 9.600l4.300-4.300L13.500 2.500H22V11l-2.800-2.800-5.500 5.500V22h-3.400v-8.300L4.800 8.200 2 11z"/>',
   man:'<path d="M12 2a4 4 0 1 1-.1 8zM4 22c0-7 3-10 8-10s8 3 8 10z"/>',
   gear:'<path d="M10 1h4l.6 3 2 1 2.700-1.500 2.800 2.800L20.500 9l1 2 3 .6v4l-3 .6-1 2 1.600 2.700-2.800 2.800-2.700-1.600-2 1L14 24h-4l-.6-3-2-1-2.700 1.600L2 18.800 3.500 16l-1-2-3-.6v-4l3-.6 1-2L2 4.300 4.700 1.500 7.500 3l2-1zM12 8.500a4 4 0 1 0 .1 8z" transform="scale(.92) translate(1 0)"/>',
   map:'<path d="M2 5l6-3 8 3 6-3v17l-6 3-8-3-6 3zm7 0v12l6 2.300V7.300z"/>',
@@ -121,7 +122,7 @@ hand:'<path d="M8 11V4a1.500 1.500 0 0 1 3 0v6V2.500a1.500 1.500 0 0 1 3 0V10V4a
 
 /* ---------- Klasser og færdigheder ----------
    use: hvad evnen gør. Skade er en andel af din skade og vokser 16 % pr. rang. p: bonus pr. rang for passive evner.
-   valg: fra rang 2 vælger man én af to måder, evnen virker på. m er de tal og kendetegn, der lægges oven i evnen (se evner.js). Man kan altid skifte. */
+   valg: fra rang 2 vælger man én af to måder, evnen virker på. m er de tal og kendetegn, der lægges oven i evnen (se evner.js). Det første valg tages hvor som helst, og derefter skiftes der i lejren (valgFri i veje.js). */
 const VALGRANG=2;
 const CLS={
   weaver:{n:'Skyggevæver',look:'weaver',d:'Hurtig snigmorder med to krumme klinger. Rammer mange gange og forsvinder i skyggerne.',col:'#a978ff',fxc:[.5,.2,1],lc:0x8a4dff,main:'dex',base:{str:10,dex:18,vit:13,ene:12},hp:76,hpl:10.5,leech:2.5,tough:.9,mp:46,mpl:3,atk:{t:.4,reach:1.65,arc:1.25,mul:1},wp:'blade',
@@ -260,7 +261,7 @@ const BASES={
   scythe:[['Høstle','N_w0',8],['Sjælele','N_w1',9],['Dybets le','N_w2',10]],bow:[['Jagtbue','F_w0',7],['Langbue','F_w1',8],['Dybets bue','F_w2',9]],
   h:[['Læderhætte','helm',4],['Jernhjelm','helm',6],['Kronehjelm','helm',8]],a:[['Læderkofte','mail',8],['Ringbrynje','mail',12],['Pladepanser','mail',16]],g:[['Læderhandsker','glove',3],['Jernhandsker','glove',5]],b:[['Rejsestøvler','boot',3],['Jernstøvler','boot',5]],m:[['Amulet','amulet',0]],r:[['Ring','ring',0]]};
 /* nøgle: [forstavelse, efterstavelse, min, max, vægt, hvor] */
-const AFF={ed:['Grusomme','af vrede',8,18,3,'wmrg'],dmg:['Skarpe','af skade',1,3,3,'wrg'],hp:['Bjørnens','af liv',10,22,4,'hagbmr'],mp:['Månens','af sjæle',8,16,3,'hmrwa'],arm:['Hærdede','af sten',4,9,3,'hagb'],crit:['Falkens','af præcision',3,6,3,'wgmr'],cdm:['Bødlens','af mord',10,24,2,'wmg'],leech:['Vampyrens','af blod',1,3,1.500,'wrm'],as:['Vindens','af hast',5,11,3,'wgr'],ms:['Hjortens','af flugt',4,9,2,'b'],str:['Kæmpens','af styrke',3,7,2,'whagmr'],dex:['Kattens','af snilde',3,7,2,'whgbmr'],vit:['Oksens','af udholdenhed',3,7,2,'habmr'],ene:['Lærdes','af visdom',3,7,2,'whmr'],reg:['Troldens','af heling',1,2.500,1.500,'hamr'],mf:['Heldige','af fund',8,20,1.500,'hmrgb'],cdr:['Tidløse','af ro',3,7,1.200,'hmr'],burn:['Flammende','af ild',6,14,1.500,'wmr'],dodge:['Spøgelsets','af tåge',2,4,1.200,'bma'],thorn:['Tornede','af torne',15,35,1,'ahg'],sk:['Mesterens','af mestring',1,1,.4,'mwh']};
+const AFF={ed:['Grusomme','af vrede',8,18,3,'wmrg'],dmg:['Skarpe','af skade',1,3,3,'wrg'],hp:['Bjørnens','af liv',10,22,4,'hagbmr'],mp:['Månens','af sjæle',8,16,3,'hmrwa'],arm:['Hærdede','af sten',4,9,3,'hagb'],crit:['Falkens','af præcision',3,6,3,'wgmr'],cdm:['Bødlens','af mord',10,24,2,'wmg'],leech:['Vampyrens','af blod',1,3,1.500,'wrm'],as:['Vindens','af hast',5,11,3,'wgr'],ms:['Hjortens','af flugt',4,9,2,'b'],str:['Kæmpens','af styrke',3,7,2,'whagmr'],dex:['Kattens','af snilde',3,7,2,'whgbmr'],vit:['Oksens','af udholdenhed',3,7,2,'habmr'],ene:['Lærdes','af visdom',3,7,2,'whmr'],reg:['Troldens','af heling',.5,1.250,1.500,'hamr'],mf:['Heldige','af fund',8,20,1.500,'hmrgb'],cdr:['Tidløse','af ro',3,7,1.200,'hmr'],burn:['Flammende','af ild',6,14,1.500,'wmr'],dodge:['Spøgelsets','af tåge',2,4,1.200,'bma'],thorn:['Tornede','af torne',15,35,1,'ahg'],sk:['Mesterens','af mestring',1,1,.4,'mwh']};
 const LAB={dmg:'skade',ed:'% skade',hp:'liv',hpp:'% liv',mp:'mana',arm:'rustning',crit:'% kritisk chance',cdm:'% kritisk skade',leech:'% livsdræn',as:'% angrebsfart',ms:'% fart',str:'styrke',dex:'behændighed',vit:'udholdenhed',ene:'energi',reg:'liv i sekundet',mf:'% flere fund',cdr:'% kortere ventetid',burn:'% brandskade',dodge:'% undvigelse',thorn:'% torne',sk:'til alle lærte evner',gf:'% guld',mreg:'mana i sekundet',combo:'% combo-bonus',kill:'liv og mana pr. drab',fg:'% skade fra hjælpere'};
 const VAL={dmg:5,ed:1.500,hp:.7,hpp:4,mp:.4,arm:1.300,crit:2.500,cdm:.6,leech:6,as:1.600,ms:1.500,str:1.500,dex:1.500,vit:2,ene:1.400,reg:4,mf:.5,cdr:2,burn:1.200,dodge:2.500,thorn:.25,sk:16,gf:.3,fg:1.2};
 const RNA=['Sorg','Aske','Blod','Nat','Knogle','Skygge','Døds','Vinter','Grav','Jern','Sjæle','Torne','Løgn','Måne'],RNB=['bid','klo','sang','skær','vogter','hvisken','ed','favn','flamme','krone','tand','kald','sværm','vrede'];
@@ -278,7 +279,7 @@ Object.assign(POW,{genlyd:'Hvert tiende slag sender en trykbølge ud omkring dig
 /* Runer sættes i de samme huller som ædelsten. To bestemte runer i samme ting bliver til et runeord.
    [navn, farve, virkning i våben, virkning i andet, tal i våben, tal i andet, hvor almindelig] */
 const RUNER={ild:['Ild','#ff7a3a','burn','thorn',22,50,5],is:['Is','#8fd6ff','cdm','arm',24,26,5],jern:['Jern','#b9c2d0','dmg','hp',8,60,5],vind:['Vind','#c8ffe4','as','ms',10,6,5],
-  torden:['Torden','#7aa8ff','crit','cdr',7,6,3],blod:['Blod','#e04058','leech','reg',3,4,3],nat:['Nat','#9a6cff','ed','dodge',24,5,3],sol:['Sol','#ffe08a','ed','hpp',32,10,1],sjael:['Sjæl','#7dffc0','mp','mreg',45,5,1]};
+  torden:['Torden','#7aa8ff','crit','cdr',7,6,3],blod:['Blod','#e04058','leech','reg',3,2,3],nat:['Nat','#9a6cff','ed','dodge',24,5,3],sol:['Sol','#ffe08a','ed','hpp',32,10,1],sjael:['Sjæl','#7dffc0','mp','mreg',45,5,1]};
 const RUNEORD=[
   {n:'Smedens vrede',k:'w',r:['ild','jern'],s:{ed:40,burn:30},pw:'boom'},{n:'Stormkald',k:'w',r:['torden','vind'],s:{as:20,crit:6},pw:'chain'},{n:'Natterov',k:'w',r:['blod','nat'],s:{ed:35,leech:3},pw:'execute'},
   {n:'Himlens dom',k:'w',r:['sol','torden'],s:{ed:70,crit:10},pw:'meteor'},{n:'Det sidste ord',k:'w',r:['nat','sjael'],s:{sk:2,cdr:12},pw:'echo'},
@@ -351,7 +352,7 @@ const BAL={
   kurve:{lv:[2,6,12,18,28],skade:[1,1.2,1.5,1.75,1.9],liv:[1,1,1.08,1.18,1.25],el:[1,1.15,1.35,1.55,1.7],boss:[1,1.15,1.55,1.95,2.2],kaempe:[1,1,1.1,1.2,1.2],kaempeSkade:[1,1,1.1,1.2,1.25]},
   traet:{efter:50,pr:.02,max:2},                     // en boss, man har kæmpet med så længe (sekunder), tager så meget mere skade for hvert sekund, højst så meget. Så varer en kamp aldrig evigt
   slagloft:.7,                                       // så stor en del af heltens fulde liv kan ét slag højst tage, så ingen dør fra fuldt liv uden at nå at reagere. 1 er uden loft
-  sug:{fra:20,ved:30,top:.15,trin:.03},             // loft over livsdræn: efter niveau fra kan slag højst give så stor en del af fuldt liv i sekundet (top ved niveau ved, og trin mere for hvert niveau under). fra:99 er uden loft
+  sug:{fra:0,ved:0,top:.04,trin:0},             // loft over livsdræn: efter niveau fra kan slag højst give så stor en del af fuldt liv i sekundet (top ved niveau ved, og trin mere for hvert niveau under). fra:99 er uden loft
   byge:{t:.3,del:.35},                               // slag inden for så kort tid tæller som ét: det største helt og resten så meget. {t:0,del:1} er uden
   caps:{crit:75,dodge:45,cdr:50,ms:50}};            // lofter over egenskaber
 

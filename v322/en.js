@@ -440,7 +440,16 @@ Forsvar|Defence
 Ultimativ|Ultimate
 Altid med|Always ready
 Du kan vælge én af de to fra rang {0}. Tryk på dem for at se dem.|You can pick one of the two from rank {0}. Tap them to see them.
-Vælg én af de to. Du kan altid skifte.|Pick one of the two. You can always switch.
+Vælg én af de to. Siden kan du skifte i lejren.|Pick one of the two. Later you can switch in camp.
+Låst herude. Skift gratis i lejren.|Locked until you are in camp. Switching is free there.
+Her i lejren kan du skifte gratis.|Here in camp you can switch for free.
+Her kan du skifte frit.|You can switch freely here.
+Du kan skifte, til du lukker menuen.|You can switch until you close the menu.
+Udgaver skiftes i lejren|Versions are switched in camp
+{0} valg venter. Tryk på det, der lyser|{0} choices await. Tap what glows
+Vælg en udgave:|Pick a version:
+Du har fået en ny skikkelse|You have a new form
+En evne kan få begge former|One skill can have both forms
 Koster ikke mana. Ventetid {0} sek., kortere når du parerer|Costs no mana. Cooldown {0} s, shorter when you parry
 Fyldes, når du slår, dræber og parerer|Fills when you hit, kill and parry
 Åbner på niveau {0}|Unlocks at level {0}
@@ -1772,6 +1781,17 @@ Kisten|The chest
 Tasken|The bag
 Tag op|Take out
 Læg i kisten|Put in the chest
+Vælg flere|Select several
+Vælg alle|Select all
+Annuller|Cancel
+Ingen valgt|Nothing selected
+Tag {0} op|Take out {0}
+Læg {0} i kisten|Put {0} in the chest
+Der er kun plads til {0} af de {1} valgte|Only room for {0} of the {1} selected
+{0} valgt|{0} selected
+Tryk på de ting, du vil flytte.|Tap the items you want to move.
+Vælg kun ting fra én side ad gangen|Select items from one side at a time
+{0} af {1} flyttet|{0} of {1} moved
 6 pladser: {0} guld|6 slots: {0} gold
 Betal {0} guld?|Pay {0} gold?
 Du har {0} af {1} guld|You have {0} of {1} gold
@@ -5305,8 +5325,8 @@ Tryk på dit billede, og vælg evnen|Tap your picture and choose the skill
 Begge former til en evne mere|Both forms for one more skill
 Ny ultimativ: {0}|New ultimate: {0}
 Du spiller med en testhelt, og intet bliver gemt. Din egen helt venter uændret. Du lander ved en flok, der står stille, til du slår, og testhelten husker sin vej.|You play a test hero, and nothing is saved. Your own hero waits unchanged. You land by a pack that stands still until you strike, and the test hero remembers its path.
-Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Choose a skill that gets both its forms at once. Until now you could only have one. You can always move it.
-Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Choose two skills that get both their forms at once. Until now you could only have one. You can always move it.
+Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Choose a skill that gets both its forms at once. Until now you could only have one. You can move it in camp.
+Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Choose two skills that get both their forms at once. Until now you could only have one. You can move it in camp.
 Begge former igen|Both forms again
 Helt|Hero
 Udgave {0}|Version {0}
@@ -6151,4 +6171,11 @@ Der bliver ikke trukket penge.|No money is taken.
 Spørg en forælder|Ask a parent
 Ingen forbindelse|No connection
 Fæld én fjende|Defeat one enemy
-Så når testhelten niveau 10|Then the test hero reaches level 10`;
+Så når testhelten niveau 10|Then the test hero reaches level 10
+Saml op|Pick up
+Gule og bedre|Yellow and better
+Helten samler alting op.|Your hero picks up everything.
+Almindeligt og blåt udstyr bliver liggende.|Plain and blue gear is left on the ground.
+Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Tap the name if you want it anyway. Gold, potions, gems and anything better than your own gear are always picked up.
+Grønne og bedre|Green and better
+Kun sæt og legendariske ting samles op.|Only set and legendary items are picked up.`;

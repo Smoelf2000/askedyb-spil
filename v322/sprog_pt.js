@@ -445,7 +445,16 @@ Forsvar|Defesa
 Ultimativ|Suprema
 Altid med|Sempre pronta
 Du kan vælge én af de to fra rang {0}. Tryk på dem for at se dem.|Você pode escolher uma das duas a partir do grau {0}. Toque nelas para vê-las.
-Vælg én af de to. Du kan altid skifte.|Escolha uma das duas. Você pode trocar quando quiser.
+Vælg én af de to. Siden kan du skifte i lejren.|Escolha uma das duas. Depois você pode trocar no acampamento.
+Låst herude. Skift gratis i lejren.|Bloqueado aqui fora. Troque de graça no acampamento.
+Her i lejren kan du skifte gratis.|Aqui no acampamento você pode trocar de graça.
+Her kan du skifte frit.|Aqui você pode trocar à vontade.
+Du kan skifte, til du lukker menuen.|Você pode trocar até fechar o menu.
+Udgaver skiftes i lejren|As versões são trocadas no acampamento
+{0} valg venter. Tryk på det, der lyser|{0} escolhas esperam. Toque no que brilha
+Vælg en udgave:|Escolha uma versão:
+Du har fået en ny skikkelse|Você tem uma nova forma
+En evne kan få begge former|Uma habilidade pode ter as duas formas
 Koster ikke mana. Ventetid {0} sek., kortere når du parerer|Não custa mana. Recarga {0} s, menor quando você apara
 Fyldes, når du slår, dræber og parerer|Enche quando você acerta, mata e apara
 Åbner på niveau {0}|Libera no nível {0}
@@ -1739,6 +1748,17 @@ Kisten|O baú
 Tasken|A bolsa
 Tag op|Retirar
 Læg i kisten|Pôr no baú
+Vælg flere|Escolher vários
+Vælg alle|Escolher todos
+Annuller|Cancelar
+Ingen valgt|Nada escolhido
+Tag {0} op|Retirar {0}
+Læg {0} i kisten|Pôr {0} no baú
+Der er kun plads til {0} af de {1} valgte|Só há espaço para {0} dos {1} escolhidos
+{0} valgt|Escolhidos: {0}
+Tryk på de ting, du vil flytte.|Toque nos itens que você quer mover.
+Vælg kun ting fra én side ad gangen|Escolha itens de um lado só por vez
+{0} af {1} flyttet|Movidos: {0} de {1}
 6 pladser: {0} guld|6 espaços: {0} de ouro
 Betal {0} guld?|Pagar {0} de ouro?
 Du har {0} af {1} guld|Você tem {0} de {1} de ouro
@@ -5214,8 +5234,8 @@ Tryk på dit billede, og se de to veje|Toque no seu retrato para ver os dois cam
 Tryk på dit billede, og vælg evnen|Toque no seu retrato e escolha a habilidade
 Begge former til en evne mere|As duas formas para mais uma habilidade
 Ny ultimativ: {0}|Nova suprema: {0}
-Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Escolha uma habilidade que terá as duas formas de uma vez. Até agora só dava para ter uma. Você pode mudar quando quiser.
-Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Escolha duas habilidades que terão as duas formas de uma vez. Até agora só dava para ter uma. Você pode mudar quando quiser.
+Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Escolha uma habilidade que terá as duas formas de uma vez. Até agora só dava para ter uma. Você pode mudar no acampamento.
+Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Escolha duas habilidades que terão as duas formas de uma vez. Até agora só dava para ter uma. Você pode mudar no acampamento.
 Begge former igen|As duas formas de novo
 Helt|Herói
 Udgave {0}|Versão {0}
@@ -5994,4 +6014,11 @@ Jeg solgte engang en sten fra Krystaltinderne. Den sang hele vejen.|Uma vez vend
 Når vinden står rigtigt, kan jeg høre Sangskoven hertil.|Quando o vento ajuda, ouço a Floresta Cantante daqui.
 Der er så stille i Hvidvidden, at man kan høre sneen falde.|Na Vastidão Branca é tão quieto que se ouve a neve cair.
 Klostret sendte brød til kroen i Tågemosen. Nu svarer ingen.|O mosteiro mandava pão para a estalagem do Pântano da Névoa. Agora ninguém responde.
-Mine brødre gik mod Den døde skov. De bad mig ikke vente.|Meus irmãos foram para a Floresta Morta. Disseram para eu não esperar.`};
+Mine brødre gik mod Den døde skov. De bad mig ikke vente.|Meus irmãos foram para a Floresta Morta. Disseram para eu não esperar.
+Saml op|Recolher
+Gule og bedre|Amarelo e melhor
+Helten samler alting op.|Seu herói recolhe tudo.
+Almindeligt og blåt udstyr bliver liggende.|O equipamento comum e o azul ficam no chão.
+Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Toque no nome se quiser o item mesmo assim. Ouro, poções, gemas e tudo que for melhor que o seu equipamento são sempre recolhidos.
+Grønne og bedre|Verde e melhor
+Kun sæt og legendariske ting samles op.|Só itens de conjunto e lendários são recolhidos.`};

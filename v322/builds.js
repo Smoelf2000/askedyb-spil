@@ -26,7 +26,10 @@ function buildEns(b,helt){const u=JSON.stringify,o=q=>u(Object.entries(q||{}).fi
 /* hvorfor kan man ikke skifte lige nu? Tom, når man kan. Ude i verden må man ikke være i kamp, for så fik man et sæt friske evner midt i den. At gå en anden vej (niveau 30) sker kun i lejren. Guldet er betalt, da man valgte vejen, så det koster ikke igen */
 function buildNej(b){const p=G.p;if(!p||p.dead)return'Ikke lige nu';if(p.form||p.vejU>0)return'Ikke, før din ultimative evne er slut';
   if(!G.safe&&G.area!=='bane'&&(!udenFjender()||G.boss&&G.boss.awake&&G.boss.hp>0||G.proev))return'Ikke midt i en kamp';
-  if(!G.safe&&b.vej&&H.vej&&b.vej!==H.vej)return'Din vej skiftes i lejren';return''}
+  if(!G.safe&&b.vej&&H.vej&&b.vej!==H.vej)return'Din vej skiftes i lejren';return udgBuild(b)?'Udgaver skiftes i lejren':''}
+/* ville buildet skifte udgaven af en evne, som helten bruger nu? Det sker kun i lejren (udgSkift i veje.js). Evner, der kun er i det ene af de to, er frie */
+function udgBuild(b){if(udgSkift())return false;const U=(sk,mod,beg,k)=>(sk[k.id]||0)<VALGRANG?null:(beg||[]).slice(0,begMax()).includes(k.id)?'begge':(mod||{})[k.id]??'';
+  return C.sk.some(k=>{if(!k.valg)return false;const a=U(H.sk,H.mod,H.beg,k),n=U(b.sk,b.mod,b.beg,k);return a!==null&&a!==''&&n!==null&&a!==n})}
 /* Evnerne: alle point, helten har i alt, bliver sat som i buildet, og resten ligger til at bruge. Vejens evne har ét point, der er gratis */
 function buildEvner(b){const alle=CLS[H.cls].sk,fri=(sk,v)=>v&&sk[v]?1:0,T=buildSum(H.sk)+H.sp-fri(H.sk,H.vej),vej=b.vej&&vejeFor().some(v=>v.id===b.vej)&&H.lvl>=VEJT.vej?b.vej:H.vej||null,sk={};
   for(const id in b.sk){const k=alle.find(s=>s.id===id);if(k&&(!k.vej||id===vej))sk[id]=b.sk[id]}
