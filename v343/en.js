@@ -6768,4 +6768,200 @@ Landet, tidevandet og skibsbøgerne|The land, the tide and the ship's logs
 Ved landgangen til Flåden|At the gangway to the Fleet
 De falske fyr i Kahytterne|The false beacons in the Cabins
 Hold ankerspillet|Hold the windlass
-Bossen ved Klokkens ror|The boss at the Bell's Helm`;
+Bossen ved Klokkens ror|The boss at the Bell's Helm
+Controlleren er klar|Controller ready
+Controlleren er koblet fra|Controller disconnected
+Du kan styre på skærmen imens|You can use the screen meanwhile
+Controller|Controller
+Slå, tal og brug|Attack, talk and use
+Skift opgave|Switch quest
+Vælg|Select
+Skift side|Switch page
+Forbundet:|Connected:
+Ikke forbundet. Tænd den, og tryk på en af dens knapper.|Not connected. Turn it on and press one of its buttons.
+Tryk på en knap|Press a button
+Venstre pind går, og højre pind sigter.|The left stick walks and the right stick aims.
+Vælg en handling, og tryk på den knap, du vil bruge.|Choose an action, then press the button you want to use.
+Byt A med B og X med Y|Swap A with B and X with Y
+Brug den, hvis knapperne gør det omvendte af det, der står.|Use this if the buttons do the opposite of what they say.
+Byt om på pindene|Swap the sticks
+Vibration i controlleren|Controller vibration
+Knapsymboler|Button symbols
+Venstre pind|Left stick
+Højre pind|Right stick
+Gå og løb|Walk and run
+Peg, hvor du vil slå. Hold en evne nede imens for at sigte|Point where you want to strike. Hold a skill meanwhile to aim it
+Gå med venstre pind|Walk with the left stick
+Hold en evneknap nede, og peg med højre pind. Evnen kommer, når du slipper|Hold a skill button and point with the right stick. The skill fires when you let go
+Slå med den her, lige før fjenden rammer. Så vakler den|Use this just before the enemy hits. Then it staggers
+Du er steget et niveau. Åbn dine evner, og vælg en|You have leveled up. Open your skills and choose one
+En af dine evner kan nu virke på to måder. Åbn dine evner, og vælg|One of your skills can now work in two ways. Open your skills and choose
+Åbn dine evner. Der er et valg, der venter på dig|Open your skills. A choice is waiting for you
+Her er du i sikkerhed. Tal med folk, og tag vejstenen ned igen|You are safe here. Talk to people, and take the waystone back down
+Hvert syvende slag kaster et anker ned over den, du rammer.|Every seventh hit drops an anchor on the enemy you strike.
+Kommer du under halvt liv, lukker en skal sig om dig i tre sekunder. Den er klar igen efter tyve.|When you drop below half life, a shell closes around you for three seconds. It is ready again after twenty.
+Har du stået eller gået stille et øjeblik, rammer dit næste slag en ekstra gang, og fjenden svimler.|When you have stood still or walked quietly for a moment, your next hit lands twice and stuns the enemy.
+Hver fjerde fjende, du fælder, slår en klokke. Klangen rammer alle i nærheden og gør dem svimle.|Every fourth enemy you kill rings a bell. The sound hits everyone nearby and stuns them.
+Hver tredje fjende, du fælder, efterlader et frø. Det springer ud, når den næste kommer for tæt på.|Every third enemy you kill leaves a seed. It bursts open when the next one comes too close.
+Når du ruller, bliver der et falsk lys tilbage. Det trækker fjenderne til sig, og så brister det.|When you roll, you leave a false light behind. It draws enemies in, and then it bursts.
+Hver fjerde evne sender en bølge ud til alle sider og giver dig noget af din mana igen.|Every fourth skill sends a wave out in all directions and gives back some of your mana.
+Lodsens kniv|The Pilot's Knife
+Ankeret, der aldrig kom op|The Anchor That Never Came Up
+Pejlestaven|The Sounding Staff
+Kølens krumning|The Curve of the Keel
+Den sidste kurs|The Last Course
+Den, der fandt havn|The One That Found Harbour
+Sugesnablen|The Drinking Tongue
+Den udhulede skal|The Hollowed Shell
+Det falske fyr|The False Beacon
+Hætten fra havets bund|The Hood from the Seabed
+Klokkens tunge|The Bell's Tongue
+Listesko|Hush Shoes
+Gartnerens fingre|The Gardener's Fingers
+Kappen, der holder vejret|The Cloak That Holds Its Breath
+Den sidste udkig|The Last Lookout
+Han råbte, at der var land. Så blev der for meget af det.|He shouted that there was land. Then there was too much of it.
+Fyrpigen|The Beacon Girl
+Hun holdt lyset tændt hver nat. Hun sagde aldrig til nogen, at det stod det forkerte sted.|She kept the light burning every night. She never told anyone it stood in the wrong place.
+Ankerkongen|The Anchor King
+Hvert skib, der sank, gav den et anker mere at bære.|Every ship that sank gave it one more anchor to carry.
+Den våde brudgom|The Drenched Groom
+Han sejlede hjem til sit bryllup. Nogen venter på ham i mosen.|He was sailing home to his wedding. Someone is waiting for him in the bog.
+Den, der vandede for meget|The One Who Watered Too Much
+Den får besked på at stoppe, når haven siger til. Haven siger aldrig til.|It was told to stop when the garden says so. The garden never says so.
+Drømmen uden ejer|The Dream Without an Owner
+Den leder efter den, der drømte den. De skiltes på et godt sted.|It is looking for the one who dreamed it. They parted at a good place.
+Den hvide sværm|The White Swarm
+De fandt et lys, der ikke brændte dem. Nu passer de på det.|They found a light that did not burn them. Now they guard it.
+Den øverste rå|The Highest Yard
+Der er lys langs vejen på Vragkysten. Nogen har bygget huse af skibene.|There are lights along the road on the Wreck Coast. Someone has built houses from the ships.
+Vi spurgte, om der var land forude. Det var der. Jeg har gravet min løn ned ved ankeret.|We asked if there was land ahead. There was. I have buried my pay by the anchor.
+Til den, der finder den her: Havet venter ikke på mig. Tag det, der ligger ved ankeret.|To whoever finds this: The sea will not wait for me. Take what lies by the anchor.
+Kaptajnen siger, at klokken kalder os hjem. Jeg graver min ring ned ved ankeret, til jeg er sikker.|The captain says the bell is calling us home. I am burying my ring by the anchor until I am sure.
+Kære mor. Jeg kan gå hele vejen hjem nu. Jeg skal bare hente det, jeg gemte ved ankeret.|Dear mother. I can walk all the way home now. I just need to fetch what I hid by the anchor.
+Lydløst|Silent
+Skallen lukker sig|The shell closes
+Ankeret står på dit lille kort|The anchor is on your small map
+Kisten er groet til|The chest is overgrown
+Den åbner sig, når vandet kommer|It opens when the water comes
+Havet har åbnet kisten|The sea has opened the chest
+Den bliver ved med at være åben|It will stay open
+Det lå her endnu|It was still here
+Ingen har hentet det|Nobody came back for it
+Klokkerne sover|The bells are asleep
+Gå helt stille hen til kisten. Så giver den mere|Walk up to the chest very quietly, and it gives more
+Lysfrø|Light seeds
+De flyver fra larm. Saml alle fem|They flee from noise. Gather all five
+Alle fem lysfrø|All five light seeds
+De slår rod i din hånd, og så er de væk|They take root in your hand, and then they are gone
+Klokkerne sover endnu|The bells are still asleep
+Lodsens lampeglas|The Pilot's Lamp Glass
+Nektarkolben|The Nectar Flask
+Alkymist|Alchemist
+Kaster flasker, der reagerer med hinanden på jorden: ild tænder olie, og gift springer i luften. Hver tredje flaske er ild.|Throws flasks that react with each other on the ground: fire lights oil, and poison blows up. Every third flask is fire.
+Ildkolbe|Fire Flask
+En kolbe med ild. Den tænder olie og sprænger giftskyer.|A flask of fire. It lights oil and blows up poison clouds.
+Tre kolber|Three Flasks
+Du kaster tre kolber i en vifte.|You throw three flasks in a fan.
+Vedvarende ild|Lasting Fire
+Ilden bliver liggende og brænder i fire sekunder.|The fire stays on the ground and burns for four seconds.
+Tre kolber i en vifte, og ilden bliver liggende efter dem alle.|Three flasks in a fan, and the fire stays behind after all of them.
+Giftsky|Poison Cloud
+En sky af gift, der bliver hængende. Rammer du den med ild, springer den. Rammer du den med frost, bliver den til krystaller.|A cloud of poison that lingers. Hit it with fire and it blows up. Hit it with frost and it turns to crystals.
+Krybende tåge|Creeping Fog
+Skyen er større og kryber selv efter fjenderne.|The cloud is bigger and creeps after the enemies by itself.
+Hosteanfald|Coughing Fit
+Fjender i skyen hoster og må stå stille igen og igen.|Enemies in the cloud cough and have to stop again and again.
+Den store sky kryber efter fjenderne, og de hoster i den.|The big cloud creeps after the enemies, and they cough inside it.
+Frostkolbe|Frost Flask
+En kolbe med frost. Den gør fjenderne stive af kulde et øjeblik og derefter langsomme.|A flask of frost. It freezes enemies stiff for a moment and then leaves them slow.
+Glasskår|Glass Shards
+Kolben splintres, og ti skår flyver ud til alle sider.|The flask shatters, and ten shards fly out in all directions.
+Rimtæppe|Carpet of Rime
+Jorden bliver liggende frossen i fem sekunder.|The ground stays frozen for five seconds.
+Skårene flyver ud til alle sider, og jorden bliver liggende frossen.|The shards fly out in all directions, and the ground stays frozen.
+Oliekolbe|Oil Flask
+En pøl af olie, som fjenderne går langsomt i. Tænd den med ild.|A pool of oil that slows enemies down. Light it with fire.
+Den store dunk|The Big Jug
+Pølen er meget større og ligger længere.|The pool is much bigger and lasts longer.
+Klæbrig olie|Sticky Oil
+Fjenderne hænger fast i olien, og den brænder hårdere.|Enemies get stuck in the oil, and it burns harder.
+En stor pøl, som fjenderne hænger fast i.|A big pool that enemies get stuck in.
+Stærkere bryg|Stronger Brew
++7 % skade og +2 % brændende skade pr. rang.|+7% damage and +2% burning damage per rank.
+Fyrværkeri|Fireworks
+En kasse med raketter. De finder selv fjenderne og tænder alt, de rammer.|A crate of rockets. They find the enemies by themselves and light everything they hit.
+Kanonslag|Big Bangers
+Til sidst springer hele kassen.|At the end the whole crate blows up.
+Lang lunte|Long Fuse
+Der er seks raketter mere i kassen.|There are six more rockets in the crate.
+Seks raketter mere, og til sidst springer hele kassen.|Six more rockets, and at the end the whole crate blows up.
+Syrebad|Acid Bath
+Syre, der æder rustningen. De, der bliver ramt, tager 18 % mere skade i fem sekunder.|Acid that eats through armor. Those it hits take 18% more damage for five seconds.
+Kongevand|Royal Water
+De tager 30 % mere skade i stedet.|They take 30% more damage instead.
+Syreregn|Acid Rain
+Det regner med syre på stedet tre gange.|It rains acid on the spot three times.
+Kongevand regner ned tre gange.|Royal water rains down three times.
+Koncentrat|Concentrate
++4 % skade og +1,5 % kritisk chance pr. rang.|+4% damage and +1.5% critical chance per rank.
+De, der bliver ramt, er forgiftet i seks sekunder. Dør en af dem, springer smitten til tre andre.|Those it hits are poisoned for six seconds. If one of them dies, the contagion jumps to three others.
+Epidemi|Epidemic
+Smitten springer også, mens de lever.|The contagion also jumps while they live.
+Bristefærdig|Ready to Burst
+De smittede brister, når de dør, og rammer alle omkring sig.|The infected burst when they die and hit everyone around them.
+Smitten springer, mens de lever, og de brister, når de dør.|The contagion jumps while they live, and they burst when they die.
+Øvede fingre|Practised Fingers
++3 % angrebsfart og 1,5 % kortere ventetid pr. rang.|+3% attack speed and 1.5% shorter cooldowns per rank.
+Hærdet mave|Hardened Stomach
++5 % liv og +4 rustning pr. rang.|+5% life and +4 armor per rank.
+Styrkebryg|Strength Brew
+Du tømmer flasken i én slurk og kaster den efter den nærmeste. I otte sekunder gør du 22 % mere skade og løber hurtigere.|You empty the flask in one gulp and throw it at the nearest enemy. For eight seconds you deal 22% more damage and run faster.
+Bjørneblod|Bear's Blood
+Du tager også 25 % mindre skade, så længe brygget virker.|You also take 25% less damage while the brew works.
+Kviksølv|Quicksilver
+Du kaster også hurtigere, og dine evner er hurtigere klar.|You also throw faster, and your skills are ready sooner.
+Du tager mindre skade, kaster hurtigere, og dine evner er hurtigere klar.|You take less damage, throw faster, and your skills are ready sooner.
+Krudttønde|Powder Keg
+En tønde krudt med tændt lunte. Rammer du den med ild, før den selv springer, slår den endnu hårdere.|A keg of gunpowder with a lit fuse. Hit it with fire before it goes off by itself, and it strikes even harder.
+Pestkolbe|Plague Flask
+En tung, grøn tåge, der jager fjenderne og smitter alle, den rører.|A heavy green fog that hunts the enemies and infects everyone it touches.
+Pyroman|Pyromaniac
+Læg olie og gift ud, og sæt ild til det hele. Dine reaktioner når længere ud.|Lay out oil and poison, then set fire to all of it. Your reactions reach further.
+Tønder, flammer og store brag|Kegs, flames and big bangs
+Kort lunte|Short Fuse
+Du gør 12 % mere skade mod det, der brænder, og dine tre reaktioner er 25 % større.|You deal 12% more damage to anything that burns, and your three reactions are 25% bigger.
+Hele hylden|The Whole Shelf
+I otte sekunder kaster du alt på hylden. Kolber med ild regner ned over fjenderne, og til sidst kommer det store brag.|For eight seconds you throw everything on the shelf. Flasks of fire rain down on the enemies, and at the end comes the big bang.
+Skade mod brændende fjender|Damage to burning enemies
+Giftmester|Poison Master
+Smit den første, og lad resten klare sig selv. Forgiftede fjender er svage.|Infect the first one and let the rest take care of itself. Poisoned enemies are weak.
+Gift, der breder sig af sig selv|Poison that spreads by itself
+Langsom gift|Slow Poison
+Forgiftede fjender tager 10 % mere skade og slår 12 % svagere.|Poisoned enemies take 10% more damage and hit 12% weaker.
+Den grønne time|The Green Hour
+Tågen følger dig i otte sekunder. Alle, der kommer nær, bliver forgiftet, og til sidst bliver tågen til krystal og springer.|The fog follows you for eight seconds. Everyone who comes close is poisoned, and at the end the fog turns to crystal and shatters.
+Skade mod forgiftede fjender|Damage to poisoned enemies
+Røgbombe|Smoke Bomb
+Knus en røgbombe for dine fødder lige før et slag. Fjenderne kan ikke se dig i røgen, og du løber hurtigere. Skud flyver tilbage.|Smash a smoke bomb at your feet right before a hit. Enemies can't see you in the smoke, and you run faster. Shots fly back.
+Den store blanding|The Great Mixture
+Alt, hvad du har i tasken, på én gang. Først frost, så gift, og til sidst ild.|Everything in your bag at once. First frost, then poison, and finally fire.
+Skrabet kolbe|Scratched Flask
+Blyglas|Lead Glass
+Den sorte retort|The Black Retort
+Flasken uden bund|The Bottomless Flask
+Et øjeblik efter falder der en ildkolbe mere det samme sted.|A moment later one more fire flask falls on the same spot.
+Det plettede forklæde|The Stained Apron
+Når en giftsky reagerer, bliver der en mindre sky tilbage.|When a poison cloud reacts, it leaves a smaller cloud behind.
+Støvler med svedne såler|Boots with Singed Soles
+Når du ruller, taber du en pøl olie bag dig.|When you roll, you spill a pool of oil behind you.
+Den sidste patients navneskilt|The Last Patient's Name Tag
+Smitten springer til dobbelt så mange.|The contagion jumps to twice as many.
+Flammehav!|Sea of Flames!
+Brag!|Bang!
+Krystal!|Crystal!
+Træd et skridt tilbage. Nej, to.|Take one step back. No, two.
+Hver eneste plante her står i mine bøger. Som gift.|Every single plant here is in my books. As poison.
+Den svarede også mig. Den er meget præcis. Det er det værste ved den.|It answered me too. It is very precise. That is the worst thing about it.
+Test: Alkymisten|Test: the Alchemist
+Den anden helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Prøv at kaste ild på olie og på gift, og frost på gift. Du spiller med en testhelt, og intet bliver gemt.|The second hero for part 2. The figure is borrowed until the real one is made. Try throwing fire at oil and at poison, and frost at poison. You are playing a test hero, and nothing is saved.`;

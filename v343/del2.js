@@ -12,20 +12,20 @@ const D2={med:[],start:[],gem:null,valg:{m9:0,h6:0,m8:0,i6:0},cls:null,niveau:30
 const del2Med=f=>{D2.med.push(f);if(D2.gem)f()},del2=()=>!!(H&&H.del2&&D2.gem);
 const D2LISTER=()=>{const ud=[],til=(n,...L)=>{for(const f of L){let o;try{o=f()}catch(e){D2.mangler.add(String(f).slice(4));continue}ud.push([o,n])}};D2.mangler=new Set();
   til(1,()=>STORY,()=>SIDE,()=>Q,()=>KENDT,()=>PPL,()=>HVISK,()=>GIFT,()=>LOEN,()=>HVORFOR,()=>VSTORE,()=>VALG,()=>VSNAK,
-    ()=>THEMES,()=>AREAS,()=>PYNT,()=>UDE,()=>VEJ,()=>LANDE,()=>HULER,()=>LAAS,()=>JUNK,()=>SIDELANDE,()=>SIDEVEJE,()=>STEDKORT,
+    ()=>THEMES,()=>PYNT,()=>UDE,()=>VEJ,()=>LANDE,()=>HULER,()=>LAAS,()=>JUNK,()=>SIDELANDE,()=>SIDEVEJE,()=>STEDKORT,
     ()=>AKTKORT,()=>DRYS,()=>FORMT,()=>VIDT,()=>VIDDER,()=>VIDSTED,()=>SEGL,()=>GAVELYS,()=>NEDFORM,()=>NEDHUL,()=>NEDEKS,()=>NEDBAG,
     ()=>NEDMAAL,()=>VEJP,()=>PORTF,()=>MKORT,()=>DOEDLYS,()=>LKFARVE,()=>UDSIGT,()=>KAEMPER,()=>PORTE,()=>STYKKER,()=>KLANG,()=>LYDTEMA,
     ()=>ROEST,()=>ROESTER,()=>HAEND,()=>FOES,()=>SLAEGT,()=>BOSS,()=>TRAEK,()=>SAERSLAG,()=>SAERT,()=>RAAD,()=>RAADE,()=>AKTSIG,
     ()=>AKTFALD,()=>SKURK,()=>BOG,()=>SJAELDNE,()=>DUSOER,()=>FILMBOSS,()=>BOSSORD,()=>BEBOERE,()=>LFOLK,()=>HLAND,()=>HPERS,()=>MINDER,
-    ()=>SANGE,()=>KLIPSAER,()=>UNI,()=>POW,()=>POWSK,()=>BASES,()=>SETS,()=>OMRIDS);
-  til(2,()=>CHAT,()=>OMGIV,()=>VEJR,()=>STREJF,()=>AFTRYK,()=>SLIDR,()=>LANDK,()=>KORTV,()=>TRIN,()=>ROLLE,()=>SVENDE);
+    ()=>SANGE,()=>KLIPSAER,()=>UNI,()=>POW,()=>POWSK,()=>BASES,()=>SETS,()=>OMRIDS,()=>LOOT);
+  til(2,()=>AREAS,()=>CHAT,()=>OMGIV,()=>VEJR,()=>STREJF,()=>AFTRYK,()=>SLIDR,()=>LANDK,()=>KORTV,()=>TRIN,()=>ROLLE,()=>SVENDE);
   til(3,()=>LAND);
   if(window.VERDEN3D&&VERDEN3D.SAET)ud.push([VERDEN3D.SAET,1]);return ud};   // D2.mangler: lister, der ikke findes (i prøverne er skærmens filer ikke med)
 /* en kopi af o i n lag. Svaret er en funktion, der lægger den tilbage i den samme liste, så alle, der holder på listen, ser det */
 function d2Gem(o,n){const L=Array.isArray(o),k=Object.keys(o).map(i=>[i,Object.getOwnPropertyDescriptor(o,i),n>1&&o[i]&&typeof o[i]==='object'?d2Gem(o[i],n-1):null]),l=o.length;
   return()=>{const har=new Set(k.map(q=>q[0]));for(const i of Object.keys(o))if(!har.has(i))delete o[i];if(L)o.length=l;for(const[i,p,f]of k){Object.defineProperty(o,i,p);if(f)f()}}}
 function del2Til(){if(D2.gem)return;D2.gem=D2LISTER().map(([o,n])=>d2Gem(o,n));for(const f of D2.med)f()}
-function del2Fra(){const G_=D2.gem;if(!G_)return;D2.gem=null;for(const f of G_)f()}
+function del2Fra(){const G_=D2.gem;if(!G_)return;D2.gem=null;for(const f of G_)f();if(portNu&&!PORTE[portNu.a])portNu=null}   // en dødsport i del 2 må ikke stå åben for den næste helt
 /* kapitlerne til del 2, sat ind før historiens sidste kapitel. Et kapitel med gave (belønning) og hvorfor skriver dem ind i LOEN og HVORFOR */
 function del2Historie(...L){STORY.splice(STORY.length-1,0,...L);for(const q of L){Q[q.id]=q;if(q.gave)LOEN[q.id]=q.gave;if(q.hvorfor)HVORFOR[q.id]=q.hvorfor;if(q.valg)for(const o of q.valg.o)if(o[3])GIFT[o[1]]=o[3]}}
 const d2Kap=()=>STORY.filter(q=>q.akt>3);

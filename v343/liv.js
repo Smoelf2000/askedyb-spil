@@ -26,11 +26,12 @@ const udenFor=()=>G.area==='start'||G.area==='bane'||!!(H&&H.laan);
 
 /* ---------- 1 og 2: vibration, kameraets skub og store fund ---------- */
 /* en iPhone kan ikke vibrere fra en hjemmeside, kun i appen. Den siger selv til, om telefonen kan (APP.ryst), for en iPad kan ikke, og så får den slagene som [[ventetid i ms, styrke 0 til 1, tungt],..].
-   m er som i navigator.vibrate: millisekunder, eller en række med skiftevis ryst og pause. En række er et stort øjeblik: den kommer altid igennem, og små slag venter, til den er slut. Batterispareren holder pause med det hele */
+   m er som i navigator.vibrate: millisekunder, eller en række med skiftevis ryst og pause. En række er et stort øjeblik: den kommer altid igennem, og små slag venter, til den er slut. Batterispareren holder pause med det hele.
+   Spiller man med en controller, der kan ryste, er det den, der ryster (controller.js), og ikke telefonen på bordet */
 const appRyst=()=>!!(window.APP&&window.APP.ryst&&window.appSend),kanVib=()=>appRyst()||typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'&&typeof touch!=='undefined'&&touch;
 const rystSlag=m=>{const L=[];let t=0;[].concat(m).forEach((v,i)=>{if(!(i%2))L.push([t,Math.min(1,.35+v/60),v>=24]);t+=v});return L};
-let vibT=-9,vibL=0;const vib=m=>{if(DB.opt.vib===false||!kanVib()||typeof sparNu==='function'&&sparNu())return;const stor=Array.isArray(m);if(!stor&&G.t>=vibT&&G.t-vibT<vibL)return;vibT=G.t;vibL=Math.max(LIVT.slag.vib,stor?m.reduce((a,b)=>a+b,0)/1000:0);
-  try{if(appRyst())window.appSend({hvad:'ryst',slag:rystSlag(m)}).catch(()=>{});else navigator.vibrate(m)}catch(_){}};
+let vibT=-9,vibL=0;const vib=m=>{const pk=!!window.padKan&&padKan();if(!pk&&(DB.opt.vib===false||!kanVib())||typeof sparNu==='function'&&sparNu())return;const stor=Array.isArray(m);if(!stor&&G.t>=vibT&&G.t-vibT<vibL)return;vibT=G.t;vibL=Math.max(LIVT.slag.vib,stor?m.reduce((a,b)=>a+b,0)/1000:0);
+  try{if(pk)padRyst(rystSlag(m));else if(appRyst())window.appSend({hvad:'ryst',slag:rystSlag(m)}).catch(()=>{});else navigator.vibrate(m)}catch(_){}};
 const roligt=()=>!DB.opt.shake||typeof calm!=='undefined'&&calm===true;
 let skubK={x:0,y:0,l:0};
 function kamSkub(dx,dy,k){const d=Math.hypot(dx,dy);if(d<.01)return;const v=LIVT.slag.skub*k;if(v<skubK.l*.8)return;skubK={x:dx/d*v,y:dy/d*v,l:v}}

@@ -6616,4 +6616,200 @@ Landet, tidevandet og skibsbøgerne|Das Land, die Flut und die Logbücher
 Ved landgangen til Flåden|Am Landungssteg zur Flotte
 De falske fyr i Kahytterne|Die falschen Leuchtfeuer in den Kajüten
 Hold ankerspillet|Halte die Ankerwinde
-Bossen ved Klokkens ror|Der Boss am Ruder der Glocke`};
+Bossen ved Klokkens ror|Der Boss am Ruder der Glocke
+Controlleren er klar|Controller bereit
+Controlleren er koblet fra|Controller getrennt
+Du kan styre på skærmen imens|Du kannst solange auf dem Bildschirm steuern
+Controller|Controller
+Slå, tal og brug|Angreifen, reden und benutzen
+Skift opgave|Aufgabe wechseln
+Vælg|Auswählen
+Skift side|Seite wechseln
+Forbundet:|Verbunden:
+Ikke forbundet. Tænd den, og tryk på en af dens knapper.|Nicht verbunden. Schalte ihn ein und drücke eine seiner Tasten.
+Tryk på en knap|Drücke eine Taste
+Venstre pind går, og højre pind sigter.|Der linke Stick läuft, der rechte zielt.
+Vælg en handling, og tryk på den knap, du vil bruge.|Wähle eine Aktion und drücke die Taste, die du dafür willst.
+Byt A med B og X med Y|A mit B und X mit Y tauschen
+Brug den, hvis knapperne gør det omvendte af det, der står.|Nutze das, wenn die Tasten das Gegenteil von dem tun, was dasteht.
+Byt om på pindene|Sticks tauschen
+Vibration i controlleren|Vibration im Controller
+Knapsymboler|Tastensymbole
+Venstre pind|Linker Stick
+Højre pind|Rechter Stick
+Gå og løb|Gehen und laufen
+Peg, hvor du vil slå. Hold en evne nede imens for at sigte|Zeige, wohin du schlagen willst. Halte dabei eine Fähigkeit, um zu zielen
+Gå med venstre pind|Geh mit dem linken Stick
+Hold en evneknap nede, og peg med højre pind. Evnen kommer, når du slipper|Halte eine Fähigkeitstaste und zeige mit dem rechten Stick. Die Fähigkeit kommt, wenn du loslässt
+Slå med den her, lige før fjenden rammer. Så vakler den|Nutze das, kurz bevor der Feind trifft. Dann taumelt er
+Du er steget et niveau. Åbn dine evner, og vælg en|Du bist aufgestiegen. Öffne deine Fähigkeiten und wähle eine
+En af dine evner kan nu virke på to måder. Åbn dine evner, og vælg|Eine deiner Fähigkeiten kann jetzt auf zwei Arten wirken. Öffne deine Fähigkeiten und wähle
+Åbn dine evner. Der er et valg, der venter på dig|Öffne deine Fähigkeiten. Dort wartet eine Wahl auf dich
+Her er du i sikkerhed. Tal med folk, og tag vejstenen ned igen|Hier bist du in Sicherheit. Rede mit den Leuten und nimm den Wegstein wieder hinab
+Hvert syvende slag kaster et anker ned over den, du rammer.|Jeder siebte Treffer lässt einen Anker auf den Feind fallen, den du triffst.
+Kommer du under halvt liv, lukker en skal sig om dig i tre sekunder. Den er klar igen efter tyve.|Fällst du unter die Hälfte deines Lebens, schließt sich drei Sekunden lang eine Schale um dich. Nach zwanzig ist sie wieder bereit.
+Har du stået eller gået stille et øjeblik, rammer dit næste slag en ekstra gang, og fjenden svimler.|Hast du einen Moment stillgestanden oder bist leise gegangen, trifft dein nächster Schlag ein zweites Mal und betäubt den Feind.
+Hver fjerde fjende, du fælder, slår en klokke. Klangen rammer alle i nærheden og gør dem svimle.|Jeder vierte Feind, den du tötest, schlägt eine Glocke an. Der Klang trifft alle in der Nähe und betäubt sie.
+Hver tredje fjende, du fælder, efterlader et frø. Det springer ud, når den næste kommer for tæt på.|Jeder dritte Feind, den du tötest, hinterlässt einen Samen. Er platzt auf, wenn der nächste zu nahe kommt.
+Når du ruller, bliver der et falsk lys tilbage. Det trækker fjenderne til sig, og så brister det.|Wenn du rollst, bleibt ein falsches Licht zurück. Es zieht Feinde an, und dann zerspringt es.
+Hver fjerde evne sender en bølge ud til alle sider og giver dig noget af din mana igen.|Jede vierte Fähigkeit schickt eine Welle in alle Richtungen und gibt dir etwas Mana zurück.
+Lodsens kniv|Lotsinnenmesser
+Ankeret, der aldrig kom op|Der Anker, der nie hochkam
+Pejlestaven|Peilstab
+Kølens krumning|Krümmung des Kiels
+Den sidste kurs|Der letzte Kurs
+Den, der fandt havn|Die, die einen Hafen fand
+Sugesnablen|Saugrüssel
+Den udhulede skal|Die ausgehöhlte Schale
+Det falske fyr|Das falsche Leuchtfeuer
+Hætten fra havets bund|Haube vom Meeresgrund
+Klokkens tunge|Zunge der Glocke
+Listesko|Schleichschuhe
+Gartnerens fingre|Gärtnerfinger
+Kappen, der holder vejret|Der Umhang, der den Atem anhält
+Den sidste udkig|Der letzte Ausguck
+Han råbte, at der var land. Så blev der for meget af det.|Er rief, da sei Land. Dann wurde es zu viel davon.
+Fyrpigen|Leuchtfeuermädchen
+Hun holdt lyset tændt hver nat. Hun sagde aldrig til nogen, at det stod det forkerte sted.|Sie hielt das Licht jede Nacht am Brennen. Sie sagte nie jemandem, dass es am falschen Ort stand.
+Ankerkongen|Ankerkönig
+Hvert skib, der sank, gav den et anker mere at bære.|Jedes Schiff, das sank, gab ihm einen Anker mehr zu tragen.
+Den våde brudgom|Der nasse Bräutigam
+Han sejlede hjem til sit bryllup. Nogen venter på ham i mosen.|Er segelte heim zu seiner Hochzeit. Im Moor wartet jemand auf ihn.
+Den, der vandede for meget|Der zu viel goss
+Den får besked på at stoppe, når haven siger til. Haven siger aldrig til.|Er soll aufhören, wenn der Garten es sagt. Der Garten sagt es nie.
+Drømmen uden ejer|Der Traum ohne Besitzer
+Den leder efter den, der drømte den. De skiltes på et godt sted.|Er sucht den, der ihn geträumt hat. Sie trennten sich an einer schönen Stelle.
+Den hvide sværm|Der weiße Schwarm
+De fandt et lys, der ikke brændte dem. Nu passer de på det.|Sie fanden ein Licht, das sie nicht verbrannte. Jetzt bewachen sie es.
+Den øverste rå|Die oberste Rah
+Der er lys langs vejen på Vragkysten. Nogen har bygget huse af skibene.|An der Straße der Wrackküste brennt Licht. Jemand hat aus den Schiffen Häuser gebaut.
+Vi spurgte, om der var land forude. Det var der. Jeg har gravet min løn ned ved ankeret.|Wir fragten, ob voraus Land sei. Das war es. Ich habe meinen Lohn beim Anker vergraben.
+Til den, der finder den her: Havet venter ikke på mig. Tag det, der ligger ved ankeret.|An den, der das hier findet: Das Meer wartet nicht auf mich. Nimm, was beim Anker liegt.
+Kaptajnen siger, at klokken kalder os hjem. Jeg graver min ring ned ved ankeret, til jeg er sikker.|Der Kapitän sagt, die Glocke rufe uns heim. Ich vergrabe meinen Ring beim Anker, bis ich sicher bin.
+Kære mor. Jeg kan gå hele vejen hjem nu. Jeg skal bare hente det, jeg gemte ved ankeret.|Liebe Mutter. Ich kann jetzt den ganzen Weg nach Hause gehen. Ich muss nur noch holen, was ich beim Anker versteckt habe.
+Lydløst|Lautlos
+Skallen lukker sig|Die Schale schließt sich
+Ankeret står på dit lille kort|Der Anker ist auf deiner kleinen Karte
+Kisten er groet til|Die Truhe ist zugewachsen
+Den åbner sig, når vandet kommer|Sie öffnet sich, wenn das Wasser kommt
+Havet har åbnet kisten|Das Meer hat die Truhe geöffnet
+Den bliver ved med at være åben|Sie bleibt offen
+Det lå her endnu|Es lag noch hier
+Ingen har hentet det|Niemand hat es geholt
+Klokkerne sover|Die Glocken schlafen
+Gå helt stille hen til kisten. Så giver den mere|Geh ganz leise zur Truhe. Dann gibt sie mehr
+Lysfrø|Lichtsamen
+De flyver fra larm. Saml alle fem|Sie fliehen vor Lärm. Sammle alle fünf
+Alle fem lysfrø|Alle fünf Lichtsamen
+De slår rod i din hånd, og så er de væk|Sie schlagen Wurzeln in deiner Hand, und dann sind sie fort
+Klokkerne sover endnu|Die Glocken schlafen noch
+Lodsens lampeglas|Lotsinnenlampenglas
+Nektarkolben|Der Nektarkolben
+Alkymist|Alchemist
+Kaster flasker, der reagerer med hinanden på jorden: ild tænder olie, og gift springer i luften. Hver tredje flaske er ild.|Wirft Kolben, die am Boden miteinander reagieren: Feuer entzündet Öl, und Gift explodiert. Jeder dritte Kolben ist Feuer.
+Ildkolbe|Feuerkolben
+En kolbe med ild. Den tænder olie og sprænger giftskyer.|Ein Kolben voller Feuer. Er entzündet Öl und sprengt Giftwolken.
+Tre kolber|Drei Kolben
+Du kaster tre kolber i en vifte.|Du wirfst drei Kolben in einem Fächer.
+Vedvarende ild|Anhaltendes Feuer
+Ilden bliver liggende og brænder i fire sekunder.|Das Feuer bleibt liegen und brennt vier Sekunden lang.
+Tre kolber i en vifte, og ilden bliver liggende efter dem alle.|Drei Kolben in einem Fächer, und nach jedem bleibt das Feuer liegen.
+Giftsky|Giftwolke
+En sky af gift, der bliver hængende. Rammer du den med ild, springer den. Rammer du den med frost, bliver den til krystaller.|Eine Wolke aus Gift, die in der Luft hängt. Triffst du sie mit Feuer, explodiert sie. Triffst du sie mit Frost, wird sie zu Kristallen.
+Krybende tåge|Kriechender Nebel
+Skyen er større og kryber selv efter fjenderne.|Die Wolke ist größer und kriecht den Feinden von selbst hinterher.
+Hosteanfald|Hustenanfall
+Fjender i skyen hoster og må stå stille igen og igen.|Feinde in der Wolke husten und müssen immer wieder stehen bleiben.
+Den store sky kryber efter fjenderne, og de hoster i den.|Die große Wolke kriecht den Feinden hinterher, und sie husten darin.
+Frostkolbe|Frostkolben
+En kolbe med frost. Den gør fjenderne stive af kulde et øjeblik og derefter langsomme.|Ein Kolben voller Frost. Er lässt Feinde kurz erstarren und macht sie danach langsam.
+Glasskår|Glassplitter
+Kolben splintres, og ti skår flyver ud til alle sider.|Der Kolben zersplittert, und zehn Scherben fliegen in alle Richtungen.
+Rimtæppe|Raureifteppich
+Jorden bliver liggende frossen i fem sekunder.|Der Boden bleibt fünf Sekunden lang gefroren.
+Skårene flyver ud til alle sider, og jorden bliver liggende frossen.|Die Scherben fliegen in alle Richtungen, und der Boden bleibt gefroren.
+Oliekolbe|Ölkolben
+En pøl af olie, som fjenderne går langsomt i. Tænd den med ild.|Eine Lache aus Öl, in der Feinde nur langsam gehen. Entzünde sie mit Feuer.
+Den store dunk|Der große Kanister
+Pølen er meget større og ligger længere.|Die Lache ist viel größer und bleibt länger liegen.
+Klæbrig olie|Klebriges Öl
+Fjenderne hænger fast i olien, og den brænder hårdere.|Feinde bleiben im Öl kleben, und es brennt heftiger.
+En stor pøl, som fjenderne hænger fast i.|Eine große Lache, in der Feinde kleben bleiben.
+Stærkere bryg|Stärkeres Gebräu
++7 % skade og +2 % brændende skade pr. rang.|+7 % Schaden und +2 % Brandschaden pro Rang.
+Fyrværkeri|Feuerwerk
+En kasse med raketter. De finder selv fjenderne og tænder alt, de rammer.|Eine Kiste voller Raketen. Sie finden die Feinde von selbst und entzünden alles, was sie treffen.
+Kanonslag|Kanonenschlag
+Til sidst springer hele kassen.|Am Ende explodiert die ganze Kiste.
+Lang lunte|Lange Lunte
+Der er seks raketter mere i kassen.|In der Kiste sind sechs Raketen mehr.
+Seks raketter mere, og til sidst springer hele kassen.|Sechs Raketen mehr, und am Ende explodiert die ganze Kiste.
+Syrebad|Säurebad
+Syre, der æder rustningen. De, der bliver ramt, tager 18 % mere skade i fem sekunder.|Säure, die sich durch die Rüstung frisst. Wer getroffen wird, erleidet fünf Sekunden lang 18 % mehr Schaden.
+Kongevand|Königswasser
+De tager 30 % mere skade i stedet.|Sie erleiden stattdessen 30 % mehr Schaden.
+Syreregn|Säureregen
+Det regner med syre på stedet tre gange.|Dreimal regnet es Säure auf die Stelle.
+Kongevand regner ned tre gange.|Königswasser regnet dreimal herab.
+Koncentrat|Konzentrat
++4 % skade og +1,5 % kritisk chance pr. rang.|+4 % Schaden und +1,5 % kritische Chance pro Rang.
+De, der bliver ramt, er forgiftet i seks sekunder. Dør en af dem, springer smitten til tre andre.|Wer getroffen wird, ist sechs Sekunden lang vergiftet. Stirbt einer davon, springt die Ansteckung auf drei andere über.
+Epidemi|Epidemie
+Smitten springer også, mens de lever.|Die Ansteckung springt auch über, solange sie leben.
+Bristefærdig|Zum Platzen voll
+De smittede brister, når de dør, og rammer alle omkring sig.|Die Angesteckten platzen, wenn sie sterben, und treffen alle um sich herum.
+Smitten springer, mens de lever, og de brister, når de dør.|Die Ansteckung springt über, solange sie leben, und sie platzen, wenn sie sterben.
+Øvede fingre|Geübte Finger
++3 % angrebsfart og 1,5 % kortere ventetid pr. rang.|+3 % Angriffstempo und 1,5 % kürzere Abklingzeit pro Rang.
+Hærdet mave|Abgehärteter Magen
++5 % liv og +4 rustning pr. rang.|+5 % Leben und +4 Rüstung pro Rang.
+Styrkebryg|Stärketrank
+Du tømmer flasken i én slurk og kaster den efter den nærmeste. I otte sekunder gør du 22 % mere skade og løber hurtigere.|Du leerst den Kolben in einem Zug und wirfst ihn auf den nächsten Feind. Acht Sekunden lang machst du 22 % mehr Schaden und läufst schneller.
+Bjørneblod|Bärenblut
+Du tager også 25 % mindre skade, så længe brygget virker.|Du erleidest außerdem 25 % weniger Schaden, solange der Trank wirkt.
+Kviksølv|Quecksilber
+Du kaster også hurtigere, og dine evner er hurtigere klar.|Du wirfst außerdem schneller, und deine Fähigkeiten sind früher wieder bereit.
+Du tager mindre skade, kaster hurtigere, og dine evner er hurtigere klar.|Du erleidest weniger Schaden, wirfst schneller, und deine Fähigkeiten sind früher wieder bereit.
+Krudttønde|Pulverfass
+En tønde krudt med tændt lunte. Rammer du den med ild, før den selv springer, slår den endnu hårdere.|Ein Fass Schwarzpulver mit brennender Lunte. Triffst du es mit Feuer, bevor es von selbst hochgeht, trifft es noch härter.
+Pestkolbe|Pestkolben
+En tung, grøn tåge, der jager fjenderne og smitter alle, den rører.|Ein schwerer, grüner Nebel, der die Feinde jagt und jeden ansteckt, den er berührt.
+Pyroman|Pyromane
+Læg olie og gift ud, og sæt ild til det hele. Dine reaktioner når længere ud.|Leg Öl und Gift aus und setz alles in Brand. Deine Reaktionen reichen weiter.
+Tønder, flammer og store brag|Fässer, Flammen und große Explosionen
+Kort lunte|Kurze Lunte
+Du gør 12 % mere skade mod det, der brænder, og dine tre reaktioner er 25 % større.|Du machst 12 % mehr Schaden gegen alles, was brennt, und deine drei Reaktionen sind 25 % größer.
+Hele hylden|Das ganze Regal
+I otte sekunder kaster du alt på hylden. Kolber med ild regner ned over fjenderne, og til sidst kommer det store brag.|Acht Sekunden lang wirfst du alles, was im Regal steht. Feuerkolben regnen auf die Feinde herab, und am Ende kommt der große Knall.
+Skade mod brændende fjender|Schaden gegen brennende Feinde
+Giftmester|Giftmeister
+Smit den første, og lad resten klare sig selv. Forgiftede fjender er svage.|Steck den Ersten an, der Rest erledigt sich von selbst. Vergiftete Feinde sind schwach.
+Gift, der breder sig af sig selv|Gift, das sich von selbst ausbreitet
+Langsom gift|Langsames Gift
+Forgiftede fjender tager 10 % mere skade og slår 12 % svagere.|Vergiftete Feinde erleiden 10 % mehr Schaden und schlagen 12 % schwächer zu.
+Den grønne time|Die grüne Stunde
+Tågen følger dig i otte sekunder. Alle, der kommer nær, bliver forgiftet, og til sidst bliver tågen til krystal og springer.|Der Nebel folgt dir acht Sekunden lang. Jeder, der dir nahe kommt, wird vergiftet, und am Ende wird der Nebel zu Kristall und zerspringt.
+Skade mod forgiftede fjender|Schaden gegen vergiftete Feinde
+Røgbombe|Rauchbombe
+Knus en røgbombe for dine fødder lige før et slag. Fjenderne kan ikke se dig i røgen, og du løber hurtigere. Skud flyver tilbage.|Zerschlag kurz vor einem Treffer eine Rauchbombe vor deinen Füßen. Im Rauch sehen dich die Feinde nicht, und du läufst schneller. Schüsse fliegen zurück.
+Den store blanding|Die große Mischung
+Alt, hvad du har i tasken, på én gang. Først frost, så gift, og til sidst ild.|Alles, was du in der Tasche hast, auf einmal. Erst Frost, dann Gift und zuletzt Feuer.
+Skrabet kolbe|Zerkratzter Kolben
+Blyglas|Bleiglas
+Den sorte retort|Die schwarze Retorte
+Flasken uden bund|Der bodenlose Kolben
+Et øjeblik efter falder der en ildkolbe mere det samme sted.|Einen Augenblick später fällt noch ein Feuerkolben auf dieselbe Stelle.
+Det plettede forklæde|Die fleckige Schürze
+Når en giftsky reagerer, bliver der en mindre sky tilbage.|Wenn eine Giftwolke reagiert, bleibt eine kleinere Wolke zurück.
+Støvler med svedne såler|Stiefel mit versengten Sohlen
+Når du ruller, taber du en pøl olie bag dig.|Wenn du rollst, verschüttest du eine Öllache hinter dir.
+Den sidste patients navneskilt|Das Namensschild des letzten Patienten
+Smitten springer til dobbelt så mange.|Die Ansteckung springt auf doppelt so viele über.
+Flammehav!|Flammenmeer!
+Brag!|Rumms!
+Krystal!|Kristall!
+Træd et skridt tilbage. Nej, to.|Geh einen Schritt zurück. Nein, zwei.
+Hver eneste plante her står i mine bøger. Som gift.|Jede einzelne Pflanze hier steht in meinen Büchern. Als Gift.
+Den svarede også mig. Den er meget præcis. Det er det værste ved den.|Mir hat es auch geantwortet. Es ist sehr genau. Das ist das Schlimmste daran.
+Test: Alkymisten|Test: der Alchemist
+Den anden helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Prøv at kaste ild på olie og på gift, og frost på gift. Du spiller med en testhelt, og intet bliver gemt.|Der zweite Held für Teil 2. Die Figur ist geliehen, bis die richtige fertig ist. Wirf Feuer auf Öl und auf Gift und Frost auf Gift. Du spielst mit einem Testhelden, und nichts wird gespeichert.`};
