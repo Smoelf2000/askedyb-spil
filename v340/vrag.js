@@ -53,7 +53,7 @@ del2Med(()=>{
   nytSted('hval',{n:'Hvalens bug',hjem:'vragkyst',boss:'vk_orm',akt:4,d:'Den strandede ikke. Den tørstede.',
     tema:{sprk:[.8,.25,.2],fog:[.075,.025,.028],warm:[1,.52,.3],amb:[.1,.06,.06],floor:[1.1,.72,.66],wall:[1.05,.7,.64],fall:[.7,.3,.28],mote:[[1,.6,.45],[.6,.9,.85]],vaad:.8},flader:{g:'jord',j:'jord',m:'mur',mos:0,mosC:[0,0,0]},
     etager:[{n:'Mellem ribbenene',lv:32,rooms:4,form:'ring',mix:['vk_krav','druknet','druknet','vk_lygte']},{n:'Skibet i maven',lv:32,rooms:3,mix:['druknet','vk_mand'],boss:1}],
-    junk:['kasse','toende','krukke'],faelder:['gift'],musik:'vrag',klang:{r:.7,l:{vind:.2},e:[['knirk',8],['sten',14]]},drys:[['Q_spant',9],['bones',10],['Q_vifte',4,'cold']]});
+    junk:['kasse','toende','krukke'],faelder:['gift'],musik:'dyb',klang:{r:.7,l:{vind:.2},e:[['knirk',8],['sten',14]]},drys:[['Q_spant',9],['bones',10],['Q_vifte',4,'cold']]});
   THEMES.flaaden={sprk:[.06,.75,.55],fog:[.012,.05,.06],warm:[1,.6,.26],amb:[.062,.074,.08],floor:[1.02,.96,.86],wall:[.9,.84,.76],fall:[.25,.8,.9],mote:[[1,.65,.3],[.25,.8,.75]],vaad:.6};
   AREAS.flaaden={n:'Flåden',theme:'flaaden',hidden:1,hjem:'vragkyst',boss:'lods',akt:4,d:'Ni skibe, der er kædet sammen til ét.',floors:[
     {n:'Kølgangen',lv:32,rooms:6,form:'skib',mix:['vk_mand','druknet','druknet','vk_krav']},{n:'Kahytterne',lv:33,rooms:7,form:'labyrint',mix:['vk_mand','vk_lygte','druknet','sirene','vk_krav']},

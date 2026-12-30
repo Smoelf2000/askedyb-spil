@@ -752,3 +752,6 @@ body.w7.h3:not(.w6) #menu .det:has(>.klip.top+.vord+.valg)>.klip.top.staar h3{pa
 .h4 .kap u{width:56px;height:56px}.h4 .kap::before{top:26px}.h3 .kap u{width:46px;height:46px;font-size:var(--t4)}.h3 .kap::before{top:21px}.h3 .kap{width:88px;gap:4px;font-size:var(--t1)}.h3 .kaprul{padding:6px 4px 3px}.h3 .kapfelt{padding:6px 11px;margin-top:3px;line-height:1.2}.w6 .kapfelt{gap:10px;font-size:var(--t2)}.w6 .kapfelt>div+div:not(:empty){padding-left:10px}.w6 .hoshd img{width:58px;height:58px}
 #end .ved{margin-top:3px}#end .raad{margin-top:10px}
 @media(max-height:345px){#end .panel{padding:10px 16px}#end .raad,#end dl{margin-top:6px}#end dl>:nth-last-child(-n+2){display:none}}
+/* batterisparerens hvile (spar.js): mørkt billede, og det første tryk vækker kun */
+#hvil{position:fixed;inset:0;z-index:97;display:grid;place-items:center;background:#000d;opacity:0;visibility:hidden;pointer-events:none;touch-action:none;transition:opacity .15s,visibility 0s .15s}#hvil.tager{visibility:visible;pointer-events:auto}#hvil.paa{opacity:1;visibility:visible;transition:opacity 1.5s}#hvil span{font-size:var(--t3);color:#f3ead899}
+.grafv.laast button,.tog:disabled{opacity:.45}

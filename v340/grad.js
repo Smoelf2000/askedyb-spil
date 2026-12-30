@@ -12,7 +12,7 @@ const GRADR={sent:[7,24],ro:6,naade:.5,taet:2.6,naer:9};
 const GRAD={
   iron:{sug:2,n:'Iron',u:'Nem',d:['Fjender slår mildere','og falder hurtigere'],liv:.65,skade:.42,sent:.5,loft:.3,fart:1,slag:1.15,held:1,erf:1,mor:0,flok:.55,samle:6,tur:-1,ro:.03,roKamp:1,naade:.15,boss:{liv:.6,skade:.85,varsel:1.3,pause:1.4},c:[.16,.42,1],tx:'#b9d4f2'},
   blood:{n:'Blood',u:'Mellem',d:['Sådan er spillet tænkt'],liv:.75,skade:.52,sent:.55,loft:.35,fart:1,slag:1.05,held:1,erf:1,mor:0,flok:.65,samle:7,tur:0,ro:.02,naade:.12,boss:{liv:.75,skade:.85,varsel:1.2,pause:1.25},c:[1,.07,.05],tx:'#ff7a6a'},
-  bone:{n:'Bone',u:'Svær',d:['Fjender er langt farligere,','men giver bedre bytte'],liv:.95,skade:.75,sent:.5,loft:.42,fart:1.05,slag:.95,held:1.35,erf:1.15,mor:.05,flok:.8,samle:10,tur:0,ro:.01,naade:.12,helt:{witch:{skade:.8,liv:.9}},boss:{liv:.9,skade:.95,varsel:1.05,pause:1.05},c:[.3,1,.5],tx:'#e9efcf'}};
+  bone:{sug:2,n:'Bone',u:'Svær',d:['Fjender er langt farligere,','men giver bedre bytte'],liv:.95,skade:.64,sent:.5,loft:.42,fart:1.05,slag:.95,held:1.35,erf:1.15,mor:.05,flok:.8,samle:10,tur:0,ro:.01,naade:.12,helt:{witch:{skade:.8,liv:.9}},boss:{liv:.9,skade:.95,varsel:1.05,pause:1.05},c:[.3,1,.5],tx:'#e9efcf'}};
 const grad=()=>GRAD[H&&!H.laan&&H.grad]||GRAD.blood;
 const gradHelt=()=>{const h=grad().helt;return h&&h[H.cls]||{skade:1,liv:1}};
 /* pladsen: midten og de tre portaler på en bue, så de står side om side på skærmen, med lyset i ryggen */
@@ -22,7 +22,7 @@ const GRADP={x:31.5,y:11,r:5.5,v:{iron:-190,blood:-135,bone:-80},syn:8.5,top:{ir
 /* ---------- Reglerne ---------- */
 /* fjendernes liv og fart. Skaden ganges på dér, hvor helten rammes, så fælder, ild og kæmper følger med */
 const foeG=foe;foe=(k,x,y,o)=>{const e=foeG(k,x,y,o),g=grad();e.hp=e.max=e.max*g.liv*gradHelt().liv*(e.boss?g.boss.liv:1);e.spd*=g.fart;if(e.boss)e.dmg*=g.boss.skade;else e.cdm*=g.slag;return e};
-window.gradSug=()=>grad().sug||1;   // Iron har dobbelt så højt loft over livsdræn (BAL.sug)
+window.gradSug=()=>grad().sug||1;   // Iron og Bone har dobbelt så højt loft over livsdræn (BAL.sug)
 const gradSkade=()=>{const g=grad(),[a,b]=GRADR.sent;return g.skade*(1-g.sent*clamp(((G.lv||1)-a)/(b-a),0,1))};
 /* H.naade: stedet, man sidst faldt, og hvor mange gange i træk */
 const naade=()=>{const q=H.naade,g=grad();return g.naade&&q&&q.s===G.area+G.f?1-Math.min(GRADR.naade,g.naade*(q.n-1)):1};

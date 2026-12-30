@@ -1,6 +1,6 @@
 /* Askedyb: det, der gør kampene og verden levende. Filen lægger sig uden om de gamle regler og kan tages ud igen.
    1 store fund      et kort stop, en lyd og en høj stråle, når noget legendarisk falder
-   2 tunge slag      dyb lyd, et lille skub til kameraet i slagets retning, og vibration på de telefoner, der kan
+   2 tunge slag      dyb lyd, et lille skub til kameraet i slagets retning, og vibration på de telefoner, der kan, og i iPhone-appen
    3 drabsserier     mange drab hurtigt efter hinanden giver fart, lys og flere fund (G.serie)
    4 rivalen         en fjende, der flygter, husker dig og kommer stærkere tilbage (H.rival)
    5 ryddede steder  folk, lys og ild vender tilbage, og der er færre fjender næste gang (H.ryddet)
@@ -8,7 +8,7 @@
    Ingen af delene åbner et vindue af sig selv. Alle tal står i LIVT. */
 const LIVT={
   fund:{stop:.12,slo:.22,hver:4},                                   // sekunder verden står stille, sekunder i langsom tid, og mindst så længe imellem
-  slag:{skub:.085,falder:15,tung:1.5,vib:.12},                      // hvor langt kameraet skubbes (felter), hvor hurtigt det er tilbage, hvornår et slag er tungt, tid mellem to rystelser
+  slag:{skub:.085,falder:15,tung:1.5,vib:.18},                      // hvor langt kameraet skubbes (felter), hvor hurtigt det er tilbage, hvornår et slag er tungt, tid mellem to rystelser
   serie:{t:3.2,trin:[                                               // sekunder til næste drab, og trinene: [drab, navn, egenskaber]
     [6,'Blodsmag',{ms:6,as:5,mf:15}],[13,'Rasende',{ms:10,as:9,mf:30}],[22,'Ustoppelig',{ms:14,as:13,mf:50}],[35,'Dødens høst',{ms:18,as:18,mf:80}]],
     c:['#ffcf8a','#ff9a4a','#ff5a3a','#d08aff']},
@@ -25,9 +25,12 @@ const livSted=()=>G.p&&!G.safe&&!G.kz&&!G.F.boss&&!G.F.vogter&&!/^(bane|start|da
 const udenFor=()=>G.area==='start'||G.area==='bane'||!!(H&&H.laan);
 
 /* ---------- 1 og 2: vibration, kameraets skub og store fund ---------- */
-/* en iPhone kan ikke vibrere fra en hjemmeside, så der er det lyden og kameraet, der gør det. På Android findes begge dele */
-const kanVib=()=>typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'&&typeof touch!=='undefined'&&touch;
-let vibT=-9;const vib=m=>{if(DB.opt.vib===false||!kanVib()||G.t-vibT<LIVT.slag.vib&&G.t>=vibT)return;vibT=G.t;try{navigator.vibrate(m)}catch(_){}};
+/* en iPhone kan ikke vibrere fra en hjemmeside, kun i appen. Den siger selv til, om telefonen kan (APP.ryst), for en iPad kan ikke, og så får den slagene som [[ventetid i ms, styrke 0 til 1, tungt],..].
+   m er som i navigator.vibrate: millisekunder, eller en række med skiftevis ryst og pause. En række er et stort øjeblik: den kommer altid igennem, og små slag venter, til den er slut. Batterispareren holder pause med det hele */
+const appRyst=()=>!!(window.APP&&window.APP.ryst&&window.appSend),kanVib=()=>appRyst()||typeof navigator!=='undefined'&&typeof navigator.vibrate==='function'&&typeof touch!=='undefined'&&touch;
+const rystSlag=m=>{const L=[];let t=0;[].concat(m).forEach((v,i)=>{if(!(i%2))L.push([t,Math.min(1,.35+v/60),v>=24]);t+=v});return L};
+let vibT=-9,vibL=0;const vib=m=>{if(DB.opt.vib===false||!kanVib()||typeof sparNu==='function'&&sparNu())return;const stor=Array.isArray(m);if(!stor&&G.t>=vibT&&G.t-vibT<vibL)return;vibT=G.t;vibL=Math.max(LIVT.slag.vib,stor?m.reduce((a,b)=>a+b,0)/1000:0);
+  try{if(appRyst())window.appSend({hvad:'ryst',slag:rystSlag(m)}).catch(()=>{});else navigator.vibrate(m)}catch(_){}};
 const roligt=()=>!DB.opt.shake||typeof calm!=='undefined'&&calm===true;
 let skubK={x:0,y:0,l:0};
 function kamSkub(dx,dy,k){const d=Math.hypot(dx,dy);if(d<.01)return;const v=LIVT.slag.skub*k;if(v<skubK.l*.8)return;skubK={x:dx/d*v,y:dy/d*v,l:v}}
@@ -175,6 +178,6 @@ window.livTegn=(X,t)=>{const{bb,dd,part,light,col}=X,p=G.p;
   for(const e of G.foes)if(e.rival&&e.born<=0){dd.add(e.x,.045,e.y,1.75,0,[1,.12,.08],4,.55+.15*Math.sin(t*5),t*.3);light(e.x,1.6,e.y,0xff2a18,5);if(Math.random()<.35)part.add(e.x+Math.random()*.8-.4,Math.random()*2,e.y+Math.random()*.8-.4,[1,.16,.08],.08)}
   for(const b of G.baal){const k=b.t===undefined?1:Math.min(1,b.t);if(b.t!==undefined)bb.add(b.x,.35,b.y,.5*k,.8*k,[1,.5,.16],0,1.1,b.x);light(b.x,1.3,b.y,0xff9a4a,(8+Math.sin(t*9+b.x)*.8)*k)}};
 /* knappen under Styring. Den er der kun på telefoner, der kan vibrere */
-const optL=window.styrOpt;window.styrOpt=()=>(optL?optL():'')+(kanVib()?`<button class="tog${DB.opt.vib===false?'':' on'}" data-tog="vib" role="switch" aria-checked="${DB.opt.vib!==false}">Vibration ved store slag<i></i></button>`:'');
+const optL=window.styrOpt;window.styrOpt=()=>(optL?optL():'')+(kanVib()?`<button class="tog${DB.opt.vib===false?'':' on'}" data-tog="vib" role="switch" aria-checked="${DB.opt.vib!==false}">Vibration ved store slag<i></i></button>${sparNu()&&DB.opt.vib!==false?'<p class="hint">Holder pause, mens batterispareren er tændt.</p>':''}`:'');
 /* tælleren under Dybderus: hvor mange drab, og hvor længe der er til det næste */
 window.livHud=set=>{const s=G.serie,n=s&&s.n>=3?s.n:0;set('serie',n+'.'+(s?s.trin:0),()=>{const e=document.getElementById('serie');e.hidden=!n;if(!n)return;const T=LIVT.serie.trin[s.trin-1];e.style.color=T?LIVT.serie.c[s.trin-1]:'#d9cfc0';e.querySelector('b').textContent=n+' drab';e.querySelector('span').textContent=T?T[1]:'';if(s.pop>0){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}});if(n)document.getElementById('serieT').style.transform=`scaleX(${clamp(s.t/LIVT.serie.t,0,1)})`};

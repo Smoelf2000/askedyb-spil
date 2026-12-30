@@ -533,7 +533,12 @@ Slå al lyd fra|Ton ganz ausschalten
 Skærm|Anzeige
 Vis skadetal|Schadenszahlen anzeigen
 Rystelser|Bildschirmwackeln
-Spar strøm (30 billeder i sekundet)|Strom sparen (30 Bilder pro Sekunde)
+Batterisparer|Batteriesparmodus
+Roligere billede og færre effekter. Skærmen hviler, når du holder pause.|Ruhigeres Bild und weniger Effekte. Der Bildschirm ruht, wenn du Pause machst.
+Tændt, fordi din telefon sparer på strømmen.|An, weil dein Telefon Strom spart.
+Tænder selv, når telefonen sparer på strømmen.|Schaltet sich selbst ein, wenn das Telefon Strom spart.
+Dit eget valg gælder igen, når batterispareren er slukket.|Deine eigene Wahl gilt wieder, wenn der Batteriesparmodus aus ist.
+Hviler. Tryk for at fortsætte|Ruht. Tippe, um weiterzuspielen
 Kortets størrelse|Kartengröße
 Størst|Am größten
 Rute på kortet|Route auf der Karte
@@ -3077,6 +3082,7 @@ Den falske købmand|Der falsche Händler
 Den falske købmand er faldet|Der falsche Händler ist gefallen
 Varerne var ægte nok|Die Waren waren echt genug
 Vibration ved store slag|Vibration bei schweren Schlägen
+Holder pause, mens batterispareren er tændt.|Pausiert, solange der Energiesparmodus an ist.
 Vejen til Askeporten|Der Weg nach Aschentor
 Følg vejen op til lejren|Folge dem Weg hinauf zum Lager
 Vejen op|Der Weg hinauf
@@ -6154,6 +6160,251 @@ Vejens evne og ultimative|Fertigkeit und Ultimative des Weges
 Test: Harpunjægeren|Test: die Harpunenjägerin
 Den første helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Du spiller med en testhelt, og intet bliver gemt. Du lander ved en flok, der står stille, til du slår.|Die erste Heldin für Teil 2. Die Figur ist geliehen, bis die richtige fertig ist. Du spielst mit einer Testheldin, und nichts wird gespeichert. Du landest bei einem Rudel, das stillsteht, bis du zuschlägst.
 Svaret|Die Antwort
+Klokkeblomst|Glockenblume
+Støvsværmer|Staubschwarm
+Vandbærer|Wasserträger
+Dugkryb|Taukriecher
+Drømmerest|Traumrest
+Den sover, til nogen larmer. Så slår den tre slag og ét, og alt i nærheden rejser sig.|Sie schläft, bis jemand Lärm macht. Dann schlägt sie drei Schläge und einen, und alles in der Nähe erhebt sich.
+Gå stille forbi, eller fæld den før det fjerde slag. Så når den ikke at kalde.|Geh leise vorbei, oder besiege sie vor dem vierten Schlag. Dann kommt sie nicht mehr dazu, zu rufen.
+Små møl, der bærer søvnen rundt på vingerne.|Kleine Motten, die den Schlaf auf ihren Flügeln umhertragen.
+Støvet gør alle tunge i kroppen, også dens egne. Lok de andre ind i skyen.|Der Staub macht jeden Körper schwer, auch die eigenen Leute. Lock die anderen in die Wolke.
+Den vander haven med det sidste af havet. Den har glemt, at den må sætte krukken fra sig.|Er gießt den Garten mit dem Rest des Meeres. Er hat vergessen, dass er den Krug abstellen darf.
+Slå krukken i stykker, og gå så væk. Alt omkring den begynder at gro.|Zerschlag den Krug und geh dann weg. Alles um ihn herum beginnt zu wachsen.
+Den drikker dug og bider dem, der træder på bladene.|Er trinkt Tau und beißt jeden, der auf die Blätter tritt.
+En drøm, som ingen vågnede fra.|Ein Traum, aus dem niemand erwacht ist.
+Nattens have|Garten der Nacht
+Gå stille. De er lige faldet i søvn.|Geh leise. Sie sind gerade erst eingeschlafen.
+Nogen har redt op til flere, end der er kommet.|Jemand hat mehr Betten gemacht, als Gäste gekommen sind.
+Her gemmer den alt det lys, den har slugt.|Hier versteckt sie all das Licht, das sie verschluckt hat.
+Det, der gror i stilhed|Was in der Stille wächst
+Klokken er væk, men den nåede at så noget. Gå ned, hvor havet løb hen.|Die Glocke ist fort, aber sie konnte noch etwas säen. Geh hinab, wohin das Meer gelaufen ist.
+Søvngængernes lejr|Lager der Schlafwandler
+De slog telt. Så lagde de sig et andet sted|Sie schlugen Zelte auf. Dann legten sie sich woanders hin
+Modertræet|Mutterbaum
+De andre er groet fra det. Læg øret til stammen|Die anderen sind aus ihm gewachsen. Leg das Ohr an den Stamm
+Dykkerens tårn|Turm des Tauchers
+Han byggede nedad. Det var den forkerte vej|Er baute nach unten. Das war die falsche Richtung
+Slyngbedet|Rankenbeet
+Planterne holder fast i den, der sover uroligt|Die Pflanzen halten fest, wer unruhig schläft
+Det dybe rodhul|Tiefes Wurzelloch
+Rødderne har drukket sig vej|Die Wurzeln haben sich ihren Weg getrunken
+Gartnerens vogn|Karren der Gärtnerin
+Frø, spader og en liste med navne|Samen, Spaten und eine Liste mit Namen
+Den stille dam|Stiller Teich
+Her er ingen klokker. Du må gerne sukke|Hier gibt es keine Glocken. Seufzen ist erlaubt
+Rodens lomme|Tasche der Wurzel
+Den druknede vinkælder|Ertrunkener Weinkeller
+Under bladene|Unter den Blättern
+Havdryp|Meertropfen
+Havet drypper fra loftet, og dryppene dækker dine skridt|Das Meer tropft von der Decke, und die Tropfen übertönen deine Schritte
+Bedet|Das Beet
+Række efter række af små senge.|Reihe um Reihe kleiner Betten.
+Stien med lygter|Pfad der Laternen
+Sovesalen|Schlafsaal
+Drivhuset|Gewächshaus
+Det store bed|Das große Beet
+Lygtekælderen|Laternenkeller
+Alt lys, der er blevet væk, er her.|Alles Licht, das je verschwunden ist, ist hier.
+Rodtrappen|Wurzeltreppe
+Den slugte lygte|Verschluckte Laterne
+Vejen er et hul fuldt af hav|Der Weg ist ein Loch voller Meer
+Vandet løber væk, når Lodsen er faldet|Das Wasser läuft ab, wenn der Lotse gefallen ist
+Dugdronningen|Taukönigin
+Alle dugkryb i haven er hendes børn. Hun kender dem ikke fra hinanden.|Alle Taukriecher im Garten sind ihre Kinder. Sie kann sie nicht auseinanderhalten.
+Haven sover stadig. Men nu er det kun planterne.|Der Garten schläft noch. Aber jetzt sind es nur die Pflanzen.
+Haven, som ingen passer|Garten, den niemand pflegt
+Tavs!|Still!
+De vågner!|Sie wachen auf!
+Krukken!|Der Krug!
+Natsværmeren|Der Nachtfalter
+Gør det ondt? Er det snart forbi?|Tut es weh? Ist es bald vorbei?
+Hvor mange senge? Hvor mange senge? Hvor mange senge?|Wie viele Betten? Wie viele Betten? Wie viele Betten?
+Hvem er du? Hvem er du? Hvem er du?|Wer bist du? Wer bist du? Wer bist du?
+Den henter spørgsmålene ud af munden på dem, der sover. Den har aldrig selv haft et.|Er holt die Fragen aus den Mündern der Schlafenden. Er selbst hatte nie eine.
+Når den slår tre slag og ét, så løb ind i lyset, før det fjerde.|Wenn er drei Schläge und einen schlägt, lauf vor dem vierten ins Licht.
+Den Ældste Kande|Die Älteste Kanne
+Den bøjer sig og suger. Alt, der lyser, læner sig ind mod den.|Sie beugt sich und saugt. Alles, was leuchtet, neigt sich ihr zu.
+Den slugte sin første lygte, før der var nogen, der tændte dem. Den er stadig sulten.|Sie verschluckte ihre erste Laterne, bevor es jemanden gab, der sie anzündete. Sie ist noch immer hungrig.
+Sluk dens lygter én ad gangen. I mørke tør den ikke lukke låget.|Lösche ihre Laternen eine nach der anderen. Im Dunkeln wagt sie nicht, den Deckel zu schließen.
+Børnene sover igen. De snorker bare.|Die Kinder schlafen wieder. Sie schnarchen nur.
+Du har støv på skuldrene. Det glimter.|Du hast Staub auf den Schultern. Er glitzert.
+Jeg drømte om ingenting i nat. Det var dejligt.|Ich habe heute Nacht von gar nichts geträumt. Es war herrlich.
+Alle lygterne i lejren brænder klarere i aften. Er det dig?|Alle Laternen im Lager brennen heute Abend heller. Warst du das?
+En plante, der spiser lys. Og jeg, der troede, at jeg havde set det hele.|Eine Pflanze, die Licht frisst. Und ich dachte, ich hätte schon alles gesehen.
+Hvem er du?|Wer bist du?
+Tre slag og ét|Drei Schläge und einer
+Tæt på, langt fra, tæt på. Løb så ind i lyset, før det fjerde slag|Nah, fern, nah. Lauf dann vor dem vierten Schlag ins Licht
+Alt lys på én gang|Alles Licht auf einmal
+Stil dig mellem strålerne, og gå ét skridt til siden|Stell dich zwischen die Strahlen und geh dann einen Schritt zur Seite
+Hvert sjette slag drysser støv af vingerne ud foran dig, og fjenderne i skyen bliver langsomme.|Jeder sechste Treffer streut Flügelstaub vor dich, und Feinde in der Wolke werden verlangsamt.
+Vingeskæret|Flügelschneide
+Det fjerde slag|Der vierte Schlag
+Følehornet|Das Fühlhorn
+Den, der høster søvnen|Die den Schlaf erntet
+Støv på strengen|Staub auf der Sehne
+Lygten, der blev slugt|Die verschluckte Laterne
+Ét|Eins
+To|Zwei
+Tre|Drei
+En slugt lygte|Eine verschluckte Laterne
+Slukket|Gelöscht
+Mørkt|Dunkel
+Lyset beskytter den|Das Licht schützt sie
+Ja.|Ja.
+Et barn, der sover|Ein schlafendes Kind
+Er der noget under min seng?|Ist da etwas unter meinem Bett?
+Ikke endnu.|Noch nicht.
+Broder Aske, der sover|Bruder Aske, im Schlaf
+Kunne jeg have reddet dem?|Hätte ich sie retten können?
+Én af dem.|Einen von ihnen.
+Den tredje blomst er tom. Der ligger kun lidt blåt støv på bunden.|Die dritte Blume ist leer. Am Grund liegt nur ein wenig blauer Staub.
+Brok, der sover|Brok, im Schlaf
+Sagde min bror noget?|Hat mein Bruder etwas gesagt?
+Han spurgte, om du levede.|Er fragte, ob du noch lebst.
+Sylve|Sylve
+Støv på læberne|Staub auf den Lippen
+Tal med Edda i lejren|Sprich mit Edda im Lager
+Klokken nåede at så noget, før den forsvandt.|Die Glocke konnte noch etwas säen, ehe sie verschwand.
+Børnene talte i søvne i nat. Alle sammen, på samme tid. De stillede spørgsmål.|Die Kinder haben heute Nacht im Schlaf geredet. Alle, zur selben Zeit. Sie stellten Fragen.
+I morges havde de blåt støv på læberne. Det har jeg også. Jeg kan ikke huske, hvad jeg spurgte om. Det er det værste ved det.|Heute Morgen hatten sie blauen Staub auf den Lippen. Ich auch. Ich weiß nicht mehr, was ich gefragt habe. Das ist das Schlimmste daran.
+Spørgsmål, der ikke var til dig|Fragen, die nicht für dich waren
+Luk de tre store klokkeblomster i Nattens have|Schließe die drei großen Glockenblumen im Garten der Nacht
+Stor klokkeblomst|Große Glockenblume
+De gemmer på det, lejren spurgte om i søvne.|Sie bewahren, was das Lager im Schlaf gefragt hat.
+Den kom også til mig i nat. Jeg havde ikke noget at spørge om. Det fik jeg svar på af dig.|Es kam heute Nacht auch zu mir. Ich hatte nichts zu fragen. Die Antwort habe ich schon von dir bekommen.
+Jeg skulle have hørt det af dig.|Ich hätte es von dir hören sollen.
+Gartneren|Die Gärtnerin
+Find den, der passer haven|Finde, wer den Garten pflegt
+Nogen har redt op til alle dem, der sover.|Jemand hat allen, die schlafen, ein Bett gemacht.
+Væk de tre sovende|Wecke die drei Schlafenden
+En sovende|Jemand schläft
+De vågner ikke af sig selv.|Sie wachen nicht von selbst auf.
+De fryser ikke.|Sie frieren nicht.
+Jo, de drømmer. Om det, de spurgte om.|Doch, sie träumen. Von dem, was sie gefragt haben.
+Jeg har tegnet haven, sådan som du fortalte om den. Lygter på række, og en lys plet i midten.|Ich habe den Garten so gezeichnet, wie du ihn beschrieben hast. Laternen in Reihen, und ein heller Fleck in der Mitte.
+Nede fra jorden ligner det en have. Ser man det oppefra, er det et fyr.|Vom Boden aus sieht er aus wie ein Garten. Von oben gesehen ist er ein Leuchtfeuer.
+Og stjernen over porten, den jeg ikke har givet et navn. Den er blevet større.|Und der Stern über dem Tor, dem ich keinen Namen gegeben habe. Er ist größer geworden.
+Tænd ilden i Drivhuset, og hold den i gang, til Natsværmeren kommer|Entzünde das Feuer im Gewächshaus und halte es am Brennen, bis der Nachtfalter kommt
+Ildstedet i Drivhuset|Feuerstelle im Gewächshaus
+Et møl kan ikke lade en ild være i fred.|Ein Falter kann kein Feuer in Ruhe lassen.
+Jeg har talt på klokken hele natten. Tre slag, og så ét. Det er ikke en melodi. Det er en samtale.|Ich habe die ganze Nacht die Glocke gezählt. Drei Schläge, dann einer. Das ist keine Melodie. Das ist ein Gespräch.
+“Er der nogen?” Tre ord. Det var det første, Lytteren sagde.|„Ist da jemand?“ Drei Worte. Das war das Erste, was der Lauscher sagte.
+Og så ét ord til. “Ja.” Den svarer ikke os. Den svarer på et gammelt spørgsmål. Svaret har bare haft lang vej.|Und dann noch ein Wort. „Ja.“ Es antwortet nicht uns. Es antwortet auf eine alte Frage. Die Antwort hatte nur einen langen Weg.
+Fæld Natsværmeren i Det store bed|Besiege den Nachtfalter im großen Beet
+Den henter spørgsmålene hos dem, der sover.|Er holt die Fragen bei denen, die schlafen.
+Nogen hos jer spurgte, om der var nogen. Det har ingen andre spurgt mig om.|Jemand von euch hat gefragt, ob da jemand ist. Das hat mich sonst niemand gefragt.
+Jeg gik med det samme. Der er langt.|Ich bin sofort losgegangen. Es ist weit.
+Den sidste blomst|Die letzte Blume
+Én blomst står stadig åben. Den venter på ét spørgsmål, og den vil svare sandt.|Eine Blume steht noch offen. Sie wartet auf eine Frage, und sie wird wahr antworten.
+Man kan også lukke den.|Man kann sie auch schließen.
+Spørg, hvor langt der er igen|Frag, wie weit es noch ist
+Der går lang tid. Så siger den: “Ikke så langt, som der var.”|Lange Zeit vergeht. Dann sagt sie: „Nicht so weit, wie es war.“
+Blomsten visner, men svaret bliver i dig: +15 % chance for sjældne fund, og dine evner er 6 % hurtigere klar, for altid.|Die Blume verwelkt, aber die Antwort bleibt in dir: +15 % Chance auf seltene Funde, und deine Fertigkeiten sind 6 % schneller bereit, für immer.
+Luk blomsten|Schließ die Blume
+Du folder bladene om den, ét ad gangen. Den når at sige det halve af et ord. Så er der mørkt i haven, og for første gang er det bare almindeligt mørke.|Du faltest die Blätter um sie, eines nach dem anderen. Sie schafft noch ein halbes Wort. Dann ist es dunkel im Garten, und zum ersten Mal ist es nur ganz gewöhnliche Dunkelheit.
+Almindeligt mørke: +8 % skade og +2 liv i sekundet for altid.|Gewöhnliche Dunkelheit: +8 % Schaden und +2 Leben pro Sekunde für immer.
+Klokken var et frø. Den drak havet for at vande noget, der gror under bunden.|Die Glocke war ein Samen. Sie trank das Meer, um etwas zu gießen, das unter dem Grund wächst.
+Den hører, hvad vi spørger om, når vi sover. Den svarer altid sandt.|Sie hört, was wir im Schlaf fragen. Sie antwortet immer wahr.
+Haven er passet af en, der spurgte, hvor mange senge hun skulle rede.|Der Garten wird von einer Frau gepflegt, die fragte, wie viele Betten sie machen soll.
+Set oppefra er haven ikke en have. Den er et fyr.|Von oben gesehen ist der Garten kein Garten. Er ist ein Leuchtfeuer.
+“Er der nogen?” spurgte Lytteren engang. Det her er svaret. Det har haft lang vej.|„Ist da jemand?“, fragte der Lauscher einst. Das hier ist die Antwort. Sie hatte einen langen Weg.
+Det er på vej. Der er langt endnu, men ikke så langt, som der var.|Es ist unterwegs. Es ist noch weit, aber nicht so weit, wie es war.
+Lys på glas|Licht im Glas
+Der gror svampe dernede, der lyser, også når de er plukket. Skaf mig fire. Så slipper jeg for at købe olie til min lygte, og du slipper for at høre på mig.|Da unten wachsen Pilze, die leuchten, auch wenn man sie gepflückt hat. Besorg mir vier. Dann brauche ich kein Öl für meine Laterne zu kaufen, und du brauchst mir nicht zuzuhören.
+En lyssvamp|Ein Leuchtpilz
+Pluk lyssvampe i Nattens have|Pflücke Leuchtpilze im Garten der Nacht
+De lyser stadig. Den ene lyser ad mig, tror jeg.|Sie leuchten noch. Der eine leuchtet mich an, glaube ich.
+Den tungeste krukke|Der schwerste Krug
+En af vandbærerne er dobbelt så stor som de andre. Den har båret i så lang tid, at krukken er groet fast. Nogen skal tage den af ryggen på den.|Einer der Wasserträger ist doppelt so groß wie die anderen. Er trägt schon so lange, dass der Krug festgewachsen ist. Jemand muss ihn ihm vom Rücken nehmen.
+Den, der aldrig satte fra sig|Der nie abstellte
+Ler. Bare brændt ler. Jeg troede, at det var noget særligt. Det var det måske også.|Ton. Nur gebrannter Ton. Ich dachte, es wäre etwas Besonderes. Vielleicht war es das ja auch.
+Ikke en lyd|Kein Laut
+En jæger, der larmer, er bare en, der går tur. Fæld fem klokkeblomster, før de når det fjerde slag. Så ved jeg, at du kan gå stille.|Wer auf der Jagd lärmt, geht nur spazieren. Besiege fünf Glockenblumen vor ihrem vierten Schlag. Dann weiß ich, dass du leise gehen kannst.
+Fæld klokkeblomster, før de slår det fjerde slag|Besiege Glockenblumen vor ihrem vierten Schlag
+Fem. Jeg hørte ingenting. Det er det pæneste, jeg kan sige om nogen.|Fünf. Ich habe nichts gehört. Das ist das Netteste, was ich über jemanden sagen kann.
+Silje|Silje
+Hvisk. Nej, det gør ikke noget, hun hører det alligevel ikke.|Flüstere. Nein, schon gut, sie hört es ja doch nicht.
+Jeg samler urter. Dernede hvor de andre sover, tør jeg ikke plukke.|Ich sammle Kräuter. Da unten, wo die anderen schlafen, traue ich mich nicht zu pflücken.
+Hun skælder ud over, at jeg har ladet hende sove. Hele dagen. Det er det bedste, jeg har hørt.|Sie schimpft, weil ich sie habe schlafen lassen. Den ganzen Tag. Es ist das Schönste, was ich je gehört habe.
+Hun spørger stadig om alt. Nu spørger hun bare mig.|Sie fragt immer noch nach allem. Jetzt fragt sie nur mich.
+Det rigtige svar|Die richtige Antwort
+Min søster ligger i et af bedene, og hun vil ikke vågne. Jeg har rusket i hende og råbt og sunget. Hun mumler det samme igen og igen.|Meine Schwester liegt in einem der Beete, und sie will nicht aufwachen. Ich habe sie gerüttelt und gerufen und gesungen. Sie murmelt immer wieder dasselbe.
+Jeg kan ikke høre, hvad det er. Jeg er for tæt på til at høre det.|Ich kann nicht hören, was es ist. Ich bin zu nah dran, um es zu hören.
+Find ud af, hvad hun spurgte om. Og giv hende så et bedre svar end det, hun fik.|Finde heraus, was sie gefragt hat. Und gib ihr dann eine bessere Antwort als die, die sie bekam.
+Hun ligger i nærheden af modertræet. Læg øret helt ned til munden.|Sie liegt in der Nähe des Mutterbaums. Halte das Ohr ganz dicht an ihren Mund.
+Så bliver jeg siddende. Hun skal ikke ligge her alene.|Dann bleibe ich sitzen. Sie soll hier nicht allein liegen.
+Hører du hende? Hun mumler stadig.|Hörst du sie? Sie murmelt noch immer.
+Læg øret til Siljes søster|Leg das Ohr an den Mund von Siljes Schwester
+Siljes søster|Siljes Schwester
+Hun mumler uden at åbne øjnene: “Kommer jeg til at savne hende hele livet?” Og så, med en anden stemme: “Ja.”|Sie murmelt, ohne die Augen zu öffnen: „Werde ich sie mein ganzes Leben vermissen?“ Und dann, mit einer anderen Stimme: „Ja.“
+Fortæl Silje, hvad hendes søster fik at vide|Erzähl Silje, was ihre Schwester zu hören bekam
+Vores mor døde i vinter. Så det var dét, hun spurgte om.|Unsere Mutter ist im Winter gestorben. Das hat sie also gefragt.
+Det er jo sandt. Hvad skal jeg sige, der er bedre end sandt?|Es ist ja wahr. Was soll ich sagen, das besser ist als wahr?
+Ja, men ikke alene|Ja, aber nicht allein
+“Ja. Og det gør jeg også. Så er vi to om det.” Det hviskede jeg. Hun åbnede øjnene og spurgte, om der var mere suppe. Tag det her. Jeg fandt det i hendes seng, og ingen af os vil have det.|„Ja. Und ich auch. Dann sind wir zu zweit.“ Das habe ich geflüstert. Sie öffnete die Augen und fragte, ob noch Suppe da sei. Nimm das hier. Ich habe es in ihrem Bett gefunden, und keine von uns will es haben.
+Nej, det går over|Nein, es geht vorbei
+Jeg sagde, at det går over. Hun åbnede øjnene med det samme og sagde, at jeg lyver. Så skændtes vi, til hun græd, og så grinede hun. Det virkede. Tag det her, og gør aldrig sådan igen.|Ich sagte, es geht vorbei. Sie öffnete sofort die Augen und sagte, dass ich lüge. Dann stritten wir, bis sie weinte, und dann lachte sie. Es hat gewirkt. Nimm das hier, und mach so etwas nie wieder.
+Lauge|Lauge
+Sssh! Nej, tal bare. Du er alligevel en halv tone for lav.|Pst! Nein, red ruhig. Du bist sowieso einen halben Ton zu tief.
+Jeg har stemt klokker i fyrre år. En ren tone er en ærlig tone. Det troede jeg.|Ich stimme seit vierzig Jahren Glocken. Ein reiner Ton ist ein ehrlicher Ton. Das dachte ich.
+Jeg har smidt gaffelen i dammen. Den sagde plask. Det var rent.|Ich habe die Gabel in den Teich geworfen. Sie machte platsch. Das war rein.
+Så de lyver ikke. Det gør det kun værre, det, de siger.|Sie lügen also nicht. Das macht es nur schlimmer, was sie sagen.
+Den falske tone|Der falsche Ton
+Jeg stemmer klokker. De her blomster er klokker, og de påstår, at de aldrig lyver.|Ich stimme Glocken. Diese Blumen hier sind Glocken, und sie behaupten, dass sie nie lügen.
+En løgner kan høres. Der er altid én tone, der er falsk. Jeg har ledt i elleve år, og de er rene, hver eneste. Det kan ikke passe!|Einen Lügner kann man hören. Es gibt immer einen Ton, der falsch ist. Ich suche seit elf Jahren, und sie sind rein, jede einzelne. Das kann nicht stimmen!
+Slå på tre af dem for mig. Dine ører er friske.|Schlag drei von ihnen für mich an. Deine Ohren sind frisch.
+Her er min stemmegaffel. Hold den op til øret, og slå så på blomsten.|Hier ist meine Stimmgabel. Halt sie ans Ohr, und schlag dann die Blume an.
+Elleve år. Så kan det vel vente til i morgen.|Elf Jahre. Dann kann es wohl bis morgen warten.
+Slå blidt. Og hold gaffelen tæt på.|Schlag sanft. Und halt die Gabel dicht dran.
+Slå på de syngende blomster|Schlage die singenden Blumen an
+Syngende blomst|Singende Blume
+Blomsten synger klart. Gaffelen ved dit øre synger næsten det samme.|Die Blume singt klar. Die Gabel an deinem Ohr singt fast dasselbe.
+Igen er der lidt imellem de to. Altid lige meget, og altid til samme side.|Wieder liegt ein wenig zwischen den beiden. Immer gleich viel, und immer zur selben Seite.
+Tre blomster har samme rene tone. Kun gaffelen er for sig selv.|Drei Blumen haben denselben reinen Ton. Nur die Gabel steht für sich.
+Fortæl Lauge, hvad du hørte|Erzähl Lauge, was du gehört hast
+Nå? Sig det. Var der én? Bare én, der var falsk?|Na? Sag schon. War eine dabei? Nur eine, die falsch war?
+Det er din stemmegaffel|Es ist deine Stimmgabel
+Giv mig den. Nej. Nej! Den har jeg stemt hver klokke i tre sogne efter. Elleve år. Så var det mig. Hør, hvor pænt de synger, når man lader være med at rette på dem. Tag min amulet. Den larmer heldigvis ikke.|Gib sie mir. Nein. Nein! Nach der habe ich jede Glocke in drei Gemeinden gestimmt. Elf Jahre. Dann war ich es. Hör, wie schön sie singen, wenn man aufhört, sie zu verbessern. Nimm mein Amulett. Es macht zum Glück keinen Lärm.
+De er alle sammen rene|Sie sind alle rein
+Alle sammen. Så er der ikke en løgn i hele haven. Jeg slog selv gaffelen mod knæet bagefter, bare for at høre noget, der var forkert. Og ved du hvad? Det var den. Det var min egen! Tag min amulet. Jeg må sidde lidt.|Alle miteinander. Dann gibt es im ganzen Garten keine Lüge. Ich habe danach selbst die Gabel ans Knie geschlagen, nur um etwas Falsches zu hören. Und weißt du was? Das war es. Es war meine eigene! Nimm mein Amulett. Ich muss mich kurz setzen.
+Tal med hende|Sprich mit ihr
+Den ene lille står stadig tom.|Das eine kleine steht noch immer leer.
+Læg dig ikke. Du ser træt ud, men læg dig ikke.|Leg dich nicht hin. Du siehst müde aus, aber leg dich nicht hin.
+Træd ikke på dem. De er lige faldet i søvn.|Tritt nicht auf sie. Sie sind gerade erst eingeschlafen.
+Min mand sejlede ud med vores tre børn. Jeg spurgte, hvor mange senge jeg skulle rede. Den sagde fire. Den ene lille. Så jeg redte op.|Mein Mann fuhr mit unseren drei Kindern hinaus. Ich fragte, wie viele Betten ich machen soll. Es sagte vier. Eines davon klein. Also machte ich sie.
+Så skulle den bruge flere. Nu har jeg redt så mange, at jeg ikke kan tælle dem.|Dann brauchte es mehr. Jetzt habe ich so viele gemacht, dass ich sie nicht mehr zählen kann.
+Sover jeres børn tungt for tiden?|Schlafen eure Kinder zurzeit tief?
+Ja. Jeg vækker dem|Ja. Ich wecke sie
+Jeg kommer tilbage|Ich komme wieder
+Det er dit hjerte. Det kan man godt høre.|Das ist dein Herz. Das kann man durchaus hören.
+Der er plads. Der er altid plads.|Es ist Platz. Es ist immer Platz.
+Den er ikke ond. Den er sulten.|Sie ist nicht böse. Sie ist hungrig.
+Nej. Ikke endnu.|Nein. Noch nicht.
+Du rejser dig igen.|Du stehst wieder auf.
+Det gjorde ondt. Ja.|Das tat weh. Ja.
+De sovende er vågnet og gået hjem. Kun de fire første senge i haven var aldrig blevet brugt.|Die Schlafenden sind erwacht und nach Hause gegangen. Nur die ersten vier Betten im Garten waren nie benutzt worden.
+Svaret havde sagt, hvor mange Sylve skulle rede. Det havde aldrig sagt, at nogen kom.|Die Antwort hatte gesagt, wie viele Sylve machen soll. Sie hatte nie gesagt, dass jemand kommt.
+Nu sidder hun ved bålet, og Gerda rækker hende en skål suppe uden at spørge om noget.|Jetzt sitzt sie am Feuer, und Gerda reicht ihr eine Schale Suppe, ohne etwas zu fragen.
+Hør.|Horch.
+Tre slag. Og så ét.|Drei Schläge. Und dann einer.
+Den kommer ikke fra havet denne gang.|Diesmal kommt es nicht vom Meer.
+Runa går fra kikkerten uden at tørre linsen af. Hun siger ikke noget. Hun peger på jorden.|Runa geht vom Fernrohr weg, ohne die Linse zu putzen. Sie sagt nichts. Sie zeigt auf den Boden.
+Alle ved bålet har to skygger. Kun den ene kommer fra ilden.|Alle am Feuer haben zwei Schatten. Nur einer davon kommt vom Feuer.
+Der er langt endnu. Men der er ikke så langt, som der var.|Es ist noch weit. Aber es ist nicht so weit, wie es war.
+Langt mod nord står tårnet. Øjet er lukket. Noget løber ned fra det, og sneen smelter, hvor det falder.|Weit im Norden steht der Turm. Das Auge ist geschlossen. Etwas rinnt daran herab, und der Schnee schmilzt, wo es hinfällt.
+Langt mod nord løfter nogen hovedet i mørket. Og for første gang siger det noget med sine egne ord: “Er det til mig?”|Weit im Norden hebt jemand im Dunkeln den Kopf. Und zum ersten Mal sagt es etwas in eigenen Worten: „Ist das für mich?“
+Gartner fra Nattens have|Gärtnerin aus dem Garten der Nacht
+Jeg har sået noget bag muren. Gulerødder. Helt almindelige gulerødder.|Ich habe hinter der Mauer etwas gesät. Karotten. Ganz gewöhnliche Karotten.
+De siger ingenting. Jeg har lyttet hele morgenen.|Sie sagen nichts. Ich habe den ganzen Morgen gelauscht.
+Jeg har redt fire senge i mit telt. Det er bare en vane.|Ich habe in meinem Zelt vier Betten gemacht. Das ist nur eine Gewohnheit.
+Akt 5 fra begyndelsen|Akt 5 von Anfang an
+Edda har støv på læberne|Edda hat Staub auf den Lippen
+Luk de tre store klokkeblomster|Schließe die drei großen Glockenblumen
+Hold ilden i gang|Halte das Feuer am Brennen
+Bossen i Det store bed|Der Boss im großen Beet
+Slutningen|Das Ende
+Den sidste blomst, og det, der kommer|Die letzte Blume, und was danach kommt
 Vragmand|Wrackmann
 Lanternefisk|Laternenfisch
 Ankerkravler|Ankerkriecher
@@ -6212,7 +6463,6 @@ Bliv ved med at gå. Ankrene falder, hvor du lige stod|Bleib in Bewegung. Die An
 Skibene kommer ét ad gangen. Gå hen, hvor det første lige er sejlet|Die Schiffe kommen einzeln. Geh dorthin, wo das erste gerade gefahren ist
 Bådsmand Torleif|Bootsmann Torleif
 Klokken, der svarede|Die Glocke, die antwortete
-Tal med Edda i lejren|Sprich mit Edda im Lager
 Der er ingen knebel i vores klokke. I aftes ringede det alligevel.|Unsere Glocke hat keinen Klöppel mehr. Gestern Abend läutete es trotzdem.
 Vi ringede i aftes, som vi plejer. Da rebet hang stille, blev det ved med at ringe.|Wir haben gestern Abend geläutet wie immer. Als das Seil still hing, läutete es weiter.
 Hør. Tre slag, og så ét. Det kommer ude fra havet, og der hænger ingen klokke derude. Ysras klokke ligger på bunden, og den klinger dybere.|Hör. Drei Schläge, und dann einer. Es kommt vom Meer, und dort draußen hängt keine Glocke. Ysras Glocke liegt auf dem Grund, und sie klingt tiefer.
@@ -6232,7 +6482,6 @@ Spørg den ikke om noget. Heller ikke for sjov.|Frag sie nichts. Auch nicht zum 
 Skibene ved, hvem der kaldte på dem.|Die Schiffe wissen, wer sie rief.
 Fæld Bådsmand Torleif ved landgangen til Flåden|Besiege Bootsmann Torleif am Landungssteg zur Flotte
 Er min vagt forbi?|Ist meine Wache vorbei?
-Ja.|Ja.
 Tak. Jeg har spurgt i tres år.|Danke. Ich frage seit sechzig Jahren.
 Han vogter landgangen til Flåden.|Er bewacht den Steg zur Flotte.
 De falske fyr|Die falschen Leuchtfeuer
