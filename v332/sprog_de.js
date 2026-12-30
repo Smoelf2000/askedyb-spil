@@ -1274,9 +1274,6 @@ Farvel|Leb wohl
 ædelsten|Edelstein
 en ædelsten|ein Edelstein
 et bedre våben|eine bessere Waffe
-ringe med klokken|die Glocke zu läuten
-knuse knebelen|den Klöppel zu zerstören
-Klokken venter på dig.|Die Glocke wartet auf dich.
 Du har ingen opgaver lige nu. Folk med et udråbstegn i lejren har brug for hjælp.|Du hast gerade keine Quests. Leute mit einem Ausrufezeichen im Lager brauchen Hilfe.
 Lysporten til lejren|Lichttor zum Lager
 Ned til næste etage|Hinab zur nächsten Etage
@@ -1304,10 +1301,15 @@ Sted: {0}. Belønning: {1}.|Ort: {0}. Belohnung: {1}.
 {0} eliksirer|{0} Tränke
 Du har reddet {0} fange|Du hast {0} Gefangenen gerettet
 Du har reddet {0} fanger|Du hast {0} Gefangene gerettet
-Akt {0}, kapitel {1} af {2}, {3}. Følg den, når du har lyst.|Akt {0}, Kapitel {1} von {2}, {3}. Folge ihr, wann du magst.
-Historien er slut. Du valgte at {0}.|Die Geschichte ist zu Ende. Du hast gewählt, {0}.
+{0} af {1} kapitler|{0} von {1} Kapiteln
+Akt {0}, kapitel {1}, {2}|Akt {0}, Kapitel {1}, {2}
+Du klarede|Geschafft
+Dit valg|Deine Wahl
+Hjulpet|Geholfen
+Dem, du har hjulpet|Wem du geholfen hast
+{0} mangler endnu|{0} fehlen noch
+Når du har klaret en sideopgave, står den, du hjalp, her.|Wenn du eine Nebenquest schaffst, erscheint hier, wem du geholfen hast.
 Historien|Die Geschichte
-Fortalt indtil nu|Bisher erzählt
 Sideopgaver|Nebenquests
 Tal med {0} i lejren|Sprich im Lager mit {0d}
 Tal med {0}|Sprich mit {0d}
@@ -3504,6 +3506,13 @@ Løb ind i lyset. Kun dér er du i sikkerhed|Lauf ins Licht. Nur dort bist du si
 Løb væk, til den holder op med at snurre|Lauf weg, bis das Wirbeln aufhört
 Han dukker op bag dig. Gå ud af ringen, og slå så|Er taucht hinter dir auf. Geh aus dem Kreis, dann schlag zu
 Død munk|Toter Mönch
+Hun lander, hvor du står. Gå ud af ringen, og bliv ved med at gå|Sie landet, wo du stehst. Geh aus dem Kreis und bleib in Bewegung
+Gå ud af ringen, og bliv væk, til frosten har bredt sig|Geh aus dem Kreis und bleib weg, bis der Frost sich ausgebreitet hat
+Gå ud af ringen, og bliv ved med at gå. Rødderne følger efter|Geh aus dem Kreis und bleib in Bewegung. Die Wurzeln folgen dir
+Krusene falder, hvor du står. Bliv ved med at gå|Die Krüge landen, wo du stehst. Bleib in Bewegung
+Nyklækket unge|Frisch geschlüpftes Junges
+Halds vagt|Halds Wache
+Stamgæst|Stammgast
 Fæld dem, den kalder på, først|Besiege zuerst die Herbeigerufenen
 Ild og fælder gør ondt, så længe du står i dem|Feuer und Fallen tun weh, solange du darin stehst
 Gå til siden, når nogen sigter på dig|Geh zur Seite, wenn jemand auf dich zielt
@@ -3523,6 +3532,7 @@ Ny evne|Neue Fertigkeit
 1 drab til en ny skikkelse|Noch 1 Feind bis zu einer neuen Gestalt
 {0} drab til en ny skikkelse|Noch {0} Feinde bis zu einer neuen Gestalt
 Dit udstyr og dit niveau beholder du.|Deine Ausrüstung und deine Stufe behältst du.
+Prøver du igen, starter du lige uden for bossens rum.|Beim nächsten Versuch startest du direkt vor dem Raum des Bosses.
 Knoglelejren|Knochenlager
 De døde har slået lejr og venter på nogen|Die Toten haben ein Lager aufgeschlagen und warten auf jemanden
 Hængetræet|Galgenbaum

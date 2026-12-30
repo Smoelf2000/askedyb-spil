@@ -1265,9 +1265,6 @@ Farvel|Goodbye
 ædelsten|gem
 en ædelsten|a gem
 et bedre våben|a better weapon
-ringe med klokken|ring the bell
-knuse knebelen|crush the clapper
-Klokken venter på dig.|The bell awaits you.
 Du har ingen opgaver lige nu. Folk med et udråbstegn i lejren har brug for hjælp.|You have no quests right now. People with an exclamation mark in camp need help.
 Lysporten til lejren|Gate of light to camp
 Ned til næste etage|Down to the next floor
@@ -1295,10 +1292,15 @@ Sted: {0}. Belønning: {1}.|Place: {0}. Reward: {1}.
 {0} eliksirer|{0} potions
 Du har reddet {0} fange|You have rescued {0} captive
 Du har reddet {0} fanger|You have rescued {0} captives
-Akt {0}, kapitel {1} af {2}, {3}. Følg den, når du har lyst.|Act {0}, chapter {1} of {2}, {3}. Follow it when you feel like it.
-Historien er slut. Du valgte at {0}.|The story is over. You chose to {0}.
+{0} af {1} kapitler|{0} of {1} chapters
+Akt {0}, kapitel {1}, {2}|Act {0}, chapter {1}, {2}
+Du klarede|You did
+Dit valg|Your choice
+Hjulpet|Helped
+Dem, du har hjulpet|People you have helped
+{0} mangler endnu|{0} more to go
+Når du har klaret en sideopgave, står den, du hjalp, her.|When you finish a side quest, the person you helped appears here.
 Historien|The Story
-Fortalt indtil nu|Told so far
 Sideopgaver|Side Quests
 Tal med {0} i lejren|Talk to {0} in camp
 Tal med {0}|Talk to {0}
@@ -3540,6 +3542,13 @@ Løb ind i lyset. Kun dér er du i sikkerhed|Run into the light. Only there are 
 Løb væk, til den holder op med at snurre|Run away until it stops spinning
 Han dukker op bag dig. Gå ud af ringen, og slå så|He appears behind you. Leave the ring, then strike
 Død munk|Dead Monk
+Hun lander, hvor du står. Gå ud af ringen, og bliv ved med at gå|She lands where you stand. Leave the ring and keep walking
+Gå ud af ringen, og bliv væk, til frosten har bredt sig|Leave the ring and stay away until the frost has spread
+Gå ud af ringen, og bliv ved med at gå. Rødderne følger efter|Leave the ring and keep walking. The roots follow you
+Krusene falder, hvor du står. Bliv ved med at gå|The mugs land where you stand. Keep walking
+Nyklækket unge|Hatchling
+Halds vagt|Hald's Guard
+Stamgæst|Regular
 Fæld dem, den kalder på, først|Slay those it calls first
 Ild og fælder gør ondt, så længe du står i dem|Fire and traps hurt as long as you stand in them
 Gå til siden, når nogen sigter på dig|Step aside when someone aims at you
@@ -3559,6 +3568,7 @@ Ny evne|New skill
 1 drab til en ny skikkelse|1 kill to a new form
 {0} drab til en ny skikkelse|{0} kills to a new form
 Dit udstyr og dit niveau beholder du.|You keep your gear and your level.
+Prøver du igen, starter du lige uden for bossens rum.|If you try again, you start just outside the boss room.
 Knoglelejren|The Bone Camp
 De døde har slået lejr og venter på nogen|The dead have made camp and are waiting for someone
 Hængetræet|The Hanging Tree
