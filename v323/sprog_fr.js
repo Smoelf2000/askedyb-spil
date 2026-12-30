@@ -448,7 +448,16 @@ Forsvar|Défense
 Ultimativ|Ultime
 Altid med|Toujours prête
 Du kan vælge én af de to fra rang {0}. Tryk på dem for at se dem.|Tu peux choisir l'une des deux à partir du rang {0}. Touche-les pour les voir.
-Vælg én af de to. Du kan altid skifte.|Choisis l'une des deux. Tu peux changer à tout moment.
+Vælg én af de to. Siden kan du skifte i lejren.|Choisis l'une des deux. Ensuite, tu pourras changer au camp.
+Låst herude. Skift gratis i lejren.|Verrouillé ici. Change gratuitement au camp.
+Her i lejren kan du skifte gratis.|Ici, au camp, tu peux changer gratuitement.
+Her kan du skifte frit.|Ici, tu peux changer librement.
+Du kan skifte, til du lukker menuen.|Tu peux changer jusqu'à la fermeture du menu.
+Udgaver skiftes i lejren|Les versions se changent au camp
+{0} valg venter. Tryk på det, der lyser|{0} choix t'attendent. Touche ce qui brille
+Vælg en udgave:|Choisis une version :
+Du har fået en ny skikkelse|Tu as une nouvelle forme
+En evne kan få begge former|Une compétence peut avoir les deux formes
 Koster ikke mana. Ventetid {0} sek., kortere når du parerer|Ne coûte pas de mana. Recharge {0} s, plus courte quand tu pares
 Fyldes, når du slår, dræber og parerer|Se remplit quand tu frappes, tues et pares
 Åbner på niveau {0}|Se débloque au niveau {0}
@@ -3486,6 +3495,8 @@ Stil dig mellem strålerne, og følg dem rundt|Place-toi entre les rayons et tou
 To af dem er billeder. De falder for ét slag|Deux d'entre eux sont des images. Un seul coup suffit
 Løb ind i lyset. Kun dér er du i sikkerhed|Cours dans la lumière. Ce n'est que là que tu es à l'abri
 Løb væk, til den holder op med at snurre|Fuis jusqu'à ce qu'il cesse de tournoyer
+Han dukker op bag dig. Gå ud af ringen, og slå så|Il surgit derrière toi. Sors du cercle, puis frappe
+Død munk|Moine mort
 Fæld dem, den kalder på, først|Abats d'abord ceux qu'il appelle
 Ild og fælder gør ondt, så længe du står i dem|Le feu et les pièges font mal tant que tu es dedans
 Gå til siden, når nogen sigter på dig|Écarte-toi quand quelqu'un te vise
@@ -5228,8 +5239,8 @@ Tryk på dit billede, og se de to veje|Touche ton portrait pour voir les deux vo
 Tryk på dit billede, og vælg evnen|Touche ton portrait et choisis la compétence
 Begge former til en evne mere|Les deux formes pour une compétence de plus
 Ny ultimativ: {0}|Nouvelle ultime : {0}
-Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Choisis une compétence qui aura ses deux formes à la fois. Jusqu'ici, il fallait se contenter d'une seule. Tu peux toujours changer.
-Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan altid flytte det.|Choisis deux compétences qui auront leurs deux formes à la fois. Jusqu'ici, il fallait se contenter d'une seule. Tu peux toujours changer.
+Vælg en evne, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Choisis une compétence qui aura ses deux formes à la fois. Jusqu'ici, il fallait se contenter d'une seule. Tu peux changer au camp.
+Vælg to evner, der skal have begge sine former på én gang. Før måtte du nøjes med den ene. Du kan flytte det i lejren.|Choisis deux compétences qui auront leurs deux formes à la fois. Jusqu'ici, il fallait se contenter d'une seule. Tu peux changer au camp.
 Begge former igen|À nouveau les deux formes
 Helt|Héros
 Udgave {0}|Version {0}
@@ -6008,4 +6019,11 @@ Jeg solgte engang en sten fra Krystaltinderne. Den sang hele vejen.|J'ai vendu u
 Når vinden står rigtigt, kan jeg høre Sangskoven hertil.|Quand le vent est bon, j'entends le Bois chantant jusqu'ici.
 Der er så stille i Hvidvidden, at man kan høre sneen falde.|Il fait si calme dans la Blanche Étendue qu'on entend tomber la neige.
 Klostret sendte brød til kroen i Tågemosen. Nu svarer ingen.|Le monastère envoyait du pain à l'auberge de la Tourbière des Brumes. Plus personne ne répond.
-Mine brødre gik mod Den døde skov. De bad mig ikke vente.|Mes frères sont partis vers la Forêt morte. Ils m'ont dit de ne pas attendre.`};
+Mine brødre gik mod Den døde skov. De bad mig ikke vente.|Mes frères sont partis vers la Forêt morte. Ils m'ont dit de ne pas attendre.
+Saml op|Ramasser
+Gule og bedre|Jaune et mieux
+Helten samler alting op.|Ton héros ramasse tout.
+Almindeligt og blåt udstyr bliver liggende.|L'équipement commun et bleu reste au sol.
+Tryk på navnet, hvis du vil have det alligevel. Guld, eliksirer, ædelsten og alt, der er bedre end dit eget, samles altid op.|Touche le nom si tu veux quand même l'objet. L'or, les potions, les gemmes et tout ce qui est meilleur que ton équipement sont toujours ramassés.
+Grønne og bedre|Vert et mieux
+Kun sæt og legendariske ting samles op.|Seuls les objets d'ensemble et légendaires sont ramassés.`};

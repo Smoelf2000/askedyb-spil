@@ -715,3 +715,15 @@ body.w6 #menu .det>.klip.top{height:120px}.w6 #menu .klip.top h3{font-size:var(-
 .lx .w65 .row.vaks .btn{padding:2px;font-size:var(--t1);letter-spacing:-.03em;min-width:0}
 .lx .w7:not(.h4) .koebk .btn[data-koeb=koeb]{flex:1 1 230px;font-size:var(--t3);padding:4px 8px;gap:10px}.lx .w7:not(.h4) .koebk .btn[data-koeb=luk]{flex:0 0 auto;padding:4px 8px;letter-spacing:-.02em}
 #maal,#combo,#serie{text-shadow:0 1px 2px #000,0 0 3px #000,0 0 5px #000,0 0 9px #000b}
+/* det, der venter på et valg: valgets tegn (en pil, der deler sig i to) og et guldskær. Tegnet er det samme som på portrættet. Kun her i menuen må det leve, aldrig på portrættet */
+#nyt.paa svg{width:68%;height:68%}
+i.vtegn{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#ffe6ae;border:1.5px solid #0000;background:radial-gradient(circle at 50% 30%,#8a4d1c,#3a200c) padding-box,var(--metal) border-box;box-shadow:0 0 9px #ffb84a59}.vtegn svg,.tgren .vtegn svg{position:static;width:13px;height:13px;display:block}
+.tgren .vtegn path{fill:currentColor;stroke:none}.node>.vtegn{position:absolute;right:-8px;top:-7px;z-index:2}.vejr .vtegn{margin-left:auto}#menu nav em.vtegn{display:grid;place-items:center;padding:0}#menu nav em.vtegn svg{width:12px}
+.node.vent,.vejr .vent,.valg.vent>button:not(.beg){animation:kan 1.3s ease-in-out infinite alternate}.node.vent{border-color:#ffcf6a}.valg.vent>button:not(.beg){border-color:#ffcf6a}
+@media(prefers-reduced-motion:reduce){.node.vent,.vejr .vent,.valg.vent>button:not(.beg){animation:none;box-shadow:0 0 12px 2px #ffb83a99}}
+.vlin{display:flex;align-items:center;gap:8px;min-height:36px;margin:-6px 0;padding:6px 8px 6px 0;text-align:left;font-size:var(--t3);font-weight:600;line-height:1.1;color:#ffe0a0}.vlin strong{color:#fff}
+.w7 .vlin{font-size:var(--t2)}body.w7 #menu .det:has(>.valg.vent)>.klip.top{height:72px}body.w6 #menu .det:has(>.valg.vent)>.klip.top{height:94px}body.w6 #menu .det:has(>.valg.vent)>.ny{font-size:var(--t2);line-height:1.1;margin:0}
+/* "Saml op" (opsaml.js): navnet står over de tre valg */
+.opts.spil>.hint.saml{order:2;margin:-2px 0 4px}.opts .samlv{flex-wrap:wrap}.opts .samlv span{flex:1 1 100%}.opts .samlv button{min-width:0;padding:2px 4px;line-height:1.1}
+.laasl{display:flex;align-items:center;gap:7px;margin:6px 0 0;color:#e6d6b8;font-size:var(--t2);line-height:1.15}.laasl svg{flex:none;width:16px;height:16px;color:#d9ae62}.det>.vord{margin:6px 0 0}
+.valg button{position:relative}.valg .laast{position:absolute;right:7px;top:7px;color:#b98f48}.valg .laast svg{display:block;width:14px;height:14px}.valg button:has(.laast) b{padding-right:16px}.begl .laas{opacity:.6}

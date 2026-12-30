@@ -55,7 +55,9 @@ const STEPS=[
   // toppen er flyttet fra niveau 30 til 40 (veje.js). Mesterpointene bliver, hvor de er, og virker stadig. Det stykke, helten var nået mod det næste point, bliver det samme stykke mod niveau 31
   h=>{h.vej=null;h.beg=[];if(h.lvl>=30){const n=(h.mest||{}).n||0;h.xp=Math.floor(clamp((h.xp||0)/(NEED(30)*(1+MEST.vokser*n)),0,.99)*KRAV(30))}},
   // hver helt har sin egen kiste (kiste.js). Det, der er betalt for hos Gamle Ib, bliver til købte pladser. Tingene i den fælles kiste deler delKiste ud
-  h=>{const n=(h.folk||{}).ib||0;h.kiste=[];h.kisteN=Math.max(0,n-1);if(n>1)h.folk.ib=1}];
+  h=>{const n=(h.folk||{}).ib||0;h.kiste=[];h.kisteN=Math.max(0,n-1);if(n>1)h.folk.ib=1},
+  // liv i sekundet på almindeligt udstyr er halveret (AFF.reg i data.js), også på det, helten allerede har. De legendariske ting har faste tal og beholder dem
+  h=>{for(const i of new Set(altHos({...h,bag:h.bag||[],gear:h.gear||{}})))if(i&&i.s&&i.s.reg>0&&i.q!==4)i.s.reg=Math.max(.1,Math.round(i.s.reg*5)/10)}];
 const HV=STEPS.length,KISTEV=24;   // KISTEV: den første udgave af en helt, der har sin egen kiste
 /* ---------- Pladser og navne ---------- */
 const PLADSER=8,NAVNL=14;
@@ -109,7 +111,7 @@ function andenSide(){const raw=store.get(SAVED);if(!raw||gemSidst===null||raw===
   if(d.skab)DB.skab={...d.skab,...DB.skab};if(!DB.heroes[DB.last])DB.last=(helteListe()[0]||{}).id||null;
   return bytte}
 /* Godt bytte, der ligger på jorden, når spillet lukkes. Det ligger i tasken næste gang (trygt.js) */
-const jordNu=()=>G.p&&!G.p.dead&&G.area!=='bane'&&!H.hop?[...G.loot||[],...typeof rejseNu==='function'&&rejseNu()?rejse.s.loot:[]].filter(l=>l.item&&!l.got&&(l.item.q>1||l.item.k==='gem')).map(l=>l.item).slice(0,40):[];
+const jordNu=()=>G.p&&!G.p.dead&&G.area!=='bane'&&!H.hop?[...G.loot||[],...typeof rejseNu==='function'&&rejseNu()?rejse.s.loot:[]].filter(l=>l.item&&!l.got&&!springOver(l)&&(l.item.q>1||l.item.k==='gem')).map(l=>l.item).slice(0,40):[];
 function persist(){if(!H||H.laan)return;   // en lånt helt (magt.js) gemmes aldrig
   if(H.proeve||G.mode==='title'){gemDB();return}   // på forsiden er der ikke spillet, så helten bliver ikke nyere end den på en anden telefon. En prøvehelt er slet ikke lavet endnu
   if(andenSide()){if(window.nyereHelt)nyereHelt();return}

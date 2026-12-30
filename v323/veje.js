@@ -120,6 +120,17 @@ const blastVej=blast;blast=s=>{blastVej(s);if(s.lynb){const L=omkring(s,s.aoe+1)
 /* tager en evne med eller lader den gå. Er pladserne brugt, går den ældste ud */
 function begVaelg(id){const L=(H.beg=(H.beg||[]).filter(q=>C.sk.some(s=>s.id===q)).slice(0,begMax())),i=L.indexOf(id);if(i>=0){L.splice(i,1);return 0}if(!begMax())return 0;while(L.length>=begMax())L.shift();L.push(id);if(H.mod[id]===undefined)H.mod[id]=0;return 1}
 
+/* ---------- Udgaven skiftes i lejren ---------- */
+/* det første valg kan tages hvor som helst. Derefter skiftes udgaven, og pladsen til begge former flyttes, kun i lejren, og det er gratis. På prøvebanen og med testhelten er det frit.
+   valgNy er det, der er valgt, siden menuen blev åbnet: et fejltryk kan rettes, til menuen lukkes. Skikkelser og valget mellem den gamle og den nye ultimative er frie, for de ligger på en knap ligesom en evne.
+   En nulstilling af evnerne rører ikke valget. Reglen for gemte builds er udgBuild i builds.js */
+const valgNy=new Set(),udgSkift=()=>!!(G.safe||G.area==='camp'||G.area==='bane'||H.hopLv);
+const valgFri=k=>udgSkift()||!valgt(k)&&!begge(k)||valgNy.has(k.id);
+const begFri=k=>{if(udgSkift())return true;const L=(H.beg||[]).slice(0,begMax());return begge(k)?valgNy.has('b:'+k.id):L.length<begMax()||valgNy.has('b:'+L[0])};
+/* de to måder at vælge på fra siden. Svaret er false, når valget er låst */
+function udgVaelg(id,i){const k=C.sk.find(s=>s.id===id);if(!k||!valgFri(k)||begge(k)&&!begFri(k))return false;if((H.mod||{})[id]===i&&!begge(k))return true;if(!udgSkift())valgNy.add(id);H.mod[id]=i;H.beg=(H.beg||[]).filter(q=>q!==id);return true}
+function begTryk(id){const k=C.sk.find(s=>s.id===id);if(!k||!begFri(k))return false;if(!udgSkift()){valgNy.add('b:'+id);if(!valgt(k))valgNy.add(id)}begVaelg(id);return true}
+
 /* ---------- Vejen ---------- */
 /* evnen kommer af sig selv på niveau 32 og koster intet point. Den lægger sig på en tom knap, og er der ingen, tager den den sidste, så man altid kan se og prøve det nye.
    Det sker kun første gang (H.vejLagt), så den, der tager den af igen, får lov til det. H.vejFor er evnen, der måtte vige. Den ultimative på 36 tager også selv sin knap første gang (H.vejUlt).
@@ -140,7 +151,7 @@ function vejIgenNy(L=['ult','ev']){const v=vejAf(),N=H.vejNy||[];L=L.filter(k=>k
 /* efter en nulstilling af evnerne er vejens evne der stadig, og den tæller ikke med i de point, man får igen */
 const vejIgen=()=>{if(vejGiv())H.sp--};
 /* der er noget at vælge: en vej, eller en plads til begge former */
-const vejTodo=()=>!!(H&&(H.lvl>=VEJT.vej&&vejeFor().length&&!H.vej||(H.beg||[]).length<begMax()&&C.sk.some(k=>k.valg&&(H.sk[k.id]||0)>=VALGRANG&&!begge(k))));
+const vejMgl=()=>!!(H&&H.lvl>=VEJT.vej&&vejeFor().length&&!H.vej),begMgl=()=>!!(H&&(H.beg||[]).length<begMax()&&C.sk.some(k=>k.valg&&(H.sk[k.id]||0)>=VALGRANG&&!begge(k))),vejTodo=()=>vejMgl()||begMgl();
 /* det næste, der venter: [niveau, navn]. Bruges af linjen med det næste mål */
 const vejKommer=lv=>lv===VEJT.vej&&vejeFor().length?'Vælg din vej':lv===VEJT.evne&&H.vej?'Vejens evne':VEJT.begge.includes(lv)?'Begge former':lv===VEJT.ult&&H.vej?'Vejens ultimative evne':lv===MEST.top?'Mesterpoint':'';
 /* et niveau, der åbner noget, viser det som et kort øverst på skærmen: billedet, navnet og hvad man gør. Det er det samme kort som gaverne (gaveVis i laer_ui.js), så intet standser, og der er intet vindue.
