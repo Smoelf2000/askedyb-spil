@@ -59,7 +59,7 @@ const MUSIK=(()=>{
   function skift(){const n=vil();if(!n||n===nu)return;nu=n;const ctx=AC;hent(n).then(B=>{if(AC!==ctx||nu!==n)return;if(!B){nu='';return}const br=/^(kamp|boss|slut)/.test(n);stop(br?.35:1.1);start_(n,B,br?.25:1.2);
     const behold=new Set([n,omr,...(kamp?[]:[kampstykke()])]);for(const k in bufs)if(!behold.has(k))delete bufs[k]})}
   /* music('mark') får et område, 'title', 'win' eller 'boss'. Nogle bosser har deres eget */
-  function spil(n){fase=0;kamp=0;kraft=0;if(n==='boss'){const b=typeof G!=='undefined'&&G.boss;n=b?BOSSANG[b.k]||(b.kz||b.T&&b.T.kaempe||G.area==='kaempe'?'slut':'boss'):'boss'}else if(n==='kloster'&&typeof G!=='undefined'&&G.area==='kloster'&&G.floor>=2)n='krypt';else n=STYKKER[n]||(STYKKE[n]?n:'dyb');omr=n;if(AC)tikMusik(0)}
+  function spil(n){fase=0;kamp=0;kraft=0;if(n==='boss'){const b=typeof G!=='undefined'&&G.boss;n=b?BOSSANG[b.k]||(b.kz||b.T&&b.T.kaempe||G.area==='kaempe'?'slut':'boss'):'boss'}else if(n==='kloster'&&typeof G!=='undefined'&&G.area==='kloster'&&G.floor>=2)n='krypt';else n=STYKKER[n]||(STYKKE[n]?n:'dyb');omr=n;if(AC){if(STUDIE.paa)forvent('title');else tikMusik(0)}}   // under introen hentes forsidens musik kun, og den begynder, når logoet er væk
   function tikMusik(dt){const m=maal();kraft+=(m-kraft)*Math.min(1,dt/(m>kraft?.8:3.5));if(kraft<.02&&!m)kraft=0;kampT+=dt;
     if(DB.opt.mute||DB.opt.music<.02){if(P)stop(.2);nu='';return}
     if(!kamp&&kraft>TAENDT){kamp=1;kampT=0}else if(kamp&&kraft<SLUKT&&kampT>HOLD)kamp=0;
@@ -82,7 +82,9 @@ const MUSIK=(()=>{
     if(!til||!play)return;if(evtA!==a){evtA=a;evt=K.e.map(e=>rn(1.5,e[1]))}
     K.e.forEach((e,i)=>{if((evt[i]-=dt)>0)return;evt[i]=e[1]*rn(.6,1.5);if(e[2]&&ude_&&(e[2]==='nat')!==naat())return;if(kraft>.6&&Math.random()<.6)return;plet(e[0],rn(-.9,.9),rn(.45,1))})}
   function tik(){if(!AC||AC.state!=='running')return;const n=AC.currentTime,dt=Math.min(.5,n-sidsteT);sidsteT=n;tikMusik(dt);klang(dt)}
-  return{tik,spil,plet,hent,forvent,PLET,PLETV,LOEB,get navn(){return P?P.n:''},get omr(){return omr},set fase(v){fase=v;if(P)P.g.gain.setTargetAtTime(STYKKE[P.n].v*(v?1.15:1),AC.currentTime,.5)},get kraft(){return kraft},
+  /* lyden bliver lavet forfra (LYDVAGT i audio.js): husk, hvor stykket var, og begynd det igen i den nye */
+  function glem(){if(P&&P.n!=='sejr')pos[P.n]=(P.fra+AC.currentTime-P.t)%STYKKE[P.n].l;P=null;nu='';loekke={};sidsteT=0}
+  return{glem,tik,spil,plet,hent,forvent,PLET,PLETV,LOEB,get navn(){return P?P.n:''},get omr(){return omr},set fase(v){fase=v;if(P)P.g.gain.setTargetAtTime(STYKKE[P.n].v*(v?1.15:1),AC.currentTime,.5)},get kraft(){return kraft},
     /* til lydprøven (tools/lyd.js): spiller et stykke eller en omgivelse direkte ind i en optagelse */
     proeve(n,sek,omg){for(const q in loekke)delete loekke[q];if(!omg){const g=AC.createGain(),s=AC.createBufferSource();g.gain.value=STYKKE[n].v;s.buffer=bufs[n];s.connect(g);g.connect(busM);s.start(0,Math.max(0,STYKKE[n].l*.4));return}
       const K=KLANG[n]||{l:{},r:.5,e:[]};verbG.gain.value=.3+K.r*.4;for(const q in(KLANG[n]?K.l:{[n]:1})){const L=start(q);L.g.gain.value=(KLANG[n]?K.l[q]:.6)*LOEB[q]}for(const e of K.e)plet(e[0],rn(-.8,.8),.8,rn(.5,sek-3))}}

@@ -14,7 +14,7 @@ const VAAGN=(()=>{
   function laag(a){const n=el();n.hidden=a>=1;const v=(a*78).toFixed(2);n.firstChild.style.transform=`translateY(-${v}%)`;n.children[1].style.transform=`translateY(${v}%)`;n.lastChild.style.opacity=clamp(1-a*2.2,0,1).toFixed(2)}
   function sloer(k){const c=$('gl');c.style.filter=k>.02?`blur(${(k*VAAGNR.sloer).toFixed(1)}px) brightness(${(1+k*.25).toFixed(2)}) saturate(${(1-k*.45).toFixed(2)})`:'';c.style.transform=k>.02?'scale(1.06)':''}
   /* k: 1 dæmpet som under sand, 0 klar. Filteret sættes først ind, når det skal bruges */
-  function lyd(k){if(!AC||!lydUd)return;if(!filter){if(!k)return;filter=AC.createBiquadFilter();filter.type='lowpass';filter.Q.value=.5;filter.frequency.value=20000;lydUd.disconnect();lydUd.connect(filter);filter.connect(lydLoft)}
+  function lyd(k){if(!AC||!lydUd)return;if(filter&&filter.context!==AC)filter=null;if(!filter){if(!k)return;filter=AC.createBiquadFilter();filter.type='lowpass';filter.Q.value=.5;filter.frequency.value=20000;lydUd.disconnect();lydUd.connect(filter);filter.connect(lydLoft)}
     filter.frequency.setTargetAtTime(20000*Math.pow(VAAGNR.dyb/20000,k),AC.currentTime,.05)}
   /* hjertet banker, til øjnene åbner sig. Uret er browserens eget, for spillets står stille, mens stedet bygges */
   let puls=0;const bank=paa=>{clearInterval(puls);puls=0;if(paa){SFX.hjerte(.9);puls=setInterval(()=>{if(til!=='luk'&&!(til==='film'&&t<2.7)||document.hidden)return bank(0);if(G.mode!=='pause')SFX.hjerte(1)},820)}};

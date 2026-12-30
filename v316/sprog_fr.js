@@ -531,7 +531,6 @@ Mål igen|Mesurer à nouveau
 Sidste måling: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Dernière mesure : {0} images par seconde, {1} au plus lourd, {2} saccades, {3}
 Store kampe: {0} billeder i sekundet, {1} når det er tungest, {2} hak, {3}|Grands combats : {0} images par seconde, {1} au plus lourd, {2} saccades, {3}
 Måler. {0} sekunder igen|Mesure en cours. Encore {0} secondes
-Rejs hjem til lejren|Rentrer au camp
 Spillet gemmer selv. Du kan stoppe når som helst.|Le jeu se sauvegarde tout seul. Tu peux t'arrêter quand tu veux.
 Nyt|Nouveau
 Grafik|Graphismes
@@ -1336,7 +1335,7 @@ Jorden ryster tre gange mere på det samme sted.|Le sol tremble encore trois foi
 Revnen|La faille
 Slaget åbner en lang, brændende revne foran dig.|Le coup ouvre une longue faille brûlante devant toi.
 Viet jord|Terre consacrée
-Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den.|Le feu reste sur place, s'étend davantage et te soigne tant que tu t'y tiens.
+Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den. Den er længere om at blive klar igen.|Le feu reste sur place, s'étend davantage et te soigne tant que tu t'y tiens. Il met plus de temps à être de nouveau prêt.
 Tre sole|Trois soleils
 Tre kugler af ild kredser om dig og brænder alt, de rører.|Trois boules de feu tournent autour de toi et brûlent tout ce qu'elles touchent.
 Skrækråb|Cri d'effroi
@@ -1743,6 +1742,17 @@ Kisten|Le coffre
 Tasken|Le sac
 Tag op|Sortir
 Læg i kisten|Mettre au coffre
+Vælg flere|En choisir plusieurs
+Vælg alle|Tout choisir
+Annuller|Annuler
+Ingen valgt|Rien de choisi
+Tag {0} op|En sortir {0}
+Læg {0} i kisten|En mettre {0} au coffre
+Der er kun plads til {0} af de {1} valgte|De la place pour {0} seulement, sur {1} choisis
+{0} valgt|Choisis : {0}
+Tryk på de ting, du vil flytte.|Touche les objets que tu veux déplacer.
+Vælg kun ting fra én side ad gangen|Choisis des objets d'un seul côté à la fois
+{0} af {1} flyttet|Déplacés : {0} sur {1}
 6 pladser: {0} guld|6 emplacements : {0} or
 Betal {0} guld?|Payer {0} or ?
 Du har {0} af {1} guld|Tu as {0} or sur {1}
@@ -4361,8 +4371,6 @@ Du kan tage én af dem.|Tu peux en prendre un.
 Tryk på en ting for at se den.|Touche un objet pour le voir.
 Sådan ser du ud med den|Voilà à quoi tu ressembles avec
 Du har valgt et andet udseende under Karakter. Det skjuler den her, til du vælger det fra.|Tu as choisi une autre apparence dans Personnage. Elle cache celle-ci tant que tu ne la retires pas.
-Du kan ikke rejse hjem nu|Tu ne peux pas rentrer maintenant
-Portalen hviler. Rejser du hjem nu, kommer du ikke tilbage til samme sted.|Le portail se repose. Si tu rentres maintenant, tu ne reviendras pas au même endroit.
 Ikke midt i en prøve|Pas en pleine épreuve
 Ikke, mens ritualet er i gang|Pas pendant le rituel
 Ikke, mens der er fjender på dig|Pas tant que des ennemis t'attaquent
@@ -5943,9 +5951,6 @@ Brændende fodspor|Traces de pas brûlantes
 Sidder du fast?|Impossible de bouger ?
 Om 60 sekunder kommer helten hjem til lejren. Du mister intet, men du kommer ikke tilbage til samme sted.|Dans 60 secondes, ton héros rentre au camp. Tu ne perds rien, mais tu ne reviendras pas au même endroit.
 Du må gerne bevæge dig imens. Bliver der kæmpet, stopper nedtællingen.|Tu peux bouger pendant ce temps. En cas de combat, le compte à rebours s'arrête.
-Det tager 60 sekunder. Stå stille imens, også i kamp. Bevæger du dig, stopper den.|Il faut 60 secondes. Reste immobile, même en plein combat. Si tu bouges, tout s'arrête.
-Du rejser ikke hjem alligevel|Le retour au camp est annulé
-Stå stille, mens der tælles ned|Reste immobile pendant le compte à rebours
 Ja, hjælp mig fri|Oui, sors-moi de là
 Stop nedtællingen|Arrêter le compte à rebours
 Her har du siddet fast|Endroits où tu ne pouvais plus bouger
@@ -5990,6 +5995,7 @@ Du betaler én gang. Der er ingen reklamer og intet andet at købe.|Tu paies une
 Købet venter på en godkendelse. Spillet åbner af sig selv, når den er givet.|L'achat attend une autorisation. Le jeu s'ouvrira tout seul dès qu'elle sera donnée.
 Der er intet køb på denne Apple-konto.|Aucun achat sur ce compte Apple.
 App Store svarede ikke. Prøv igen lidt senere.|L'App Store n'a pas répondu. Réessaie un peu plus tard.
+Testudgaven slutter her. Resten kan ikke købes endnu, og dine helte bliver gemt.|La version de test s'arrête ici. Le reste n'est pas encore en vente, et tes héros sont conservés.
 Venter på App Store|En attente de l'App Store
 Gendan køb|Restaurer l'achat
 Stærkest i {0}: {1} % mere skade dér.|Plus puissant ici : {0}. {1} % de dégâts en plus.

@@ -160,7 +160,7 @@ const CLS={
       {n:'Revnen',d:'Slaget åbner en lang, brændende revne foran dig.',m:{revne:7,mul:2.1}}]},
     {id:'power',b:0,t:1,n:'Tunge slag',ic:'blade',p:{ed:8},d:'+8 % skade pr. rang.'},{id:'rage',b:0,t:2,n:'Kampraseri',ic:'wind',p:{as:5,crit:2},d:'+5 % angrebsfart og +2 % kritisk pr. rang.'},
     {id:'holy',b:1,t:0,n:'Hellig ild',ic:'fire',cost:18,cd:6,use:'zone',r:2.1,dur:4,mul:.42,c:[1,.55,.14],flames:10,follow:1,d:'Flammer brænder omkring dig og følger med.',valg:[
-      {n:'Viet jord',d:'Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den.',m:{follow:0,r:3,dur:7,vier:.022,flames:16,mul:.5}},
+      {n:'Viet jord',d:'Ilden bliver på stedet, fylder mere og heler dig, så længe du står i den. Den er længere om at blive klar igen.',m:{cd:14,cdMin:11,follow:0,r:3,dur:7,vier:.022,flames:16,mul:.5}},
       {n:'Tre sole',d:'Tre kugler af ild kredser om dig og brænder alt, de rører.',m:{sole:3,dur:7,mul:.62}}]},
     {id:'cry',b:1,t:2,n:'Krigsråb',ic:'shout',cost:20,cd:16,use:'buff',dur:9,bf:{ed:30,arm:30,as:10},d:'Mere skade, rustning og fart i 9 sekunder.',valg:[
       {n:'Skrækråb',d:'Fjenderne omkring dig stivner i to sekunder, og du heles for hver af dem.',m:{skraek:2}},

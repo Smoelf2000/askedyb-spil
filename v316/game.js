@@ -321,7 +321,7 @@ function useSkill(id,sigt){
   const p=G.p,k=id&&SK(id);if(!k||!k.use||p.dead||G.safe)return true;if((p.cds[id]||0)>0||p.dash>0||p.guard>0||p.ulT>0||p.spin>0&&k.use!=='buff')return false;const r=rank(id);if(!r)return true;const cost=G.free||p.gratis>G.t?0:k.cost;if(p.mp<cost){low(id);return true}
   const c=k.c||C.fxc,lc=k.c?new THREE.Color(...k.c.map(v=>Math.min(1,v))).getHex():C.lc,m=mulOf(k),man=sigt&&canAim(k),e=man?aimAt(k,sigt):sigteMaal(evneNaar(k),k.use==='leap'?k.range:9),st={slow:k.slow,stun:k.stun,burn:k.burn,w:BAL.weight[k.use]};
   if(k.use==='leap'&&!e){ingen(plads3(id));return true}
-  if(man)p.a=sigt.a;p.mp-=cost;p.cds[id]=(G.free?.4:k.cd)*(1-S.cdr/100);p.cdMax=p.cdMax||{};p.cdMax[id]=p.cds[id];
+  if(man)p.a=sigt.a;p.mp-=cost;p.cds[id]=Math.max(G.free?0:k.cdMin||0,(G.free?.4:k.cd)*(1-S.cdr/100));p.cdMax=p.cdMax||{};p.cdMax[id]=p.cds[id];
   if(saer(p,k,m,e,st,c,lc,man,r));
   else if(k.use==='spin'){if(k.kast)vortex(p,k,m,e);else{p.spin=k.dur;p.spinR=k.r;p.spinM=m;p.spinK=k;p.spinN=p.spinX=0;p.tick=0}SFX.spin()}
   else if(k.use==='proj'){if(!man)aim(e);const n=k.cnt+Math.floor((r-1)/2)+(S.pw.has('extra')?1:0);fan(p,p.a,n,k,m,{cc:c,lc,st,klynge:k.klynge});p.cast=.25;SFX.bolt()}
@@ -415,7 +415,7 @@ function update(dt){
   G.shots=G.shots.filter(s=>s.l>0);
   for(const l of G.loot){l.t+=dt;l.z+=l.vz*dt;l.vz-=520*dt;if(l.z<0){l.z=0;l.vz*=-.35}const d=dist(l,p);if(l.t<.45||p.dead)continue;if(!l.item&&d<2.4){l.x+=(p.x-l.x)*dt*9;l.y+=(p.y-l.y)*dt*9}
     if(d<.7||l.hent){if(l.gold){const g=Math.round(l.gold*(1+S.gf/100));H.gold+=g;if(S.pw.has('greed'))heal(g*.4+2);say(p,'+'+g+' guld','#f2d35c',14,2);SFX.gold();l.got=1;ev('gold',g)}
-      else if(l.pot){if(H.pots<potMax()){H.pots++;say(p,'+1 eliksir','#ff9a9a',14,2);SFX.pot()}else heal(S.hp*.2);l.got=1}
+      else if(l.pot){if(H.pots<potMax()){H.pots++;say(p,'+1 eliksir','#ff9a9a',14,2);SFX.pot()}else{const h=p.hp;heal(S.hp*.2);const n=Math.round(p.hp-h);if(n)say(p,'+'+n,'#7dffb0',18,2.2)}l.got=1}
       else if(plads(l.item)){H.bag.push(l.item);SFX.item();l.got=1;toast('',iname(l.item),l.c);ev('item',l.item)}else if(!l.full){l.full=1;toast('','Tasken er fuld')}}else if(d>1.2)l.full=0}
   G.loot=G.loot.filter(l=>!l.got);
   for(const c of G.chests)if(!c.open&&!c.laas&&dist(c,p)<1.15){c.open=1;SFX.chest();burst(c,18,'#f2d35c',2.5);spill(c,'kiste');ev('chest',c)}

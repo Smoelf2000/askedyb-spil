@@ -25,9 +25,11 @@ function saer(p,k,m,e,st,c,lc,man,r){
     if(k.efter){const o={x:p.x,y:p.y};for(let i=1;i<=k.efter;i++)om(i*.55,()=>slam(o,k.r*(.8+.12*i),m*.32,{stun:.5,w:1.6},c,1.4))}
     if(k.revne){const v=sigt();p.cast=.35;const o={x:p.x,y:p.y};for(let i=0;i<k.revne;i++)om(i*.07,()=>{const w=Math.sin(i*2.1)*.35,q={x:o.x+dx(v)*(1+i*1.2)-dy(v)*w,y:o.y+dy(v)*(1+i*1.2)+dx(v)*w};if(at(q.x,q.y)!==1&&i>1)return;slam(q,1.5,m,{stun:1.1,w:3},c,1.6);G.zones.push({x:q.x,y:q.y,r:1.1,l:3.2,m:3.2,own:1,mul:m*.09,tick:.3,c:ILDC,fire:4,d:5,st:{w:.3}})});return 1}
     return 0;
-  case'holy':
+  case'holy':{
+    // viet jord heler kun, mens den første ild varer, og højst én gang pr. cdMin, også når udstyr gør evnen klar igen, gentager den eller holder ilden i live
+    const heler=k.vier&&(H.laan||!(p.vierT>G.t));if(heler)p.vierT=G.t+k.cdMin-.5;
     if(k.sole){for(const z of G.zones)if(z.sol)z.l=0;for(let i=0;i<k.sole;i++)kugle(p,{l:k.dur,r:.95,mul:m,sol:1,va:i*TAU/k.sole,c:LYS,kug:.75,hit:new Map()});p.cast=.3;SFX.bolt();return 1}
-    G.zones.push({x:p.x,y:p.y,r:k.r,l:k.dur,m:k.dur,own:1,mul:m,tick:0,c,fire:k.flames,d:5,st,follow:k.follow,hellig:1,vier:k.vier});p.cast=.3;SFX.bolt();return 1;
+    G.zones.push({x:p.x,y:p.y,r:k.r,l:k.dur,m:k.dur,own:1,mul:m,tick:0,c,fire:k.flames,d:5,st,follow:k.follow,hellig:1,vier:heler?k.vier:0,vierL:k.dur});p.cast=.3;SFX.bolt();return 1}
   case'cry':
     if(S.pw.has('klarraab'))for(const q in p.cds)if(q!=='cry')p.cds[q]=0;
     if(k.skraek){const L=omkring(p,5.5);ring(p.x,p.y,5.5,c,lc,6,.6);for(const f of L){if(f.boss)continue;f.stun=Math.max(f.stun,k.skraek*(f.T.heavy?.6:1));f.wind=0;f.tele=0}heal(S.hp*.045*Math.min(6,L.length))}
@@ -88,7 +90,7 @@ kampHook((t,d)=>{const p=G.p;if(!p||!H)return;
       else if(!(p.dash>0)){p.lobK=null;if(S.pw.has('braglob')&&!p.dead)slam(p,2.8,p.lobM*.8,{stun:.8,w:2.6},C.fxc,1.8)}}
     if(p.lobN&&G.t>p.lobT){p.lobN=0;p.cds.charge=Math.max(p.cds.charge||0,p.lobCd*.7)}
     kugler(d);
-    for(const z of G.zones)if(z.vier&&dist(z,p)<z.r&&(z.vt2=(z.vt2||0)-d)<=0){z.vt2=.5;heal(S.hp*z.vier)}
+    for(const z of G.zones)if(z.vier&&(z.vierL-=d)>0&&dist(z,p)<z.r&&(z.vt2=(z.vt2||0)-d)<=0){z.vt2=.5;heal(S.hp*z.vier)}
     for(const a of G.allies)if(a.id==='raise'&&a.hp<=0&&a.l>0&&S.pw.has('knoglekonge')){slam(a,2.2,a.mul*1.6,{w:1.6},[.2,.9,.5]);if(!a.igen){a.igen=1;a.hp=a.max;burst(a,14,'#7dffb0',2)}}}
   if(t==='kill'&&d){if(S.pw.has('ligbaal')&&G.zones.some(z=>z.hellig&&dist(z,d)<z.r+.5))baal(d,.9);
     if(p.isT>G.t&&every('isbl',.04)){const k=SK('ice');om(.08,()=>slam(d,1.9,mulOf(k)*.5,{slow:2,w:1},ISC))}}});
