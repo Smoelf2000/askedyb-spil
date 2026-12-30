@@ -305,7 +305,7 @@ const uiHKo=window.uiHook;window.uiHook=(b,d)=>{if(d.do==='hopbutik'){SFX.ui();h
    Webudgaven har ingen butik, så dér ville købsknappen aldrig kunne ses med ens egne helte. Når koden er tastet på en telefon, ligger der derfor en fast, falsk butik, også efter en genstart og når knapperne er skjult igen, til man "køber" eller slår den fra.
    Den ligger i telefonens lager: 'til' er ikke købt, 'koebt' er købt, og 'fra' er uden butik som i webudgaven. En rigtig butik fra appen går altid forud, og en telefon uden koden mærker intet.
    I appen kan købet mangle hos Apple (ingen pris, ikke ejet). Så træder den falske til, så hele spillet kan prøves, og Apples egen kommer tilbage af sig selv, når prisen er der */
-const HOPBUT='askedyb-butik';let hopApp=null;
+const HOPBUT='askedyb-butik';let hopApp=null;KOEB.gamle=1;   // egne helte fra før købet fandtes, spiller videre i testudgaven
 function hopFast(v){if(v)store.put(HOPBUT,v);hopKoebVaek();const s=window.APPKOEB,k=store.get(HOPBUT);
   if(s&&!s.fast)hopApp=s;if(hopApp&&(!k||hopApp.pris||hopApp.ejer)){window.APPKOEB=hopApp;if(s!==hopApp){koebVar=laasPaa();koebNu='';if(H&&G.g)koebPorte()}return}
   if(k!=='til'&&k!=='koebt')delete window.APPKOEB;else window.APPKOEB={fast:1,pris:HOPPRIS,koeb:hopBetal,get ejer(){return store.get(HOPBUT)==='koebt'},set ejer(x){if(x)store.put(HOPBUT,'koebt')},gendan:()=>new Promise(r=>setTimeout(()=>r(store.get(HOPBUT)==='koebt'?'ja':'intet'),900))};
