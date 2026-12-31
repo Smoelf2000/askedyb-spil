@@ -5947,6 +5947,7 @@ Hurtigt »|Vite »
 Stemmerne er på engelsk.|Les voix sont en anglais.
 Sproget kunne ikke hentes|La langue n'a pas pu être chargée
 Prøv igen med net|Réessaie avec une connexion
+Privatlivspolitik|Politique de confidentialité
 Meld en fejl i teksten|Signaler une erreur dans le texte
 Der står|Il est écrit
 Der burde stå|Il faudrait écrire
@@ -6227,7 +6228,7 @@ Børnene sover igen. De snorker bare.|Les enfants dorment de nouveau. Ils ronfle
 Du har støv på skuldrene. Det glimter.|Tu as de la poussière sur les épaules. Elle scintille.
 Jeg drømte om ingenting i nat. Det var dejligt.|Cette nuit, je n'ai rêvé de rien. C'était délicieux.
 Alle lygterne i lejren brænder klarere i aften. Er det dig?|Toutes les lanternes du camp brillent plus fort ce soir. C'est grâce à toi ?
-En plante, der spiser lys. Og jeg, der troede, at jeg havde set det hele.|Une plante qui mange la lumière. Et moi qui croyais avoir tout vu.
+En plante, der spiser lys. Jeg troede ellers, jeg havde set det hele.|Une plante qui mange la lumière. Et moi qui croyais avoir tout vu.
 Hvem er du?|Qui es-tu ?
 Tre slag og ét|Trois coups et un
 Tæt på, langt fra, tæt på. Løb så ind i lyset, før det fjerde slag|Près, loin, près. Puis cours dans la lumière avant le quatrième coup
@@ -6309,7 +6310,7 @@ Det er på vej. Der er langt endnu, men ikke så langt, som der var.|C'est en ch
 Lys på glas|De la lumière en bocal
 Der gror svampe dernede, der lyser, også når de er plukket. Skaf mig fire. Så slipper jeg for at købe olie til min lygte, og du slipper for at høre på mig.|Il pousse là-dessous des champignons qui brillent, même une fois cueillis. Trouve-m'en quatre. Comme ça, je n'aurai pas à acheter d'huile pour ma lanterne, et tu n'auras pas à m'écouter.
 En lyssvamp|Un champignon luisant
-Pluk lyssvampe i Nattens have|Cueille des champignons luisants dans le Jardin de la Nuit
+Pluk lyssvampe|Cueille des champignons luisants
 De lyser stadig. Den ene lyser ad mig, tror jeg.|Ils brillent encore. Il y en a un qui brille vers moi, je crois.
 Den tungeste krukke|La jarre la plus lourde
 En af vandbærerne er dobbelt så stor som de andre. Den har båret i så lang tid, at krukken er groet fast. Nogen skal tage den af ryggen på den.|L'un des porteurs d'eau est deux fois plus grand que les autres. Il porte depuis si longtemps que la jarre s'est soudée à lui. Il faut que quelqu'un la lui ôte du dos.
@@ -6440,6 +6441,12 @@ Tidevandet|La marée
 Vandet kommer|L'eau arrive
 Hold dig væk fra de røde render. Skibene løfter sig, mens det er her|Évite les chenaux rouges. Les navires se soulèvent tant qu'elle est là
 Sidder fast|S'agrippe
+Skallen flyder væk!|La carapace part à la dérive !
+Vandet er gået|L’eau s’est retirée
+Det glimter på bunden. Skynd dig, før det synker ned|Ça brille au fond. Vite, avant que tout ne s’enfonce
+I søvne!|En plein sommeil !
+Haven viser vej|Le jardin montre le chemin
+Stå helt stille, så lyser jorden mod noget, du ikke har fundet|Ne bouge plus, et le sol s’éclaire vers ce que tu n’as pas encore trouvé
 Skallen er af!|La carapace a sauté !
 Lodsen|La Pilote
 Du er kommet uden skib. Det er der ikke mange, der gør.|Tu es là sans navire. C'est rare.
@@ -6519,7 +6526,6 @@ Kokken fra Haabet|Le cuisinier de l'Espoir
 Der går en kok rundt derude med halvdelen af en kabys på ryggen. Han hed Vilhelm, og han lavede den bedste suppe på kysten.|Il y a un cuisinier qui erre là-bas avec la moitié d'une cambuse sur le dos. Il s'appelait Vilhelm, et il faisait la meilleure soupe de la côte.
 Han ville ikke have brudt sig om at se sig selv sådan. Gør det hurtigt.|Il n'aurait pas aimé se voir ainsi. Fais vite.
 Kok Vilhelm|Le cuisinier Vilhelm
-Fæld Kok Vilhelm på Vragkysten|Abats le cuisinier Vilhelm sur la Côte des Épaves
 Han havde en grydeske i støvlen. Den hænger over min dør nu.|Il avait une louche dans sa botte. Elle est accrochée au-dessus de ma porte, maintenant.
 Grå guld|Or gris
 Der ligger en hval på Vragkysten, og inde i den ligger der noget, der dufter så godt, at konger har solgt slotte for det.|Il y a une baleine sur la Côte des Épaves, et dans son ventre se trouve une chose qui sent si bon que des rois ont vendu des châteaux pour l'avoir.
@@ -6808,4 +6814,169 @@ Træd et skridt tilbage. Nej, to.|Recule d'un pas. Non, de deux.
 Hver eneste plante her står i mine bøger. Som gift.|Chaque plante d'ici est dans mes livres. Comme poison.
 Den svarede også mig. Den er meget præcis. Det er det værste ved den.|À moi aussi, elle a répondu. Elle est très précise. C'est ce qu'elle a de pire.
 Test: Alkymisten|Test : l'Alchimiste
-Den anden helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Prøv at kaste ild på olie og på gift, og frost på gift. Du spiller med en testhelt, og intet bliver gemt.|Le deuxième héros de la partie 2. Le personnage est emprunté en attendant le vrai. Essaie de lancer du feu sur l'huile et sur le poison, et du givre sur le poison. Tu joues avec un héros de test, et rien n'est enregistré.`};
+Den anden helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Prøv at kaste ild på olie og på gift, og frost på gift. Du spiller med en testhelt, og intet bliver gemt.|Le deuxième héros de la partie 2. Le personnage est emprunté en attendant le vrai. Essaie de lancer du feu sur l'huile et sur le poison, et du givre sur le poison. Tu joues avec un héros de test, et rien n'est enregistré.
+Skibet letter snart|Le navire va bientôt se soulever
+Gå ind under det, når vandet er kommet|Passe dessous quand l'eau est arrivée
+Sandet er tørt|Le sable est sec
+Muslingerne har lukket sig. Vandet kommer igen|Les moules se sont refermées. L'eau reviendra
+Vandet er på vej|L'eau arrive
+Bliv på bredden, til det er gået igen|Reste sur la rive jusqu'à ce qu'elle reparte
+Muslingerne er åbne|Les moules sont ouvertes
+Skynd dig, før sandet er tørt|Dépêche-toi, avant que le sable soit sec
+Fra Haabet|De l'Espoir
+Hun sover|Elle dort
+Hun hører dig|Elle t'entend
+Stå stille, til hun går videre|Ne bouge plus jusqu'à ce qu'elle reparte
+En spire|Une pousse
+Stå helt stille ved den, til den tør komme op|Reste immobile à côté d'elle jusqu'à ce qu'elle ose sortir
+Mand fra Haabet|Homme de l'Espoir
+Ragna|Ragna
+Ingeborg|Ingeborg
+Kan du høre dem knage? De ligger ikke godt.|Tu les entends craquer ? Ils sont mal couchés.
+Et skib skal have vand under sig. Ellers glemmer det, hvad det er.|Un navire doit avoir de l'eau sous lui. Sinon, il oublie ce qu'il est.
+Jeg har mønterne i lommen. De er stadig våde. Det bliver de nok ved med.|J'ai les pièces dans ma poche. Elles sont encore mouillées. Je crois qu'elles le resteront.
+Så du, hvor let det løftede sig? Femogtyve ton eg. Jeg byggede det godt.|Tu as vu comme il s'est soulevé facilement ? Vingt-cinq tonnes de chêne. Je l'ai bien construit.
+Jeg tegner et nyt skib. Det skal have et bord, man kan spise ved, og ingen mønt.|Je dessine un nouveau navire. Il aura une table où l'on peut manger, et pas de pièce.
+Mønten under kølen|La Pièce sous la quille
+Jeg byggede de to skibe, der spærrer genvejene. Under kølen på hvert af dem slog jeg en sølvmønt fast, så de altid ville komme hjem.|C'est moi qui ai construit les deux navires qui barrent les raccourcis. Sous chaque quille, j'ai fixé une pièce d'argent, pour qu'ils rentrent toujours au port.
+De kom hertil i stedet, og jeg tror, det er mønterne, der holder på dem.|Ils sont venus ici à la place, et je crois que ce sont les pièces qui les retiennent.
+Hver gang havet kommer, letter de et øjeblik. Så kan man nå ind under. Jeg er for gammel til at løbe. Er du?|Chaque fois que la mer arrive, ils se soulèvent un instant. On peut alors passer dessous. Je suis trop vieille pour courir. Et toi ?
+Vent på de tre slag og det ene. Når skibet letter, løber du. Når det synker igen, skal du være ude.|Attends les trois coups, puis le dernier. Quand le navire se soulève, cours. Quand il redescend, tu dois être dehors.
+Klogt. Jeg ville heller ikke kravle ind under noget, jeg selv har bygget.|C'est sage. Moi non plus, je ne ramperais pas sous quelque chose que j'ai construit.
+Lyt efter klokken. Skibet letter, når vandet kommer, og ikke et øjeblik før.|Écoute la cloche. Le navire se soulève quand l'eau arrive, et pas un instant plus tôt.
+To mønter. Den ene har min fars tandmærker, for han stolede aldrig på sølv. Tag den her. Den sad på roret af det første skib, jeg byggede. Det kom altid hjem.|Deux pièces. L'une porte les marques de dents de mon père, car il ne s'est jamais fié à l'argent. Prends ceci. C'était sur le gouvernail du premier navire que j'ai construit. Il est toujours rentré au port.
+En sølvmønt|Une pièce d'argent
+Hent sølvmønterne under de to skibe, mens havet løfter dem|Récupère les pièces d'argent sous les deux navires pendant que la mer les soulève
+Mønten sidder løst. Den falder ned i din hånd, som om den har ventet.|La pièce tient à peine. Elle tombe dans ta main comme si elle t'attendait.
+Den anden mønt er varm. Over dig knager hele skibet, og så lyder det næsten som en sang.|La deuxième pièce est chaude. Au-dessus de toi, tout le navire craque, puis cela ressemble presque à une chanson.
+Nikolaj|Nikolaj
+Stå stille et øjeblik. Nej, gå bare. Den var alligevel tom.|Ne bouge pas un instant. Non, vas-y. De toute façon, elle était vide.
+Muslingerne åbner sig, når havet lige er gået. Så lukker de igen og siger ikke mere den dag.|Les moules s'ouvrent quand la mer vient de partir. Puis elles se referment et ne disent plus rien de la journée.
+Hun græd. Så spurgte hun, hvorfor jeg lugtede af krabbe.|Elle a pleuré. Puis elle a demandé pourquoi je sentais le crabe.
+Hun har den på, når hun fodrer hønsene. Jeg har aldrig set noget så fint.|Elle le porte quand elle nourrit les poules. Je n'ai jamais rien vu d'aussi beau.
+Fjorten år for sent|Quatorze ans de retard
+Da jeg friede, lovede jeg min kone en perlekæde. Det er fjorten år siden. Hun siger, at hun har glemt det. Det siger hun, hver gang vi ser en perlekæde.|Quand j'ai demandé ma femme en mariage, je lui ai promis un collier de perles. C'était il y a quatorze ans. Elle dit qu'elle l'a oublié. Elle le dit chaque fois que nous voyons un collier de perles.
+Der ligger perler i renderne, lige når havet har trukket sig tilbage. Muslingerne står åbne, til sandet er tørt.|Il y a des perles dans les chenaux, juste quand la mer s'est retirée. Les moules restent ouvertes jusqu'à ce que le sable soit sec.
+Mit knæ kan ikke løbe om kap med et hav. Kan dine?|Mes genoux ne peuvent pas faire la course avec la mer. Et les tiens ?
+Stil dig på bredden, og vent på vandet. Når det er gået, har du et kvart minut.|Mets-toi sur la rive et attends l'eau. Quand elle est partie, tu as un quart de minute.
+Fjorten år er heller ikke så meget. Det siger hun også selv.|Quatorze ans, ce n'est pas si long non plus. Elle le dit elle-même.
+Var du i renden, før sandet tørrede? Det er hele hemmeligheden.|Tu étais dans le chenal avant que le sable sèche ? C'est tout le secret.
+Fem! Så er der også til låsen. Hun kommer til at sige, at det ikke var nødvendigt. Og så kommer hun til at tage den på. Den her er fra mig. Den lå i en musling, der var alt for stor.|Cinq ! Il y en a donc aussi une pour le fermoir. Elle va dire que ce n'était pas nécessaire. Et puis elle va le mettre. Ceci vient de moi. C'était dans une moule beaucoup trop grosse.
+En åben musling|Une moule ouverte
+Saml perler i renderne, lige når havet er gået|Ramasse des perles dans les chenaux, juste après le départ de la mer
+En musling så stor som en hånd. Perlen er lun, som om nogen lige har sluppet den.|Une moule grande comme une main. La perle est tiède, comme si quelqu'un venait de la lâcher.
+Karen|Karen
+Spørg mig ikke om noget. Jeg har fået nok af svar.|Ne me demande rien. J'ai eu mon compte de réponses.
+Man kan få lov at spørge om alt herude. Det er derfor, man skal lade være.|Ici, on peut tout demander. C'est bien pour ça qu'il ne faut pas le faire.
+Tre køer og en båd. Han har også skrevet, hvem der skylder ham penge. Det er kun mig.|Trois vaches et un bateau. Il a aussi noté qui lui doit de l'argent. Il n'y a que moi.
+Jeg spurgte aldrig, hvad der lå i kisten. Det var det eneste spørgsmål, jeg manglede.|Je n'ai jamais demandé ce qu'il y avait dans le coffre. C'était la seule question qui me manquait.
+Tre svar og tre kister|Trois réponses et trois coffres
+Jeg spurgte stemmen ude ved klokken, om min far havde efterladt mig noget. "Ja," sagde den.|J'ai demandé à la voix, là-bas près de la cloche, si mon père m'avait laissé quelque chose. « Oui », a-t-elle dit.
+Det ligger i en kiste, og der er tre. Jeg spurgte, om der er et anker ved den rigtige. "Ja." Om der brænder en lygte ved den. "Nej." Om der er noget farligt i de andre. "Ikke for mig."|C'est dans un coffre, et il y en a trois. J'ai demandé s'il y a une ancre près du bon. « Oui. » Si une lanterne brûle à côté. « Non. » S'il y a quelque chose de dangereux dans les autres. « Pas pour moi. »
+Så gik jeg. Vil du se efter?|Alors je suis partie. Tu veux bien aller voir ?
+Et anker og ingen lygte. Den lyver aldrig. Det er det, der er så trættende ved den.|Une ancre et pas de lanterne. Elle ne ment jamais. C'est bien ce qu'elle a de fatigant.
+Så lader vi den stå. Far har også ventet længe på mig.|Alors on le laisse où il est. Mon père aussi m'a attendue longtemps.
+Et anker ved kisten, og ingen lygte. Husk, at den mente begge dele.|Une ancre près du coffre, et pas de lanterne. Souviens-toi qu'elle pensait les deux.
+En gældsbog! Han skyldte for tre køer og en båd. Den sagde, at han havde efterladt mig noget. Det passer jo! Men se, der var pakket noget ind i hans tørklæde. Tag det. Jeg beholder tørklædet.|Un livre de dettes ! Il devait trois vaches et un bateau. Elle a dit qu'il m'avait laissé quelque chose. Eh bien, c'est vrai ! Mais regarde, il y avait quelque chose d'enveloppé dans son foulard. Prends-le. Je garde le foulard.
+En gammel kiste|Un vieux coffre
+Find den rigtige af de tre kister ud fra svarene|Trouve le bon coffre parmi les trois grâce aux réponses
+Et anker, og ingen lygte. Kisten er ikke låst. Indeni ligger en tyk bog og et tørklæde.|Une ancre, et pas de lanterne. Le coffre n'est pas fermé à clé. Dedans, il y a un gros livre et un foulard.
+Både et anker og en lygte. Kisten er tom, men noget har ligget og ventet ved den.|Une ancre, mais aussi une lanterne. Le coffre est vide, mais quelque chose attendait, tapi à côté.
+Her er kun lygten. Den er tændt af nogen, der gerne vil have besøg.|Ici, il n'y a que la lanterne. Elle a été allumée par quelqu'un qui aimerait avoir de la visite.
+Magda|Magda
+Kom ind i lyset. Så kan jeg se, om du trækker vejret.|Viens dans la lumière. Que je voie si tu respires.
+Min far passede fyret. Nu er han gået ned i haven for at sove, siger mor. Han kan sove fra alt.|Mon père gardait le phare. Maintenant, il est descendu dormir dans le jardin, dit ma mère. Rien ne l'empêche de dormir.
+Jeg tænder lygten hver aften. I går kom der én til. Han takkede og gik videre.|J'allume la lanterne chaque soir. Hier, il en est venu un de plus. Il a dit merci et il est reparti.
+Der er ingen, der går i ring dernede mere. Jeg har set på sporene.|Plus personne ne tourne en rond là-bas. J'ai regardé les traces.
+De tre fra Haabet|Les Trois de l'Espoir
+Tre mænd fra Haabet går rundt i ring derude. De leder efter land, og hver gang de ser et lys, følger de det. Det har altid været det forkerte.|Trois hommes de l'Espoir tournent en rond là-bas. Ils cherchent la terre, et chaque fois qu'ils voient une lumière, ils la suivent. C'était toujours la mauvaise.
+Tag min lygte. De går efter den, hvis du går, så de kan følge med. Før dem op til græsset.|Prends ma lanterne. Ils la suivront si tu marches à leur allure. Mène-les jusqu'à l'herbe.
+Husk vandet. De er druknet én gang.|Attention à l'eau. Ils se sont déjà noyés une fois.
+Hold den højt. Og vend dig om en gang imellem. Det gør man, når man har nogen med.|Tiens-la bien haut. Et retourne-toi de temps en temps. C'est ce qu'on fait quand on n'est pas seul.
+Så går jeg selv, når benene vil. Det har jeg sagt i en uge.|Alors j'irai moi-même quand mes jambes voudront. Je dis ça depuis une semaine.
+Står de stille, kan de ikke se lygten. Gå tilbage, så kommer de.|S'ils s'arrêtent, c'est qu'ils ne voient plus la lanterne. Reviens en arrière, et ils viendront.
+Jeg så lyset hele vejen herfra. Tre mand bag det, og så ingen. Nu ved de, hvordan det er at komme hjem. Giv mig dit våben, så sliber jeg det. Det har jeg lært af at pudse glas.|J'ai vu la lumière d'ici, tout le long du chemin. Trois hommes derrière, et puis plus personne. Maintenant, ils savent ce que c'est que de rentrer. Donne-moi ton arme, je vais l'aiguiser. Je l'ai appris en polissant le verre.
+Før de tre druknede op til græsset med lygten|Mène les trois noyés jusqu'à l'herbe avec la lanterne
+Et lys. Et rigtigt lys.|Une lumière. Une vraie lumière.
+Først er der sand, og så er der græs. Det sagde min mor altid.|D'abord il y a le sable, et puis il y a l'herbe. Ma mère le disait toujours.
+Hvor er lyset?|Où est la lumière ?
+Den første tager støvlerne af. Så de to andre. De går ud i græsset, og ingen af dem vender sig om.|Le premier enlève ses bottes. Puis les deux autres. Ils s'en vont dans l'herbe, et aucun d'eux ne se retourne.
+Knud|Knud
+Tal sagte. Hun sover. Hun går også, men hun sover.|Parle tout bas. Elle dort. Elle marche aussi, mais elle dort.
+Min kone går i søvne. Jeg satte klokker på døren. Hun tog dem af og lagde dem pænt på bordet.|Ma femme est somnambule. J'ai mis des clochettes à la porte. Elle les a enlevées et les a posées bien proprement sur la table.
+Der står en margerit i en kop på bordet. Vi taler ikke om den. Vi vander den bare.|Il y a une marguerite dans une tasse sur la table. On n'en parle pas. On l'arrose, c'est tout.
+Hun sover hele natten nu. Det er mig, der ligger vågen og hører på det.|Elle dort toute la nuit maintenant. C'est moi qui reste éveillé à l'écouter.
+Hvor Ragna går hen|Où va Ragna
+Hver aften står min kone op med lukkede øjne og går ind mellem planterne. Hun kommer hjem med jord under neglene og husker ingenting.|Chaque soir, ma femme se lève les yeux fermés et s'en va parmi les plantes. Elle rentre avec de la terre sous les ongles et ne se souvient de rien.
+Jeg har prøvet at følge efter. Så træder jeg på en gren, og hun vågner og bliver så ked af det.|J'ai essayé de la suivre. Je marche sur une branche, elle se réveille, et elle est si triste.
+Du går mere stille end mig. Se, hvor hun går hen. Men væk hende ikke.|Tu marches plus doucement que moi. Va voir où elle va. Mais ne la réveille pas.
+Hun går lige om lidt. Hold afstand, og løb ikke. Hun hører alt.|Elle va bientôt partir. Garde tes distances et ne cours pas. Elle entend tout.
+Det er i orden. Hun plejer jo at komme hjem.|Ce n'est pas grave. D'habitude, elle finit par rentrer.
+Er hun standset? Så stå helt stille, til hun går videre.|Elle s'est arrêtée ? Alors ne bouge plus du tout jusqu'à ce qu'elle reparte.
+Følg efter Ragna uden at vække hende|Suis Ragna sans la réveiller
+Hvem der?|Qui est là ?
+Ragna sætter sig på knæ. Mellem alt det, der lyser, står der en lille hvid margerit. Hun vander den af sine hænder og smiler med lukkede øjne.|Ragna s'agenouille. Au milieu de tout ce qui brille se dresse une petite marguerite blanche. Elle l'arrose avec ses mains et sourit, les yeux fermés.
+Fortæl Knud, hvad du så|Raconte à Knud ce que tu as vu
+Du så det. Hvad laver hun derinde om natten?|Tu as vu. Que fait-elle là-dedans, la nuit ?
+Hun passer en margerit|Elle s'occupe d'une marguerite
+En margerit? Dem havde hun i håret, da vi blev gift. Hun sagde engang, at hun savnede noget hernede, der bare var en blomst. Så fandt hun den altså selv. Tag det her. Det var hendes fars, og han ville have kunnet lide dig.|Une marguerite ? Elle en avait dans les cheveux à notre mariage. Elle a dit un jour qu'il lui manquait ici quelque chose qui soit juste une fleur. Elle l'a donc trouvée elle-même. Prends ceci. C'était à son père, et tu lui aurais plu.
+Det skal hun selv fortælle dig|C'est à elle de te le raconter
+Så er det ikke noget slemt. Det kan jeg se på dig. Jeg spurgte hende ved morgenmaden, hvad hun drømte. Hun blev helt rød, og så tog hun mig i hånden og viste mig det. En margerit! Tag det her. Du kan holde på noget.|Alors ce n'est rien de grave. Je le vois sur ton visage. Au petit déjeuner, je lui ai demandé à quoi elle avait rêvé. Elle est devenue toute rouge, puis elle m'a pris par la main et me l'a montrée. Une marguerite ! Prends ceci. Tu sais garder un secret.
+Valborg|Valborg
+Kan du nynne? Nej, lad være. Ikke her.|Tu sais fredonner ? Non, ne le fais pas. Pas ici.
+Jeg har sunget syv børn i søvn. Den ottende var min mand.|J'ai endormi sept enfants en chantant. Le huitième, c'était mon mari.
+De sover nu. Også den lille, der altid skulle have et vers til.|Elles dorment, maintenant. Même la petite qui voulait toujours un couplet de plus.
+Jeg nynner den stadig. Så falder jeg i søvn midt i andet vers. Den virker altså.|Je la fredonne encore. Je m'endors au milieu du deuxième couplet. C'est donc qu'elle marche.
+Vuggevisen|La Berceuse
+De fire blomster derovre kan min vuggevise. Jeg sang den en aften, og de tog den. Nu ligger den i dem, og jeg kan ikke huske den mere.|Les quatre fleurs, là-bas, connaissent ma berceuse. Je l'ai chantée un soir, et elles me l'ont prise. Maintenant elle est en elles, et je ne m'en souviens plus.
+Hvis nogen spiller den for dem, falder hele den ende af haven til ro. De viser selv, hvordan den går.|Si quelqu'un la leur joue, tout ce coin du jardin s'apaisera. Elles montrent elles-mêmes comment elle va.
+Tre vers, og hvert vers er lidt længere end det før. Sådan er det med vuggeviser. Ellers når børnene ikke at sove.|Trois couplets, chacun un peu plus long que le précédent. C'est comme ça, les berceuses. Sinon, les enfants n'ont pas le temps de s'endormir.
+Se, hvilken blomst der lyser, og husk rækken. Gå så hen til dem i samme orden.|Regarde quelle fleur s'allume, et retiens l'ordre. Puis va vers elles dans le même ordre.
+Så bliver de vågne. Det er jeg også. Det skal nok gå.|Alors elles resteront éveillées. Moi aussi. On s'en sortira.
+Kommer du i tvivl, så vent lidt. De spiller den gerne forfra.|Si tu hésites, attends un peu. Elles la rejouent volontiers.
+Der var den! Jeg kunne høre den helt herfra, og jeg nåede at lukke øjnene i tredje vers. Tag de her. Jeg syede dem til min mand, og han brugte dem aldrig. Han sagde, at de var for fine.|La voilà ! Je l'ai entendue jusqu'ici, et j'ai même fermé les yeux au troisième couplet. Prends ça. Je l'avais cousu pour mon mari, et il ne s'en est jamais servi. Il disait que c'était trop beau.
+Spil vuggevisen på de fire blomster|Joue la berceuse sur les quatre fleurs
+Se efter|Regarde
+Din tur|À toi
+Ikke den|Pas celle-là
+Første vers|Premier couplet
+Andet vers|Deuxième couplet
+Blomsterne lukker sig, én efter én. Den sidste når at spille en enkelt tone til.|Les fleurs se referment, l'une après l'autre. La dernière a encore le temps de jouer une seule note.
+Esther|Esther
+Kan du larme? Virkelig larme?|Tu sais faire du bruit ? Vraiment du bruit ?
+Alle hvisker hernede. Jeg er gift med en fyrpasser. Vi råber.|Tout le monde chuchote ici. Je suis mariée à un gardien de phare. Nous, on crie.
+Nu klager han over suppen. Det har jeg savnet sådan!|Maintenant il se plaint de la soupe. Ah, comme ça m'a manqué !
+Han siger, at Magdas lygte trænger til en ny væge. Den trænger til ham.|Il dit que la lanterne de Magda a besoin d'une nouvelle mèche. C'est de lui qu'elle a besoin.
+Min mand Gunder har passet fyr i tredive år. Han kan sove gennem storm, torden og mig. Så lagde han sig i et bed hernede, og nu har jeg prøvet alt.|Mon mari Gunder a gardé des phares pendant trente ans. Il dort malgré les tempêtes, le tonnerre et moi. Puis il s'est couché dans un lit ici, et maintenant j'ai tout essayé.
+Alle siger, at man skal fælde klokkerne, før de slår det fjerde slag, for det vækker alting. Alting!|Tout le monde dit qu'il faut abattre les campanules avant qu'elles sonnent le quatrième coup, parce qu'il réveille tout. Tout !
+Der står en klokke lige ved siden af ham. Larm for den. Og lad den så være i fred.|Il y a une campanule juste à côté de lui. Fais du bruit pour elle. Et ensuite, laisse-la tranquille.
+Slå ikke på den. Løb rundt om den! Og vær klar, for han er ikke den eneste, der vågner.|Ne la frappe pas. Cours autour ! Et tiens-toi sur tes gardes, car il ne sera pas le seul à se réveiller.
+Så råber jeg lidt videre. Jeg har hele natten.|Alors je vais crier encore un peu. J'ai toute la nuit.
+Har du fældet den? Så kommer der en ny. De gror som ukrudt.|Tu l'as abattue ? Il en viendra une autre. Ça pousse comme du chiendent.
+Hvad sagde hun? Nej, sig det ikke, så græder jeg. Tag den her. Gunder har sovet på den i to år, så den er varm.|Qu'est-ce qu'elle a dit ? Non, ne le dis pas, sinon je pleure. Prends ça. Gunder a dormi dessus pendant deux ans, alors c'est chaud.
+Lad klokken ved Gunder slå det fjerde slag|Laisse la campanule près de Gunder sonner le quatrième coup
+Klokken er faldet, og Gunder snorker videre. Der gror allerede en ny op ved siden af ham.|La campanule est tombée, et Gunder ronfle toujours. Une nouvelle pousse déjà à côté de lui.
+Gunder sætter sig op. "Er det min vagt?" siger han. Så lytter han til klokken. "Den går for langsomt."|Gunder se redresse. « C'est mon quart ? » dit-il. Puis il écoute la cloche. « Elle retarde. »
+Fortæl Magda, at hendes far er vågen|Dis à Magda que son père est réveillé
+Er far vågen? Er du sikker? Du må ikke sige det, hvis du bare tror det.|Mon père est réveillé ? C'est bien vrai ? Ne le dis pas si tu le crois seulement.
+Så står han for enden af trappen i morgen og siger, at jeg har pudset glasset forkert. Det har jeg glædet mig til i to år.|Alors demain, il sera au pied de l'escalier et dira que j'ai mal poli le verre. Il y a deux ans que j'attends ça avec impatience.
+Han spurgte, om det var hans vagt|Il a demandé si c'était son quart
+Solvej|Solvej
+Vil du se mine planter? Man kan ikke se dem endnu.|Tu veux voir mes plantes ? On ne les voit pas encore.
+Jeg kan godt være stille. Jeg har været det én gang.|Je sais me taire. Je l'ai fait une fois.
+Der kom en gulerod! Den smagte af jord og gulerod.|Il est venu une carotte ! Elle avait un goût de terre et de carotte.
+Den ene var ikke en gulerod. Den vinkede. Den har jeg sat i en potte for sig selv.|L'une d'elles n'était pas une carotte. Elle a fait coucou. Je l'ai mise dans un pot à elle toute seule.
+Jeg har plantet tre til. Kommer du og står stille i morgen?|J'en ai planté trois autres. Tu viens rester immobile demain ?
+Tre almindelige frø|Trois graines ordinaires
+Jeg har plantet tre frø oppefra! Helt almindelige, uden lys i. Men de vil ikke op, når nogen larmer, og jeg larmer hele tiden. Mor siger, at jeg også larmer, når jeg sover.|J'ai planté trois graines d'en haut ! Tout à fait ordinaires, sans lumière dedans. Mais elles ne veulent pas sortir quand on fait du bruit, et moi, je fais du bruit tout le temps. Maman dit que j'en fais aussi quand je dors.
+Kan du stå stille? Helt, helt stille? Du skal stå ved dem, til de tør.|Tu sais rester immobile ? Complètement, complètement immobile ? Tu dois rester près d'elles jusqu'à ce qu'elles osent.
+Der gror en klokke tæt på hver af dem. Dem må du ikke vække!|Une campanule pousse tout près de chacune. Celles-là, il ne faut pas les réveiller !
+Du må heller ikke klø dig på næsen. Det har jeg prøvet.|Il ne faut pas te gratter le nez non plus. J'ai essayé.
+Så spørger jeg en sten. De er gode til det.|Alors je demanderai à une pierre. Elles sont douées pour ça.
+Har du stået stille? Også med fødderne?|Tu n'as pas bougé ? Même pas les pieds ?
+De kom op! Alle tre! Jeg så det, og jeg skreg kun lidt. Du må få den her. Jeg fandt den, da jeg gravede efter orme.|Elles sont sorties ! Toutes les trois ! Je l'ai vu, et j'ai crié juste un peu. Tu peux prendre ça. Je l'ai trouvé en cherchant des vers de terre.
+Stå stille ved spirerne, til de kommer op|Reste immobile près des pousses jusqu'à ce qu'elles sortent
+Den gemmer sig|Elle se cache
+En grøn spids. Den ser sig om og bliver oppe.|Une pointe verte. Elle regarde autour d'elle et reste dehors.
+Den næste skubber en sten til side, helt forsigtigt.|La suivante pousse un caillou de côté, tout doucement.
+Den sidste kommer op og læner sig mod dit ben.|La dernière sort et s'appuie contre ta jambe.`};

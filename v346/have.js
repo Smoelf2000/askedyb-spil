@@ -80,7 +80,7 @@ if(window.VERDEN3D)VERDEN3D.SAET.bedet={g:'jord',j:'skov',m:'mur',mos:.9,mosC:[.
   if(FOES.lods)LAAS.have={k:'lods',som:'have',t:['Vejen er et hul fuldt af hav','Vandet løber væk, når Lodsen er faldet']}}
 Object.assign(STREJF.land,{have:{gaar:['hv_kryb','hv_aand'],par:['hv_kryb','hv_kryb'],ved:/^(hv_svamp|hv_trae)$/,rejs:1}});
 NEDFORM.have={bedet:'ned_rod',lygtekaelder:'ned_stub',hule:'ned_stub'};
-if(typeof KORTV!=='undefined'){KORTV.sted.have=[1255,800];KORTV.klar.have=165}
+if(typeof KORTV!=='undefined'){KORTV.sted.have=[1258,842];KORTV.klar.have=165}
 GAVELYS.have={reg:2};
 Object.assign(SJAELDNE,{hv_dronning:{n:'Dugdronningen',k:'hv_kryb',mods:['mangfold','sej'],sc:1.7,farve:[.6,.9,1.3,.8],omr:['have','bedet'],ord:'Alle dugkryb i haven er hendes børn. Hun kender dem ikke fra hinanden.'}});
 if(typeof HLAND!=='undefined')HLAND.have={boss:'natsvaermer',hus:['hus_b'],ord:'Haven sover stadig. Men nu er det kun planterne.',folk:[]};
@@ -88,6 +88,8 @@ PORTE.have={lv:36,k:'d_fader',sted:'Haven, som ingen passer',theme:'bedet',mix:[
 hvBoss();hvHistorie();
 }
 del2Med(hvInd);
+/* når Lodsen falder, løber vandet væk, og vejen ned til haven er åben. De gamle lande åbnes på samme måde i game.js */
+HOOK.push((t,e)=>{if(t==='kill'&&e.k==='lods'&&del2()&&!(H.open.have>0))H.open.have=1});
 /* vejen fra nabolandet i tegningens mål: hvor porten står, hvilken vej man kommer ud af den, og stien hen til den */
 const HVVEJ={vragkyst:{sted:[618,304],ind:[-.7,-.7],vej:[[598,262],[618,304]]},vidde:{sted:[140,322],ind:[0,-1],vej:[[140,272],[140,322]]}};
 
@@ -107,6 +109,7 @@ const strike0=strike;strike=function(e,g,d){const h=hvArt(e);if(h==='stoev'){hvP
 const hitFoe0=hitFoe;hitFoe=function(e,...a){const h=hitFoe0(e,...a);if(hvArt(e)==='klokke'&&e.hp>0){e.vk=Math.min(1,(e.vk||0)+.5);e.kx=e.ky=0}if(hvArt(e)==='vand'&&!e.krukke&&e.hp<e.max*HVX.vand.krukke)hvKrukke(e);return h}}
 
 function hvKlokke(e,dt,think0){const K=HVX.klokke,p=G.p,laas=e.passive;e.kx=e.ky=0;e.passive=1;try{think0(e,dt)}finally{e.passive=laas}
+  if(e.falden>0&&!laas){e.syng=-1;udvKraft(e,dt,99);return}   // en Genfødt klokke rejser sig igen. Uden den her linje lå den med ét liv og kunne aldrig dø
   if(e.hp<=0||e.born>0||laas||p.dead)return;if(e.frz>0||e.stun>0||e.stag>0){if(e.syng>=0){e.syng=-1;e.vk=.4;e.igen=1.5;say(e,'Tavs!','#8ff0e0',20,2.4)}return}
   const d=dist(e,p),r=G.hvL||0,larm=d<r;e.vk=clamp((e.vk||0)+(larm?dt/K.op*(1.25-.6*d/r):-dt*K.ned),0,1);e.igen=Math.max(0,(e.igen||0)-dt);
   if(e.syng>=0){const s=e.syng;e.syng+=dt;K.slag.forEach((t,i)=>{if(s<=t&&e.syng>t)hvSlag(e,i)});if(e.syng>K.slag[3]+.1){e.syng=-1;e.igen=K.igen;e.vk=.2}return}

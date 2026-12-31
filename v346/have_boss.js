@@ -6,7 +6,7 @@ const HVB={slag:{naer:3.1,fjern:8,v:1,sidst:2.1,ly:1.35,skade:.85,alt:1.7},hvem:
   kande:{n:4,r:4.6,vaern:.22,aaben:6,igen:15,rod:{n:3,b:.55,r:9,v:.95,skade:.9}}};
 const hvSaerInd=(b,k,n,raad)=>{SAERSLAG[b]={k,n,raad};RAAD[k]=raad;BOSS[b].faser=BOSS[b].faser.map((f,i)=>i?{...f,t:medSaer(f.t,k,i)}:f)};
 function hvBoss(){
-nyHerre('natsvaermer',{over:'lytter',tal:{hv:'natsvaermer',n:'Natsværmeren',sc:.02,ansigt:'natsvaermer',kalder:'hv_stoev',hp:4700,dmg:23,spd:2.4,r:.95,reach:2.6,xp:860,fc:HVX.c,lc:HVX.lc,hex:'#7ff5e4',gore:['#8ff0e0','#22304a']},roest:'stemme',
+nyHerre('natsvaermer',{over:'lytter',tal:{hv:'natsvaermer',n:'Natsværmeren',sc:.02,ansigt:'natsvaermer',kalder:'hv_stoev',hp:4700,dmg:23,spd:2.4,r:.95,reach:2.6,xp:860,fc:HVX.c,lc:HVX.lc,hex:'#7ff5e4',gore:['#8ff0e0','#22304a']},roest:'munk',
   faser:[{ned:1,t:['hv_hvem','vifte','storm','hv_stoevfald'],cd:1},{ned:.5,t:['hv_stoevfald','storm2','grave','hv_hvem','vifte'],cd:.82,sig:'Gør det ondt? Er det snart forbi?'},{ned:.24,t:['hv_hvem','storm2','straaler2','hv_stoevfald','grave'],cd:.66,sig:'Hvor mange senge? Hvor mange senge? Hvor mange senge?'}],
   start:'Hvem er du? Hvem er du? Hvem er du?',
   bog:['Den henter spørgsmålene ud af munden på dem, der sover. Den har aldrig selv haft et.','Når den slår tre slag og ét, så løb ind i lyset, før det fjerde.']});
@@ -14,7 +14,7 @@ nyHerre('hv_kande',{over:'hald',tal:{hv:'kande',n:'Den Ældste Kande',sc:.02,ans
   faser:[{ned:1,t:['hv_rodslag','malstroem','vifte','grave'],cd:1.1},{ned:.5,t:['klokke2','hv_rodslag','malstroem','grave','vifte'],cd:.85,sig:'Den bøjer sig og suger. Alt, der lyser, læner sig ind mod den.'}],
   bog:['Den slugte sin første lygte, før der var nogen, der tændte dem. Den er stadig sulten.','Sluk dens lygter én ad gangen. I mørke tør den ikke lukke låget.']});
 Object.assign(PPL,{natsvaermer:{n:'Natsværmeren',look:'lytter'},hv_kande:{n:'Den Ældste Kande',look:'golem'}});
-Object.assign(BOSSORD,{natsvaermer:['Børnene sover igen. De snorker bare.','Du har støv på skuldrene. Det glimter.','Jeg drømte om ingenting i nat. Det var dejligt.'],hv_kande:['Alle lygterne i lejren brænder klarere i aften. Er det dig?','En plante, der spiser lys. Og jeg, der troede, at jeg havde set det hele.']});
+Object.assign(BOSSORD,{natsvaermer:['Børnene sover igen. De snorker bare.','Du har støv på skuldrene. Det glimter.','Jeg drømte om ingenting i nat. Det var dejligt.'],hv_kande:['Alle lygterne i lejren brænder klarere i aften. Er det dig?','En plante, der spiser lys. Jeg troede ellers, jeg havde set det hele.']});
 Object.assign(TRAEK,{
   hv_hvem:{v:HVB.hvem.v,klip:'rain',start(e,g){varsl(e,{x:g.x,y:g.y,r:HVB.hvem.r,skade:HVB.hvem.skade});say(e,'Hvem er du?','#bffff4',26,3.6)},
     slut(e){const K=HVB.hvem;SFX.bolt();for(let i=1;i<K.n;i++)snart(e,(i-1)*saerTid(K.igen),()=>{const p=G.p,v=saerTid(K.v);if(p.dead)return;say(e,'Hvem er du?','#bffff4',26,3.6);varsl(e,{x:p.x+rnd(-.4,.4),y:p.y+rnd(-.4,.4),r:K.r,skade:K.skade,l:v});snart(e,v,()=>SFX.bolt())});e.cd=1.9},aaben:.9},

@@ -32,6 +32,24 @@ const d2Kap=()=>STORY.filter(q=>q.akt>3);
 /* en almindelig helt eller en anden testhelt må aldrig gå rundt, mens listerne er fyldt */
 const goD2=go;go=function(...a){if(D2.gem&&!(H&&H.del2))del2Fra();return goD2(...a)};
 
+/* Heltene i del 2 skal have det næsten lige svært. D2HELT[grad][klasse]: skade er det, helten tager, og liv er fjendernes, begge ganget på, og kun i del 2's egne steder. En klasse, der ikke står der, får 1.
+   Del 1 har sine egne tal (helt i GRAD, grad.js) og ændres ikke her. Målt med tools/del2spil.js, 12 ture pr. helt på Bone: 1,5 til 3,3 døde og 34 til 50 minutter for alle syv (før 1 til 22). På Iron og Blood var de allerede tæt på hinanden.
+   Mål altid med mindst 12 ture: den samme helt går fra 0 til 17 */
+const D2HELT={iron:{},blood:{},bone:{knight:{skade:.8,liv:.72},harpun:{skade:.74,liv:.72},binder:{skade:.62,liv:.65},witch:{skade:.9}}};
+const d2Lige=()=>{if(!d2Sted())return null;const g=D2HELT[H.grad||'blood'];return g&&g[H.cls]||null};
+/* så stor en del af heltens liv ét slag højst tager i del 2. De tunge fjender slår så hårdt dér, at næsten hvert slag ramte loftet, og så hjælper hverken rustning eller tallene i D2HELT den, der kæmper tæt på */
+const D2LOFT={bone:.34},loftD2=window.slagLoft;window.slagLoft=()=>Math.min(loftD2(),d2Sted()&&D2LOFT[H.grad]||1);
+const foeD2=foe;foe=(k,x,y,o)=>{const e=foeD2(k,x,y,o),q=d2Lige();if(q&&q.liv)e.hp=e.max=e.max*q.liv;return e};
+/* Nåden i del 2: vejen til Flåden går over kysten, så den, der falder skiftevis de to steder, fik aldrig den hjælp, grad.js giver, når man falder flere gange samme sted. Her tæller faldene derfor i hele kapitlet.
+   Fra det andet fald slår fjenderne D2NAADE.trin mildere for hvert, dog højst D2NAADE.max. Det nulstilles, når kapitlet er klaret. Den største af de to hjælper gælder, aldrig begge */
+const D2NAADE={trin:.06,max:.5},d2Sted=()=>!!(H&&H.del2&&D2.gem&&G&&AREAS[G.area]&&AREAS[G.area].akt>3);
+HOOK.push(t=>{if(t!=='die'||!d2Sted())return;const k=(mainQ()||{}).id||'',q=H.d2n;H.d2n={k,n:q&&q.k===k?q.n+1:1}});
+const d2Naade=()=>{const q=H.d2n;return q&&q.k===((mainQ()||{}).id||'')?Math.min(1,(1-Math.min(D2NAADE.max,D2NAADE.trin*(q.n-1)))/naade()):1};
+const hurtD2=hurt;hurt=function(d,...a){if(!d2Sted())return hurtD2(d,...a);const q=d2Lige();return hurtD2(d*d2Naade()*(q&&q.skade||1),...a)};
+
+/* skjoldet om en udvalgt kommer igen hvert syvende sekund med over en fjerdedel af dens liv. I del 2 er de så store, at en helt med et svagt våben aldrig nåede igennem. Her er hvert nyt skjold halvt så stort som det sidste */
+HOOK.push(t=>{if(t==='tick'&&d2Sted())for(const e of G.foes)if(e.bobM){if(e.bobbel>0)e.d2Bob=0;else if(!e.d2Bob){e.d2Bob=1;e.bobM*=.5}}});
+
 /* Svaret: det, der blev kaldt ad, og som nu svarer. Det taler altid sandt, og det siger aldrig det hele. Det har ingen krop, så billedet er en lånt skikkelse i koldt grønt */
 del2Med(()=>{PPL.svaret={n:'Svaret',look:'wraith',tint:[.12,.8,.62,.85]}});
 const svaret=(t,now=1)=>tale('Svaret','svaret',t,now);
@@ -48,8 +66,9 @@ if(typeof hopLevel==='function'){
     const V=vejeFor();if(V.length&&!H.vej)vejVaelg(V[0].id);
     const K=d2Kap(),i=o.kap?K.findIndex(q=>q.id===o.kap):K.length;H.ch={m4:'fred'};H.boss=H.boss||{};
     for(const[k,v]of D2V())H.ch[k]=v.o[D2.valg[k]][1];H.end=H.ch.m9;H.boss.lytter=1;
-    K.forEach((q,j)=>{if(j<i){H.q[q.id]={s:3,n:0};if(q.type==='boss')H.boss[q.k]=1;if(q.valg)H.ch[q.id]=q.valg.o[0][1]}else delete H.q[q.id]});
+    K.forEach((q,j)=>{if(j<i&&LAND[q.a])(H.sted=H.sted||{})[q.a]=1;if(j<i){H.q[q.id]={s:3,n:0};if(q.type==='boss')H.boss[q.k]=1;if(q.valg)H.ch[q.id]=q.valg.o[0][1]}else delete H.q[q.id]});
     for(const a in AREAS)if(AREAS[a].akt>3)delete H.open[a];for(const q of K.slice(0,i+1))if(q.a&&q.a!=='camp')H.open[q.a]=Math.max(H.open[q.a]||0,(q.f||0)+1);if(o.a!=='camp')H.open[o.a]=Math.max(H.open[o.a]||0,o.f+1);
+    for(const a in LAAS)if(H.boss[LAAS[a].k])H.open[a]=Math.max(H.open[a]||0,1);   // en fældet boss har også åbnet vejen videre
     if(o.foer)o.foer(H);tales=[];telling();calc();G.p=null;G.mode='load';if(LAND[o.a])ankom=o.ankom||'sten';go(o.a,o.f);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();startMain();goal();marks();if(o.efter)o.efter(H);toast('Du spiller med en testhelt','Den bliver ikke gemt','#ffb84d')};
   const vindue=()=>{show('way');const c=D2.cls||H.cls,A=[...new Set(D2.start.map(o=>o.akt))].sort();
     $('way').innerHTML=`<div class="panel big">${head('Test: del 2')}<div class="dif" role="group" aria-label="Helt">${helte().map(k=>`<button data-d2cls="${k}" class="${k===c?'on':''}">${CLS[k].n}</button>`).join('')}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Fortsættelsen af historien, akt for akt. Figurerne er lånt, og stemmerne mangler endnu. Du spiller med en testhelt, og intet bliver gemt.</p>
