@@ -1,0 +1,67 @@
+/* DREADKNELL: bosserne husker helten. Første gang siger en boss sin egen linje (start i BOSS og KAEMPER). Møder man den igen, siger den noget nyt:
+   tab: den slog helten sidst. sejr: helten slog den sidst, og nu er den tilbage. Linjerne kommer på skift, så man aldrig får den samme to gange i træk.
+   H.gensyn[boss] husker det: u er, hvordan det gik sidst, tab og sejr er, hvor mange linjer der er sagt. En helt fra før dette har ingen H.gensyn, og så tæller H.boss (hvor tit bossen er fældet).
+   Kun åbningslinjen skifter; det, bossen siger midt i kampen, er som altid. Et fald tæller kun, når bossen var vågen. En boss uden linjer her siger det samme hver gang.
+   En ny boss skal have mindst to linjer af hver slags og en oversættelse i alle fem sprogfiler. Linjer til bosser, der kun findes i webudgaven, står i deres egne filer. De er kun tekst, til de er indtalt. Prøves i tools/t-gensyn.js. */
+const GENSYN={
+  boss:{tab:['Klokken kaldte dig tilbage. Den kalder altid to gange.','Du faldt på mit gulv. Stenene husker din vægt.','Igen? Brødrene har allerede redt et leje til dig.'],
+    sejr:['Du lukkede mine øjne. Klokken åbnede dem igen.','Jeg har været død. Der var stille. Giv mig det igen.']},
+  demon:{tab:['Tilbage på ambolten. Godt. Jeg var ikke færdig med at hamre.','Jeg har lige fejet din aske op. Nu skal jeg til det igen.','Blødt jern kommer altid igen. Det lærer bare aldrig noget.'],
+    sejr:['Du slukkede mig. Men gløder kan man altid puste liv i.','Du slog mig i stykker. Hvem tror du er bedst til at smede ting sammen?']},
+  stemme:{tab:['Du kom tilbage. Du tror, det var din egen idé.','Dit hjerte tav næsten sidst. Jeg lyttede.','Hvor mange gange vil du dø for at høre mig?'],
+    sejr:['Troede du, der blev stille? Det var bare mig, der trak vejret.','Du gjorde mig tavs. Så talte du selv, og jeg lånte din stemme.']},
+  ysra:{tab:['Havet gav dig tilbage. Det plejer at beholde, hvad det får.','Du har stadig vand i lungerne. Jeg kan høre det.','Sig dit navn denne gang. Sidst nåede jeg kun at høre bobler.'],
+    sejr:['Du tog min krone. Tidevandet lagde den på mit hoved igen.','Jeg lå så stille på bunden. Så hørte jeg dine skridt.']},
+  lytter:{tab:['"Der er du igen. Pladsen er stadig varm."','"Du holdt op med at trække vejret. Jeg talte sekunderne."','"Jeg hørte dig falde. Jeg hører det stadig."'],
+    sejr:['"Den stilhed, du gav mig, var ikke tom."','"Jeg har lært dine skridt udenad."']},
+  moder:{tab:['Den kan lugte, at du er kommet igen. Æggene begynder at rokke.','Den slikker på gulvet dér, hvor du faldt.'],
+    sejr:['Et nyt kuld er klækket. Ungerne ved godt, hvem du er.','Den går i en bue om dig. Den har lært noget.']},
+  hald:{tab:['Jeg gav dig en grav ved siden af min. Du gik bare fra den.','Knæl denne gang. Det er kortere vej ned.'],
+    sejr:['Du lagde mig ned. Jeg har aldrig kunnet ligge stille.','Låget igen! Får en konge da aldrig ro?']},
+  skygge:{tab:['Du døde. Jeg blev stående. Hvem af os er så skyggen?','Jeg har øvet mig på dit fald. Vis mig det igen.'],
+    sejr:['Så længe du står i lyset, står jeg her.','Du slog dig selv ihjel. Mærkede du det slet ikke?']},
+  kolos:{tab:['Du faldt. Jeg bærer også dig, hvis jeg skal.','Jeg ville ikke ramme dig. Klokken er så tung.'],
+    sejr:['Jeg fik den sat. Så begyndte den at ringe igen.','Mine skuldre husker vægten. De rejste mig op.']},
+  rod:{tab:['Dit blod løb ned til den. Den har sovet lettere siden.','Den kender din varme nu. Den var vågen, før du kom.'],
+    sejr:['Du fældede den. Stubben skød igen.','Rødder glemmer ikke. De vokser bare udenom.']},
+  slagge:{tab:['Der sidder stadig lidt af dig på min hånd. Det er størknet.','Er du ikke kølet af endnu? Det er jeg heller ikke.'],
+    sejr:['Jeg var kold. Det var rart. Hvem tændte op under mig?','Du knuste mig. Stykkerne flød bare sammen igen.']},
+  skipper:{tab:['Du gik over bord sidst. Billetten gælder ikke til hjemturen.','Jeg har skrevet dig i bogen. Endnu en tur, og stadig ingen mønt.'],
+    sejr:['Du sænkede mig. Det har havet også prøvet.','Et skib uden hav kan ikke gå ned. Det kan kaptajnen heller ikke.']},
+  urulv:{tab:['Den slikker sig om munden. Den husker, hvordan du smager.','Den har ikke travlt. Den ved, hvordan det gik sidst.'],
+    sejr:['Den bærer et ar, hvor du ramte. Den viser det frem.','Den knurrede, før du var inde. Den kender dine skridt.']},
+  solkonge:{tab:['Solen gik ned over dig. Hvem gav dig lov til at stå op igen?','Sandet havde allerede skjult dit navn.'],
+    sejr:['Solen går ned hver aften. Og hver morgen står jeg op.','Du skylder mig en død. Jeg tager told af alt.']},
+  rodkonge:{tab:['Der gror noget nu, hvor du faldt.','Kommer du efter dit blod? Det har skoven drukket.'],
+    sejr:['Du huggede mig om. Jeg talte ringene, mens jeg ventede.','Træer falder. Skoven bliver stående.']},
+  krofatter:{tab:['En stamgæst! Jeg har ikke engang nået at tørre din plads af.','Du gik uden at betale sidst. Nå nej. Du blev båret ud.'],
+    sejr:['Du smed værten ud af hans egen kro! Det koster en omgang.','Jeg sagde jo, at vi aldrig lukker.']},
+  stenklang:{tab:['Du gik i stykker i den forkerte toneart. Vi tager den forfra.','Jeg har gemt lyden af dig. Den mangler en slutning.'],
+    sejr:['Du knuste mig. Nu synger hvert skår for sig selv.','Et ekko kommer altid tilbage.']},
+  borgmester:{tab:['Referatet fra sidst: Den fremmede døde. Er der indvendinger?','Du er på dagsordenen igen. Sagen er hurtig at behandle.'],
+    sejr:['Jeg er genvalgt. Der var ingen andre, der stillede op.','Én stemte for min død. Vi tæller om.']},
+  d_ulrik:{tab:['Du fik lov at dø. Hvorfor kom du tilbage?','Klokken slog for dig sidst. Hørte du det?'],
+    sejr:['Du gav mig ro. Så ringede de igen.','Det var næsten forbi. Næsten er det værste ord, jeg kender.']},
+  d_fader:{tab:['Jeg drak, hvad du spildte. Har du mere med?','Du blev til jord et øjeblik. Det klædte dig.'],
+    sejr:['Du skar stammen over. Roden mærkede ingenting.','Du lagde mig i jorden. Hvor troede du, jeg kom fra?']},
+  d_kok:{tab:['Dér er det, der manglede! Det løb bare fra gryden.','Du var for sej sidst. Du skal koge længere.'],
+    sejr:['Du væltede min gryde! Nu må jeg begynde forfra!','Jeg faldt selv i suppen. Der manglede salt.']},
+  d_haengt:{tab:['Er du her igen? Rebet er langt nok til to.','Du faldt helt til jorden. Du er heldig.'],
+    sejr:['Du skar mig ned. Nogen bandt knuden igen.','Jeg rørte jorden et øjeblik. Den var blød.']},
+  d_sol:{tab:['Dit lys gik ud sidst. Det blev ikke engang mørkere.','Du brænder igen. Det går over.'],
+    sejr:['Man kan ikke slukke en sol, der allerede er gået ud.','Du bar lys herned sidst. Jeg spiste det.']},
+  d_hammer:{tab:['Du knækkede sidst. Så må vi hamre dig en gang til.','Samme jern, samme revne. Jeg ved, hvor jeg skal slå.'],
+    sejr:['Godt slag, det sidste. Jeg har rettet bulen ud.','En god hammer overlever sin smed. Jeg er begge dele.']},
+  d_soester:{tab:['Du holdt op med at kæmpe imod vandet. Det var smukt.','Der er plads til dig hernede. Det sagde jeg også sidst.'],
+    sejr:['Du lod mig drive op til lyset. Havet hentede mig hjem.','Jeg er druknet før. Man vænner sig til det.']},
+  d_vagt:{tab:['Du var her for lidt siden. Klokken var også tolv dengang.','Jeg har skrevet dig i vagtbogen. Fundet død klokken tolv.'],
+    sejr:['Min vagt var slut. Så blev klokken tolv igen.','Jeg faldt på min post. Ingen kom for at afløse mig.']},
+  d_is:{tab:['Jeg gemte dig så fint i isen. Hvem lukkede dig ud?','Du rystede så smukt sidst.'],
+    sejr:['Du smeltede mig. Det blev vinter igen.','Din varme sidder i mig endnu. Tag den tilbage.']},
+  d_tone:{tab:['Du skreg en ren tone sidst. Jeg har ledt efter den siden.','Et vers til? Det ender ligesom det forrige.'],
+    sejr:['Du knuste noget, der var knust i forvejen.','Du glemte et skår. Det var nok.']}};
+/* det, bossen siger, når den ser helten. t er linjen fra første møde */
+function gensynOrd(e,t){const L=GENSYN[e.k];if(!L||!H||H.laan||G.area==='bane')return t;const M=H.gensyn&&H.gensyn[e.k],u=M?M.u:(H.boss||{})[e.k]?'sejr':'';if(!u)return t;
+  const m=M||((H.gensyn=H.gensyn||{})[e.k]={u}),n=m[u]||0;m[u]=n+1;return L[u][n%L[u].length]}
+const gensynHusk=(k,u)=>{if(H&&!H.laan&&G.area!=='bane')((H.gensyn=H.gensyn||{})[k]=H.gensyn[k]||{}).u=u};
+HOOK.push((t,d)=>{if(t==='die'){const b=G.boss;if(b&&b.boss&&b.awake&&b.hp>0)gensynHusk(b.k,'tab')}else if(t==='boss'&&d)gensynHusk(d.k,'sejr')});
