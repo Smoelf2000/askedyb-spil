@@ -5944,6 +5944,7 @@ Hurtigt »|Rápido »
 Stemmerne er på engelsk.|As vozes estão em inglês.
 Sproget kunne ikke hentes|Não foi possível carregar o idioma
 Prøv igen med net|Tente de novo com conexão
+Privatlivspolitik|Política de privacidade
 Meld en fejl i teksten|Avisar de um erro no texto
 Der står|Está escrito
 Der burde stå|Deveria estar escrito
@@ -6437,6 +6438,12 @@ Tidevandet|A maré
 Vandet kommer|A água está vindo
 Hold dig væk fra de røde render. Skibene løfter sig, mens det er her|Fique longe dos canais vermelhos. Os navios se erguem enquanto ela está aqui
 Sidder fast|Está agarrado
+Skallen flyder væk!|A casca saiu boiando!
+Vandet er gået|A água se foi
+Det glimter på bunden. Skynd dig, før det synker ned|Algo brilha no fundo. Corra, antes que afunde
+I søvne!|Dormindo!
+Haven viser vej|O jardim mostra o caminho
+Stå helt stille, så lyser jorden mod noget, du ikke har fundet|Não se mexa, e o chão se ilumina rumo a algo que você ainda não achou
 Skallen er af!|A casca caiu!
 Lodsen|A Prática
 Du er kommet uden skib. Det er der ikke mange, der gør.|Você veio sem navio. Poucos fazem isso.
@@ -6804,4 +6811,184 @@ Træd et skridt tilbage. Nej, to.|Dê um passo para trás. Não, dois.
 Hver eneste plante her står i mine bøger. Som gift.|Cada planta daqui está nos meus livros. Como veneno.
 Den svarede også mig. Den er meget præcis. Det er det værste ved den.|Ela também me respondeu. É muito precisa. Isso é o pior dela.
 Test: Alkymisten|Teste: o Alquimista
-Den anden helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Prøv at kaste ild på olie og på gift, og frost på gift. Du spiller med en testhelt, og intet bliver gemt.|O segundo herói da parte 2. A figura é emprestada até a verdadeira ficar pronta. Tente lançar fogo no óleo e no veneno, e gelo no veneno. Você joga com um herói de teste, e nada é salvo.`};
+Den anden helt til del 2. Figuren er lånt, til den rigtige bliver lavet. Prøv at kaste ild på olie og på gift, og frost på gift. Du spiller med en testhelt, og intet bliver gemt.|O segundo herói da parte 2. A figura é emprestada até a verdadeira ficar pronta. Tente lançar fogo no óleo e no veneno, e gelo no veneno. Você joga com um herói de teste, e nada é salvo.
+Skibet letter snart|O navio já vai se erguer
+Gå ind under det, når vandet er kommet|Entre debaixo dele quando a água chegar
+Sandet er tørt|A areia está seca
+Muslingerne har lukket sig. Vandet kommer igen|Os mexilhões se fecharam. A água vai voltar
+Vandet er på vej|A água está vindo
+Bliv på bredden, til det er gået igen|Fique na margem até ela ir embora
+Muslingerne er åbne|Os mexilhões estão abertos
+Skynd dig, før sandet er tørt|Corra, antes que a areia seque
+Fra Haabet|Do Esperança
+Hun sover|Ela está dormindo
+Hun hører dig|Ela ouve você
+Stå stille, til hun går videre|Não se mexa até ela seguir em frente
+En spire|Um broto
+Stå helt stille ved den, til den tør komme op|Fique ao lado dele sem se mexer até ele ter coragem de sair
+Mand fra Haabet|Homem do Esperança
+Ragna|Ragna
+Ingeborg|Ingeborg
+Kan du høre dem knage? De ligger ikke godt.|Está ouvindo como eles rangem? Não estão bem deitados.
+Et skib skal have vand under sig. Ellers glemmer det, hvad det er.|Um navio precisa de água embaixo. Senão ele esquece o que é.
+Jeg har mønterne i lommen. De er stadig våde. Det bliver de nok ved med.|Estou com as moedas no bolso. Ainda estão molhadas. Acho que vão ficar assim.
+Så du, hvor let det løftede sig? Femogtyve ton eg. Jeg byggede det godt.|Viu como ele se ergueu fácil? Vinte e cinco toneladas de carvalho. Eu o construí bem.
+Jeg tegner et nyt skib. Det skal have et bord, man kan spise ved, og ingen mønt.|Estou desenhando um navio novo. Vai ter uma mesa onde dá para comer, e nenhuma moeda.
+Mønten under kølen|A Moeda sob a Quilha
+Jeg byggede de to skibe, der spærrer genvejene. Under kølen på hvert af dem slog jeg en sølvmønt fast, så de altid ville komme hjem.|Fui eu que construí os dois navios que fecham os atalhos. Debaixo da quilha de cada um prendi uma moeda de prata, para que sempre voltassem para casa.
+De kom hertil i stedet, og jeg tror, det er mønterne, der holder på dem.|Eles vieram parar aqui, e acho que são as moedas que os seguram.
+Hver gang havet kommer, letter de et øjeblik. Så kan man nå ind under. Jeg er for gammel til at løbe. Er du?|Toda vez que o mar chega, eles se erguem por um momento. Aí dá para passar por baixo. Estou velha demais para correr. E você?
+Vent på de tre slag og det ene. Når skibet letter, løber du. Når det synker igen, skal du være ude.|Espere as três batidas e mais uma. Quando o navio se erguer, corra. Quando ele descer de novo, você tem que estar fora.
+Klogt. Jeg ville heller ikke kravle ind under noget, jeg selv har bygget.|Sábia decisão. Eu também não rastejaria debaixo de nada que eu mesma construí.
+Lyt efter klokken. Skibet letter, når vandet kommer, og ikke et øjeblik før.|Escute o sino. O navio se ergue quando a água chega, e nem um instante antes.
+To mønter. Den ene har min fars tandmærker, for han stolede aldrig på sølv. Tag den her. Den sad på roret af det første skib, jeg byggede. Det kom altid hjem.|Duas moedas. Uma tem as marcas dos dentes do meu pai, porque ele nunca confiou em prata. Leve isto. Ficava no leme do primeiro navio que construí. Aquele sempre voltou para casa.
+En sølvmønt|Uma moeda de prata
+Hent sølvmønterne under de to skibe, mens havet løfter dem|Pegue as moedas de prata debaixo dos dois navios enquanto o mar os ergue
+Mønten sidder løst. Den falder ned i din hånd, som om den har ventet.|A moeda está solta. Ela cai na sua mão como se estivesse esperando.
+Den anden mønt er varm. Over dig knager hele skibet, og så lyder det næsten som en sang.|A segunda moeda está morna. Acima de você o navio inteiro range, e então quase soa como uma canção.
+Nikolaj|Nikolaj
+Stå stille et øjeblik. Nej, gå bare. Den var alligevel tom.|Não se mexa um instante. Não, pode ir. Estava vazio mesmo.
+Muslingerne åbner sig, når havet lige er gået. Så lukker de igen og siger ikke mere den dag.|Os mexilhões se abrem quando o mar acaba de ir embora. Depois se fecham e não dizem mais nada naquele dia.
+Hun græd. Så spurgte hun, hvorfor jeg lugtede af krabbe.|Ela chorou. Depois perguntou por que eu cheirava a caranguejo.
+Hun har den på, når hun fodrer hønsene. Jeg har aldrig set noget så fint.|Ela usa quando dá comida às galinhas. Nunca vi nada tão bonito.
+Fjorten år for sent|Catorze Anos de Atraso
+Da jeg friede, lovede jeg min kone en perlekæde. Det er fjorten år siden. Hun siger, at hun har glemt det. Det siger hun, hver gang vi ser en perlekæde.|Quando pedi minha esposa em casamento, prometi a ela um colar de pérolas. Faz catorze anos. Ela diz que esqueceu. Diz isso toda vez que vemos um colar de pérolas.
+Der ligger perler i renderne, lige når havet har trukket sig tilbage. Muslingerne står åbne, til sandet er tørt.|Há pérolas nos canais, logo que o mar recua. Os mexilhões ficam abertos até a areia secar.
+Mit knæ kan ikke løbe om kap med et hav. Kan dine?|Meus joelhos não conseguem apostar corrida com um mar. Os seus conseguem?
+Stil dig på bredden, og vent på vandet. Når det er gået, har du et kvart minut.|Fique na margem e espere a água. Quando ela for embora, você tem um quarto de minuto.
+Fjorten år er heller ikke så meget. Det siger hun også selv.|Catorze anos também não é tanto assim. Ela mesma diz isso.
+Var du i renden, før sandet tørrede? Det er hele hemmeligheden.|Você estava no canal antes de a areia secar? Esse é todo o segredo.
+Fem! Så er der også til låsen. Hun kommer til at sige, at det ikke var nødvendigt. Og så kommer hun til at tage den på. Den her er fra mig. Den lå i en musling, der var alt for stor.|Cinco! Então dá também para o fecho. Ela vai dizer que não precisava. E depois vai colocar. Isto é da minha parte. Estava num mexilhão grande demais.
+En åben musling|Um mexilhão aberto
+Saml perler i renderne, lige når havet er gået|Junte pérolas nos canais logo depois que o mar for embora
+En musling så stor som en hånd. Perlen er lun, som om nogen lige har sluppet den.|Um mexilhão do tamanho de uma mão. A pérola está morna, como se alguém tivesse acabado de soltá-la.
+Karen|Karen
+Spørg mig ikke om noget. Jeg har fået nok af svar.|Não me pergunte nada. Já tive respostas demais.
+Man kan få lov at spørge om alt herude. Det er derfor, man skal lade være.|Aqui a gente pode perguntar sobre tudo. É por isso mesmo que não se deve.
+Tre køer og en båd. Han har også skrevet, hvem der skylder ham penge. Det er kun mig.|Três vacas e um barco. Ele também anotou quem deve dinheiro a ele. Só eu.
+Jeg spurgte aldrig, hvad der lå i kisten. Det var det eneste spørgsmål, jeg manglede.|Nunca perguntei o que havia no baú. Foi a única pergunta que faltou.
+Tre svar og tre kister|Três Respostas e Três Baús
+Jeg spurgte stemmen ude ved klokken, om min far havde efterladt mig noget. "Ja," sagde den.|Perguntei à voz, lá perto do sino, se meu pai tinha deixado alguma coisa para mim. “Sim”, ela disse.
+Det ligger i en kiste, og der er tre. Jeg spurgte, om der er et anker ved den rigtige. "Ja." Om der brænder en lygte ved den. "Nej." Om der er noget farligt i de andre. "Ikke for mig."|Está num baú, e são três. Perguntei se há uma âncora ao lado do certo. “Sim.” Se há uma lanterna acesa perto dele. “Não.” Se há algo perigoso nos outros. “Não para mim.”
+Så gik jeg. Vil du se efter?|Então fui embora. Você vai lá ver?
+Et anker og ingen lygte. Den lyver aldrig. Det er det, der er så trættende ved den.|Uma âncora e nenhuma lanterna. Ela nunca mente. É isso que cansa nela.
+Så lader vi den stå. Far har også ventet længe på mig.|Então deixamos ele lá. Meu pai também esperou muito por mim.
+Et anker ved kisten, og ingen lygte. Husk, at den mente begge dele.|Uma âncora ao lado do baú, e nenhuma lanterna. Lembre que ela quis dizer as duas coisas.
+En gældsbog! Han skyldte for tre køer og en båd. Den sagde, at han havde efterladt mig noget. Det passer jo! Men se, der var pakket noget ind i hans tørklæde. Tag det. Jeg beholder tørklædet.|Um livro de dívidas! Ele devia três vacas e um barco. A voz disse que ele tinha deixado alguma coisa para mim. E não é que é verdade? Mas olhe, havia algo embrulhado no lenço dele. Leve. Eu fico com o lenço.
+En gammel kiste|Um baú velho
+Find den rigtige af de tre kister ud fra svarene|Descubra pelas respostas qual dos três baús é o certo
+Et anker, og ingen lygte. Kisten er ikke låst. Indeni ligger en tyk bog og et tørklæde.|Uma âncora, e nenhuma lanterna. O baú não está trancado. Dentro há um livro grosso e um lenço.
+Både et anker og en lygte. Kisten er tom, men noget har ligget og ventet ved den.|Uma âncora e também uma lanterna. O baú está vazio, mas alguma coisa estava à espera ao lado dele.
+Her er kun lygten. Den er tændt af nogen, der gerne vil have besøg.|Aqui só há a lanterna. Foi acesa por alguém que gostaria de receber visitas.
+Magda|Magda
+Kom ind i lyset. Så kan jeg se, om du trækker vejret.|Venha para a luz. Assim vejo se você está respirando.
+Min far passede fyret. Nu er han gået ned i haven for at sove, siger mor. Han kan sove fra alt.|Meu pai cuidava do farol. Agora ele desceu para dormir no jardim, diz minha mãe. Nada tira o sono dele.
+Jeg tænder lygten hver aften. I går kom der én til. Han takkede og gik videre.|Acendo a lanterna toda noite. Ontem veio mais um. Ele agradeceu e seguiu em frente.
+Der er ingen, der går i ring dernede mere. Jeg har set på sporene.|Ninguém mais anda em círculos lá embaixo. Eu olhei as pegadas.
+De tre fra Haabet|Os Três do Esperança
+Tre mænd fra Haabet går rundt i ring derude. De leder efter land, og hver gang de ser et lys, følger de det. Det har altid været det forkerte.|Três homens do Esperança andam em círculos por lá. Eles procuram terra e, toda vez que veem uma luz, vão atrás dela. Sempre foi a errada.
+Tag min lygte. De går efter den, hvis du går, så de kan følge med. Før dem op til græsset.|Leve minha lanterna. Eles vão atrás dela se você andar no passo deles. Leve os três até a grama.
+Husk vandet. De er druknet én gang.|Cuidado com a água. Eles já se afogaram uma vez.
+Hold den højt. Og vend dig om en gang imellem. Det gør man, når man har nogen med.|Segure bem alto. E olhe para trás de vez em quando. É o que se faz quando se leva alguém junto.
+Så går jeg selv, når benene vil. Det har jeg sagt i en uge.|Então eu mesma vou, quando as pernas quiserem. Digo isso há uma semana.
+Står de stille, kan de ikke se lygten. Gå tilbage, så kommer de.|Se eles param, é porque não veem a lanterna. Volte um pouco, e eles vêm.
+Jeg så lyset hele vejen herfra. Tre mand bag det, og så ingen. Nu ved de, hvordan det er at komme hjem. Giv mig dit våben, så sliber jeg det. Det har jeg lært af at pudse glas.|Vi a luz daqui o caminho todo. Três homens atrás dela, e depois nenhum. Agora eles sabem como é voltar para casa. Me dê sua arma, que eu afio. Aprendi isso polindo vidro.
+Før de tre druknede op til græsset med lygten|Leve os três afogados até a grama com a lanterna
+Et lys. Et rigtigt lys.|Uma luz. Uma luz de verdade.
+Først er der sand, og så er der græs. Det sagde min mor altid.|Primeiro tem areia, e depois tem grama. Minha mãe sempre dizia.
+Hvor er lyset?|Cadê a luz?
+Den første tager støvlerne af. Så de to andre. De går ud i græsset, og ingen af dem vender sig om.|O primeiro tira as botas. Depois os outros dois. Eles entram na grama, e nenhum deles olha para trás.
+Knud|Knud
+Tal sagte. Hun sover. Hun går også, men hun sover.|Fale baixo. Ela está dormindo. Ela também anda, mas está dormindo.
+Min kone går i søvne. Jeg satte klokker på døren. Hun tog dem af og lagde dem pænt på bordet.|Minha esposa anda dormindo. Pus sininhos na porta. Ela os tirou e deixou arrumadinhos na mesa.
+Der står en margerit i en kop på bordet. Vi taler ikke om den. Vi vander den bare.|Tem uma margarida numa xícara em cima da mesa. Não falamos dela. Só regamos.
+Hun sover hele natten nu. Det er mig, der ligger vågen og hører på det.|Agora ela dorme a noite toda. Sou eu que fico acordado, escutando.
+Hvor Ragna går hen|Aonde Ragna Vai
+Hver aften står min kone op med lukkede øjne og går ind mellem planterne. Hun kommer hjem med jord under neglene og husker ingenting.|Toda noite minha esposa se levanta de olhos fechados e entra no meio das plantas. Volta com terra debaixo das unhas e não se lembra de nada.
+Jeg har prøvet at følge efter. Så træder jeg på en gren, og hun vågner og bliver så ked af det.|Já tentei ir atrás. Aí piso num galho, e ela acorda e fica tão triste.
+Du går mere stille end mig. Se, hvor hun går hen. Men væk hende ikke.|Você anda mais de leve do que eu. Veja aonde ela vai. Mas não a acorde.
+Hun går lige om lidt. Hold afstand, og løb ikke. Hun hører alt.|Ela já vai sair. Mantenha distância e não corra. Ela ouve tudo.
+Det er i orden. Hun plejer jo at komme hjem.|Tudo bem. Ela costuma voltar para casa.
+Er hun standset? Så stå helt stille, til hun går videre.|Ela parou? Então não se mexa nem um pouco até ela seguir em frente.
+Følg efter Ragna uden at vække hende|Siga Ragna sem acordá-la
+Hvem der?|Quem está aí?
+Ragna sætter sig på knæ. Mellem alt det, der lyser, står der en lille hvid margerit. Hun vander den af sine hænder og smiler med lukkede øjne.|Ragna se ajoelha. No meio de tudo o que brilha há uma pequena margarida branca. Ela a rega com as mãos e sorri de olhos fechados.
+Fortæl Knud, hvad du så|Conte a Knud o que você viu
+Du så det. Hvad laver hun derinde om natten?|Você viu. O que ela faz lá dentro à noite?
+Hun passer en margerit|Ela cuida de uma margarida
+En margerit? Dem havde hun i håret, da vi blev gift. Hun sagde engang, at hun savnede noget hernede, der bare var en blomst. Så fandt hun den altså selv. Tag det her. Det var hendes fars, og han ville have kunnet lide dig.|Uma margarida? Ela usava no cabelo quando nos casamos. Uma vez ela disse que sentia falta, aqui embaixo, de algo que fosse só uma flor. Então ela mesma achou. Leve isto. Era do pai dela, e ele teria gostado de você.
+Det skal hun selv fortælle dig|Isso ela mesma tem que contar
+Så er det ikke noget slemt. Det kan jeg se på dig. Jeg spurgte hende ved morgenmaden, hvad hun drømte. Hun blev helt rød, og så tog hun mig i hånden og viste mig det. En margerit! Tag det her. Du kan holde på noget.|Então não é nada ruim. Dá para ver na sua cara. No café da manhã perguntei com o que ela tinha sonhado. Ela ficou toda vermelha, pegou minha mão e me mostrou. Uma margarida! Leve isto. Você sabe guardar segredo.
+Valborg|Valborg
+Kan du nynne? Nej, lad være. Ikke her.|Você sabe cantarolar? Não, deixe. Aqui não.
+Jeg har sunget syv børn i søvn. Den ottende var min mand.|Já fiz sete crianças dormirem cantando. A oitava era meu marido.
+De sover nu. Også den lille, der altid skulle have et vers til.|Agora elas dormem. Até a pequena, que sempre queria mais uma estrofe.
+Jeg nynner den stadig. Så falder jeg i søvn midt i andet vers. Den virker altså.|Ainda cantarolo. Aí adormeço no meio da segunda estrofe. Então funciona.
+Vuggevisen|A Canção de Ninar
+De fire blomster derovre kan min vuggevise. Jeg sang den en aften, og de tog den. Nu ligger den i dem, og jeg kan ikke huske den mere.|Aquelas quatro flores ali sabem minha canção de ninar. Cantei uma noite, e elas a levaram. Agora está dentro delas, e eu não me lembro mais.
+Hvis nogen spiller den for dem, falder hele den ende af haven til ro. De viser selv, hvordan den går.|Se alguém tocar para elas, todo aquele lado do jardim vai se acalmar. Elas mesmas mostram como é.
+Tre vers, og hvert vers er lidt længere end det før. Sådan er det med vuggeviser. Ellers når børnene ikke at sove.|Três estrofes, e cada uma é um pouco mais longa que a anterior. Canção de ninar é assim. Senão as crianças não têm tempo de dormir.
+Se, hvilken blomst der lyser, og husk rækken. Gå så hen til dem i samme orden.|Veja qual flor acende e guarde a ordem. Depois vá até elas na mesma ordem.
+Så bliver de vågne. Det er jeg også. Det skal nok gå.|Então elas vão ficar acordadas. Eu também. A gente se vira.
+Kommer du i tvivl, så vent lidt. De spiller den gerne forfra.|Se tiver dúvida, espere um pouco. Elas tocam de novo com prazer.
+Der var den! Jeg kunne høre den helt herfra, og jeg nåede at lukke øjnene i tredje vers. Tag de her. Jeg syede dem til min mand, og han brugte dem aldrig. Han sagde, at de var for fine.|Era essa! Ouvi daqui, e consegui até fechar os olhos na terceira estrofe. Leve isto. Costurei para meu marido, e ele nunca usou. Dizia que era fino demais.
+Spil vuggevisen på de fire blomster|Toque a canção de ninar nas quatro flores
+Se efter|Observe
+Din tur|Sua vez
+Ikke den|Essa não
+Første vers|Primeira estrofe
+Andet vers|Segunda estrofe
+Blomsterne lukker sig, én efter én. Den sidste når at spille en enkelt tone til.|As flores se fecham, uma a uma. A última ainda consegue tocar uma única nota.
+Esther|Esther
+Kan du larme? Virkelig larme?|Você sabe fazer barulho? Barulho de verdade?
+Alle hvisker hernede. Jeg er gift med en fyrpasser. Vi råber.|Aqui embaixo todo mundo cochicha. Sou casada com um faroleiro. A gente grita.
+Nu klager han over suppen. Det har jeg savnet sådan!|Agora ele reclama da sopa. Ai, que saudade eu tinha disso!
+Han siger, at Magdas lygte trænger til en ny væge. Den trænger til ham.|Ele diz que a lanterna de Magda precisa de um pavio novo. Ela precisa é dele.
+Min mand Gunder har passet fyr i tredive år. Han kan sove gennem storm, torden og mig. Så lagde han sig i et bed hernede, og nu har jeg prøvet alt.|Meu marido Gunder cuidou de faróis por trinta anos. Ele dorme com tempestade, com trovão e comigo. Aí se deitou numa cama aqui embaixo, e agora já tentei de tudo.
+Alle siger, at man skal fælde klokkerne, før de slår det fjerde slag, for det vækker alting. Alting!|Todo mundo diz que é preciso derrubar as campânulas antes da quarta batida, porque ela acorda tudo. Tudo!
+Der står en klokke lige ved siden af ham. Larm for den. Og lad den så være i fred.|Tem uma campânula bem ao lado dele. Faça barulho para ela. E depois deixe-a em paz.
+Slå ikke på den. Løb rundt om den! Og vær klar, for han er ikke den eneste, der vågner.|Não bata nela. Corra em volta! E prepare-se, porque ele não é o único que vai acordar.
+Så råber jeg lidt videre. Jeg har hele natten.|Então grito mais um pouco. Tenho a noite toda.
+Har du fældet den? Så kommer der en ny. De gror som ukrudt.|Você a derrubou? Então nasce outra. Elas crescem feito mato.
+Hvad sagde hun? Nej, sig det ikke, så græder jeg. Tag den her. Gunder har sovet på den i to år, så den er varm.|O que ela disse? Não, não conte, senão eu choro. Leve isto. Gunder dormiu em cima por dois anos, então está quentinho.
+Lad klokken ved Gunder slå det fjerde slag|Deixe a campânula ao lado de Gunder dar a quarta batida
+Klokken er faldet, og Gunder snorker videre. Der gror allerede en ny op ved siden af ham.|A campânula caiu, e Gunder continua roncando. Já está nascendo outra ao lado dele.
+Gunder sætter sig op. "Er det min vagt?" siger han. Så lytter han til klokken. "Den går for langsomt."|Gunder se senta. “É o meu turno?”, ele diz. Depois escuta o sino. “Está atrasado.”
+Fortæl Magda, at hendes far er vågen|Conte a Magda que o pai dela acordou
+Er far vågen? Er du sikker? Du må ikke sige det, hvis du bare tror det.|Meu pai acordou? Tem certeza? Não diga isso se você só acha.
+Så står han for enden af trappen i morgen og siger, at jeg har pudset glasset forkert. Det har jeg glædet mig til i to år.|Então amanhã ele vai estar ao pé da escada dizendo que poli o vidro errado. Faz dois anos que espero por isso.
+Han spurgte, om det var hans vagt|Ele perguntou se era o turno dele
+Solvej|Solvej
+Vil du se mine planter? Man kan ikke se dem endnu.|Quer ver minhas plantas? Ainda não dá para ver.
+Jeg kan godt være stille. Jeg har været det én gang.|Eu sei ficar quieta. Já fiquei uma vez.
+Der kom en gulerod! Den smagte af jord og gulerod.|Nasceu uma cenoura! Tinha gosto de terra e de cenoura.
+Den ene var ikke en gulerod. Den vinkede. Den har jeg sat i en potte for sig selv.|Uma delas não era cenoura. Ela acenou. Eu a pus num vaso só dela.
+Jeg har plantet tre til. Kommer du og står stille i morgen?|Plantei mais três. Você vem ficar sem se mexer amanhã?
+Tre almindelige frø|Três Sementes Comuns
+Jeg har plantet tre frø oppefra! Helt almindelige, uden lys i. Men de vil ikke op, når nogen larmer, og jeg larmer hele tiden. Mor siger, at jeg også larmer, når jeg sover.|Plantei três sementes lá de cima! Bem comuns, sem luz dentro. Mas elas não querem sair quando alguém faz barulho, e eu faço barulho o tempo todo. Mamãe diz que também faço barulho dormindo.
+Kan du stå stille? Helt, helt stille? Du skal stå ved dem, til de tør.|Você consegue ficar sem se mexer? Nadinha, nadinha? Tem que ficar perto delas até elas terem coragem.
+Der gror en klokke tæt på hver af dem. Dem må du ikke vække!|Tem uma campânula crescendo perto de cada uma. Essas você não pode acordar!
+Du må heller ikke klø dig på næsen. Det har jeg prøvet.|Também não pode coçar o nariz. Eu já tentei.
+Så spørger jeg en sten. De er gode til det.|Então vou pedir a uma pedra. Elas são boas nisso.
+Har du stået stille? Også med fødderne?|Você não se mexeu? Nem os pés?
+De kom op! Alle tre! Jeg så det, og jeg skreg kun lidt. Du må få den her. Jeg fandt den, da jeg gravede efter orme.|Elas saíram! As três! Eu vi, e só gritei um pouquinho. Pode ficar com isto. Achei quando estava cavando atrás de minhocas.
+Stå stille ved spirerne, til de kommer op|Fique sem se mexer perto dos brotos até eles saírem
+Den gemmer sig|Ele se escondeu
+En grøn spids. Den ser sig om og bliver oppe.|Uma pontinha verde. Ela olha em volta e fica do lado de fora.
+Den næste skubber en sten til side, helt forsigtigt.|O seguinte empurra uma pedra para o lado, com todo o cuidado.
+Den sidste kommer op og læner sig mod dit ben.|O último sai e se encosta na sua perna.
+Himmeldanser|Dançarino Celeste
+Lysulven|O Lobo de Luz
+Himmelvæveren|A Tecelã do Céu
+Lysulven er i din samling|O Lobo de Luz está na sua coleção
+Himmelvæveren er i din samling|A Tecelã do Céu está na sua coleção
+Den løber hen over himlen hele året. I nat løber den her.|Ele corre pelo céu o ano inteiro. Esta noite, corre aqui.
+Hun væver lyset på himlen. I nat tabte hun en tråd.|Ela tece a luz do céu. Esta noite, deixou cair um fio.
+Fæld et væsen, der kun kommer i nordlys|Derrote uma criatura que só aparece com a aurora boreal
+Noget danser i nordlyset|Algo dança na aurora boreal
+De gør intet, før du kommer for tæt på|Eles não fazem nada até você chegar perto demais
+Noget er trådt ud af nordlyset|Algo saiu da aurora boreal
+Det står på kortet og går, når lyset går|Está no mapa e vai embora com a luz
+Dansen er forbi|A dança acabou
+De efterlod noget i sneen|Eles deixaram algo na neve
+Set ved {0}, kun i nordlys|Visto perto de {0}, só com a aurora boreal`};

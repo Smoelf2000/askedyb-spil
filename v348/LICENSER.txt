@@ -202,6 +202,8 @@ Lydeffekter, monstrenes stemmer og omgivelser (alle CC0 fra OpenGameArt, frit at
   "Zombie / Skeleton / Monster Voice Effects" af ArcadeParty, https://opengameart.org/content/zombie-skeleton-monster-voice-effects
 
 Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
+  "4 Music Box Tracks" af Aureolus_Omicron, https://opengameart.org/content/4-music-box-tracks
+  "A sailor's chant" af Thimras, https://opengameart.org/content/a-sailors-chant
   "Ancient caverns (horror ambient loop)" af congusbongus, https://opengameart.org/content/ancient-caverns-horror-ambient-loop
   "Call to War" af Umplix, https://opengameart.org/content/call-to-war
   "Catacombs Chanting Loop" af beardalaxy, https://opengameart.org/content/catacombs-chanting-loop
@@ -221,4 +223,4 @@ Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
   "War on Water" af yd, https://opengameart.org/content/war-on-water-tracks
   "When the Shadows Gather" af Tsorthan Grove, https://opengameart.org/content/when-the-shadows-gather
 
-Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, deres våben, falken, bosserne, de fleste monstre og folk, vejstenen, portene, sarkofagerne, gravindgangene, kisterne, gravkapellet, skibsvraget, dødsporten og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner og udviklerens logo er lavet til spillet med Google Gemini.
+Alle talte stemmer, krigstrommerne og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, deres våben, falken, bosserne, de fleste monstre og folk, vejstenen, portene, sarkofagerne, gravindgangene, kisterne, gravkapellet, skibsvraget, dødsporten og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner og udviklerens logo er lavet til spillet med Google Gemini.

@@ -109,6 +109,7 @@ const strike0=strike;strike=function(e,g,d){const h=hvArt(e);if(h==='stoev'){hvP
 const hitFoe0=hitFoe;hitFoe=function(e,...a){const h=hitFoe0(e,...a);if(hvArt(e)==='klokke'&&e.hp>0){e.vk=Math.min(1,(e.vk||0)+.5);e.kx=e.ky=0}if(hvArt(e)==='vand'&&!e.krukke&&e.hp<e.max*HVX.vand.krukke)hvKrukke(e);return h}}
 
 function hvKlokke(e,dt,think0){const K=HVX.klokke,p=G.p,laas=e.passive;e.kx=e.ky=0;e.passive=1;try{think0(e,dt)}finally{e.passive=laas}
+  if(e.falden>0&&!laas){e.syng=-1;udvKraft(e,dt,99);return}   // en Genfødt klokke rejser sig igen. Uden den her linje lå den med ét liv og kunne aldrig dø
   if(e.hp<=0||e.born>0||laas||p.dead)return;if(e.frz>0||e.stun>0||e.stag>0){if(e.syng>=0){e.syng=-1;e.vk=.4;e.igen=1.5;say(e,'Tavs!','#8ff0e0',20,2.4)}return}
   const d=dist(e,p),r=G.hvL||0,larm=d<r;e.vk=clamp((e.vk||0)+(larm?dt/K.op*(1.25-.6*d/r):-dt*K.ned),0,1);e.igen=Math.max(0,(e.igen||0)-dt);
   if(e.syng>=0){const s=e.syng;e.syng+=dt;K.slag.forEach((t,i)=>{if(s<=t&&e.syng>t)hvSlag(e,i)});if(e.syng>K.slag[3]+.1){e.syng=-1;e.igen=K.igen;e.vk=.2}return}

@@ -223,4 +223,4 @@ Musikken (alle CC0 fra OpenGameArt, frit at bruge, klippet til ringe):
   "War on Water" af yd, https://opengameart.org/content/war-on-water-tracks
   "When the Shadows Gather" af Tsorthan Grove, https://opengameart.org/content/when-the-shadows-gather
 
-Alle talte stemmer og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, deres våben, falken, bosserne, de fleste monstre og folk, vejstenen, portene, sarkofagerne, gravindgangene, kisterne, gravkapellet, skibsvraget, dødsporten og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner og udviklerens logo er lavet til spillet med Google Gemini.
+Alle talte stemmer, krigstrommerne og nogle af lydeffekterne er lavet til spillet med ElevenLabs, https://elevenlabs.io. Heltene, deres våben, falken, bosserne, de fleste monstre og folk, vejstenen, portene, sarkofagerne, gravindgangene, kisterne, gravkapellet, skibsvraget, dødsporten og nogle af de malede steder er lavet til spillet med Meshy. Billederne af udstyr og evner og udviklerens logo er lavet til spillet med Google Gemini.

@@ -64,8 +64,8 @@ function trOne(s){
   const slut=[];for(const x of s.matchAll(/[.!?]"? |: (?=")/g))slut.push(x.index+x[0].length);
   for(const i of slut.reverse()){const a=TB.ex.get(s.slice(0,i-1));if(a===undefined)continue;const b=trOne(s.slice(i));if(b!==null)return a+' '+b}
   if(slut.length){const i=slut[slut.length-1],a=trOne(s.slice(0,i-1)),b=a===null?null:trOne(s.slice(i));if(b!==null)return a+' '+b}
-  // et navn med komma i, og så mere
-  for(let i=s.lastIndexOf(', ');i>0;i=s.lastIndexOf(', ',i-1)){const a=s.slice(0,i);if(!a.includes(', '))break;const x=TB.ex.get(a);if(x===undefined)continue;const b=trOne(s.slice(i+2));if(b!==null)return x+', '+b}
+  // et navn eller et mål med komma i, og så mere
+  for(let i=s.lastIndexOf(', ');i>0;i=s.lastIndexOf(', ',i-1)){const a=s.slice(0,i);if(!a.includes(', '))break;let x=TB.ex.get(a);if(x===undefined&&/ \(\d+ af \d+\)$/.test(a))x=trOne(a)??undefined;if(x===undefined)continue;const b=trOne(s.slice(i+2));if(b!==null)return x+', '+b}
   // flere linjer, og opremsninger
   for(const[sep,ud]of[['\n','\n'],[' · ',' · '],[', ',', '],[' og ',L.og],['. ','. '],['! ',L.kolon?'\u00a0! ':'! ']]){if(!s.includes(sep))continue;
     const d=s.split(sep).map((x,i,a)=>{if(!x)return'';let r=trOne(x);if(r===null&&i<a.length-1&&/^[.!] $/.test(sep)){r=trOne(x+sep[0]);if(r!==null)r=r.replace(/\s*[.!]$/,'')}return r});if(!d.includes(null))return typeof ud==='string'?d.join(ud):d.reduce((a,b)=>a+ud(b)+b)}

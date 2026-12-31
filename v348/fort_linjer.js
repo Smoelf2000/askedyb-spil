@@ -37,7 +37,7 @@ function fortLinjer(){const L=[],ind=(g,...a)=>{for(const t of a)for(const l of 
   for(const k in VALG){const V=VALG[k];if(V.ppl||V.egen)continue;ind('valg',V.kald);if(!V.folk)ind('valg',...V.o.map(o=>o.ord))}
   ind('valg',...FORTLOES);for(const q of SIDE)if(q.ch2)ind('valg',fundLinje(q),...q.ch2.map(c=>c[1]));
   if(typeof HLAND!=='undefined')ind('valg',...Object.values(HLAND).map(l=>l.ord));
-  ind('ridser',...RIDSER);ind('vaesen',...Object.values(SJAELDNE).map(s=>s.ord));ind('gaade',...GAADER.map(g=>g[0]));
+  ind('ridser',...RIDSER);ind('vaesen',...Object.values(SJAELDNE).filter(s=>!s.nord).map(s=>s.ord));ind('gaade',...GAADER.map(g=>g[0]));
   if(typeof SLUTORD!=='undefined'){for(const k in SLUTORD)ind('slut',...Object.values(SLUTORD[k]));ind('slut',...SLUTDOM,...(typeof SLUTSTATUE==='undefined'?[]:[SLUTSTATUE]))}
   ind('slut','Historien er slut, men dybet er ikke.');if(typeof SLUTL!=='undefined')ind('slut',...Object.values(SLUTL.ord));
   /* Stemmen i dybet. Det, helten hører først, ligger forrest, så én fil er nok til hele begyndelsen */
@@ -53,7 +53,7 @@ function fortLinjer(){const L=[],ind=(g,...a)=>{for(const t of a)for(const l of 
 /* det næste i historien: målet og grunden, som også står øverst på skærmen. Siges, når et kapitel er klaret */
 const fortKapitel=q=>q&&q.go&&HVORFOR[q.id]?q.go+'. '+HVORFOR[q.id]:'';
 /* rygter om de sjældne væsner: [hvor, hvem og hvor]. De siges af Vigga (lejr.js) og kikkerten (byen.js) */
-const fortRygter=()=>Object.values(SJAELDNE).filter(S=>S.omr.length).map(S=>['Set ved '+AREAS[S.omr[0]].n+'. Gå derhen, så finder den dig.',S.n+' er set ved '+AREAS[S.omr[0]].n+'.']);
+const fortRygter=()=>Object.values(SJAELDNE).filter(S=>S.omr.length&&!S.nord).map(S=>['Set ved '+AREAS[S.omr[0]].n+'. Gå derhen, så finder den dig.',S.n+' er set ved '+AREAS[S.omr[0]].n+'.']);
 const FORTPLADS=['I soklen er der hugget nye ord: Gik ned. Kom op igen.','Ansigtet er slidt væk. Nogen har gjort soklen ren, som om de venter på et nyt navn.','Stenen er kold. Den varmes op igen, mens du er ude.','Skyerne er i vejen. Prøv igen, når du har været ude.','Et kryds, ridset i en klippe langt ude. Du tegner det af.','Du har allerede nok at lede efter.','I låget er der ridset et tal for hver vinter. Der er plads til én til.',
   'På sedlen står der: "Fra os alle sammen."','Der er tandmærker på. Vaks ser meget stolt ud.','På låget står der: "Hun er rask. Tak."','Ingen ved, hvem der har stillet den. I låget står der dit navn, stavet forkert.','Væggen er tom. Et sjældent våben, du ikke bruger mere, kan hænge her og gøre dig stærkere.','Du er ikke træt endnu. Sengen står her, når du kommer hjem igen.','Den sidste, der faldt for dig.','Så dybt har du været.','Der er stadig plads øverst.',
   'Navnet er ikke hugget endnu.','Bag stenen lå en seddel: "Til den, der bliver længere end jeg."','Askeklostret. Der er lys i et enkelt vindue. Nogen er flyttet ind igen.','Askeklostret. Tårnet er tomt, og alligevel lytter man efter klokken.',

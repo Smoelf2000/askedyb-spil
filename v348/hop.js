@@ -272,7 +272,8 @@ function hopNord(a){hopUdoed=1;hopTil(a,0);H.ur=DOGN.faser.nat.fra+.02;H.dag=nul
   else{const R=HOPFR.r;let b=null,m=-1;for(let y=R+2;y<N-R-2;y+=2)for(let x=R+2;x<N-R-2;x+=2){if(!naa(x+.5,y+.5)||!fri4(x+.5,y+.5)||dist({x,y},G.way)<8||G.gates.some(q=>dist({x,y},q)<R+2))continue;
       let n=0;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++)if(i*i+j*j<=R*R&&aftrykHer(G,x+i,y+j))n++;if(a==='tinder')n=n/8+G.props.filter(q=>/^krystal_/.test(q.m)&&dist(q,{x,y})<6).length*9;if(n>m){m=n;b={x:x+.5,y:y+.5}}}
     if(b){G.p.x=b.x;G.p.y=b.y}G.foes=G.foes.filter(e=>dist(e,G.p)>HOPFR.fri)}
-  if(window.GFX&&GFX.igen)GFX.igen();G.fase=fase();nordNul();nordStart(a,2);NORD.proeve=1;
+  if(window.GFX&&GFX.igen)GFX.igen();G.fase=fase();if(H.trin)delete H.trin[a];nordNul();nordfNul();nordStart(a,2);NORD.proeve=1;   // uden de rolige trin kommer monstrene i nordlyset med det samme (nordfolk.js)
+ 
   if(grafDel('nordlys'))toast('Nordlyset begynder om et øjeblik','Du spiller med en testhelt, og intet bliver gemt','#8affc0');else toast('Nordlyset er slået fra','Slå det til under Spil, Grafik','#ffb84d')}
 const optHNl=window.testOpt;window.testOpt=()=>Object.keys(HOPNL).map(a=>`<button class="btn" data-hopnord="${a}">${HOPNL[a]}</button>`).join('')+(optHNl?optHNl():'');
 const uiHNl=window.uiHook;window.uiHook=(b,d)=>{if(d.hopnord){SFX.ui();hopNord(d.hopnord);return true}return uiHNl?uiHNl(b,d):false};

@@ -8,7 +8,7 @@ del2Med(()=>{
   {id:'j1',n:'Klokken, der svarede',a:'camp',f:0,akt:4,go:'Tal med Edda i lejren',type:'talk',who:'edda',
     get say(){return(v('m9')==='knus'?'Der er ingen knebel i vores klokke. I aftes ringede det alligevel.':'Vi ringede i aftes, som vi plejer. Da rebet hang stille, blev det ved med at ringe.')+'\n'+this.say0},
     say0:'Hør. Tre slag, og så ét. Det kommer ude fra havet, og der hænger ingen klokke derude. Ysras klokke ligger på bunden, og den klinger dybere.\nMaren var nede ved vandet i morges. Der var ikke noget vand.',
-    vk:{get slut(){return[['maren',v('h6')==='krone'?'Det plejer at spørge dig hver morgen. Spurgte det i dag?':'Du gav det kronen tilbage, og det holdt sin del af aftalen. Indtil i nat.']]}},gave:{pots:3,gem:1},hvorfor:'Noget ude på havet svarer klokken.'},
+    vk:{get slut(){return[['maren',v('h6')==='krone'?'Det plejer at spørge dig hver morgen. Spurgte det i dag?':'Du gav det kronen tilbage, og det holdt sin del af aftalen. Indtil i nat.']]}},gave:{pots:3,item:it(3,'w')},hvorfor:'Noget ude på havet svarer klokken.'},
   {id:'j2',n:'Hundrede stævne',a:'vragkyst',f:0,akt:4,go:'Læs de tre skibsbøger på Vragkysten',type:'touch',m:'book',s:1.5,lab:'En skibsbog',num:3,amb:3,
     vk:{under:[[['','Tæt tåge. Kaptajnen råbte og spurgte om vej. Noget svarede: Ligeud. Det passede. Der var vand nok hele vejen.']],
       [['','Styrmanden spurgte, om vi nogensinde ser land igen. Den sagde ja. Vi ser det hver dag. Vi kan bare ikke komme fra borde.']],

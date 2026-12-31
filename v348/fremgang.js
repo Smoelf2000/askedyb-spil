@@ -15,7 +15,7 @@ function fremAlt(){const U={},til=(a,s,o)=>{const L=U[a]=U[a]||Object.fromEntrie
   for(const a of['camp',...LANDE]){for(const s of(VIDDER[a]||{steder:[]}).steder)til(a,'sted',{id:s.id,ok:((H.fund||{})[a]||[]).includes(s.id)});
     if(GAVELYS[a])for(const i of[0,1,2])til(a,'lys',{id:i,ok:((h.lys||{})[a]||[]).includes(i)})}
   for(const q of[...STORY,...SIDE])if(!q.uden)til(fremLand(q),'opg',{id:q.id,q,ok:fremOpgOk(q)});
-  for(const k in SJAELDNE)til(vaesenLand(k),'vaesen',{id:k,ok:!!(h.sjael||{})[k]});
+  for(const k in SJAELDNE)if(!SJAELDNE[k].nord)til(vaesenLand(k),'vaesen',{id:k,ok:!!(h.sjael||{})[k]});
   for(const a in AREAS)if(AREAS[a].boss&&!FREMLOES.test(a))til(landAf(a),'boss',{id:AREAS[a].boss,a,ok:!!B[AREAS[a].boss]||STORY.some(q=>q.type==='boss'&&q.k===AREAS[a].boss&&qdone(q.id))});
   for(const k in KAEMPER)if(KAEMPER[k].land)til(KAEMPER[k].land,'boss',{id:k,kaempe:1,ok:!!B[k]});
   for(const a in PORTE)til(a,'boss',{id:PORTE[a].k,port:a,ok:!!B[PORTE[a].k]||portGemt(a).n>0});

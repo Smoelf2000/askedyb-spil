@@ -53,7 +53,7 @@ function skatTik(q,d){const p=G.p;if(dist(q,p)<4&&!q.set){q.set=1;toast('Krydset
 
 /* ---------- Sjældne væsner ---------- */
 function vaesen(id,x,y,o={}){const S=SJAELDNE[id],e=foe(S.k,x,y,{el:3,mods:S.mods.slice(0,G.lv<5?1:G.lv<9?2:3),...o});e.name=S.n;e.sjael=id;e.toning=S.farve;e.sc=(FOES[S.k].sc||1)*S.sc;e.hp=e.max=e.max*HEMM.sjael.liv;return e}
-function gemVaesen(){const a=G.area,L=Object.keys(SJAELDNE).filter(k=>SJAELDNE[k].omr.includes(a)&&(!SJAELDNE[k].nat||erNat()));if(!L.length||G.lv<2||R()>(G.land?HEMM.sjael.land:HEMM.sjael.p))return;const ny=L.filter(k=>!hem().sjael[k]),id=pick(ny.length&&R()<.7?ny:L);
+function gemVaesen(){const a=G.area,L=Object.keys(SJAELDNE).filter(k=>SJAELDNE[k].omr.includes(a)&&!SJAELDNE[k].nord&&(!SJAELDNE[k].nat||erNat()));if(!L.length||G.lv<2||R()>(G.land?HEMM.sjael.land:HEMM.sjael.p))return;const ny=L.filter(k=>!hem().sjael[k]),id=pick(ny.length&&R()<.7?ny:L);
   const c=G.land?sted(4,{start:14}):spots(1,2)[0];if(!c)return;const lv=G.lv;if(G.land)G.lv=niveau(c,LANDPORT());try{vaesen(id,c.x,c.y).lv=G.lv}finally{G.lv=lv}}
 
 HOOK.push((t,d)=>{if(!H||G.area==='bane'||G.area==='start')return;
@@ -70,4 +70,4 @@ HOOK.push((t,d)=>{if(!H||G.area==='bane'||G.area==='start')return;
 const fane0=window.questTab;window.questTab=()=>{if(opgFane!=='side'||opgVis==='hos'&&!rolig())return fane0();const h=hem(),K=Object.keys(SJAELDNE),k={};for(const a of h.kort)k[a]=(k[a]||0)+1;
   return fane0().replace(/<\/section>\s*$/,'')+`<h3>Hemmeligheder</h3><ul class="ql"><li><b>Skjulte rum</b><span>${h.rum} fundet</span></li><li><b>Gåder</b><span>${h.gaader} løst</span></li><li><b>Skatte</b><span>${h.skatte} gravet op</span></li></ul>
   ${h.kort.length?`<h3>Skattekort</h3><ul class="ql">${Object.keys(k).map(a=>`<li><b>${esc(AREAS[a].n)}</b><span>${k[a]>1?k[a]+' kort. ':''}Krydset står på det lille kort, når du er der</span></li>`).join('')}</ul>`:''}
-  <h3>Sjældne væsner</h3><p class="hint">${Object.keys(h.sjael).length} af ${K.length} fældet</p><ul class="ql">${K.map(i=>h.sjael[i]?`<li><b>${esc(SJAELDNE[i].n)}</b><span>${esc(SJAELDNE[i].ord)}</span></li>`:`<li class="ukendt"><b>???</b><span>${SJAELDNE[i].omr.length?'Set ved '+esc(AREAS[SJAELDNE[i].omr[0]].n)+(SJAELDNE[i].nat?', kun om natten':''):'Bor i noget, der kan gå i stykker'}</span></li>`).join('')}</ul></section>`};
+  <h3>Sjældne væsner</h3><p class="hint">${Object.keys(h.sjael).length} af ${K.length} fældet</p><ul class="ql">${K.map(i=>h.sjael[i]?`<li><b>${esc(SJAELDNE[i].n)}</b><span>${esc(SJAELDNE[i].ord)}</span></li>`:`<li class="ukendt"><b>???</b><span>${SJAELDNE[i].omr.length?'Set ved '+esc(AREAS[SJAELDNE[i].omr[0]].n)+(SJAELDNE[i].nord?', kun i nordlys':SJAELDNE[i].nat?', kun om natten':''):'Bor i noget, der kan gå i stykker'}</span></li>`).join('')}</ul></section>`};

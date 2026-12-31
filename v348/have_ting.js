@@ -3,7 +3,7 @@
    hvModel(navn, x, højde, y, drej, vip, størrelse, bredde) lægger én i kø, og hvModeller() tegner køen. Alle former bruger spillets eget løse materiale. */
 (()=>{
 'use strict';
-const TA=Math.PI*2,HVF={bark:[.03,.045,.06],stilk:[.025,.11,.1],blad:[.018,.095,.1],blad2:[.03,.14,.15],turkis:[.05,.62,.6],blaa:[.07,.26,.95],lilla:[.36,.16,.85],bleg:[.5,.92,.86],sten:[.07,.085,.11],traae:[.09,.065,.05],klaede:[.2,.24,.34]};
+const TA=Math.PI*2,HVF={bark:[.05,.03,.065],stilk:[.085,.04,.1],blad:[.075,.028,.095],blad2:[.13,.045,.13],turkis:[.95,.5,.14],blaa:[.85,.15,.42],lilla:[.5,.16,.8],bleg:[1,.84,.62],sten:[.09,.07,.11],traae:[.09,.065,.05],klaede:[.26,.2,.34]};
 const D={};let T,kit,V3;
 const lys=v=>[90,0,v,0],mat=v=>[225,0,v||0,0];
 let fr=7;const r=(a=0,b=1)=>a+(b-a)*(fr=(fr*16807)%2147483647)/2147483647;
@@ -24,7 +24,7 @@ function hvTing(o){({T,kit,V3}=o);const geo=o.geo,F=HVF;fr=99;
   {const[P,e]=stilk(2.7,.75,.07);for(let i=0;i<5;i++){const u=i/5*TA+r(-.2,.2);P.push(...begge(fane([[0,0],[.1,.25],[.12,.5],[.05,.8],[0,.95]],.45).rotateX(.5).rotateY(u),i%2?F.blad:F.blad2,mat(8)))}
     P.push([new T.SphereGeometry(.2,10,8).scale(1,1.3,1).translate(e[0],e[1]-.3,0),F.turkis,lys(150)],...begge(klokke(.34,.3).translate(e[0],e[1]-.3,0),F.blad2,mat(20)));geo.hv_lygte=kit(P)}
   /* lyssvampe i en klynge */
-  {const P=[];for(let i=0;i<6;i++){const a=i*2.3,d=i?r(.22,.5):0,h=i?r(.3,.85):1.25,b=i?r(.16,.3):.46,x=Math.cos(a)*d,z=Math.sin(a)*d;P.push([roer([x,0,z],[x*1.1,h,z*1.1],.05+b*.08,.035),[.16,.22,.26],mat(20)],[drej([[b,0],[b*.86,b*.24],[b*.5,b*.5],[.001,b*.6]],11).translate(x*1.1,h-.03,z*1.1),i%2?F.blaa:F.turkis,lys(42)],[new T.CircleGeometry(b*.97,11).rotateX(Math.PI/2).translate(x*1.1,h-.03,z*1.1),F.bleg,lys(95)])}geo.hv_svamp=kit(P)}
+  {const P=[];for(let i=0;i<6;i++){const a=i*2.3,d=i?r(.22,.5):0,h=i?r(.3,.85):1.25,b=i?r(.16,.3):.46,x=Math.cos(a)*d,z=Math.sin(a)*d;P.push([roer([x,0,z],[x*1.1,h,z*1.1],.05+b*.08,.035),[.3,.2,.28],mat(20)],[drej([[b,0],[b*.86,b*.24],[b*.5,b*.5],[.001,b*.6]],11).translate(x*1.1,h-.03,z*1.1),i%2?F.blaa:F.turkis,lys(42)],[new T.CircleGeometry(b*.97,11).rotateX(Math.PI/2).translate(x*1.1,h-.03,z*1.1),F.bleg,lys(95)])}geo.hv_svamp=kit(P)}
   /* viften: brede blade med lys i kanten, som koral på land */
   {const P=[];for(let i=0;i<7;i++){const u=i/7*TA+r(-.25,.25),h=r(.7,1.15),k=r(.35,.75);P.push(...begge(fane([[0,0],[.12,.2],[.2,.55],[.14,.85],[0,1]],k).scale(1,h,h).rotateX(.35).rotateY(u),i%2?F.blad:F.blad2,mat(14)),[roer([0,.02,0],[Math.sin(u)*h*.8*k*.9,h*.86,Math.cos(u)*h*.8*k*.9],.013,.005,4),F.turkis,lys(170)])}geo.hv_vifte=kit(P)}
   /* lysgræs med en dråbe i hver spids */
@@ -32,13 +32,13 @@ function hvTing(o){({T,kit,V3}=o);const geo=o.geo,F=HVF;fr=99;
   /* små klokker på række */
   {const P=[];for(let i=0;i<5;i++){const a=i*1.3+.4,d=r(.12,.4),x=Math.cos(a)*d,z=Math.sin(a)*d,h=r(.4,.75);P.push([roer([x,0,z],[x,h,z],.016,.009,4),F.stilk,mat(8)],[roer([x,h,z],[x+.09,h-.02,z],.009,.007,4),F.stilk,mat(8)],...begge(klokke(.17,.1).translate(x+.1,h-.18,z),[F.lilla,F.blaa,F.turkis][i%3],lys(60)))}geo.hv_smaa=kit(P)}
   /* klokketræet: stammen snor sig, og kronen er tre store klokker, der hænger */
-  {const P=[];const q=t=>[Math.sin(t*4.2)*.22,t*3.6,Math.cos(t*4.2)*.22-.22];for(let i=0;i<9;i++)P.push([roer(q(i/9),q((i+1)/9),.26-.018*i,.245-.018*i,8),i%2?F.bark:[.04,.06,.075],mat(4)]);for(let i=0;i<5;i++){const u=i/5*TA;P.push([roer([0,.35,0],[Math.cos(u)*.8,-.08,Math.sin(u)*.8],.13,.04,5),F.bark,mat(4)])}
-    const top=q(1);for(let i=0;i<4;i++){const u=i/4*TA+.5,b=i%2?1.25:1.0,x=top[0]+Math.cos(u)*b,z=top[2]+Math.sin(u)*b,y=top[1]+.35-i*.12;P.push([roer(top,[top[0]+Math.cos(u)*b*.6,y+.35,top[2]+Math.sin(u)*b*.6],.08,.05,5),F.bark,mat(4)],[roer([top[0]+Math.cos(u)*b*.6,y+.35,top[2]+Math.sin(u)*b*.6],[x,y,z],.05,.03,5),F.bark,mat(4)],...begge(klokke(.85,.52).translate(x,y-.85,z),i%2?[.05,.3,.5]:[.12,.14,.5],mat(46)),[new T.SphereGeometry(.12,8,6).translate(x,y-.78,z),F.bleg,lys(255)])}
+  {const P=[];const q=t=>[Math.sin(t*4.2)*.22,t*3.6,Math.cos(t*4.2)*.22-.22];for(let i=0;i<9;i++)P.push([roer(q(i/9),q((i+1)/9),.26-.018*i,.245-.018*i,8),i%2?F.bark:[.075,.045,.085],mat(4)]);for(let i=0;i<5;i++){const u=i/5*TA;P.push([roer([0,.35,0],[Math.cos(u)*.8,-.08,Math.sin(u)*.8],.13,.04,5),F.bark,mat(4)])}
+    const top=q(1);for(let i=0;i<4;i++){const u=i/4*TA+.5,b=i%2?1.25:1.0,x=top[0]+Math.cos(u)*b,z=top[2]+Math.sin(u)*b,y=top[1]+.35-i*.12;P.push([roer(top,[top[0]+Math.cos(u)*b*.6,y+.35,top[2]+Math.sin(u)*b*.6],.08,.05,5),F.bark,mat(4)],[roer([top[0]+Math.cos(u)*b*.6,y+.35,top[2]+Math.sin(u)*b*.6],[x,y,z],.05,.03,5),F.bark,mat(4)],...begge(klokke(.85,.52).translate(x,y-.85,z),i%2?[.62,.13,.4]:[.34,.1,.5],mat(46)),[new T.SphereGeometry(.12,8,6).translate(x,y-.78,z),F.bleg,lys(255)])}
     for(let i=0;i<8;i++){const u=i/8*TA;P.push(...begge(fane([[0,0],[.16,.3],[.2,.7],[.1,1.1],[0,1.3]],.4).rotateX(1.05).rotateY(u).translate(top[0],top[1]+.2,top[2]),i%2?F.blad:F.blad2,mat(14)))}geo.hv_trae=krone(kit(P))}
   /* en seng i bedet: en kant af flettede rødder, en pude og et tæppe af blade */
   const seng=(sover,ny)=>{const P=[];for(let i=0;i<14;i++){const u=i/14*TA,x=Math.cos(u)*.56,z=Math.sin(u)*1.08,v=(i+1)/14*TA;P.push([roer([x,.1+.06*(i%2),z],[Math.cos(v)*.56,.1+.06*((i+1)%2),Math.sin(v)*1.08],.085,.085,5),i%2?[.24,.18,.12]:[.15,.13,.11],mat(12)])}
     P.push([new T.SphereGeometry(.5,12,6).scale(1,.24,2).translate(0,.06,0),[.42,.47,.52],mat(26)],[new T.SphereGeometry(.24,9,6).scale(1.25,.45,.8).translate(0,.24,-.72),[.72,.76,.8],mat(38)]);
-    if(sover){P.push([new T.SphereGeometry(.36,12,8).scale(1,.62,2).translate(0,.2,.18),[.24,.34,.56],mat(26)],[new T.SphereGeometry(.135,10,8).translate(0,.37,-.7),[.42,.28,.21],mat(0)],[new T.SphereGeometry(.145,10,6,0,TA,0,1.5).rotateX(-.7).translate(0,.385,-.73),[.09,.055,.035],mat(0)]);for(let i=0;i<6;i++)P.push(...begge(fane([[0,0],[.13,.16],[.15,.36],[.06,.56],[0,.64]],.2).rotateX(1.35).rotateY((i%2?1:-1)*(1.1+i*.12)).translate(0,.42-.02*i,-.3+i*.2),i%2?F.blad:F.blad2,mat(16)))}
+    if(sover){P.push([new T.SphereGeometry(.36,12,8).scale(1,.62,2).translate(0,.2,.18),[.4,.24,.5],mat(26)],[new T.SphereGeometry(.135,10,8).translate(0,.37,-.7),[.42,.28,.21],mat(0)],[new T.SphereGeometry(.145,10,6,0,TA,0,1.5).rotateX(-.7).translate(0,.385,-.73),[.09,.055,.035],mat(0)]);for(let i=0;i<6;i++)P.push(...begge(fane([[0,0],[.13,.16],[.15,.36],[.06,.56],[0,.64]],.2).rotateX(1.35).rotateY((i%2?1:-1)*(1.1+i*.12)).translate(0,.42-.02*i,-.3+i*.2),i%2?F.blad:F.blad2,mat(16)))}
     if(!ny)P.push([roer([.5,.1,-.85],[.42,.85,-.8],.03,.018,5),F.stilk,mat(6)],...begge(klokke(.26,.17).translate(.3,.6,-.76),F.lilla,lys(120)),[roer([.42,.85,-.8],[.3,.84,-.76],.018,.014,4),F.stilk,mat(6)]);return kit(P)};
   geo.hv_seng=seng(1).scale(1.3,1.3,1.3);geo.hv_sengtom=seng(0,1).scale(1.3,1.3,1.3);
   /* et felt af drivhuset: buede ribben med ruder imellem */
@@ -85,6 +85,8 @@ window.hvModeller=()=>{let brug=0;for(const n in KOE)brug+=KOE[n].length;if(!bru
   for(const n in KOE){const k=KOE[n];let m=N[n];if(!m){if(!k.length)continue;m=N[n]=new Th.InstancedMesh(D[n],I.loes,ANTAL[n]);m.frustumCulled=false;m.castShadow=!/moel|knebel/.test(n)}if(m.parent!==I.scene)I.scene.add(m);
     k.forEach(([x,h,y,v,vip,s,b,rul,gl],i)=>{O.position.set(x,h,y);O.rotation.set(vip,v,rul);O.scale.set(s*b,s,s*Math.abs(b));O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,C.setRGB(gl,gl,gl))});m.count=k.length;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;k.length=0}};
 window.hvForm=n=>D[n];
+/* en form mere i køen (del2_natur.js) */
+window.hvNy=(n,g,antal)=>{if(!D[n]){D[n]=g;ANTAL[n]=antal}};
 })();
 /* porten på Vragkysten ud til haven: to bundter rødder, der mødes over hovedet, med lysende svampe ved foden og dråber af lys i toppen. Uden den går billedet i stå, når porten kommer i syne */
 del2Med(()=>{if(typeof NEDFORMER==='undefined'||NEDFORMER.vej_have)return;NEDFORMER.vej_have=h=>{const{r,ton}=h,B=[.05,.075,.078],LYS=[.12,.85,.78],gl=[90,0,170,0];

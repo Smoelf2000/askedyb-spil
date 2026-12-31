@@ -1,9 +1,17 @@
 /* DREADKNELL: musik og omgivelser. Alt er optaget: musikken er mus_*.mp3 (bygget af tools/lyd/musik.py), resten ligger i LYDBANK i audio.js.
    STYKKE hvert stykke musik: længden på ringen i sekunder og styrken
    KLANG  hvad man hører rundt om helten: vind, vand, ild, dyr og dryp
-   MUSIK  spiller det hele. Er der mange fjender vågne tæt på helten, tager kampmusikken over, og bagefter fortsætter stykket, hvor det slap. */
+   KAMPV  hvordan musikken vokser med kampen
+   MUSIK  spiller det hele. Rolig, når man går rundt. Trommer oven på, når et par fjender er vågnet. Er der mange, tager kampmusikken over: den begynder dæmpet og åbner sig, jo større kampen bliver.
+          En boss' musik vokser, efterhånden som bossen taber liv. Bagefter falder det hele til ro igen, og stykket fortsætter, hvor det slap. */
 'use strict';
-const STYKKE={titel:{l:54.8225,v:1.52},lejr:{l:51.15,v:0.76},aften:{l:49.951375,v:0.87},fest:{l:42.9,v:0.68},mark:{l:104,v:0.6},skov:{l:76.8,v:3},slagge:{l:92.90325,v:1.15},kloster:{l:72.0,v:0.77},krypt:{l:28.0,v:1.48},dyb:{l:70.05,v:1.27},kyst:{l:67.95,v:0.64},vidde:{l:60.0,v:0.77},taarn:{l:58.45,v:0.99},kamp:{l:47.5,v:2.06},kamp2:{l:68.9,v:1.45},boss:{l:60.0,v:1.9},slut:{l:67.75,v:2.56},sejr:{l:32.0,v:1.66}};
+const STYKKE={titel:{l:54.8225,v:1.52},lejr:{l:51.15,v:0.76},aften:{l:49.951375,v:0.87},fest:{l:42.9,v:0.68},mark:{l:104,v:0.6},skov:{l:76.8,v:3},slagge:{l:92.90325,v:1.15},kloster:{l:72.0,v:0.77},krypt:{l:28.0,v:1.48},dyb:{l:70.05,v:1.27},kyst:{l:67.95,v:0.64},vidde:{l:60.0,v:0.77},taarn:{l:58.45,v:0.99},kamp:{l:47.5,v:2.06},kamp2:{l:68.9,v:1.45},boss:{l:60.0,v:1.9},slut:{l:67.75,v:2.56},sejr:{l:32.0,v:1.66},tromme:{l:16.003187,v:.62}};
+/* alle tallene for, hvordan musikken vokser. De måles mod kraft: 0 er ro, en fjende tæt på er .34, to .43, fire .61 og ni eller flere 1 */
+const KAMPV={tromme:{ind:.38,ud:.2,lav:.6,fuld:.55},   // trommerne begynder ved ind, holder op under ud og er fuldt fremme ved fuld. lav: hvor stærke de er fra start
+  kamp:{fra:.5,til:.95,v:.52,hz:900},boss:{fra:.6,til:1,v:.72,hz:2600},   // fra og til: hvor musikken begynder at åbne sig, og hvor den er helt åben. v og hz: styrken og de højeste toner, før den gør
+  aaben:11000,boss0:.6,fase:.85};                       // aaben: helt åben, i hertz. boss0: en boss med fuldt liv. fase: mindst så meget, når bossen har skiftet fase
+/* stykker med en tydelig takt: sekunder mellem slagene, første slag i filen og trommernes fart, så de følges ad. De andre stykker flyder, og der går trommerne i deres egen takt */
+const TAKT={tromme:{p:.6668,o:.254},kyst:{p:.7229,o:.71}};   // n: så mange trommeslag går der på ét slag i stykket
 /* hvilket stykke et område har, og hvilken boss der har sit eget */
 const STYKKER={title:'titel',camp:'lejr',start:'mark',mark:'mark',skov:'skov',slagge:'slagge',kloster:'kloster',glod:'slagge',hjerte:'dyb',dyb:'dyb',dag:'dyb',bane:'kloster',rede:'slagge',hoj:'krypt',spejl:'taarn',hule:'dyb',revne:'dyb',kaempe:'krypt',doedsport:'krypt',kyst:'kyst',vrag:'kyst',by:'kyst',vidde:'vidde',ulvehi:'vidde',taarn:'taarn',win:'sejr'},
   BOSSANG={stemme:'slut',ysra:'slut',lytter:'slut'},KAMP2={slagge:1,glod:1,rede:1,dyb:1,hjerte:1,spejl:1,by:1,ulvehi:1,taarn:1,revne:1,dag:1,doedsport:1};   // de sene steder har deres egen kampmusik
@@ -36,7 +44,7 @@ const klangFor=a=>KLANG[a]||KLANG[LYDTEMA[typeof AREAS!=='undefined'&&AREAS[a]?A
 
 const MUSIK=(()=>{
   const KANT=.25,TAENDT=.55,SLUKT=.12,HOLD=10;   // KANT: så meget af ringen ligger ekstra i hver ende af filen. Resten: hvornår kampmusikken tager over, og hvor længe den mindst bliver
-  let omr='',nu='',P=null,kamp=0,kampT=0,kraft=0,fase=0,loekke={},evt=[],evtA='',sidsteT=0;
+  let omr='',nu='',P=null,Tr=null,trom=0,kamp=0,kampT=0,kraft=0,fase=0,loekke={},evt=[],evtA='',sidsteT=0;
   const rn=(a,b)=>a+Math.random()*(b-a),bufs={},paavej={},pos={};
   const send=(g,w)=>{if(w){const x=AC.createGain();x.gain.value=w;g.connect(x);x.connect(verb)}};
   /* et stykke fylder omkring 15 MB, når det er pakket ud, så kun dem, der er brug for nu, bliver liggende */
@@ -45,25 +53,38 @@ const MUSIK=(()=>{
   function forvent(a,b){if(DB.opt.mute||DB.opt.music<.02)return;for(const n of[STYKKER[a]||'dyb',b&&(BOSSANG[b]||'boss')])if(n&&!bufs[n]&&!raa[n]&&!paavej[n]){const p=raa[n]=fil(n);p.catch(()=>{delete raa[n]})}const k=Object.keys(raa);if(k.length>4)delete raa[k[0]]}
   function hent(n){if(bufs[n])return Promise.resolve(bufs[n]);return paavej[n]=paavej[n]||(raa[n]||fil(n)).then(b=>LYDBANK.pakUd(b,24000)).then(B=>{delete paavej[n];delete raa[n];return bufs[n]=B},()=>{delete raa[n];setTimeout(()=>delete paavej[n],8000);return null})}
   /* hvor meget kamp der er: 0 når alt er roligt, 1 i de store slag */
-  const maal=()=>{if(typeof G==='undefined'||G.mode!=='play'||!G.p)return 0;if(G.boss&&G.boss.awake)return 1;let n=0;for(const e of G.foes)if(e.awake&&e.hp>0&&Math.abs(e.x-G.p.x)+Math.abs(e.y-G.p.y)<16)n+=e.el?2.5:e.T.heavy?2:1;return n?Math.min(1,.25+n*.09):0};
+  const maal=()=>{if(typeof G==='undefined'||G.mode!=='play'||!G.p)return 0;if(G.boss&&G.boss.awake&&G.boss.hp>0){const b=G.boss,m=KAMPV.boss0+(1-KAMPV.boss0)*(1-Math.max(0,b.hp)/(b.max||b.hp));return fase?Math.max(KAMPV.fase,m):m}let n=0;for(const e of G.foes)if(e.awake&&e.hp>0&&Math.abs(e.x-G.p.x)+Math.abs(e.y-G.p.y)<16)n+=e.el?2.5:e.T.heavy?2:1;return n?Math.min(1,.25+n*.09):0};
   const naat=()=>typeof erNat!=='undefined'&&typeof G!=='undefined'&&G.mode==='play'&&erNat();
   const boss=()=>omr==='boss'||BOSSER.has(omr),BOSSER=new Set(['boss','slut']);
   const kampstykke=()=>KAMP2[typeof G!=='undefined'&&G.area]?'kamp2':'kamp';
   const stille=()=>!kamp&&!boss()&&omr!=='sejr'&&typeof G!=='undefined'&&(G.mode==='play'||G.mode==='menu')&&window.nordMusik?nordMusik():null;   // nordlyset har sin egen stille musik (nordlys.js)
   const vil=()=>!omr?'':!boss()&&omr!=='sejr'&&kamp?kampstykke():(stille()||[omr])[0];
+  /* hvor åbent stykket er lige nu: [styrke, højeste toner i hertz]. Kun kamp og boss vokser, resten er altid åbent */
+  const aaben=n=>{const K=/^kamp/.test(n)?KAMPV.kamp:BOSSER.has(n)?KAMPV.boss:null;if(!K)return[1,0];const f=Math.max(0,Math.min(1,(kraft-K.fra)/(K.til-K.fra)));return[K.v+(1-K.v)*f,K.hz*Math.pow(KAMPV.aaben/K.hz,f)]};
+  function voks(){if(!P||!P.f)return;const[v,hz]=aaben(P.n);if(Math.abs(v-P.vv)<.012)return;P.vv=v;P.vg.gain.setTargetAtTime(v,AC.currentTime,.25);P.f.frequency.setTargetAtTime(hz,AC.currentTime,.25)}
+  /* trommerne ligger oven på landets egen musik og kun der */
+  const tromV=()=>{const K=KAMPV.tromme;return K.lav+(1-K.lav)*Math.max(0,Math.min(1,(kraft-K.ind)/(K.fuld-K.ind)))};
+  /* hvornår trommerne skal begynde, og hvor hurtigt de skal gå, for at følge stykket */
+  function takt(){const t=AC.currentTime+.05,q=P&&TAKT[P.n];if(!q)return[t,1];const L=STYKKE[P.n].l,nu=KANT+(P.fra+t-P.t)%L;return[t+((q.o-nu)%q.p+q.p)%q.p,TAKT.tromme.p*(q.n||1)/q.p]}
+  function trommer(){const K=KAMPV.tromme,ro=!!P&&P.n===omr&&!kamp&&!boss()&&omr!=='sejr';trom=ro&&(trom?kraft>K.ud:kraft>K.ind)?1:0;
+    if(!trom){if(Tr){const q=Tr,t=AC.currentTime,u=kamp?.3:1.1;Tr=null;q.g.gain.cancelScheduledValues(t);q.g.gain.setTargetAtTime(0,t,u);q.s.stop(t+u*6);q.s.onended=()=>q.g.disconnect()}return}
+    if(!Tr){const B=bufs.tromme;if(!B){hent('tromme');return}const[t,r]=takt(),s=AC.createBufferSource(),g=AC.createGain();s.buffer=B;s.loop=true;s.loopStart=KANT;s.loopEnd=KANT+STYKKE.tromme.l;s.playbackRate.value=r;g.gain.setValueAtTime(0,AC.currentTime);s.connect(g);g.connect(busM);s.start(t,TAKT.tromme.o);Tr={s,g,v:0}}
+    const v=tromV();if(Math.abs(v-Tr.v)>.03){Tr.v=v;Tr.g.gain.setTargetAtTime(v*STYKKE.tromme.v,AC.currentTime,.35)}}
   function stop(ud){if(!P)return;const p=P,t=AC.currentTime,L=STYKKE[p.n].l;P=null;if(p.n!=='sejr')pos[p.n]=(p.fra+t-p.t)%L;p.g.gain.cancelScheduledValues(t);p.g.gain.setTargetAtTime(0,t,ud);p.s.stop(t+ud*6);p.s.onended=()=>p.g.disconnect()}
   function start_(n,B,ind){const T=STYKKE[n],s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime,ring=n!=='sejr',fra=ring&&!/^(kamp|boss|slut)/.test(n)?pos[n]||0:0;s.buffer=B;
     if(ring){s.loop=true;s.loopStart=KANT;s.loopEnd=KANT+T.l}else s.onended=()=>{if(P&&P.s===s){P=null;const a=typeof G!=='undefined'&&G.area;omr=STYKKER[a]||'dyb';nu=''}};
-    g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(T.v*(fase?1.15:1)*((stille()||[])[0]===n?stille()[1]:1),t,ind);s.connect(g);g.connect(busM);s.start(t,(ring?KANT:0)+fra);P={n,s,g,t,fra}}
+    g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(T.v*(fase?1.15:1)*((stille()||[])[0]===n?stille()[1]:1),t,ind);P={n,s,g,t,fra};s.connect(g);
+    if(/^kamp/.test(n)||BOSSER.has(n)){const[v,hz]=aaben(n),f=P.f=AC.createBiquadFilter(),vg=P.vg=AC.createGain();P.vv=v;f.type='lowpass';f.Q.value=.5;f.frequency.value=hz;vg.gain.value=v;g.connect(f);f.connect(vg);vg.connect(busM)}else g.connect(busM);
+    s.start(t,(ring?KANT:0)+fra)}
   /* skifter til det stykke, der er brug for. Det gamle toner ud, når det nye er klar */
-  function skift(){const n=vil();if(!n||n===nu)return;nu=n;const ctx=AC;hent(n).then(B=>{if(AC!==ctx||nu!==n)return;if(!B){nu='';return}const br=/^(kamp|boss|slut)/.test(n);stop(br?.35:1.1);start_(n,B,br?.25:1.2);
-    const behold=new Set([n,omr,...(kamp?[]:[kampstykke()])]);for(const k in bufs)if(!behold.has(k))delete bufs[k]})}
+  function skift(){const n=vil();if(!n||n===nu)return;nu=n;const ctx=AC;hent(n).then(B=>{if(AC!==ctx||nu!==n)return;if(!B){nu='';return}const br=/^(kamp|boss|slut)/.test(n);const fraKamp=!!P&&/^(kamp|boss|slut)/.test(P.n);stop(br?.35:fraKamp?1.8:1.1);start_(n,B,br?.25:fraKamp?2:1.2);
+    const behold=new Set([n,omr,'tromme',...(kamp?[]:[kampstykke()])]);for(const k in bufs)if(!behold.has(k))delete bufs[k]})}
   /* music('mark') får et område, 'title', 'win' eller 'boss'. Nogle bosser har deres eget */
   function spil(n){fase=0;kamp=0;kraft=0;if(n==='boss'){const b=typeof G!=='undefined'&&G.boss;n=b?BOSSANG[b.k]||(b.kz||b.T&&b.T.kaempe||G.area==='kaempe'?'slut':'boss'):'boss'}else if(n==='kloster'&&typeof G!=='undefined'&&G.area==='kloster'&&G.floor>=2)n='krypt';else n=STYKKER[n]||(STYKKE[n]?n:'dyb');omr=n;if(AC){if(STUDIE.paa)forvent('title');else tikMusik(0)}}   // under introen hentes forsidens musik kun, og den begynder, når logoet er væk
   function tikMusik(dt){const m=maal();kraft+=(m-kraft)*Math.min(1,dt/(m>kraft?.8:3.5));if(kraft<.02&&!m)kraft=0;kampT+=dt;
-    if(DB.opt.mute||DB.opt.music<.02){if(P)stop(.2);nu='';return}
+    if(DB.opt.mute||DB.opt.music<.02){if(P)stop(.2);trommer();nu='';return}
     if(!kamp&&kraft>TAENDT){kamp=1;kampT=0}else if(kamp&&kraft<SLUKT&&kampT>HOLD)kamp=0;
-    if(kraft>.3&&!kamp&&!boss())hent(kampstykke());skift()}
+    if(kraft>.3&&!kamp&&!boss())hent(kampstykke());if(m>0&&!boss())hent('tromme');skift();voks();trommer()}
   /* omgivelser: det, der bliver ved. Tallet er styrken, når et område beder om 1 */
   const LOEB={blade:0.21,regn:0.33,storm:0.44,natlyd:0.08,drone:0.23,vind:0.35,vand:0.32,hav:0.5,ild:0.61,lava:0.4};
   function start(k){const g=AC.createGain(),L=loekke[k]={g,st:[],v:0,stille:0},ctx=AC;g.gain.value=0;g.connect(busA);
@@ -83,8 +104,8 @@ const MUSIK=(()=>{
     K.e.forEach((e,i)=>{if((evt[i]-=dt)>0)return;evt[i]=e[1]*rn(.6,1.5);if(e[2]&&ude_&&(e[2]==='nat')!==naat())return;if(kraft>.6&&Math.random()<.6)return;plet(e[0],rn(-.9,.9),rn(.45,1))})}
   function tik(){if(!AC||AC.state!=='running')return;const n=AC.currentTime,dt=Math.min(.5,n-sidsteT);sidsteT=n;tikMusik(dt);klang(dt)}
   /* lyden bliver lavet forfra (LYDVAGT i audio.js): husk, hvor stykket var, og begynd det igen i den nye */
-  function glem(){if(P&&P.n!=='sejr')pos[P.n]=(P.fra+AC.currentTime-P.t)%STYKKE[P.n].l;P=null;nu='';loekke={};sidsteT=0}
-  return{glem,tik,spil,plet,hent,forvent,PLET,PLETV,LOEB,get navn(){return P?P.n:''},get omr(){return omr},set fase(v){fase=v;if(P)P.g.gain.setTargetAtTime(STYKKE[P.n].v*(v?1.15:1),AC.currentTime,.5)},get kraft(){return kraft},
+  function glem(){if(P&&P.n!=='sejr')pos[P.n]=(P.fra+AC.currentTime-P.t)%STYKKE[P.n].l;P=Tr=null;trom=0;nu='';loekke={};sidsteT=0}
+  return{glem,tik,spil,plet,hent,forvent,PLET,PLETV,LOEB,get navn(){return P?P.n:''},get omr(){return omr},get trommer(){return!!Tr},get aaben(){return P&&P.f?P.vv:1},maal,saet(k){kraft=k},aabenVed(n,k){const g=kraft;kraft=k;const r=aaben(n);kraft=g;return r},set fase(v){fase=v;if(P)P.g.gain.setTargetAtTime(STYKKE[P.n].v*(v?1.15:1),AC.currentTime,.5)},get kraft(){return kraft},
     /* til lydprøven (tools/lyd.js): spiller et stykke eller en omgivelse direkte ind i en optagelse */
     proeve(n,sek,omg){for(const q in loekke)delete loekke[q];if(!omg){const g=AC.createGain(),s=AC.createBufferSource();g.gain.value=STYKKE[n].v;s.buffer=bufs[n];s.connect(g);g.connect(busM);s.start(0,Math.max(0,STYKKE[n].l*.4));return}
       const K=KLANG[n]||{l:{},r:.5,e:[]};verbG.gain.value=.3+K.r*.4;for(const q in(KLANG[n]?K.l:{[n]:1})){const L=start(q);L.g.gain.value=(KLANG[n]?K.l[q]:.6)*LOEB[q]}for(const e of K.e)plet(e[0],rn(-.8,.8),.8,rn(.5,sek-3))}}

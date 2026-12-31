@@ -1,7 +1,7 @@
 /* DREADKNELL: nordlys. En sjælden nat bølger grønt og violet lys hen over jorden i Hvidvidden, på Krystaltinderne og i lejren, og musikken bliver stille.
    Kameraet ser ned, så nordlyset ses dér, hvor det rammer: på sneen, i isen, på skyerne under tinderne og i krystallerne, som gløder svagt med. Det er regnet ind i verdens egne flader (NORDGL i gfx.js), så der er intet ekstra at tegne.
-   Det er kun stemning: ingen erfaring, fund eller styrke følger med, og det må aldrig ligne et farefelt eller lys fra et fund.
-   Alle tal for, hvor tit og hvor længe, står i NORDLYS. DB.nord husker det for spilleren og ikke for hver helt. Slås fra under Spil, Grafik (grafDel('nordlys')).
+   Lyset selv er kun stemning og giver intet, og det må aldrig ligne et farefelt eller lys fra et fund. Monstrene, der kun kommer imens, ligger i nordfolk.js.
+   Alle tal for, hvor tit og hvor længe, står i NORDLYS. DB.nord husker det for spilleren og ikke for hver helt. Slås fra under Spil, Grafik (grafDel('nordlys')). Så er lyset og musikken væk, men natten kommer stadig ude i landene, så monstrene ikke går tabt.
    Regler: tools/t-nordlys.js. I en rigtig browser: node tools/nordlys.js MAPPE */
 const NORDLYS={hvor:{vidde:8,tinder:12,camp:20},   // cirka hver ottende nat i Hvidvidden, hver tolvte på tinderne og hver tyvende aften i lejren
   senest:5,          // har spilleren aldrig set det, kommer det senest den femte nat i Hvidvidden
@@ -21,7 +21,7 @@ const nordH=()=>DB.nord&&typeof DB.nord==='object'?DB.nord:DB.nord={set:0,dag:0,
 /* a: hvor det er lige nu, t og l: hvor langt det er, og hvor længe det varer, s: styrken fra 0 til 1, talt: de lande, hvor natten er talt med */
 let NORD=null;const nordNul=()=>NORD={a:'',vent:0,t:0,l:0,s:0,k:1,talt:{},helt:H,sagt:[],folk:0,ordT:0,proeve:0};nordNul();
 /* kan det komme her og nu? */
-const nordKan=()=>!!H&&!H.laan&&!!NORDLYS.hvor[G.area]&&erNat()&&grafDel('nordlys')&&!rolig()&&!G.vagt&&!(G.area==='camp'&&H.dag==='fest')&&!(typeof FILM!=='undefined'&&FILM);
+const nordKan=()=>!!H&&!H.laan&&!!NORDLYS.hvor[G.area]&&erNat()&&(G.area!=='camp'||grafDel('nordlys'))&&!rolig()&&!G.vagt&&!(G.area==='camp'&&H.dag==='fest')&&!(typeof FILM!=='undefined'&&FILM);
 /* kaster lod én gang for hver nat i et land og for hver aften i lejren. Svaret er 1, når det kommer */
 function nordKast(a,dag=nordDag(),r=Math.random()){const D=nordH();if(a==='camp')D.aften=dag;else NORD.talt[a]=1;if(a==='vidde'&&!D.set)D.n++;
   if(D.dag===dag)return 0;return a==='vidde'&&!D.set&&D.n>=NORDLYS.senest||r<1/NORDLYS.hvor[a]?1:0}
