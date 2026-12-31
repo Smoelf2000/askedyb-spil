@@ -69,7 +69,7 @@ del2Med(()=>{
   STREJF.land.vragkyst={gaar:['vk_mand','druknet'],par:['vk_mand','druknet'],ved:/^(vk_|Q_spant)/,rejs:1};
   GAVELYS.vragkyst={hpp:3};
   if(typeof AFTRYK!=='undefined')AFTRYK.land.vragkyst='sand';if(typeof SLIDR!=='undefined')SLIDR.farve.vragkyst=[.3,.28,.22];   // skærmens filer er ikke med i prøverne
-  if(typeof LKFARVE!=='undefined')LKFARVE.vragkyst=[[146,142,112],[118,120,98],[186,174,138],[104,96,80],[66,104,86]];
+  if(typeof LKFARVE!=='undefined')Object.assign(LKFARVE,{vragkyst:[[146,142,112],[118,120,98],[186,174,138],[104,96,80],[66,104,86]],hval:[[112,66,60],[134,82,72],[168,130,116],[86,44,42],[70,86,84]],flaaden:[[98,80,60],[120,98,72],[150,132,108],[70,58,46],[58,96,90]]});
   if(typeof KORTV!=='undefined'){KORTV.sted.vragkyst=[1740,770];KORTV.klar.vragkyst=190}
 });
 
@@ -91,8 +91,8 @@ const vkHer=()=>G.area==='vragkyst'&&!!G.vkT;
 function vkByg(){vkBG=null;const B=vkBaandL(),T=G.vkT={t:VKT.foerst,fase:'',k:0,R:[],S:[]};B.slice(0,VKT.render.length).forEach(L=>{const C=[];for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++)if(vkTil(L,x+.5,y+.5)<VKT.b&&G.g[y*N+x])C.push(y*N+x);T.R.push({L,C,g:null})});
   B.slice(VKT.render.length).forEach(([a,b])=>{const m={x:(a[0]+b[0])/2,y:(a[1]+b[1])/2},r=Math.atan2(b[0]-a[0],b[1]-a[1])+Math.PI/2,C=[];for(let y=m.y-9|0;y<m.y+9;y++)for(let x=m.x-9|0;x<m.x+9;x++){const u=(x+.5-m.x)*Math.sin(r)+(y+.5-m.y)*Math.cos(r),v=(x+.5-m.x)*Math.cos(r)-(y+.5-m.y)*Math.sin(r);if(Math.abs(u)<7&&Math.abs(v)<1.7&&G.g[y*N+x]){C.push(y*N+x)}}
     const naer=q=>Math.hypot(q.x-m.x,q.y-m.y)<6.2;G.props=G.props.filter(q=>!naer(q));G.foes=G.foes.filter(q=>!naer(q));G.pots=(G.pots||[]).filter(q=>!naer(q));G.chests=G.chests.filter(q=>!naer(q));for(let y=m.y-6|0;y<=m.y+6;y++)for(let x=m.x-6|0;x<=m.x+6;x++)if(G.g[y*N+x]===2)G.g[y*N+x]=1;for(const k of C)G.g[k]=2;T.S.push({...m,r,C,a:Math.atan2(b[1]-a[1],b[0]-a[0]),h:0})});
-  // en revne lander et tilfældigt sted. Ligger den i en rende eller under et skib, flytter den hen på det nærmeste tørre sted
-  const vaad=new Set([...T.R,...T.S].flatMap(r=>r.C));for(const o of G.gates)if(o.til==='revne'&&vaad.has((o.y|0)*N+(o.x|0))){let ny=null;for(let r=1;r<16&&!ny;r+=.5)for(let i=0;i<20&&!ny;i++){const x=o.x+Math.cos(i/20*TAU)*r,y=o.y+Math.sin(i/20*TAU)*r;if(at(x,y)===1&&frit(x,y)&&[[0,0],[1,0],[-1,0],[0,1],[0,-1]].every(([i,j])=>!vaad.has((y+j|0)*N+(x+i|0))))ny={x,y}}if(ny)Object.assign(o,ny)}rundC=null}
+  // en revne og kisten, der flytter sig, lander et tilfældigt sted. Ligger de i en rende eller under et skib, flytter de hen på det nærmeste tørre sted
+  const vaad=new Set([...T.R,...T.S].flatMap(r=>r.C));for(const o of[...G.gates.filter(o=>o.til==='revne'),...G.chests.filter(c=>c.drille)])if(vaad.has((o.y|0)*N+(o.x|0))){let ny=null;for(let r=1;r<16&&!ny;r+=.5)for(let i=0;i<20&&!ny;i++){const x=o.x+Math.cos(i/20*TAU)*r,y=o.y+Math.sin(i/20*TAU)*r;if(at(x,y)===1&&frit(x,y)&&[[0,0],[1,0],[-1,0],[0,1],[0,-1]].every(([i,j])=>!vaad.has((y+j|0)*N+(x+i|0))))ny={x,y}}if(ny)Object.assign(o,ny)}rundC=null}
 /* den, der står i vejen, bliver skubbet hen til den nærmeste bred */
 function vkUd(o,L,b){const[[ax,ay],[bx,by]]=L,l=Math.hypot(bx-ax,by-ay)||1,nx=-(by-ay)/l,ny=(bx-ax)/l,s=((o.x-ax)*nx+(o.y-ay)*ny)<0?-1:1;for(const v of[s,-s])for(let d=0;d<b*2+5;d+=.35){const x=o.x+nx*v*d,y=o.y+ny*v*d;if(frit(x,y)){o.x=x;o.y=y;return}}}
 function vkFlod(){const T=G.vkT;T.fase='oppe';T.t=VKT.oppe;SFX.boom();shake=Math.max(shake,9);if(SFX.plask)SFX.plask();
@@ -114,9 +114,12 @@ HOOK.push((t,d)=>{if(!H||!G)return;
   for(const e of G.foes){const k=e.T.vk;if(!k||e.hp<=0)continue;
     if(k==='anker')e.vkFast=vkHer()&&G.vkT.fase!==''||!vkHer()&&e.wind>0;
     else if(k==='lygte'&&!e.vkVist){if(e.vkSkjul===undefined){e.vkSkjul=G.area!=='kaempe'&&!e.el&&!e.hjaelp&&!(e.born>0);if(!e.vkSkjul){e.vkVist=1;continue}}
-      if(dist(e,G.p)<VKF.lys||e.hurt>0){e.vkVist=1;e.usyn=0;e.awake=true;e.stun=.35;SFX.roar&&SFX.roar();burst(e,14,['#ffd890','#ffffff'],3,30);ring(e.x,e.y,1.6,[1,.8,.4],0xffc060,6,.4)}else{e.usyn=1;e.awake=false;e.wind=0}}}});
+      if(dist(e,G.p)<VKF.lys||e.hurt>0)vkVis(e);else{e.usyn=1;e.awake=false;e.wind=0}}}});
+/* lanternefisken viser sig, når man kommer tæt på eller rammer den. Det, der er usynligt, tager ellers ingen skade (fjender.js), og så kunne man skyde på den i det uendelige */
+function vkVis(e){e.vkVist=1;e.usyn=0;e.awake=true;e.stun=.35;SFX.roar&&SFX.roar();burst(e,14,['#ffd890','#ffffff'],3,30);ring(e.x,e.y,1.6,[1,.8,.4],0xffc060,6,.4)}
 /* skallen på vragmanden og ankerkravleren, der sidder fast */
 const hitFoeVk=hitFoe;hitFoe=function(e,mul,fx=0,fy=0,o={}){const k=e.T&&e.T.vk;if(!k)return hitFoeVk(e,mul,fx,fy,o);
+  if(k==='lygte'&&e.vkSkjul&&!e.vkVist&&e.hp>0)vkVis(e);
   if(k==='anker'&&e.vkFast){if(!(e.vkS>G.t)){e.vkS=G.t+1.4;say(e,'Sidder fast','#bfe6ff',17,2.2)}const kx=e.kx,ky=e.ky,h=hitFoeVk(e,mul*VKF.fast,0,0,o);e.kx=kx;e.ky=ky;return h}
   if(k==='skal'&&!e.vkBar){const h=hitFoeVk(e,mul*VKF.skal,fx*.4,fy*.4,o);if(e.hp>0&&e.hp<e.max*VKF.skalTab){e.vkBar=1;e.spd*=VKF.fart;e.sc=(e.sc||1)*.86;e.stun=Math.max(e.stun||0,.5);SFX.crack();burst(e,20,['#6a4a30','#3a2a1c','#a08060'],4,20);say(e,'Skallen er af!','#ffd75e',20,2.6)}return h}
   return hitFoeVk(e,mul,fx,fy,o)};

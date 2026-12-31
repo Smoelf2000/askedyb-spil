@@ -48,8 +48,9 @@ if(typeof hopLevel==='function'){
     const V=vejeFor();if(V.length&&!H.vej)vejVaelg(V[0].id);
     const K=d2Kap(),i=o.kap?K.findIndex(q=>q.id===o.kap):K.length;H.ch={m4:'fred'};H.boss=H.boss||{};
     for(const[k,v]of D2V())H.ch[k]=v.o[D2.valg[k]][1];H.end=H.ch.m9;H.boss.lytter=1;
-    K.forEach((q,j)=>{if(j<i){H.q[q.id]={s:3,n:0};if(q.type==='boss')H.boss[q.k]=1;if(q.valg)H.ch[q.id]=q.valg.o[0][1]}else delete H.q[q.id]});
+    K.forEach((q,j)=>{if(j<i&&LAND[q.a])(H.sted=H.sted||{})[q.a]=1;if(j<i){H.q[q.id]={s:3,n:0};if(q.type==='boss')H.boss[q.k]=1;if(q.valg)H.ch[q.id]=q.valg.o[0][1]}else delete H.q[q.id]});
     for(const a in AREAS)if(AREAS[a].akt>3)delete H.open[a];for(const q of K.slice(0,i+1))if(q.a&&q.a!=='camp')H.open[q.a]=Math.max(H.open[q.a]||0,(q.f||0)+1);if(o.a!=='camp')H.open[o.a]=Math.max(H.open[o.a]||0,o.f+1);
+    for(const a in LAAS)if(H.boss[LAAS[a].k])H.open[a]=Math.max(H.open[a]||0,1);   // en fældet boss har også åbnet vejen videre
     if(o.foer)o.foer(H);tales=[];telling();calc();G.p=null;G.mode='load';if(LAND[o.a])ankom=o.ankom||'sten';go(o.a,o.f);G.p.hp=S.hp;G.p.mp=S.mp;hopGud();startMain();goal();marks();if(o.efter)o.efter(H);toast('Du spiller med en testhelt','Den bliver ikke gemt','#ffb84d')};
   const vindue=()=>{show('way');const c=D2.cls||H.cls,A=[...new Set(D2.start.map(o=>o.akt))].sort();
     $('way').innerHTML=`<div class="panel big">${head('Test: del 2')}<div class="dif" role="group" aria-label="Helt">${helte().map(k=>`<button data-d2cls="${k}" class="${k===c?'on':''}">${CLS[k].n}</button>`).join('')}</div><div class="areas"><p class="hint" style="grid-column:1/-1;margin:0">Fortsættelsen af historien, akt for akt. Figurerne er lånt, og stemmerne mangler endnu. Du spiller med en testhelt, og intet bliver gemt.</p>

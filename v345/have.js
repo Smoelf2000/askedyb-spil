@@ -80,7 +80,7 @@ if(window.VERDEN3D)VERDEN3D.SAET.bedet={g:'jord',j:'skov',m:'mur',mos:.9,mosC:[.
   if(FOES.lods)LAAS.have={k:'lods',som:'have',t:['Vejen er et hul fuldt af hav','Vandet løber væk, når Lodsen er faldet']}}
 Object.assign(STREJF.land,{have:{gaar:['hv_kryb','hv_aand'],par:['hv_kryb','hv_kryb'],ved:/^(hv_svamp|hv_trae)$/,rejs:1}});
 NEDFORM.have={bedet:'ned_rod',lygtekaelder:'ned_stub',hule:'ned_stub'};
-if(typeof KORTV!=='undefined'){KORTV.sted.have=[1255,800];KORTV.klar.have=165}
+if(typeof KORTV!=='undefined'){KORTV.sted.have=[1258,842];KORTV.klar.have=165}
 GAVELYS.have={reg:2};
 Object.assign(SJAELDNE,{hv_dronning:{n:'Dugdronningen',k:'hv_kryb',mods:['mangfold','sej'],sc:1.7,farve:[.6,.9,1.3,.8],omr:['have','bedet'],ord:'Alle dugkryb i haven er hendes børn. Hun kender dem ikke fra hinanden.'}});
 if(typeof HLAND!=='undefined')HLAND.have={boss:'natsvaermer',hus:['hus_b'],ord:'Haven sover stadig. Men nu er det kun planterne.',folk:[]};
@@ -88,6 +88,8 @@ PORTE.have={lv:36,k:'d_fader',sted:'Haven, som ingen passer',theme:'bedet',mix:[
 hvBoss();hvHistorie();
 }
 del2Med(hvInd);
+/* når Lodsen falder, løber vandet væk, og vejen ned til haven er åben. De gamle lande åbnes på samme måde i game.js */
+HOOK.push((t,e)=>{if(t==='kill'&&e.k==='lods'&&del2()&&!(H.open.have>0))H.open.have=1});
 /* vejen fra nabolandet i tegningens mål: hvor porten står, hvilken vej man kommer ud af den, og stien hen til den */
 const HVVEJ={vragkyst:{sted:[618,304],ind:[-.7,-.7],vej:[[598,262],[618,304]]},vidde:{sted:[140,322],ind:[0,-1],vej:[[140,272],[140,322]]}};
 

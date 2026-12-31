@@ -6,6 +6,7 @@ const hvFortalt=()=>(H.ch||{}).m8==='brok';
 const HVBLOMST=[()=>[['Et barn, der sover','sjael','Er der noget under min seng?'],['Svaret','svaret','Ikke endnu.']],
   ()=>[['Broder Aske, der sover','aske','Kunne jeg have reddet dem?'],['Svaret','svaret','Én af dem.']],
   ()=>hvFortalt()?[['','','Den tredje blomst er tom. Der ligger kun lidt blåt støv på bunden.']]:[['Brok, der sover','brok','Sagde min bror noget?'],['Svaret','svaret','Han spurgte, om du levede.']]];
+const HVSYLVE='Træd ikke på dem. De er lige faldet i søvn.\nMin mand sejlede ud med vores tre børn. Jeg spurgte, hvor mange senge jeg skulle rede. Den sagde fire. Den ene lille. Så jeg redte op.\nSå skulle den bruge flere. Nu har jeg redt så mange, at jeg ikke kan tælle dem.\nSover jeres børn tungt for tiden?';
 function hvHistorie(){
 Object.assign(PPL,{sylve:{n:'Sylve',look:'p_kone',tint:[.16,.4,.36,.8]}});
 del2Historie(
@@ -13,7 +14,7 @@ del2Historie(
     say:'Børnene talte i søvne i nat. Alle sammen, på samme tid. De stillede spørgsmål.\nI morges havde de blåt støv på læberne. Det har jeg også. Jeg kan ikke huske, hvad jeg spurgte om. Det er det værste ved det.\nKlokken er væk, men den nåede at så noget. Gå ned, hvor havet løb hen.'},
   {id:'k2',n:'Spørgsmål, der ikke var til dig',a:'have',f:0,akt:5,go:'Luk de tre store klokkeblomster i Nattens have',type:'touch',m:'hv_stor',s:1.05,lab:'Stor klokkeblomst',num:3,amb:3,gave:{sp:1},hvorfor:'De gemmer på det, lejren spurgte om i søvne.',
     get end(){return hvFortalt()?['brok','Den kom også til mig i nat. Jeg havde ikke noget at spørge om. Det fik jeg svar på af dig.']:['brok','Jeg skulle have hørt det af dig.']}},
-  {id:'k3',n:'Gartneren',a:'bedet',f:0,akt:5,go:'Find den, der passer haven',type:'spor',saet:hvSylve,gave:{item:it(3)},hvorfor:'Nogen har redt op til alle dem, der sover.'},
+  {id:'k3',n:'Gartneren',a:'bedet',f:0,akt:5,go:'Find den, der passer haven',type:'spor',saet:hvSylve,viser:[HVSYLVE],gave:{item:it(3)},hvorfor:'Nogen har redt op til alle dem, der sover.'},
   {id:'k4',n:'Sovesalen',a:'bedet',f:1,akt:5,mund:'svaret',go:'Væk de tre sovende',type:'touch',m:'hv_seng',s:1.05,lab:'En sovende',num:3,amb:3,gave:{up:1,gem:1},hvorfor:'De vågner ikke af sig selv.',
     ord:['De fryser ikke.','Jo, de drømmer. Om det, de spurgte om.'],
     end:['runa','Jeg har tegnet haven, sådan som du fortalte om den. Lygter på række, og en lys plet i midten.\nNede fra jorden ligner det en have. Ser man det oppefra, er det et fyr.\nOg stjernen over porten, den jeg ikke har givet et navn. Den er blevet større.']},
@@ -26,7 +27,7 @@ del2Historie(
       ['Luk blomsten','hv_luk','Du folder bladene om den, ét ad gangen. Den når at sige det halve af et ord. Så er der mørkt i haven, og for første gang er det bare almindeligt mørke.\nAlmindeligt mørke: +8 % skade og +2 liv i sekundet for altid.',{ed:8,reg:2}]]}});
 KENDT.push(['k1','Klokken var et frø. Den drak havet for at vande noget, der gror under bunden.','Edda'],['k2','Den hører, hvad vi spørger om, når vi sover. Den svarer altid sandt.','Svaret'],['k3','Haven er passet af en, der spurgte, hvor mange senge hun skulle rede.','Sylve'],['k4','Set oppefra er haven ikke en have. Den er et fyr.','Runa'],['k5','“Er der nogen?” spurgte Lytteren engang. Det her er svaret. Det har haft lang vej.','Runa'],['k6','Det er på vej. Der er langt endnu, men ikke så langt, som der var.','Svaret']);
 nyeOpgaver(
-  {id:'hv1',who:'ylva',open:'have',n:'Lys på glas',t:'Der gror svampe dernede, der lyser, også når de er plukket. Skaf mig fire. Så slipper jeg for at købe olie til min lygte, og du slipper for at høre på mig.',type:'touch',a:'have',f:0,m:'hv_svamp',s:1.3,lab:'En lyssvamp',go:'Pluk lyssvampe i Nattens have',num:4,amb:2,r:{item:it(3),gold:420},d:'De lyser stadig. Den ene lyser ad mig, tror jeg.'},
+  {id:'hv1',who:'ylva',open:'have',n:'Lys på glas',t:'Der gror svampe dernede, der lyser, også når de er plukket. Skaf mig fire. Så slipper jeg for at købe olie til min lygte, og du slipper for at høre på mig.',type:'touch',a:'have',f:0,m:'hv_svamp',s:1.3,lab:'En lyssvamp',go:'Pluk lyssvampe',num:4,amb:2,r:{item:it(3),gold:420},d:'De lyser stadig. Den ene lyser ad mig, tror jeg.'},
   {id:'hv2',who:'brok',open:'have',n:'Den tungeste krukke',t:'En af vandbærerne er dobbelt så stor som de andre. Den har båret i så lang tid, at krukken er groet fast. Nogen skal tage den af ryggen på den.',type:'bounty',a:'have',f:0,k:'hv_vand',name:'Den, der aldrig satte fra sig',mods:['sej','staerk'],sc:1.4,hp:2.6,r:{up:1,gold:440},d:'Ler. Bare brændt ler. Jeg troede, at det var noget særligt. Det var det måske også.'},
   {id:'hv3',who:'tove',open:'have',n:'Ikke en lyd',t:'En jæger, der larmer, er bare en, der går tur. Fæld fem klokkeblomster, før de når det fjerde slag. Så ved jeg, at du kan gå stille.',type:'ev',ev:'kill',ok:e=>hvArt(e)==='klokke'&&!e.kaldt,num:5,go:'Fæld klokkeblomster, før de slår det fjerde slag',r:{item:it(3,'b'),gem:1},d:'Fem. Jeg hørte ingenting. Det er det pæneste, jeg kan sige om nogen.'});
 landFolk('have',
@@ -55,7 +56,7 @@ landFolk('have',
 /* Sylve går mellem lygterne på den første etage */
 function hvSylve(q){const[p]=steder(1,q);if(!p)return;const n=npcAt('sylve',p.x,p.y,'enc','Tal med hende');n.mark='?';n.tegn='klar';n.quest=q;G.props.push({m:'hv_sengtom',x:p.x+1.6,y:p.y-1.1,r:.6,s:1});const k={x:p.x,y:p.y,q:q.id};G.markers.push(k);
   n.enc=()=>{if((H.q.k3||{}).s!==1)return tale('Sylve','sylve',pick(['Den ene lille står stadig tom.','Læg dig ikke. Du ser træt ud, men læg dig ikke.']),1);
-    dialog({who:'Sylve',face:'sylve',title:q.n,text:'Træd ikke på dem. De er lige faldet i søvn.\nMin mand sejlede ud med vores tre børn. Jeg spurgte, hvor mange senge jeg skulle rede. Den sagde fire. Den ene lille. Så jeg redte op.\nSå skulle den bruge flere. Nu har jeg redt så mange, at jeg ikke kan tælle dem.\nSover jeres børn tungt for tiden?',opts:[['Ja. Jeg vækker dem',()=>{if((H.q.k3||{}).s!==1)return;G.markers=G.markers.filter(m=>m!==k);delete n.mark;delete n.tegn;complete(q)}],['Jeg kommer tilbage',null,1]]})}}
+    dialog({who:'Sylve',face:'sylve',title:q.n,text:HVSYLVE,opts:[['Ja. Jeg vækker dem',()=>{if((H.q.k3||{}).s!==1)return;G.markers=G.markers.filter(m=>m!==k);delete n.mark;delete n.tegn;complete(q)}],['Jeg kommer tilbage',null,1]]})}}
 /* det, Svaret siger, når man går ind et sted. Hver linje høres én gang */
 const HVSIG={have:'Det er dit hjerte. Det kan man godt høre.',bedet:'Der er plads. Der er altid plads.',lygtekaelder:'Den er ikke ond. Den er sulten.'},HVFALD=['Nej. Ikke endnu.','Du rejser dig igen.','Det gjorde ondt. Ja.'];
 HOOK.push(t=>{if(!H||!G.p||!del2())return;
