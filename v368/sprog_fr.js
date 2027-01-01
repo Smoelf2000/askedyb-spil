@@ -12,7 +12,7 @@ ORD.fr={
   aeld(s){return s+' '+this.boej('antique',this.koen(s))},
   ra:['du Chagrin','de Cendre','de Sang','de la Nuit','d\'Os','d\'Ombre','de Mort','d\'Hiver','du Tombeau','de Fer','des Âmes','d\'Épines','du Mensonge','de Lune'],rb:['Morsure','Griffe','Chant','Tranchant','Gardien','Murmure','Serment','Étreinte','Flamme','Couronne','Croc','Appel','Essaim','Courroux'],
   raad:(a,b)=>b+' '+a,
-  sten:{Flækket:'fêlé',Klar:'clair',Fejlfri:'parfait'},stenN(q,s){return s+' '+this.boej(this.sten[q],this.koen(s))},
+  sten:{Flækket:'fêlé',Klar:'clair',Fejlfri:'parfait',Strålende:'rayonnant',Kongelig:'royal'},stenN(q,s){return s+' '+this.boej(this.sten[q],this.koen(s))},
   saet:{vogter:['Gardien des Cendres','du Gardien des Cendres',{h:'Heaume',a:'Haubert',g:'Gants',b:'Bottes'}],hvisken:['Murmure de l\'Abîme','du Murmure de l\'Abîme',{h:'Masque',g:'Poigne',m:'Signe',r:'Sceau'}],danser:['Danseur de la Nuit','du Danseur de la Nuit',{h:'Voile',a:'Tenue',g:'Doigts',b:'Souliers',r:'Anneau'}],portvagt:['Dernier Gardien de la Porte','du Dernier Gardien de la Porte',{h:'Visière',a:'Plastron',g:'Poings',b:'Pas',m:'Clé'}],doetre:['Filles des Cendres','des Filles des Cendres',{h:'Diadème',a:'Robe',b:'Sandales',m:'Larme',r:'Serment'}],gravkor:['Chœur des Tombes','du Chœur des Tombes',{h:'Crâne',a:'Robe',g:'Doigts',b:'Pieds',r:'Anneau'}],vindjaeger:['Chasseur du Vent','du Chasseur du Vent',{h:'Capuche',a:'Pourpoint',g:'Poigne',b:'Bottes',m:'Plume'}],arv:['Héritage des Forgerons','de l\'Héritage des Forgerons',{a:'Tablier',g:'Gants',m:'Chaîne',r:'Chevalière'}]},
   revT:{glemte:'oublié',druknede:'noyé',hule:'creux|creuse',sovende:'endormi',blinde:'aveugle',syvende:'septième',kolde:'froid',brændte:'brûlé',forseglede:'scellé',grådige:'avide',tavse:'silencieux|silencieuse',sorte:'noir'},
   revN:{grotte:'f Grotte',mine:'f Mine',hule:'f Caverne',have:'m Jardin',bro:'m Pont',borg:'f Forteresse',brønd:'m Puits',labyrint:'m Labyrinthe',katakombe:'f Catacombe',sal:'f Salle',katedral:'f Cathédrale',krypt:'f Crypte',passage:'m Passage',kælder:'f Cave'},
@@ -360,6 +360,12 @@ Ametyst|Améthyste
 Flækket|Fêlé
 Klar|Clair
 Fejlfri|Parfait
+Strålende|Rayonnant
+Kongelig|Royal
+Saml alle|Tout fusionner
+{0} sten bliver til {1}|{0} gemmes en donnent {1}
+{0} sten er samlet til {1}|{0} gemmes fusionnées en {1}
+Du har {0} af 3. Tre ens bliver til én bedre.|Tu en as {0} sur 3. Trois identiques en font une meilleure.
 Kampens alter|Autel du Combat
 +40 % skade|+40 % de dégâts
 Vindens alter|Autel du Vent
@@ -5742,7 +5748,7 @@ Bosser, anførere og kister|Boss, meneurs et coffres
 Gåder og skjulte rum|Énigmes et salles cachées
 Skade, når den sidder i dit våben|Des dégâts, si elle est dans ton arme
 Forsvar og liv, når den sidder i andet udstyr|De l'armure et de la vie, si elle est dans un autre équipement
-Tre ens bliver til én bedre hos Brok|Trois identiques en font une meilleure chez Brok
+Tre ens bliver til én bedre, i tasken eller hos Brok|Trois identiques en font une meilleure, dans le sac ou chez Brok
 Sættes i huller som ædelsten. To bestemte runer i samme ting bliver til et runeord med sin egen kraft.|Elles se sertissent comme des gemmes. Deux runes précises dans le même objet forment un mot runique avec son propre pouvoir.
 Bosser, anførere og revner|Boss, meneurs et failles
 Kåres dusører, en gang imellem|Les primes de Kåre, de temps en temps

@@ -321,7 +321,7 @@ const SETS={vogter:{n:'Askevogterens',p:{h:'hjelm',a:'brynje',g:'handsker',b:'st
   gravkor:{n:'Gravkorets',cl:'binder',p:{h:'kranie',a:'dragt',g:'fingre',b:'fødder',r:'ring'},lv:3,two:{fg:25,hpp:8},four:{ed:25,arm:30},pw:'gravkor'},
   vindjaeger:{n:'Vindjægerens',cl:'falk',p:{h:'hætte',a:'vams',g:'greb',b:'støvler',m:'fjer'},lv:3,two:{as:10,crit:4},four:{ed:25,ms:6},pw:'vindjaeger'},
   arv:{n:'Smedeslægtens',p:{a:'forklæde',g:'handsker',m:'kæde',r:'signet'},lv:6,two:{gf:40,mf:25},four:{ed:30,dodge:6},pw:'arvegods'}};
-const GEMS={rubin:['Rubin','#ff4055','burn','hp',[8,14,24],[15,30,55]],safir:['Safir','#4a86ff','mp','mreg',[15,28,50],[1,1.800,3]],topas:['Topas','#ffc93a','crit','mf',[3,5,8],[10,18,30]],smaragd:['Smaragd','#3adf7a','leech','dodge',[1,2,3],[2,3,5]],ametyst:['Ametyst','#b36bff','ed','arm',[8,14,24],[6,12,22]]},GQ=['Flækket','Klar','Fejlfri'];
+const GEMS={rubin:['Rubin','#ff4055','burn','hp',[8,14,24,32,42],[15,30,55,75,100]],safir:['Safir','#4a86ff','mp','mreg',[15,28,50,66,85],[1,1.800,3,3.800,4.800]],topas:['Topas','#ffc93a','crit','mf',[3,5,8,10,13],[10,18,30,38,48]],smaragd:['Smaragd','#3adf7a','leech','dodge',[1,2,3,4,5],[2,3,5,6,7]],ametyst:['Ametyst','#b36bff','ed','arm',[8,14,24,32,42],[6,12,22,29,38]]},GQ=['Flækket','Klar','Fejlfri','Strålende','Kongelig'];   // de to sidste falder aldrig; man får dem kun ved at samle tre ens
 const SHRINES={kamp:['Kampens alter','+40 % skade',{ed:40}],vind:['Vindens alter','+25 % fart og angrebsfart',{as:25,ms:20}],sten:['Stenens alter','+60 rustning',{arm:60}],sjael:['Sjælens alter','Meget hurtig mana',{mreg:14}],guld:['Rigdommens alter','Flere fund og mere guld',{mf:80,gf:120}]};
 
 /* ---------- Balance ----------
@@ -377,8 +377,9 @@ const LOOT={
   tyv:[{n:6,gold:[8,16,1.2]},{p:.75,q:[.55,2,3],item:{},lv:1},{p:.5,gem:1},{p:.3,rune:1}],
   haendelse:[{q:[.7,undefined,2],item:{luck:2.2},lv:1},{p:.4,gem:0},{p:.18,rune:1},{n:2,gold:[8,16,1.2]},{p:.5,pot:1}],
   stjerne:[{gem:1},{p:.35,rune:1},{n:3,gold:[6,12,1]}]};
+/* STENDEL: så stor en del af ædelstenene i LOOT, der faktisk falder (sat ned 1. januar 2027, for der var for mange). Runer, opgavers sten og gaver i lejren er ikke med. */
 /* hvor tit hver sjældenhed falder: [sjældenhed, op til]. Resten er almindelige ting. Få ting, men hver af dem skal være værd at samle op */
-const RARE=[[4,.035],[3,.085],[2,.34],[1,.94]],SOCKET=.3,GEMUP=[[2,22,.2],[2,15,.1],[2,9,.12],[1,20,.4],[1,12,.25],[1,4,.3]];
+const RARE=[[4,.035],[3,.085],[2,.34],[1,.94]],SOCKET=.3,STENDEL=.5,GEMUP=[[2,22,.2],[2,15,.1],[2,9,.12],[1,20,.4],[1,12,.25],[1,4,.3]];
 /* Sent i historien har helten forstærket sit udstyr mange gange, så nye ting skal komme med plusser for at være værd at samle op.
    op: fra dette niveau, ét plus mere for hvert så mange niveauer (fundOp i handel.js). sten: så meget mere en ædelsten er værd for hvert niveau. rune: det samme for en rune, for hvert af heltens niveauer over 9. opg: opgavers guld for hvert niveau og for hvert niveau over 6 i anden. gave: lejrens gaver for hvert niveau over 10 */
 const FUNDV={op:{fra:14,hver:4},sten:.35,rune:.25,opg:[.12,.02],gave:.1,

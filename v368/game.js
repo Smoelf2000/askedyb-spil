@@ -44,7 +44,7 @@ const better=i=>i.k!=='gem'&&egen(i)&&score(i)>score(H.gear[slotFor(i)])*1.02+.5
 const groen=(i,slot)=>{if(!i||i.k==='gem'||!egen(i)||(slot?score(i)<=score(H.gear[slot])*1.02+.5:!better(i)))return false;const[a,b]=compare(i,slot);return a+b>-.005};
 /* det samme for noget, der ligger på jorden og tegnes i hvert billede: regnes kun ud én gang i sekundet */
 const groenJord=l=>{if(!(l.pilT>G.t&&l.pilT<=G.t+1)){l.pilT=G.t+1;l.pil=groen(l.item)}return l.pil};
-const price=i=>i.k==='gem'?Math.round(isRune(i)?(60+RUNER[i.g][4])*(1+FUNDV.rune*Math.max(0,(H?H.lvl:1)-9)):[10,40,160][i.t]*(1+FUNDV.sten*((i.lv||1)-1))):Math.round((4+i.lv*3)*[1,2.5,6,10,16][i.q]*(1+.3*(i.up||0)));
+const price=i=>i.k==='gem'?Math.round(isRune(i)?(60+RUNER[i.g][4])*(1+FUNDV.rune*Math.max(0,(H?H.lvl:1)-9)):[10,40,160,480,1440][i.t]*(1+FUNDV.sten*((i.lv||1)-1))):Math.round((4+i.lv*3)*[1,2.5,6,10,16][i.q]*(1+.3*(i.up||0)));
 
 /* ---------- Bytte ---------- */
 /* en unik ting falder kun til den klasse, der kan bruge den */
@@ -80,7 +80,7 @@ function loot(name,lv,give,o={}){
     for(let i=0;i<(r.n||1);i++){
       if(r.gold)give({gold:Math.round(ri(r.gold[0],r.gold[1])*(1+r.gold[2]*lv)*(r.gold[3]||1))});
       else if(r.item){const c={...r.item};if(r.q)c.q=R()<r.q[0]?r.q[1]:r.q[2];if(c.from)c.from=o.from;give({item:makeItem(lv+(r.lv||0),c)})}
-      else if(r.gem!==undefined)give({item:makeGem(lv+r.gem)});else if(r.rune)give({item:makeRune()});else give({pot:1})}}}
+      else if(r.gem!==undefined){if(R()<STENDEL)give({item:makeGem(lv+r.gem)})}else if(r.rune)give({item:makeRune()});else give({pot:1})}}}
 const spill=(at,name,lv=G.lv,o)=>G.area==='bane'?0:loot(name,lv,it=>o&&o.first||FUNDV.let.fuld.includes(name)?drop(at,it):dropLet(at,it,lv),o);
 const iname=i=>i.k==='gem'?isRune(i)?'Runen '+RUNER[i.g][0]:GQ[i.t]+' '+GEMS[i.g][0].toLowerCase():i.n+(i.up?' +'+i.up:'');
 

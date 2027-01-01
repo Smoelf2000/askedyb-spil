@@ -352,6 +352,11 @@ Ametyst|Amethyst
 Flækket|Cracked
 Klar|Clear
 Fejlfri|Flawless
+Kongelig|Royal
+Saml alle|Combine all
+{0} sten bliver til {1}|{0} gems become {1}
+{0} sten er samlet til {1}|{0} gems combined into {1}
+Du har {0} af 3. Tre ens bliver til én bedre.|You have {0} of 3. Three of the same become one better.
 Kampens alter|Altar of Battle
 +40 % skade|+40% damage
 Vindens alter|Altar of the Wind
@@ -5815,7 +5820,7 @@ Bosser, anførere og kister|Bosses, champions and chests
 Gåder og skjulte rum|Riddles and hidden rooms
 Skade, når den sidder i dit våben|Damage, when it sits in your weapon
 Forsvar og liv, når den sidder i andet udstyr|Defense and life, when it sits in other gear
-Tre ens bliver til én bedre hos Brok|Three of the same become one better at Brok
+Tre ens bliver til én bedre, i tasken eller hos Brok|Three of the same become one better, in the bag or at Brok
 Sættes i huller som ædelsten. To bestemte runer i samme ting bliver til et runeord med sin egen kraft.|They go in sockets like gems. Two certain runes in the same item become a rune word with its own power.
 Bosser, anførere og revner|Bosses, champions and rifts
 Kåres dusører, en gang imellem|Kåre's bounties, now and then
@@ -6150,10 +6155,10 @@ Nordlyset er slået fra|The northern lights are switched off
 Slå det til under Spil, Grafik|Switch them on under Game, Graphics
 Test: optag trailer|Test: record trailer
 Optag trailer|Record trailer
-1. Start telefonens skærmoptagelse i Kontrolcenter, og kom tilbage hertil.|1. Start the phone's screen recording in Control Centre, then come back here.
+1. Slå lydløs fra i Kontrolcenter, start skærmoptagelsen samme sted, og kom tilbage hertil.|1. Turn silent mode off in Control Centre, start the screen recording there too, then come back here.
 2. Tryk på Begynd, og rør ikke skærmen, før der står Færdig. Det tager cirka fire minutter.|2. Tap Begin, and do not touch the screen until it says Finished. It takes about four minutes.
 Din egen helt røres ikke. Lad telefonen ligge vandret, og sæt gerne lysstyrken op.|Your own hero is not touched. Keep the phone level, and turn the brightness up if you like.
-Stop skærmoptagelsen nu, og send filmen fra Fotos i tråden om traileren.|Stop the screen recording now, and send the film from Photos in the trailer thread.
+Stop skærmoptagelsen nu. Gem filmen i appen Arkiver, og send den derfra, så den beholder sin fulde størrelse.|Stop the screen recording now. Save the film in the Files app and send it from there, so it keeps its full size.
 Tast koden|Enter the code
 Forkert kode. Prøv igen.|Wrong code. Try again.
 Slet tal|Delete digit
