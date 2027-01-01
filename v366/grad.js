@@ -5,30 +5,35 @@
    liv, skade, fart: fjendernes, ganget på. sent: så stor en del af skaden er væk på de sidste niveauer (GRADR.sent: fra og til), hvor fjenderne ellers vokser fra en helt uden det bedste udstyr. slag: tiden mellem deres slag. loft: så stor en del af heltens liv ét slag højst tager. held, erf: bedre bytte og mere erfaring. mor: flere udvalgte
    flok: flokkenes størrelse. samle: så mange kan højst være vågne om helten på én gang. De andre venter, til der er plads, eller til man går helt hen til dem eller rammer dem. tur: flere eller færre, der må slå på samme tid
    ro: så stor en del af livet kommer igen hvert sekund, når man ikke er ramt i GRADR.ro sekunder, og ingen vågne fjender er nærmere end GRADR.naer. Med roKamp (Iron) er det nok ikke at være ramt
-   naade: falder man flere gange samme sted, slår fjenderne så meget mildere dér for hver gang fra den anden, dog aldrig mere end GRADR.naade. På Bone er det kun lidt ad gangen
-   helt: en klasse, der har det sværere end de andre på graden, får lidt hjælp dér: skade er det, helten tager, og liv er fjendernes, ganget på. Heksen faldt omkring dobbelt så tit som de andre på Bone (målt med tools/klasser.js)
-   boss: {liv, skade, varsel: hvor meget længere varslerne er, pause: hvor meget længere bossen venter mellem angreb} */
-const GRADR={sent:[7,24],ro:6,naade:.5,taet:2.6,naer:9};
+   naade: falder man flere gange samme sted, slår fjenderne så meget mildere dér for hver gang fra den anden, dog aldrig mere end GRADR.naade. På Bone er hjælpen størst pr. fald, for helte med dårligt udstyr faldt ellers tit 40-50 gange i en historie
+   helt: en klasse, der har det sværere end de andre på graden, får lidt hjælp dér: skade er det, helten tager, og liv er fjendernes, ganget på. Heksen faldt omkring dobbelt så tit som de andre på Bone (målt med tools/klasser.js), og falkoneren dobbelt så tit i v361. Ridderen og sjælebinderen faldt sjældnere end de andre på Blood og tager derfor lidt mere dér
+   boss: {liv, skade, varsel: hvor meget længere varslerne er, pause: hvor meget længere bossen venter mellem angreb, sent og loft: bossens egne i stedet for gradens, så længe kampen er i gang og helten er nærmere end GRADR.bossNaer}
+   Målet (1-1-2027) for en ny spiller i en hel historie: Iron 1-2 dødsfald, Blood 4-6, Bone 10-20, og mange af dem ved bosser. Varslerne må ikke gøres kortere, for så kan man ikke længere gå fra alle slag (tools/t-saerslag.js) */
+const GRADR={bossNaer:16,sent:[7,24],ro:6,naade:.5,taet:2.6,naer:9};
 const GRAD={
-  iron:{sug:2,n:'Iron',u:'Nem',d:['Fjender slår mildere','og falder hurtigere'],liv:.65,skade:.42,sent:.5,loft:.3,fart:1,slag:1.15,held:1,erf:1,mor:0,flok:.55,samle:6,tur:-1,ro:.03,roKamp:1,naade:.15,boss:{liv:.6,skade:.85,varsel:1.3,pause:1.4},c:[.16,.42,1],tx:'#b9d4f2'},
-  blood:{n:'Blood',u:'Mellem',d:['Sådan er spillet tænkt'],liv:.75,skade:.52,sent:.55,loft:.35,fart:1,slag:1.05,held:1,erf:1,mor:0,flok:.65,samle:7,tur:0,ro:.02,naade:.12,boss:{liv:.75,skade:.85,varsel:1.2,pause:1.25},c:[1,.07,.05],tx:'#ff7a6a'},
-  bone:{sug:2,n:'Bone',u:'Svær',d:['Fjender er langt farligere,','men giver bedre bytte'],liv:.95,skade:.64,sent:.5,loft:.42,fart:1.05,slag:.95,held:1.35,erf:1.15,mor:.05,flok:.8,samle:10,tur:0,ro:.01,naade:.12,helt:{witch:{skade:.8,liv:.9}},boss:{liv:.9,skade:.95,varsel:1.05,pause:1.05},c:[.3,1,.5],tx:'#e9efcf'}};
+  iron:{sug:2,n:'Iron',u:'Nem',d:['Fjender slår mildere','og falder hurtigere'],liv:.65,skade:.42,sent:.5,loft:.3,fart:1,slag:1.15,held:1,erf:1,mor:0,flok:.55,samle:6,tur:-1,ro:.03,roKamp:1,naade:.15,helt:{witch:{skade:.8},falk:{skade:.77}},boss:{liv:.7,skade:2.4,port:.85,varsel:1.3,pause:1.05,sent:.3,loft:.5},c:[.16,.42,1],tx:'#b9d4f2'},
+  blood:{n:'Blood',u:'Mellem',d:['Sådan er spillet tænkt'],liv:.75,skade:.52,sent:.55,loft:.35,fart:1,slag:1.05,held:1,erf:1,mor:0,flok:.65,samle:7,tur:0,ro:.02,naade:.12,helt:{witch:{skade:.82},binder:{skade:1.07},falk:{skade:.8},knight:{skade:1.28}},boss:{liv:.75,skade:1.95,port:.85,varsel:1.2,pause:1,sent:.35,loft:.5},c:[1,.07,.05],tx:'#ff7a6a'},
+  bone:{sug:2,n:'Bone',u:'Svær',d:['Fjender er langt farligere,','men giver bedre bytte'],liv:.95,skade:.64,sent:.55,loft:.42,fart:1.05,slag:.95,held:1.35,erf:1.15,mor:.05,flok:.8,samle:10,tur:0,ro:.01,naade:.2,helt:{weaver:{skade:.92},knight:{skade:.96},witch:{skade:.77,liv:.9},binder:{skade:1.04},falk:{skade:.74}},boss:{liv:.9,skade:2.1,port:.95,varsel:1.05,pause:.95,sent:.4,loft:.6},c:[.3,1,.5],tx:'#e9efcf'}};
+/* hvor hårdt hver boss slår i forhold til de andre, på alle tre grader. Uden dem var Lytteren en mur, og de fleste andre gjorde næsten ingenting. Målt med NY=1 node tools/bosser.js. Herrerne bag dødsportene står her ikke: de er frivillige og lavet til stærke helte, og de slår som før (boss.port i GRAD) */
+const BOSSK={boss:1.6,rodkonge:1.6,hald:1.8,krofatter:1.7,solkonge:1.5,moder:1.7,skygge:1.05,demon:.9,stemme:1,ysra:.68,borgmester:1,stenklang:.95,lytter:.5,skipper:.85,urulv:.74,kolos:1,rod:.95,slagge:.72};
 const grad=()=>GRAD[H&&!H.laan&&H.grad]||GRAD.blood;
-const gradHelt=()=>{const h=grad().helt;return h&&h[H.cls]||{skade:1,liv:1}};
+const gradHelt=()=>{const h=grad().helt;return{skade:1,liv:1,...(h&&h[H.cls])}};
 /* pladsen: midten og de tre portaler på en bue, så de står side om side på skærmen, med lyset i ryggen */
 const GRADP={x:31.5,y:11,r:5.5,v:{iron:-190,blood:-135,bone:-80},syn:8.5,top:{iron:5.1,blood:5.2,bone:5.8},
   ord:'Tre porte. Vælg selv, hvor ondt det skal gøre.'};
 
 /* ---------- Reglerne ---------- */
 /* fjendernes liv og fart. Skaden ganges på dér, hvor helten rammes, så fælder, ild og kæmper følger med */
-const foeG=foe;foe=(k,x,y,o)=>{const e=foeG(k,x,y,o),g=grad();e.hp=e.max=e.max*g.liv*gradHelt().liv*(e.boss?g.boss.liv:1);e.spd*=g.fart;if(e.boss)e.dmg*=g.boss.skade;else e.cdm*=g.slag;return e};
+const foeG=foe;foe=(k,x,y,o)=>{const e=foeG(k,x,y,o),g=grad();e.hp=e.max=e.max*g.liv*gradHelt().liv*(e.boss?g.boss.liv:1);e.spd*=g.fart;if(e.boss)e.dmg*=BOSSK[e.k]?g.boss.skade*BOSSK[e.k]:g.boss.port;else e.cdm*=g.slag;return e};
 window.gradSug=()=>grad().sug||1;   // Iron og Bone har dobbelt så højt loft over livsdræn (BAL.sug)
-const gradSkade=()=>{const g=grad(),[a,b]=GRADR.sent;return g.skade*(1-g.sent*clamp(((G.lv||1)-a)/(b-a),0,1))};
+/* er kampen mod en boss i gang? Så gælder bossens egne tal for sent og loft, også for dens hjælpere */
+const bossKamp=()=>{const b=G&&G.boss;return!!(b&&BOSSK[b.k]&&b.awake&&b.hp>0&&G.p&&dist(b,G.p)<GRADR.bossNaer)};
+const gradSkade=()=>{const g=grad(),[a,b]=GRADR.sent;return g.skade*(1-(bossKamp()?g.boss.sent??g.sent:g.sent)*clamp(((G.lv||1)-a)/(b-a),0,1))};
 /* H.naade: stedet, man sidst faldt, og hvor mange gange i træk */
 const naade=()=>{const q=H.naade,g=grad();return g.naade&&q&&q.s===G.area+G.f?1-Math.min(GRADR.naade,g.naade*(q.n-1)):1};
 HOOK.push(t=>{if(t!=='die'||!H||H.laan||G.area==='bane')return;const s=G.area+G.f,q=H.naade;H.naade={s,n:q&&q.s===s?q.n+1:1}});
 const hurtG=hurt;hurt=function(d,...a){const p=G.p,h=p.hp;hurtG(d*gradSkade()*gradHelt().skade*naade(),...a);if(p.hp<h)p.ramtT=G.t};
-window.slagLoft=()=>grad().loft;
+window.slagLoft=()=>bossKamp()&&grad().boss.loft||grad().loft;
 window.flokGrad=n=>Math.min(n,Math.max(2,Math.round(n*grad().flok)));
 window.gradTur=()=>grad().tur;
 window.gradVarsel=()=>grad().boss.varsel;window.gradPause=()=>grad().boss.pause;

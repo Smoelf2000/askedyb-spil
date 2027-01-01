@@ -6150,10 +6150,10 @@ Nordlyset er slået fra|The northern lights are switched off
 Slå det til under Spil, Grafik|Switch them on under Game, Graphics
 Test: optag trailer|Test: record trailer
 Optag trailer|Record trailer
-1. Start telefonens skærmoptagelse i Kontrolcenter, og kom tilbage hertil.|1. Start the phone's screen recording in Control Centre, then come back here.
+1. Slå lydløs fra i Kontrolcenter, start skærmoptagelsen samme sted, og kom tilbage hertil.|1. Turn silent mode off in Control Centre, start the screen recording there too, then come back here.
 2. Tryk på Begynd, og rør ikke skærmen, før der står Færdig. Det tager cirka fire minutter.|2. Tap Begin, and do not touch the screen until it says Finished. It takes about four minutes.
 Din egen helt røres ikke. Lad telefonen ligge vandret, og sæt gerne lysstyrken op.|Your own hero is not touched. Keep the phone level, and turn the brightness up if you like.
-Stop skærmoptagelsen nu, og send filmen fra Fotos i tråden om traileren.|Stop the screen recording now, and send the film from Photos in the trailer thread.
+Stop skærmoptagelsen nu. Gem filmen i appen Arkiver, og send den derfra, så den beholder sin fulde størrelse.|Stop the screen recording now. Save the film in the Files app and send it from there, so it keeps its full size.
 Tast koden|Enter the code
 Forkert kode. Prøv igen.|Wrong code. Try again.
 Slet tal|Delete digit
