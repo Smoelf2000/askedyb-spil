@@ -2,7 +2,7 @@
    tab: den slog helten sidst. sejr: helten slog den sidst, og nu er den tilbage. Linjerne kommer på skift, så man aldrig får den samme to gange i træk.
    H.gensyn[boss] husker det: u er, hvordan det gik sidst, tab og sejr er, hvor mange linjer der er sagt. En helt fra før dette har ingen H.gensyn, og så tæller H.boss (hvor tit bossen er fældet).
    Kun åbningslinjen skifter; det, bossen siger midt i kampen, er som altid. Et fald tæller kun, når bossen var vågen. En boss uden linjer her siger det samme hver gang.
-   En ny boss skal have mindst to linjer af hver slags og en oversættelse i alle fem sprogfiler. Linjer til bosser, der kun findes i webudgaven, står i deres egne filer. De er kun tekst, til de er indtalt. Prøves i tools/t-gensyn.js. */
+   En ny boss skal have mindst to linjer af hver slags og en oversættelse i alle fem sprogfiler. Linjer til bosser, der kun findes i webudgaven, står i deres egne filer. De er indtalt på engelsk (fortIgen i fort_linjer.js). Prøves i tools/t-gensyn.js. */
 const GENSYN={
   boss:{tab:['Klokken kaldte dig tilbage. Den kalder altid to gange.','Du faldt på mit gulv. Stenene husker din vægt.','Igen? Brødrene har allerede redt et leje til dig.'],
     sejr:['Du lukkede mine øjne. Klokken åbnede dem igen.','Jeg har været død. Der var stille. Giv mig det igen.']},

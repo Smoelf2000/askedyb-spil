@@ -16,7 +16,7 @@ const D2LISTER=()=>{const ud=[],til=(n,...L)=>{for(const f of L){let o;try{o=f()
     ()=>AKTKORT,()=>DRYS,()=>FORMT,()=>VIDT,()=>VIDDER,()=>VIDSTED,()=>SEGL,()=>GAVELYS,()=>NEDFORM,()=>NEDHUL,()=>NEDEKS,()=>NEDBAG,
     ()=>NEDMAAL,()=>VEJP,()=>PORTF,()=>MKORT,()=>DOEDLYS,()=>LKFARVE,()=>UDSIGT,()=>KAEMPER,()=>PORTE,()=>STYKKER,()=>KLANG,()=>LYDTEMA,
     ()=>ROEST,()=>ROESTER,()=>HAEND,()=>FOES,()=>SLAEGT,()=>BOSS,()=>TRAEK,()=>SAERSLAG,()=>SAERT,()=>RAAD,()=>RAADE,()=>AKTSIG,
-    ()=>AKTFALD,()=>SKURK,()=>BOG,()=>SJAELDNE,()=>DUSOER,()=>FILMBOSS,()=>GENSYN,()=>BOSSORD,()=>BEBOERE,()=>LFOLK,()=>HLAND,()=>HPERS,()=>MINDER,
+    ()=>AKTFALD,()=>SKURK,()=>BOG,()=>SJAELDNE,()=>DUSOER,()=>FILMBOSS,()=>GENSYN,()=>FORTBOSS,()=>FORTFOLK,()=>FORTFIL,()=>BOSSORD,()=>BEBOERE,()=>LFOLK,()=>HLAND,()=>HPERS,()=>MINDER,
     ()=>SANGE,()=>KLIPSAER,()=>UNI,()=>POW,()=>POWSK,()=>BASES,()=>SETS,()=>OMRIDS,()=>LOOT);
   til(2,()=>AREAS,()=>CHAT,()=>OMGIV,()=>VEJR,()=>STREJF,()=>AFTRYK,()=>SLIDR,()=>LANDK,()=>KORTV,()=>TRIN,()=>ROLLE,()=>SVENDE);
   til(3,()=>LAND);
@@ -52,6 +52,9 @@ HOOK.push(t=>{if(t==='tick'&&d2Sted())for(const e of G.foes)if(e.bobM){if(e.bobb
 
 /* Svaret: det, der blev kaldt ad, og som nu svarer. Det taler altid sandt, og det siger aldrig det hele. Det har ingen krop, så billedet er en lånt skikkelse i koldt grønt */
 del2Med(()=>{PPL.svaret={n:'Svaret',look:'wraith',tint:[.12,.8,.62,.85]}});
+/* stemmerne til bosserne i del 2. De indtalte linjer står i del2_fort.js og fort_d2_1.mp3. D2ORD er dem, hvis linjer ved gensyn er indtalt; resten af del 2 er kun tekst endnu */
+const D2ORD=['lods','vk_orm','natsvaermer','hv_kande'];
+del2Med(()=>{Object.assign(FORTBOSS,{lods:'f_lods',natsvaermer:'f_natsvaermer',vk_orm:'-',hv_kande:'-'});for(const k of['f_lods','f_natsvaermer']){FORTFOLK[k]=1;FORTFIL[k]='d2'}});
 const svaret=(t,now=1)=>tale('Svaret','svaret',t,now);
 
 /* ---------- Teststarten ----------

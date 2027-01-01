@@ -42,7 +42,7 @@ window.FORTAEL_stop=()=>{if(FORTAEL.taler==='tale')FORTAEL.stop()};
 /* linjerne nederst på skærmen: linjen bliver stående, til den er sagt. Springer man videre, tier fortælleren */
 let fortMig=0;
 /* hvem der siger linjen: '' er fortælleren, null er en uden indtalt stemme. Fortæller en person om sig selv udefra, er det fortælleren, der læser */
-const fortHvem=l=>{if(l.face==='stemme')return'stemme';const f=l.who&&fortFjende(l.t);if(f)return f;if(!(l.who&&l.face))return'';const k=fortRolle(l.face,l.who);return!FORTFOLK[k]?null:FORTAEL.linje(l.t,k)?k:''};
+const fortHvem=l=>{if(l.face==='stemme')return'stemme';const f=l.who&&fortFjende(l.t);if(f)return f==='-'?'':f;if(!(l.who&&l.face))return'';const k=fortRolle(l.face,l.who);return!FORTFOLK[k]?null:FORTAEL.linje(l.t,k)?k:''};
 const tellingF=telling;telling=function(){if(FORTAEL.taler==='tale')FORTAEL.stop();const l=tales[0],k=l?fortHvem(l):null,mig=fortMig=k!==null&&FORTAEL.linje(l.t,k)&&fortTil()&&AC?1:0;if(mig&&laesNu)laesStop();tellingF();fortMig=0;if(!mig||tales[0]!==l)return;const s=k?FORTAEL.stemme(l.t,k):FORTAEL.sig('tale',l.t);if(s)taleT=Math.max(taleT,s+FORTR.luft)};
 /* en samtale, man selv har åbnet: linjerne siges efter hinanden, og ordene følger stemmen. Lukker man, tier den */
 const dialogF=dialog;dialog=function(o){if(FORTAEL.taler==='sam')FORTAEL.stop();const k=!o.ask&&o.face?fortRolle(o.face,o.who):'',T=(o.text||'').split('\n').filter(Boolean),mig=fortMig=FORTFOLK[k]&&fortTil()&&AC&&T.length&&T.every(t=>FORTAEL.linje(t,k))?1:0;if(mig&&laesNu)laesStop();dialogF(o);fortMig=0;if(!mig||!samNu)return;

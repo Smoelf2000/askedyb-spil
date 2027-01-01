@@ -19,7 +19,11 @@ for(const k of['rival','beboer_m','beboer_k','handler','bud','fange','soldat','s
 const FORTFJENDE=['hald','skygge','skipper','solkonge','rodkonge','krofatter','borgmester','stenklang','d_ulrik','d_fader','d_kok','d_haengt','d_sol','d_hammer','d_soester','d_vagt','d_is','d_tone'];for(const k of FORTFJENDE){FORTFOLK['f_'+k]=1;FORTFIL['f_'+k]='fjende'}
 FORTFOLK.jake=FORTFOLK.gogge=1;FORTFIL.jake=FORTFIL.gogge='venner';   // venner.js
 FORTFIL.barn1=FORTFIL.barn2='boern';
-let fortF=null;const fortFjende=t=>{if(!fortF){fortF={};for(const k of FORTFJENDE)for(const s of[BOSS[k].start,...BOSS[k].faser.map(f=>f.sig)])if(s)fortF[s]='f_'+k}return fortF[t]||''};
+/* hvis stemme en boss har, når den ikke har et ansigt i PPL. '-' er fortælleren: dyrene og roden taler ikke selv, de bliver fortalt om */
+const FORTBOSS={boss:'morvar',demon:'kharn',kolos:'f_kolos',slagge:'f_slagge',moder:'-',urulv:'-',rod:'-'};for(const k of FORTFJENDE)FORTBOSS[k]='f_'+k;for(const k of['f_kolos','f_slagge']){FORTFOLK[k]=1;FORTFIL[k]='fjende'}
+/* alt, en boss siger i kampen, og det, den siger, når man møder den igen (gensyn.js) */
+const fortKamp=k=>{const B=BOSS[k]||KAEMPER[k];return[B.start,...(B.faser||[]).map(f=>f.sig),B.sidste,B.doed].filter(Boolean)},fortIgen=k=>GENSYN[k]?[...GENSYN[k].tab,...GENSYN[k].sejr]:[];
+let fortF=null,fortFn=0;const fortFjende=t=>{const n=Object.keys(FORTBOSS).length;if(!fortF||n!==fortFn){fortFn=n;fortF={};for(const k in FORTBOSS)for(const s of[...fortKamp(k),...fortIgen(k)])fortF[s]=FORTBOSS[k]}return fortF[t]||''};
 /* linjer med et navn, der ikke kan indtales på forhånd (heltens, rivalens eller en tings): teksten viser navnet, og stemmen siger dette i stedet. FORTSOM er de færdige linjer, der er sat navn på (medNavn i folkeliv.js) */
 const FORTUDEN={'Der er du jo, {0}.':'There you are.','Godt at se dig, {0}.':'Good to see you.','{0}! Kom og varm dig.':'Hey! Come and warm yourself.','Pas på dig selv, {0}.':'Take care of yourself.','Se, det er {0}.':'Look who it is.','Vi talte lige om dig, {0}.':'We were just talking about you.',
   '{0}. Vis mig klingen.':'Show me the blade.','{0}! Min bedste kunde. Sig det ikke til de andre.':'My best customer! Do not tell the others.','Jeg kendte dine skridt, {0}.':'I knew your footsteps.','Jeg bad for dig, {0}.':'I prayed for you.','Du går for højt, {0}.':'You walk too loudly.',
@@ -49,7 +53,8 @@ function fortLinjer(){const L=[],ind=(g,...a)=>{for(const t of a)for(const l of 
   /* stederne i lejren og det, der ellers står nederst på skærmen, uden at nogen siger det */
   ind('plads',...FORTPLADS,...Object.values(AABNER).map(a=>a[1]),...Object.values(TROFAE).map(t=>t[3]));for(const k of['moder','urulv'])ind('boss',BOSS[k]&&BOSS[k].start,...(BOSS[k]&&BOSS[k].faser||[]).map(f=>f.sig));
   ind('plads',...[1,2,3,4,5].map(n=>`Dag ${n} af 7 er hentet. I morgen er posen større.`),...fortRygter().map(q=>q[1]));{const P=HPERS;ind('plads',...P.slagge.ord,P.oerken.ord[2],...P.vidde.ord.slice(3),P.vindeby.ord[0],...P.kyst.ord.slice(3))}
-  const B=BOSS.stemme;S(B.start,...B.faser.map(f=>f.sig),...FORMTALE);
+  const B=BOSS.stemme;S(B.start,...B.faser.map(f=>f.sig),...FORMTALE,...fortIgen('stemme'));
+  ind('boss',...fortKamp('rod'),...fortIgen('rod'),...fortIgen('moder'),...fortIgen('urulv'));
   return L}
 /* det næste i historien: målet og grunden, som også står øverst på skærmen. Siges, når et kapitel er klaret */
 const fortKapitel=q=>q&&q.go&&HVORFOR[q.id]?q.go+'. '+HVORFOR[q.id]:'';
@@ -114,4 +119,5 @@ function folkLinjer(kode){const L=[],set=new Set,ind=(k,hvor,...a)=>{k=fortRolle
   if(typeof heltLinjer!=='undefined')for(const[k,t]of heltLinjer())ind(k,'i kamp',t);
   if(typeof vennerLinjer!=='undefined')for(const[k,t]of vennerLinjer())ind(k,'træner',t);
   for(const[k,t]of kode)ind(k,'lejren',t);
+  for(const k of['boss','demon','ysra','lytter'])ind(k,'gensyn',...fortIgen(k));for(const k of['kolos','slagge'])ind('f_'+k,'kamp',...fortKamp(k),...fortIgen(k));for(const k of FORTFJENDE)ind('f_'+k,'gensyn',...fortIgen(k));
   return L}

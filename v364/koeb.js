@@ -3,7 +3,7 @@
    LÅSEN ER SLÅET FRA, når der ikke er nogen butik. Den findes kun, når iPhone-appen har lagt window.APPKOEB ind, før spillets filer hentes, så i webudgaven er alt åbent:
      APPKOEB.ejer    true, når spillerens Apple-konto har købet. Appen spørger Apple ved hver start (også uden net) og retter den selv
      APPKOEB.pris    prisen, som Apple skriver den, fx '39,00 kr.'. Den må aldrig stå i spillets tekster. Mangler den, vises knappen uden pris
-     APPKOEB.mangler true, når Apple ikke kender købet endnu (de første testudgaver). Så siger vinduet det i stedet for at vise en knap, der ikke virker
+     APPKOEB.mangler true, når Apple har svaret, men ikke kender købet. Så siger vinduet, at man kan prøve igen lidt senere
      APPKOEB.koeb()  åbner Apples betaling og svarer 'ja', 'nej' (fortrudt) eller 'venter' (en forælder skal godkende). En fejl kastes
      APPKOEB.gendan() svarer 'ja' eller 'intet'. En fejl kastes
      Appen kalder window.koebNyt(), når ejer eller pris har ændret sig af sig selv.
