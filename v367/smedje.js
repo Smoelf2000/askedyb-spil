@@ -10,16 +10,16 @@ const punge=()=>H.bag.reduce((o,i)=>{if(i.k==='gem'&&isRune(i))o[i.g]=(o[i.g]||0
 const rn=(g,n)=>`<span class="rune${n?'':' tom'}" style="--q:${RUNER[g][1]}"><img src="${img({k:'gem',ic:'tomb',g,t:0,q:2,lv:1})}" alt="">${RUNER[g][0]}${n>1?` ×${n}`:''}</span>`;
 /* et billede af den slags ting, Brok kan smede. Det er det samme, så længe spillet er åbent */
 const smB={},smBil=k=>img(smB[H.cls+k]||(smB[H.cls+k]=makeItem(H.lvl,{k,q:2})));
-function smith(){if(!kan({op:'smed',rune:'runer'}[smFane]||smFane))smFane='op';if(!smTing())mSel='w';show('smith');drawSmith()}
+function smith(){if(!kan({op:'smed',rune:'runer'}[smFane]||smFane))smFane='op';if(!smTing())mSel='w';samlet=null;show('smith');drawSmith()}
 /* hvad helten selv får ud af en forstærkning: de store tal før og efter */
 function opVis(it){const t=()=>[['Skade',S.dmg],['Liv',S.hp],['Rustning',S.arm]],a=t();it.up=(it.up||0)+1;calc();const b=t();it.up--;calc();return`<p class="opv">${a.map((x,i)=>Math.round(b[i][1])>Math.round(x[1])?`<span>${livOrd(x[0])} <b>${fmt(x[1])}</b> → <b class="up">${fmt(b[i][1])}</b></span>`:'').join('')}</p>`}
 function flytVis(k){const g=H.gear[k],L=flytValg(k),f=v=>`<b class="${v>.004?'up':v<-.004?'dn':''}">${v>0?'+':v<0?'−':''}${Math.abs(v*100).toFixed(0)} %</b>`;return L.length?`<h4 class="flh">Flyt plusser</h4>${L.map(({n,nyt,c,i,p})=>`<div class="fly"><img src="${img(i)}" alt="" style="--q:${QC[i.q]}"><span><b style="color:${QC[i.q]}">${esc(i.n)}</b><small>+${i.up||0} → <b>+${g.up||0}</b></small></span><p class="cmp"><span>Skade ${f(c[0])}</span><span>Overlevelse ${f(c[1])}</span></p><button class="btn alt" data-sm="flyt" data-n="${n}" ${raad(p)?'':'disabled'}>${nyt?'Flyt, og tag den på':'Flyt til det, du har på,'} for ${pris(p)}</button></div>`).join('')}<p class="hint">De to ting bytter plusser. Bagefter kan du sælge den gamle.</p>`:''}
 const smSide={
-  op(){const it=smTing(),gm={};H.bag.forEach(i=>{if(i.k==='gem'&&!isRune(i)&&i.t<2&&!erLaast(i)){const k=i.g+i.t;gm[k]=gm[k]||{n:0,g:i.g,t:i.t};gm[k].n++}});const mg=Object.values(gm).filter(x=>x.n>2);
+  op(){const it=smTing(),gm={};H.bag.forEach(i=>{if(i.k==='gem'&&!isRune(i)&&i.t<GQ.length-1&&!erLaast(i)){const k=i.g+i.t;gm[k]=gm[k]||{n:0,g:i.g,t:i.t};gm[k].n++}});const mg=Object.values(gm).filter(x=>x.n>2);
     let h='<p class="hint">Der er ikke noget her endnu.</p>';
     if(it&&it.k!=='gem'){const u=it.up||0,mx=upMax(),so=it.so||[];
       h=info(it,1).replace('<ul',()=>(u<mx?opVis(it)+`<div class="row opk">${smKnap('op',`Forstærk til +${u+1}`,PRIS.op(it))}</div>`:'')+(typeof mSel==='string'?flytVis(mSel):'')+'<ul')+`<div class="row">${u>=mx?`<button class="btn" disabled>${mx<SMEDJE.max2?`Kan blive bedre fra niveau ${SMEDJE.op2.lv}`:'Kan ikke blive bedre'}</button>`:''}${kan('sten')&&'wah'.includes(it.k)&&so.length<2?smKnap('hul','Bor et hul',PRIS.hul(it),1,1):''}${so.some(Boolean)?smKnap('tom','Tag stenene ud',PRIS.tom(),1,1):''}${canRef(it)?`<button class="btn alt" data-sm="ref" ${H.gold<refC(it)?'disabled':''}>Byt ${val(weak(it),it.s[weak(it)])} ud for ${fmt(refC(it))} guld</button>`:''}</div><p class="hint">Hver forstærkning gør alle tal på tingen 10 % bedre. Fra +${SMEDJE.max} koster det også jernstøv.</p>`}
-    return[`<p class="sub">Her gør dit guld dig stærkere. Vælg dit yndlingsudstyr.</p>${gearGrid()}${mg.map(x=>`<button class="btn alt" data-merge="${x.g},${x.t}">Smelt 3 ${GQ[x.t].toLowerCase()} ${GEMS[x.g][0].toLowerCase()} til 1 ${GQ[x.t+1].toLowerCase()}</button>`).join('')}`,h]},
+    return[`<p class="sub">Her gør dit guld dig stærkere. Vælg dit yndlingsudstyr.</p>${samlKnap()}${samlLinje()}${gearGrid()}${mg.map(x=>samlEn(x.g,x.t)).join('')}`,h]},
   rune(){const P=punge(),o=RUNEORD[smOrd],it=H.gear[o.k],har=harRuner(o),nok=har.every(Boolean),so=it&&it.so||[],fuld=so.some(Boolean),sat=it&&ordI(it)===o,w=SLOTS[o.k].toLowerCase();
     const mg=Object.keys(RUNER).filter(g=>H.bag.filter(i=>i.k==='gem'&&i.g===g&&!erLaast(i)).length>2&&RUNER[g][6]>1);
     const hv=sat?'Runeordet sidder i dit udstyr.':!it?`Du har ikke noget på som ${w}.`:so.length<2?`Dit ${w} skal have to huller. Brok kan bore dem.`:!nok?'Du mangler en rune. De falder fra udvalgte fjender, bosser og kister.':fuld?'Hullerne er optaget. Lad Brok tage stenene ud først.':'';
@@ -45,7 +45,7 @@ function smedTryk(b,d){let r;const it=smTing(),nyt=(i,l=1)=>{SFX.forge();if(i&&i
   else if(d.ny){smNy=d.ny;SFX.ui()}
   else if(d.i!==undefined){mSel=/^\d+$/.test(d.i)?+d.i:d.i;SFX.ui()}
   else if(d.smelt){if(r=SMED.rune(d.smelt))nyt(r)}
-  else if(d.merge){const[g,t]=d.merge.split(',');let n=3;H.bag=H.bag.filter(i=>!(n&&i.k==='gem'&&i.g===g&&i.t==t&&!erLaast(i)&&n--));H.bag.push({k:'gem',ic:'gem',g,t:+t+1,q:1,lv:H.lvl});SFX.rare(2)}
+  else if(d.saml3)stenTryk(d.saml3);
   else if(d.sm==='op'){if(SMED.op(it))SFX.forge()}
   else if(d.sm==='flyt'){const n=+d.n,i=H.bag[n],g=H.gear[mSel],v=flytValg(mSel).find(x=>x.n===n);if(v&&(v.nyt?SMED.flyt(g,i):SMED.flyt(i,g))){if(v.nyt){H.gear[mSel]=i;H.bag[n]=g;if(mSel==='w')GFX.drop(G.p);ev('wear')}SFX.forge();SFX.rare(3);toast(iname(H.gear[mSel]),'Plusserne er flyttet','#ffd75e')}}
   else if(d.sm==='hul'){if(SMED.hul(it))SFX.forge()}

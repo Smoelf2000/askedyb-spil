@@ -10,7 +10,7 @@ const MATR={
     til:[['Brok sætter en legendarisk kraft i andet udstyr',()=>kan('kraft')],['Brok smeder nyt udstyr til dig',()=>kan('ny')],['Brok forstærker udstyr længere end +9',()=>kan('smed')&&H.lvl>=SMEDJE.op2.lv],['Grethes bygninger fra trin 2',()=>kan('byg')],['Odds støtter, der virker for altid',()=>folk('odd')],['Større boder til dem, du har reddet',()=>lejrTal()>0]]},
   sten:{n:'Ædelsten',ic:'rubin',kan:()=>kan('sten'),tal:()=>H.bag.filter(i=>i.k==='gem'&&!isRune(i)).length,hvad:'Sæt den i et tomt hul i dit udstyr, så bliver det bedre.',
     fra:[['Bosser, anførere og kister'],['Gåder og skjulte rum']],
-    til:[['Skade, når den sidder i dit våben'],['Forsvar og liv, når den sidder i andet udstyr'],['Tre ens bliver til én bedre hos Brok',()=>kan('smed')]]},
+    til:[['Skade, når den sidder i dit våben'],['Forsvar og liv, når den sidder i andet udstyr'],['Tre ens bliver til én bedre, i tasken eller hos Brok']]},
   rune:{n:'Runer',ic:'ild',kan:()=>kan('runer'),tal:()=>H.bag.filter(i=>i.k==='gem'&&isRune(i)).length,hvad:'Sættes i huller som ædelsten. To bestemte runer i samme ting bliver til et runeord med sin egen kraft.',
     fra:[['Bosser, anførere og revner'],['Kåres dusører, en gang imellem',()=>folk('kaare')]],
     til:[['Se runeordene hos Brok under Runer'],['Tre ens bliver til én sjældnere hos Brok']]}};

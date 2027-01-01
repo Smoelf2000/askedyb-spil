@@ -44,7 +44,7 @@ const better=i=>i.k!=='gem'&&egen(i)&&score(i)>score(H.gear[slotFor(i)])*1.02+.5
 const groen=(i,slot)=>{if(!i||i.k==='gem'||!egen(i)||(slot?score(i)<=score(H.gear[slot])*1.02+.5:!better(i)))return false;const[a,b]=compare(i,slot);return a+b>-.005};
 /* det samme for noget, der ligger på jorden og tegnes i hvert billede: regnes kun ud én gang i sekundet */
 const groenJord=l=>{if(!(l.pilT>G.t&&l.pilT<=G.t+1)){l.pilT=G.t+1;l.pil=groen(l.item)}return l.pil};
-const price=i=>i.k==='gem'?Math.round(isRune(i)?(60+RUNER[i.g][4])*(1+FUNDV.rune*Math.max(0,(H?H.lvl:1)-9)):[10,40,160][i.t]*(1+FUNDV.sten*((i.lv||1)-1))):Math.round((4+i.lv*3)*[1,2.5,6,10,16][i.q]*(1+.3*(i.up||0)));
+const price=i=>i.k==='gem'?Math.round(isRune(i)?(60+RUNER[i.g][4])*(1+FUNDV.rune*Math.max(0,(H?H.lvl:1)-9)):[10,40,160,480,1440][i.t]*(1+FUNDV.sten*((i.lv||1)-1))):Math.round((4+i.lv*3)*[1,2.5,6,10,16][i.q]*(1+.3*(i.up||0)));
 
 /* ---------- Bytte ---------- */
 /* en unik ting falder kun til den klasse, der kan bruge den */

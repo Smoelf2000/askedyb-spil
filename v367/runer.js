@@ -51,6 +51,21 @@ const SMED={
   rune(g){const p=PRIS.rune(),n=H.bag.filter(i=>i.k==='gem'&&i.g===g&&!erLaast(i)).length,w=RUNER[g][6],op=Object.keys(RUNER).filter(k=>RUNER[k][6]<w);if(n<3||!op.length||!raad(p))return null;betal(p);let c=3;H.bag=H.bag.filter(i=>!(c&&i.k==='gem'&&i.g===g&&!erLaast(i)&&c--));const naeste=Math.max(...op.map(k=>RUNER[k][6])),i={k:'gem',ic:'tomb',g:pick(op.filter(k=>RUNER[k][6]===naeste)),t:0,q:2,lv:1};H.bag.push(i);return i},
   /* sætter begge runer til et runeord i på én gang */
   ord(i,o){if(!i||i.k!==o.k||(i.so||[]).length<2||ordI(i)===o||i.so.some(Boolean))return null;const L=o.r.map(g=>H.bag.findIndex(x=>x.k==='gem'&&x.g===g&&!erLaast(x)));if(L.some(x=>x<0))return null;for(const x of L.slice().sort((a,b)=>b-a))H.bag.splice(x,1);i.so=o.r.map(g=>({g,t:0}));return i}};
+/* tre ens ædelsten bliver til én på næste trin. Med g og t samles kun tre af dem, ellers alt, der kan, også det, der selv lige er blevet til, de ringeste først.
+   Der bliver altid lige så gode sten tilbage til hvert tomt hul i det, man har på: tre gode sten i tre huller er bedre end én, der er lidt bedre. Fra Fejlfri tælles hver farve for sig. Giver {ud, ind}: det, der blev brugt, og det, der kom ud af det. gem=0 regner det kun ud */
+function samlSten(g,t,gem=1){const ud=[],ind=[],top=GQ.length-1,hold={},tal=GQ.map(()=>0),huller=Object.values(H.gear).reduce((a,i)=>a+(i&&i.so||[]).filter(x=>!x).length,0);
+  for(const i of H.bag)if(i.k==='gem'&&!isRune(i)){tal[i.t||0]++;if(!erLaast(i))(hold[i.g+(i.t||0)]=hold[i.g+(i.t||0)]||[]).push(i)}
+  const tre=(q,n)=>{const L=hold[q+n]||[];if(L.length<3)return false;const T=L.splice(0,3),ny={k:'gem',ic:'gem',g:q,t:n+1,q:1,lv:Math.max(...T.map(i=>i.lv||1))};for(const i of T)ind.includes(i)?ind.splice(ind.indexOf(i),1):ud.push(i);ind.push(ny);(hold[q+(n+1)]=hold[q+(n+1)]||[]).push(ny);tal[n]-=3;tal[n+1]++;return true},nok=(q,n)=>(n<2?tal.slice(n).reduce((a,x)=>a+x,0):H.bag.concat(ind).filter(i=>i.g===q&&i.t>=n&&!ud.includes(i)).length)-2>=huller;
+  if(g){if(t<top)tre(g,t)}else for(let n=0;n<top;n++)for(const q of Object.keys(GEMS))while(nok(q,n)&&tre(q,n));
+  if(!ud.length)return null;if(gem){H.bag=H.bag.filter(i=>!ud.includes(i)).concat(ind);samlet={ud,ind}}return{ud,ind}}
+/* det sidste, der blev samlet, så længe vinduet er åbent. Kan fortrydes, hvis stenene stadig ligger i tasken */
+let samlet=null;
+function samlFortryd(){const s=samlet;if(!s||!s.ind.every(i=>H.bag.includes(i)))return false;H.bag=H.bag.filter(i=>!s.ind.includes(i)).concat(s.ud);samlet=null;return true}
+const samlKnap=()=>{const r=samlSten(0,0,0);return r?`<button class="btn saml" data-saml3="alt">Saml alle<small>${r.ud.length} sten bliver til ${r.ind.length}</small></button>`:''},
+  samlEn=(g,t)=>`<button class="btn alt" data-saml3="${g},${t}">Smelt 3 ${GQ[t].toLowerCase()} ${GEMS[g][0].toLowerCase()} til 1 ${GQ[t+1].toLowerCase()}</button>`,
+  samlLinje=()=>samlet&&samlet.ind.every(i=>H.bag.includes(i))?`<p class="hint smx"><span>${samlet.ud.length} sten er samlet til ${samlet.ind.length}</span><button class="btn alt" data-saml3="fortryd">Fortryd</button></p>`:'';
+/* trykket, både hos Brok og i tasken. Giver stenen, man nu skal se på, eller null */
+function stenTryk(v){if(v==='fortryd'){if(samlFortryd())SFX.item();return null}const[g,t]=v.split(','),r=v==='alt'?samlSten():samlSten(g,+t);if(!r)return null;const b=r.ind.slice().sort((a,b)=>b.t-a.t)[0];SFX.forge();SFX.rare(b.t>2?3:2);toast('',iname(b),stenC(b));return b}
 const harRuner=o=>o.r.map(g=>H.bag.some(x=>x.k==='gem'&&x.g===g&&!erLaast(x)));
 /* hvad der kan flyttes plusser imellem på en plads: fra det, man har på, til noget i tasken, eller den anden vej. De to bedste, og kun når helten kan mærke det */
 function flytValg(k){const g=H.gear[k];if(!g)return[];const u=g.up||0,L=[];H.bag.forEach((i,n)=>{if(i.k!==g.k||!egen(i))return;const v=i.up||0;if(u===v)return;const nyt=u>v;if(plusLaast(nyt?g:i))return;const c=compare(nyt?{...i,up:u}:{...g,up:v},k);if(c[0]+c[1]>.01)L.push({n,nyt,c,i,p:PRIS.flyt(nyt?g:i,nyt?i:g)})});return L.sort((a,b)=>b.c[0]+b.c[1]-a.c[0]-a.c[1]).slice(0,2)}

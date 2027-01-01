@@ -13,7 +13,7 @@ ORD.de={
   aeld:s=>s+' der Urzeit',
   ra:['Kummer','Aschen','Blut','Nacht','Knochen','Schatten','Todes','Winter','Grab','Eisen','Seelen','Dornen','Lügen','Mond'],rb:['biss','klaue','lied','schnitt','wächter','flüstern','schwur','umarmung','flamme','krone','zahn','ruf','schwarm','zorn'],
   raad:(a,b)=>a+b,
-  sten:{Flækket:'Gesprungener',Klar:'Klarer',Fejlfri:'Makelloser'},stenN(q,s){return this.sten[q]+' '+s},
+  sten:{Flækket:'Gesprungener',Klar:'Klarer',Fejlfri:'Makelloser',Strålende:'Strahlender',Kongelig:'Königlicher'},stenN(q,s){return this.sten[q]+' '+s},
   saet:{vogter:['Aschenwächter','des Aschenwächters',{h:'Helm',a:'Brünne',g:'Handschuhe',b:'Stiefel'}],hvisken:['Tiefenflüsterer','des Tiefenflüsterers',{h:'Maske',g:'Griff',m:'Zeichen',r:'Siegel'}],danser:['Nachttänzer','des Nachttänzers',{h:'Schleier',a:'Gewand',g:'Finger',b:'Schuhe',r:'Ring'}],portvagt:['Letzter Torwächter','des letzten Torwächters',{h:'Visier',a:'Harnisch',g:'Fäuste',b:'Schritte',m:'Schlüssel'}],doetre:['Töchter der Asche','der Töchter der Asche',{h:'Diadem',a:'Robe',b:'Sandalen',m:'Träne',r:'Gelübde'}],gravkor:['Grabchor','des Grabchors',{h:'Schädel',a:'Robe',g:'Finger',b:'Füße',r:'Ring'}],vindjaeger:['Windjäger','des Windjägers',{h:'Kapuze',a:'Wams',g:'Griff',b:'Stiefel',m:'Feder'}],arv:['Schmiedeerbe','des Schmiedeerbes',{a:'Schürze',g:'Handschuhe',m:'Kette',r:'Siegelring'}]},
   // revnernes navne: Den {tillæg} {sted}
   revT:{glemte:'vergessene',druknede:'ertrunkene',hule:'hohle',sovende:'schlafende',blinde:'blinde',syvende:'siebte',kolde:'kalte',brændte:'verbrannte',forseglede:'versiegelte',grådige:'gierige',tavse:'schweigende',sorte:'schwarze'},
@@ -364,6 +364,12 @@ Ametyst|Amethyst
 Flækket|Gesprungen
 Klar|Klar
 Fejlfri|Makellos
+Strålende|Strahlend
+Kongelig|Königlich
+Saml alle|Alle verschmelzen
+{0} sten bliver til {1}|Aus {0} Edelsteinen wird {1}
+{0} sten er samlet til {1}|{0} Edelsteine zu {1} verschmolzen
+Du har {0} af 3. Tre ens bliver til én bedre.|Du hast {0} von 3. Drei gleiche werden zu einem besseren.
 Kampens alter|Altar des Kampfes
 +40 % skade|+40 % Schaden
 Vindens alter|Altar des Windes
@@ -5746,7 +5752,7 @@ Bosser, anførere og kister|Bosse, Anführer und Truhen
 Gåder og skjulte rum|Rätsel und versteckte Räume
 Skade, når den sidder i dit våben|Schaden, wenn er in deiner Waffe sitzt
 Forsvar og liv, når den sidder i andet udstyr|Rüstung und Leben, wenn er in anderer Ausrüstung sitzt
-Tre ens bliver til én bedre hos Brok|Drei gleiche werden bei Brok zu einem besseren
+Tre ens bliver til én bedre, i tasken eller hos Brok|Drei gleiche werden zu einem besseren, in der Tasche oder bei Brok
 Sættes i huller som ædelsten. To bestemte runer i samme ting bliver til et runeord med sin egen kraft.|Sie kommen wie Edelsteine in Sockel. Zwei bestimmte Runen im selben Gegenstand werden zu einem Runenwort mit eigener Kraft.
 Bosser, anførere og revner|Bosse, Anführer und Risse
 Kåres dusører, en gang imellem|Kåres Kopfgelder, ab und zu

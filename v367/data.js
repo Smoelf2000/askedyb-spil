@@ -321,7 +321,7 @@ const SETS={vogter:{n:'Askevogterens',p:{h:'hjelm',a:'brynje',g:'handsker',b:'st
   gravkor:{n:'Gravkorets',cl:'binder',p:{h:'kranie',a:'dragt',g:'fingre',b:'fødder',r:'ring'},lv:3,two:{fg:25,hpp:8},four:{ed:25,arm:30},pw:'gravkor'},
   vindjaeger:{n:'Vindjægerens',cl:'falk',p:{h:'hætte',a:'vams',g:'greb',b:'støvler',m:'fjer'},lv:3,two:{as:10,crit:4},four:{ed:25,ms:6},pw:'vindjaeger'},
   arv:{n:'Smedeslægtens',p:{a:'forklæde',g:'handsker',m:'kæde',r:'signet'},lv:6,two:{gf:40,mf:25},four:{ed:30,dodge:6},pw:'arvegods'}};
-const GEMS={rubin:['Rubin','#ff4055','burn','hp',[8,14,24],[15,30,55]],safir:['Safir','#4a86ff','mp','mreg',[15,28,50],[1,1.800,3]],topas:['Topas','#ffc93a','crit','mf',[3,5,8],[10,18,30]],smaragd:['Smaragd','#3adf7a','leech','dodge',[1,2,3],[2,3,5]],ametyst:['Ametyst','#b36bff','ed','arm',[8,14,24],[6,12,22]]},GQ=['Flækket','Klar','Fejlfri'];
+const GEMS={rubin:['Rubin','#ff4055','burn','hp',[8,14,24,32,42],[15,30,55,75,100]],safir:['Safir','#4a86ff','mp','mreg',[15,28,50,66,85],[1,1.800,3,3.800,4.800]],topas:['Topas','#ffc93a','crit','mf',[3,5,8,10,13],[10,18,30,38,48]],smaragd:['Smaragd','#3adf7a','leech','dodge',[1,2,3,4,5],[2,3,5,6,7]],ametyst:['Ametyst','#b36bff','ed','arm',[8,14,24,32,42],[6,12,22,29,38]]},GQ=['Flækket','Klar','Fejlfri','Strålende','Kongelig'];   // de to sidste falder aldrig; man får dem kun ved at samle tre ens
 const SHRINES={kamp:['Kampens alter','+40 % skade',{ed:40}],vind:['Vindens alter','+25 % fart og angrebsfart',{as:25,ms:20}],sten:['Stenens alter','+60 rustning',{arm:60}],sjael:['Sjælens alter','Meget hurtig mana',{mreg:14}],guld:['Rigdommens alter','Flere fund og mere guld',{mf:80,gf:120}]};
 
 /* ---------- Balance ----------

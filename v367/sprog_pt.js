@@ -10,7 +10,7 @@ ORD.pt={
   aeld(s){return s+' '+this.boej('ancestral||ancestrais',this.koen(s))},
   ra:['do Pesar','das Cinzas','de Sangue','da Noite','de Osso','da Sombra','da Morte','do Inverno','da Tumba','de Ferro','das Almas','de Espinhos','da Mentira','da Lua'],rb:['Mordida','Garra','Canção','Corte','Guardião','Sussurro','Juramento','Abraço','Chama','Coroa','Presa','Chamado','Enxame','Fúria'],
   raad:(a,b)=>b+' '+a,
-  sten:{Flækket:'rachado',Klar:'claro',Fejlfri:'perfeito'},stenN(q,s){return s+' '+this.boej(this.sten[q],this.koen(s))},
+  sten:{Flækket:'rachado',Klar:'claro',Fejlfri:'perfeito',Strålende:'radiante',Kongelig:'real'},stenN(q,s){return s+' '+this.boej(this.sten[q],this.koen(s))},
   saet:{vogter:['Guardião das Cinzas','do Guardião das Cinzas',{h:'Elmo',a:'Couraça',g:'Luvas',b:'Botas'}],hvisken:['Sussurrador do Abismo','do Sussurrador do Abismo',{h:'Máscara',g:'Garra',m:'Sinal',r:'Selo'}],danser:['Dançarino da Noite','do Dançarino da Noite',{h:'Véu',a:'Traje',g:'Dedos',b:'Sapatos',r:'Anel'}],portvagt:['Último Guardião do Portão','do Último Guardião do Portão',{h:'Viseira',a:'Peitoral',g:'Punhos',b:'Passos',m:'Chave'}],doetre:['Filhas das Cinzas','das Filhas das Cinzas',{h:'Diadema',a:'Túnica',b:'Sandálias',m:'Lágrima',r:'Voto'}],gravkor:['Coro das Tumbas','do Coro das Tumbas',{h:'Crânio',a:'Túnica',g:'Dedos',b:'Pés',r:'Anel'}],vindjaeger:['Caçador do Vento','do Caçador do Vento',{h:'Capuz',a:'Gibão',g:'Garra',b:'Botas',m:'Pena'}],arv:['Herança dos Ferreiros','da Herança dos Ferreiros',{a:'Avental',g:'Luvas',m:'Corrente',r:'Sinete'}]},
   revT:{glemte:'esquecido',druknede:'afogado',hule:'oco',sovende:'adormecido',blinde:'cego',syvende:'sétimo',kolde:'frio',brændte:'queimado',forseglede:'selado',grådige:'ganancioso',tavse:'silencioso',sorte:'negro'},
   revN:{grotte:'f Gruta',mine:'f Mina',hule:'f Caverna',have:'m Jardim',bro:'f Ponte',borg:'f Fortaleza',brønd:'m Poço',labyrint:'m Labirinto',katakombe:'f Catacumba',sal:'m Salão',katedral:'f Catedral',krypt:'f Cripta',passage:'f Passagem',kælder:'m Porão'},
@@ -357,6 +357,12 @@ Ametyst|Ametista
 Flækket|Rachado
 Klar|Claro
 Fejlfri|Perfeito
+Strålende|Radiante
+Kongelig|Real
+Saml alle|Fundir todas
+{0} sten bliver til {1}|{0} gemas viram {1}
+{0} sten er samlet til {1}|{0} gemas fundidas em {1}
+Du har {0} af 3. Tre ens bliver til én bedre.|Você tem {0} de 3. Três iguais viram uma melhor.
 Kampens alter|Altar do Combate
 +40 % skade|+40% de dano
 Vindens alter|Altar do Vento
@@ -5739,7 +5745,7 @@ Bosser, anførere og kister|Chefes, líderes e baús
 Gåder og skjulte rum|Enigmas e salas escondidas
 Skade, når den sidder i dit våben|Dano, quando está na sua arma
 Forsvar og liv, når den sidder i andet udstyr|Armadura e vida, quando está em outro equipamento
-Tre ens bliver til én bedre hos Brok|Três iguais viram uma melhor com Brok
+Tre ens bliver til én bedre, i tasken eller hos Brok|Três iguais viram uma melhor, na bolsa ou com Brok
 Sættes i huller som ædelsten. To bestemte runer i samme ting bliver til et runeord med sin egen kraft.|Vão em engastes como as gemas. Duas runas certas no mesmo item formam uma palavra rúnica com poder próprio.
 Bosser, anførere og revner|Chefes, líderes e fendas
 Kåres dusører, en gang imellem|As recompensas de Kåre, de vez em quando
